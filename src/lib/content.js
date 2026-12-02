@@ -12,36 +12,10 @@ import {
   toParagraphs,
   yearForMonth,
 } from './format.js';
+import { texts } from './texts.js';
 
 // Orden de los meses del curso (octubre a junio).
 const MONTHS = ['octubre', 'noviembre', 'diciembre', 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio'];
-
-// Textos fijos (data-model.md).
-const WEEK_TEXT = {
-  motriz: '1.ª semana',
-  tutoria: '2.ª y 3.ª semanas',
-  familia: 'Última semana',
-};
-const FOR_WHOM_TEXT = {
-  motriz: 'Todo el centro',
-  tutoria: 'Cada grupo con su tutor/a',
-  familia: 'El alumnado con su familia, en casa',
-};
-const DEFAULT_NAME = {
-  tutoria: 'Reto de tutoría',
-  familia: 'Reto en familia',
-};
-const RECREO_TEXT = 'En el recreo';
-const AUTORIA_TEXT = 'Lo ha diseñado alumnado de 2.º de Bachillerato';
-const STAGES_NOTICE =
-  'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a';
-const DELIVERY_TEXT = 'Se entrega en papel o por la plataforma educativa, no a través de esta web';
-const RECIPIENT_TEXT = {
-  alumnado: 'Alumnado',
-  familias: 'Familias',
-  tutores: 'Tutor/a',
-  'todo-el-centro': 'Todo el centro',
-};
 
 // Lee y analiza un fichero YAML (esquema por defecto: las fechas quedan como texto).
 async function readYaml(file) {
@@ -77,11 +51,11 @@ async function buildMaterial(contentDir, material) {
     titulo: material.titulo,
     tipo: material.tipo,
     destinatario: material.destinatario,
-    destinatarioTexto: RECIPIENT_TEXT[material.destinatario],
+    destinatarioTexto: texts.destinatario[material.destinatario],
     archivo,
     formato: archivo === null ? null : formatFileType(archivo),
     tamano,
-    entrega: needsDelivery ? DELIVERY_TEXT : null,
+    entrega: needsDelivery ? texts.entrega : null,
     versionTexto: toParagraphsOrNull(material.version_texto),
   };
 }
@@ -92,9 +66,9 @@ async function buildSection(contentDir, type, raw = {}) {
   const hasta = emptyToNull(raw.hasta);
   const section = {
     tipo: type,
-    nombre: emptyToNull(raw.nombre) ?? DEFAULT_NAME[type] ?? null,
-    semana: WEEK_TEXT[type],
-    paraQuien: FOR_WHOM_TEXT[type],
+    nombre: emptyToNull(raw.nombre) ?? texts.nombrePorDefecto[type] ?? null,
+    semana: texts.semana[type],
+    paraQuien: texts.paraQuien[type],
     descripcion: toParagraphsOrNull(raw.descripcion),
     desde,
     hasta,
@@ -108,15 +82,15 @@ async function buildSection(contentDir, type, raw = {}) {
       fechaTexto: fecha === null ? null : formatDate(fecha),
       hora: emptyToNull(raw.hora),
       lugar: emptyToNull(raw.lugar),
-      recreo: RECREO_TEXT,
-      autoria: AUTORIA_TEXT,
+      recreo: texts.recreo,
+      autoria: texts.autoria,
     });
   }
   if (type === 'tutoria') {
     const adaptadoPorEtapas = raw.adaptado_por_etapas === true;
     Object.assign(section, {
       adaptadoPorEtapas,
-      avisoEtapas: adaptadoPorEtapas ? STAGES_NOTICE : null,
+      avisoEtapas: adaptadoPorEtapas ? texts.avisoEtapas : null,
     });
   }
   return section;
