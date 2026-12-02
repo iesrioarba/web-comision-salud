@@ -12,8 +12,11 @@ que da la especificación o datos inventados y evidentes.
   Excepción: las fechas de las semanas (`desde`/`hasta`), que si faltan no se muestran.
 - **Por anunciar**: un tema de mes vacío en el calendario.
 - **Derivado**: lo calcula la compilación; nadie lo escribe.
-- **Fijo**: lo pone la plantilla según el tipo de reto (FR-005: misma estructura todos
-  los meses); no se edita.
+- **Fijo**: igual todos los meses según el tipo de reto (FR-005: misma estructura todos
+  los meses); no se edita. Sale de `src/lib/texts.js`, donde está una sola vez: la capa
+  de datos (`src/lib/content.js`) lo pone en los datos del reto o del material, y las
+  plantillas reciben los demás textos fijos por el dato global `texts`
+  (`src/_data/texts.js`).
 - Límites de longitud: para que una edición no rompa el diseño (principio V). Son
   propuestas y se ajustarán con el diseño visual.
 - Fechas: `AAAA-MM-DD` (formato `date` completo: rechaza fechas imposibles como
