@@ -340,7 +340,7 @@ B: US1-1 a US1-5).
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T015 [P] [US1] Escribir los escenarios del reto del mes en `tests/e2e/challenge-of-the-month.spec.js` y la prueba de los textos fijos en `tests/unit/texts.test.js` (en rojo)
+- [x] T015 [P] [US1] Escribir los escenarios del reto del mes en `tests/e2e/challenge-of-the-month.spec.js` y la prueba de los textos fijos en `tests/unit/texts.test.js` (en rojo)
   - **Rama**: `tarea/001-T015-reto-del-mes` (primer commit) · **Depende de**: T013
   - **Casos**:
     - Proyecto `real`, en `/`: `h1` «Reto del mes: octubre · Gestión del conflicto»; «Reto en curso»; «Resolver, no ganar»; el objetivo de spec.md; los 4 pasos en una `ol`, en orden y con el texto exacto (FR-006); secciones «Reto motriz» («1.ª semana»), «Reto de tutoría» («2.ª y 3.ª semanas»), «Reto en familia» («Última semana») en ese orden, con sus «Para quién» fijos; motriz con «Banco Chipi Chipi», «viernes, 9 de octubre de 2026», «11:30», «En el recreo» y «Lo ha diseñado alumnado de 2.º de Bachillerato», y «Por confirmar» en lugar y en qué consiste; tutoría sin nombre propio → «Reto de tutoría» y el aviso de adaptación por etapas de data-model.md (FR-030); fuentes con su título; los datos de cada reto en `dl` (US1-5). La misma información en `/retos/2026-2027/octubre/`, con `h1` «Reto de octubre de 2026: Gestión del conflicto» (N8).
@@ -400,13 +400,13 @@ B: US1-1 a US1-5).
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] Crear los bloques `src/_includes/partials/challenge-of-the-month.njk`, `src/_includes/partials/challenge.njk` y `src/_includes/partials/external-link.njk`, y los textos fijos en `src/lib/texts.js` y `src/_data/texts.js` (con `src/lib/content.js` y `eleventy.config.js`)
+- [x] T016 [US1] Crear los bloques `src/_includes/partials/challenge-of-the-month.njk`, `src/_includes/partials/challenge.njk` y `src/_includes/partials/external-link.njk`, y los textos fijos en `src/lib/texts.js` y `src/_data/texts.js` (con `src/lib/content.js` y `eleventy.config.js`)
   - **Rama**: `tarea/001-T015-reto-del-mes` · **Depende de**: T015
   - **Objetivo**: el bloque «Reto del mes» de contracts/paginas-web.md, en su orden: situación → mes, tema y nombre → objetivo y descripción (párrafos separados por línea en blanco, cada uno en `<p>`, con escape) → pasos (`ol`) → los tres retos (sección con encabezado, `dl`; semana + fechas si las hay; textos fijos; «Por confirmar») → fuentes (con `external-link.njk` si tienen `url`: texto «<título> (sitio externo)», misma pestaña). Situación: «Reto en curso» o «Reto de <mes> de <año>. No es el reto en curso.» Hueco para la lista de materiales vacío (lo rellena T019). Además, los textos fijos en `src/lib/texts.js` con su dato global, `src/lib/content.js` usándolos y los filtros fuera de `eleventy.config.js`. Todo según la «Interfaz (notas de Michel, 2026-12-02)» de T015, a) a c).
   - **Hecho cuando**: los bloques existen y no usan `safe` ni HTML de la comisión; los textos fijos están solo en `src/lib/texts.js`; `node --test tests/unit/` en verde (con `texts.test.js` y `content-data.test.js` sin cambios).
   - **Comprobación**: `grep -rn "| safe" src/_includes/partials` no devuelve nada (el `{{ content | safe }}` de `layouts/base.njk` es el único permitido); `node --test tests/unit/` con código 0; `grep -nE "1\.ª semana|Cada grupo con su tutor|En el recreo|Lo ha diseñado|Se adapta por etapas|Se entrega en papel|'Tutor/a'" src/lib/content.js` no devuelve nada; `grep -rnE "Por confirmar|Por anunciar|Disponible próximamente|Reto en curso|No es el reto en curso|sitio externo" src/_includes/partials` no devuelve nada; `grep -nE "addFilter|format\.js" eleventy.config.js` no devuelve nada; las pruebas de T015 en navegador se comprueban al terminar T017.
 
-- [ ] T017 [US1] Crear las páginas `src/index.njk` (con reto en curso) y `src/retos.njk` (`/retos/<curso>/<mes>/` de cada reto publicado)
+- [x] T017 [US1] Crear las páginas `src/index.njk` (con reto en curso) y `src/retos.njk` (`/retos/<curso>/<mes>/` de cada reto publicado)
   - **Rama**: `tarea/001-T015-reto-del-mes` · **Depende de**: T016
   - **Objetivo**: FR-001 a FR-006, FR-028 (texto de situación) y FR-030. `index.njk`: si hay `en_curso`, `h1` «Reto del mes: <mes> · <tema>» y el bloque completo. Si no lo hay, de momento solo `h1` «Próximo reto» (se completa en T044). Sin enlace al calendario todavía (lo añade T043). `retos.njk`: paginación de los retos `publicado`, enlace permanente `/retos/<curso>/<mes>/`, `h1` «Reto de <mes> de <año>: <tema>» o, si el reto no tiene tema (reto de un curso anterior), «Reto de <mes> de <año>», sin dos puntos. Títulos de página según N8. Todo según la «Interfaz (notas de Michel, 2026-12-02)» de T015, d).
   - **Hecho cuando**: todas las pruebas de T015 pasan y `npm run comprobar` sigue en verde.
