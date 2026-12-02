@@ -1,0 +1,90 @@
+{#- Bloque «Reto del mes». Variables de entrada: reto (un elemento de site.retos) y texts. #}
+{% set partes = [
+  { datos: reto.motriz, titulo: 'Reto motriz' },
+  { datos: reto.tutoria, titulo: 'Reto de tutoría' },
+  { datos: reto.familia, titulo: 'Reto en familia' }
+] %}
+<div class="challenge">
+{%- if reto.esEnCurso %}
+  <p class="challenge-status">{{ texts.situacion.enCurso }}</p>
+{%- else %}
+  <p class="challenge-status">Reto de {{ reto.mes }} de {{ reto.anio }}. {{ texts.situacion.noEnCurso }}</p>
+{%- endif %}
+  <p class="challenge-theme">{{ reto.mes }}{% if reto.tema %} · {{ reto.tema }}{% endif %}</p>
+  <h2>{{ reto.nombre }}</h2>
+
+  <h3>Objetivo</h3>
+  <p>{{ reto.objetivo }}</p>
+
+  <h3>En qué consiste</h3>
+{%- for parrafo in reto.descripcion %}
+  <p>{{ parrafo }}</p>
+{%- endfor %}
+
+{%- if reto.pasos and reto.pasos.length %}
+  <h3>Pasos</h3>
+  <ol>
+{%- for paso in reto.pasos %}
+    <li>{{ paso }}</li>
+{%- endfor %}
+  </ol>
+{%- endif %}
+
+{%- for parte in partes %}
+{%- set datos = parte.datos %}
+  <section class="challenge-part">
+    <h3>{{ parte.titulo }}</h3>
+{%- if datos.tipo == 'motriz' %}
+    <p>{{ datos.recreo }}</p>
+    <p>{{ datos.autoria }}</p>
+{%- endif %}
+    <dl>
+      <dt>Semana</dt>
+      <dd>{{ datos.semana }}</dd>
+{%- if datos.fechasTexto %}
+      <dd>{{ datos.fechasTexto }}</dd>
+{%- endif %}
+      <dt>Para quién</dt>
+      <dd>{{ datos.paraQuien }}</dd>
+      <dt>Nombre</dt>
+      <dd>{{ datos.nombre or texts.porConfirmar }}</dd>
+{%- if datos.tipo == 'motriz' %}
+      <dt>Fecha</dt>
+      <dd>{{ datos.fechaTexto or texts.porConfirmar }}</dd>
+      <dt>Hora</dt>
+      <dd>{{ datos.hora or texts.porConfirmar }}</dd>
+      <dt>Lugar</dt>
+      <dd>{{ datos.lugar or texts.porConfirmar }}</dd>
+{%- endif %}
+      <dt>En qué consiste</dt>
+{%- if datos.descripcion %}
+      <dd>
+{%- for parrafo in datos.descripcion %}
+        <p>{{ parrafo }}</p>
+{%- endfor %}
+      </dd>
+{%- else %}
+      <dd>{{ texts.porConfirmar }}</dd>
+{%- endif %}
+    </dl>
+{%- if datos.tipo == 'tutoria' and datos.avisoEtapas %}
+    <p>{{ datos.avisoEtapas }}</p>
+{%- endif %}
+{#- Materiales: T019 #}
+  </section>
+{%- endfor %}
+
+  <h3>Fuentes</h3>
+  <ul>
+{%- for fuente in reto.fuentes %}
+    <li>
+{%- if fuente.url %}
+{%- set link = { url: fuente.url, text: fuente.titulo } %}
+{%- include "partials/external-link.njk" %}
+{%- else %}
+      {{ fuente.titulo }}
+{%- endif %}
+    </li>
+{%- endfor %}
+  </ul>
+</div>

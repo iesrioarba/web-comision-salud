@@ -1,0 +1,9 @@
+---
+layout: layouts/base.njk
+title: Inicio
+---
+{% if site.enCurso -%}
+{% include "partials/challenge-of-the-month.njk" %}
+{%- else -%}
+<h1>Próximo reto</h1>
+{%- endif %}
