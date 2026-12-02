@@ -156,6 +156,17 @@ describe('createStaticServer: seguridad y errores', () => {
     assert.ok(!res.body.includes(SECRET));
   });
 
+  // new URL() resuelve /../ y /%2e%2e/, pero no una barra codificada: estos dos
+  // casos son los que llegan a la comprobación de salida de la carpeta.
+  for (const route of ['/%2e%2e%2fsecret.txt', '/%2E%2E%2Fsecret.txt']) {
+    it(`${route} da 404 y no revela el fichero de fuera`, async (t) => {
+      const { port } = await setup(t);
+      const res = await raw(port, route);
+      assert.equal(res.status, 404);
+      assert.ok(!res.body.includes(SECRET));
+    });
+  }
+
   it('/carpeta/../../secret.txt da 404', async (t) => {
     const { port } = await setup(t);
     const res = await raw(port, '/carpeta/../../secret.txt');
