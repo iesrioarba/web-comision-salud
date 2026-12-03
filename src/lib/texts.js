@@ -70,6 +70,7 @@ export const texts = Object.freeze({
     challengeOfTheMonthHeading: (mes, tema) => `Reto del mes: ${mes} · ${tema}`,
     challengeHeading: (mes, anio, tema) => (tema ? `Reto de ${mes} de ${anio}: ${tema}` : `Reto de ${mes} de ${anio}`),
     challengePageTitle: (mes, curso) => `Reto de ${mes} ${curso}`,
+    challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
     notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
   }),
 });

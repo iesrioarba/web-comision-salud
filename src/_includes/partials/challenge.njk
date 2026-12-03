@@ -6,7 +6,7 @@
 {%- else %}
   <p class="challenge-status">{{ texts.compose.notCurrentStatus(reto.mes, reto.anio) }}</p>
 {%- endif %}
-  <p class="challenge-theme">{{ reto.mes }}{% if reto.tema %} · {{ reto.tema }}{% endif %}</p>
+  <p class="challenge-theme">{{ texts.compose.challengeTheme(reto.mes, reto.tema) }}</p>
   <h2>{{ reto.nombre }}</h2>
 
   <h3>{{ texts.encabezados.objetivo }}</h3>
