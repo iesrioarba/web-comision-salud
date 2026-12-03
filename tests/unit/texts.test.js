@@ -58,6 +58,8 @@ const COMPOSE_CASES = [
   ['challengeHeading', ['octubre', 2026, 'Gestión del conflicto'], 'Reto de octubre de 2026: Gestión del conflicto'],
   ['challengeHeading', ['mayo', 2026, null], 'Reto de mayo de 2026'],
   ['challengePageTitle', ['octubre', '2026-2027'], 'Reto de octubre 2026-2027'],
+  ['challengeTheme', ['octubre', 'Gestión del conflicto'], 'octubre · Gestión del conflicto'],
+  ['challengeTheme', ['mayo', null], 'mayo'],
   ['notCurrentStatus', ['octubre', 2026], 'Reto de octubre de 2026. No es el reto en curso.'],
 ];
 const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
