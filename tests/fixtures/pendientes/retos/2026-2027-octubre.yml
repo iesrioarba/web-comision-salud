@@ -32,6 +32,13 @@ tutoria:
     - titulo: "Documento pendiente de prueba"
       tipo: documento
       destinatario: tutores
+    - titulo: "Infografía pendiente de prueba"
+      tipo: infografia
+      destinatario: todo-el-centro
+      version_texto: |-
+        Primer párrafo de prueba de la infografía pendiente.
+
+        Segundo párrafo de prueba de la infografía pendiente.
 familia:
   nombre: null
   descripcion: "Descripción de familia de prueba inventada."

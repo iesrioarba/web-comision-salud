@@ -1,0 +1,21 @@
+{#- Un material del reto. Variables de entrada: material (un elemento de materiales de la capa de datos) y texts. #}
+      <li class="material material--{{ material.tipo }}">
+{%- if material.archivo %}
+        <p><a href="{{ material.archivo }}">{{ texts.compose.materialLinkText(material.titulo, material.formato, material.tamano) }}</a></p>
+{%- else %}
+        <p>{{ material.titulo }}</p>
+        <p>{{ texts.disponibleProximamente }}</p>
+{%- endif %}
+        <p>{{ texts.compose.recipient(material.destinatarioTexto) }}</p>
+{%- if material.entrega %}
+        <p>{{ material.entrega }}</p>
+{%- endif %}
+{%- if material.tipo == 'infografia' and material.versionTexto %}
+        <section class="infographic-text">
+          <h5>{{ texts.encabezados.textoInfografia }}</h5>
+{%- for parrafo in material.versionTexto %}
+          <p>{{ parrafo }}</p>
+{%- endfor %}
+        </section>
+{%- endif %}
+      </li>

@@ -81,9 +81,11 @@ test('teclado: el primer Tab lleva a «Saltar al contenido» y funciona', async 
     const target = await focused.getAttribute('href');
     expect(target, `${url} · el enlace de salto debe apuntar a un ancla`).toMatch(/^#.+/);
     await page.keyboard.press('Enter');
-    expect(new URL(page.url()).hash, `${url} · el salto debe cambiar el ancla`).toBe(target);
-    const activeId = await page.evaluate(() => document.activeElement?.id ?? '');
-    expect(`#${activeId}`, `${url} · el foco debe pasar al contenido`).toBe(target);
+    // Se espera al cambio: justo después de Enter la URL y el foco pueden no haber cambiado aún.
+    await expect(page, `${url} · el salto debe cambiar el ancla`).toHaveURL(new RegExp(target + '$'));
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.id), { message: `${url} · el foco debe pasar al contenido` })
+      .toBe(target.slice(1));
   });
 });
 
