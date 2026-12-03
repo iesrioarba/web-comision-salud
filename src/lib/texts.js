@@ -1,0 +1,76 @@
+// Único sitio de los textos fijos de la web (data-model.md y
+// contracts/paginas-web.md). Congelado en profundidad: nada los cambia en
+// ejecución. Las plantillas los reciben como dato global `texts`.
+const NOT_CURRENT = 'No es el reto en curso.';
+
+export const texts = Object.freeze({
+  semana: Object.freeze({
+    motriz: '1.ª semana',
+    tutoria: '2.ª y 3.ª semanas',
+    familia: 'Última semana',
+  }),
+  paraQuien: Object.freeze({
+    motriz: 'Todo el centro',
+    tutoria: 'Cada grupo con su tutor/a',
+    familia: 'El alumnado con su familia, en casa',
+  }),
+  nombrePorDefecto: Object.freeze({
+    tutoria: 'Reto de tutoría',
+    familia: 'Reto en familia',
+  }),
+  recreo: 'En el recreo',
+  autoria: 'Lo ha diseñado alumnado de 2.º de Bachillerato',
+  avisoEtapas:
+    'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a',
+  entrega: 'Se entrega en papel o por la plataforma educativa, no a través de esta web',
+  destinatario: Object.freeze({
+    alumnado: 'Alumnado',
+    familias: 'Familias',
+    tutores: 'Tutor/a',
+    'todo-el-centro': 'Todo el centro',
+  }),
+  porConfirmar: 'Por confirmar',
+  porAnunciar: 'Por anunciar',
+  disponibleProximamente: 'Disponible próximamente',
+  situacion: Object.freeze({
+    enCurso: 'Reto en curso',
+    noEnCurso: NOT_CURRENT,
+  }),
+  sitioExterno: '(sitio externo)',
+  encabezados: Object.freeze({
+    objetivo: 'Objetivo',
+    enQueConsiste: 'En qué consiste',
+    pasos: 'Pasos',
+    fuentes: 'Fuentes',
+    proximoReto: 'Próximo reto',
+  }),
+  tipoReto: Object.freeze({
+    motriz: 'Reto motriz',
+    tutoria: 'Reto de tutoría',
+    familia: 'Reto en familia',
+  }),
+  etiquetas: Object.freeze({
+    semana: 'Semana',
+    paraQuien: 'Para quién',
+    nombre: 'Nombre',
+    fecha: 'Fecha',
+    hora: 'Hora',
+    lugar: 'Lugar',
+    enQueConsiste: 'En qué consiste',
+  }),
+  paginas: Object.freeze({
+    inicio: 'Inicio',
+    noEncontrada: 'Página no encontrada',
+  }),
+  enlaces: Object.freeze({
+    volverAlInicio: 'Volver al inicio',
+  }),
+  // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
+  compose: Object.freeze({
+    challengeOfTheMonthHeading: (mes, tema) => `Reto del mes: ${mes} · ${tema}`,
+    challengeHeading: (mes, anio, tema) => (tema ? `Reto de ${mes} de ${anio}: ${tema}` : `Reto de ${mes} de ${anio}`),
+    challengePageTitle: (mes, curso) => `Reto de ${mes} ${curso}`,
+    challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
+    notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
+  }),
+});

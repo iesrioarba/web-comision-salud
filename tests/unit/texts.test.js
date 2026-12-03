@@ -1,0 +1,140 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { texts } from '../../src/lib/texts.js';
+
+// Textos fijos de la web (data-model.md y contracts/paginas-web.md). El objeto
+// esperado se escribe aquí a mano a propósito: si alguien cambia un texto en
+// src/lib/texts.js, esta prueba obliga a cambiarlo también aquí.
+
+const EXPECTED = {
+  semana: { motriz: '1.ª semana', tutoria: '2.ª y 3.ª semanas', familia: 'Última semana' },
+  paraQuien: {
+    motriz: 'Todo el centro',
+    tutoria: 'Cada grupo con su tutor/a',
+    familia: 'El alumnado con su familia, en casa',
+  },
+  nombrePorDefecto: { tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
+  recreo: 'En el recreo',
+  autoria: 'Lo ha diseñado alumnado de 2.º de Bachillerato',
+  avisoEtapas:
+    'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a',
+  entrega: 'Se entrega en papel o por la plataforma educativa, no a través de esta web',
+  destinatario: {
+    alumnado: 'Alumnado',
+    familias: 'Familias',
+    tutores: 'Tutor/a',
+    'todo-el-centro': 'Todo el centro',
+  },
+  porConfirmar: 'Por confirmar',
+  porAnunciar: 'Por anunciar',
+  disponibleProximamente: 'Disponible próximamente',
+  situacion: { enCurso: 'Reto en curso', noEnCurso: 'No es el reto en curso.' },
+  sitioExterno: '(sitio externo)',
+  encabezados: {
+    objetivo: 'Objetivo',
+    enQueConsiste: 'En qué consiste',
+    pasos: 'Pasos',
+    fuentes: 'Fuentes',
+    proximoReto: 'Próximo reto',
+  },
+  tipoReto: { motriz: 'Reto motriz', tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
+  etiquetas: {
+    semana: 'Semana',
+    paraQuien: 'Para quién',
+    nombre: 'Nombre',
+    fecha: 'Fecha',
+    hora: 'Hora',
+    lugar: 'Lugar',
+    enQueConsiste: 'En qué consiste',
+  },
+  paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
+  enlaces: { volverAlInicio: 'Volver al inicio' },
+};
+
+// Funciones de texts.compose: textos fijos con datos dentro. Se comprueban por
+// su resultado (no se pueden comparar con deepStrictEqual).
+const COMPOSE_CASES = [
+  ['challengeOfTheMonthHeading', ['octubre', 'Gestión del conflicto'], 'Reto del mes: octubre · Gestión del conflicto'],
+  ['challengeHeading', ['octubre', 2026, 'Gestión del conflicto'], 'Reto de octubre de 2026: Gestión del conflicto'],
+  ['challengeHeading', ['mayo', 2026, null], 'Reto de mayo de 2026'],
+  ['challengePageTitle', ['octubre', '2026-2027'], 'Reto de octubre 2026-2027'],
+  ['challengeTheme', ['octubre', 'Gestión del conflicto'], 'octubre · Gestión del conflicto'],
+  ['challengeTheme', ['mayo', null], 'mayo'],
+  ['notCurrentStatus', ['octubre', 2026], 'Reto de octubre de 2026. No es el reto en curso.'],
+];
+const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
+
+// Sin las funciones, para comparar el resto con deepStrictEqual.
+function withoutCompose(object) {
+  const { compose, ...rest } = object;
+  return rest;
+}
+
+const NESTED = Object.keys(EXPECTED).filter((key) => typeof EXPECTED[key] === 'object');
+
+describe('texts (textos fijos)', () => {
+  it('tiene exactamente las claves esperadas en el primer nivel', () => {
+    assert.deepStrictEqual(Object.keys(texts).sort(), [...Object.keys(EXPECTED), 'compose'].sort());
+  });
+
+  it('«compose» tiene exactamente las funciones esperadas', () => {
+    assert.equal(typeof texts.compose, 'object', 'texts.compose debe ser un objeto');
+    assert.notEqual(texts.compose, null, 'texts.compose no debe ser null');
+    assert.deepStrictEqual(Object.keys(texts.compose).sort(), COMPOSE_NAMES);
+  });
+
+  for (const [name, args, expected] of COMPOSE_CASES) {
+    it(`compose.${name}(${args.map((a) => JSON.stringify(a)).join(', ')}) da «${expected}»`, () => {
+      assert.equal(typeof texts.compose?.[name], 'function', `texts.compose.${name} debe ser una función`);
+      assert.equal(texts.compose[name](...args), expected);
+    });
+  }
+
+  for (const key of NESTED) {
+    it(`«${key}» tiene exactamente las claves esperadas`, () => {
+      assert.equal(typeof texts[key], 'object', `texts.${key} debe ser un objeto`);
+      assert.notEqual(texts[key], null, `texts.${key} no debe ser null`);
+      assert.deepStrictEqual(Object.keys(texts[key]).sort(), Object.keys(EXPECTED[key]).sort());
+    });
+  }
+
+  it('tiene los valores esperados', () => {
+    assert.deepStrictEqual(withoutCompose(texts), EXPECTED);
+  });
+
+  it('está congelado en profundidad', () => {
+    assert.equal(Object.isFrozen(texts), true, 'texts debe estar congelado');
+    assert.equal(typeof texts.compose, 'object', 'texts.compose debe existir y ser un objeto');
+    assert.equal(Object.isFrozen(texts.compose), true, 'texts.compose debe estar congelado');
+    for (const key of NESTED) {
+      assert.equal(typeof texts[key], 'object', `texts.${key} debe existir y ser un objeto`);
+      assert.equal(Object.isFrozen(texts[key]), true, `texts.${key} debe estar congelado`);
+    }
+  });
+
+  it('asignar una propiedad lanza TypeError (módulos ESM en modo estricto)', () => {
+    for (const key of Object.keys(EXPECTED)) {
+      assert.ok(Object.hasOwn(texts, key), `texts.${key} debe existir`);
+      assert.throws(
+        () => {
+          texts[key] = 'otro texto';
+        },
+        TypeError,
+        `asignar texts.${key} debe lanzar TypeError`,
+      );
+    }
+    for (const key of NESTED) {
+      assert.equal(typeof texts[key], 'object', `texts.${key} debe existir y ser un objeto`);
+      for (const inner of Object.keys(EXPECTED[key])) {
+        assert.ok(Object.hasOwn(texts[key], inner), `texts.${key}.${inner} debe existir`);
+        assert.throws(
+          () => {
+            texts[key][inner] = 'otro texto';
+          },
+          TypeError,
+          `asignar texts.${key}.${inner} debe lanzar TypeError`,
+        );
+      }
+    }
+  });
+});

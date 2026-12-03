@@ -1,0 +1,4 @@
+{#- Parte de inicio con reto en curso (site.enCurso no es null). -#}
+<h1>{{ texts.compose.challengeOfTheMonthHeading(site.enCurso.mes, site.enCurso.tema) }}</h1>
+{%- set reto = site.enCurso %}
+{%- include "partials/challenge.njk" %}

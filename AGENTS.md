@@ -109,6 +109,7 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
 - Variables: `CONTENT_DIR` (carpeta de contenido, por defecto `content`) y `OUTPUT_DIR` (carpeta de salida de Eleventy, por defecto `_site`; `build:fixtures` la usa para compilar a `_site-fixtures/<nombre>/`; solo admite rutas que empiezan por `_site`).
 - U+00A0 y U+202F se generan con `String.fromCodePoint(0x00a0)` y `String.fromCodePoint(0x202f)`, nunca como carácter literal ni como escape `\u` o `\x`, en `src/`, `scripts/`, `tests/` y `eleventy.config.js`; lo comprueba `npm run comprobar:caracteres`.
 - Las comprobaciones manuales de teclado, lector de pantalla y móvil están en `specs/001-reto-octubre/quickstart.md` (apartado C).
+- Las pruebas no fijan el contenido real de `content/`: los datos exactos se prueban con las fixtures; sobre el proyecto real solo se comprueban estructura y textos fijos.
 
 ## Idioma y estilo
 - Documentación, textos de la web y mensajes de commit: español. Las plantillas de
