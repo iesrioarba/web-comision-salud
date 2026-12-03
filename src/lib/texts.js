@@ -43,6 +43,8 @@ export const texts = Object.freeze({
     pasos: 'Pasos',
     fuentes: 'Fuentes',
     proximoReto: 'Próximo reto',
+    materiales: 'Materiales',
+    textoInfografia: 'Texto de la infografía',
   }),
   tipoReto: Object.freeze({
     motriz: 'Reto motriz',
@@ -72,5 +74,7 @@ export const texts = Object.freeze({
     challengePageTitle: (mes, curso) => `Reto de ${mes} ${curso}`,
     challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
     notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
+    materialLinkText: (titulo, formato, tamano) => `${titulo} (${formato}, ${tamano})`,
+    recipient: (destinatarioTexto) => `Para: ${destinatarioTexto}`,
   }),
 });
