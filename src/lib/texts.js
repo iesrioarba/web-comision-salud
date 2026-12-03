@@ -1,6 +1,8 @@
 // Único sitio de los textos fijos de la web (data-model.md y
 // contracts/paginas-web.md). Congelado en profundidad: nada los cambia en
 // ejecución. Las plantillas los reciben como dato global `texts`.
+const NOT_CURRENT = 'No es el reto en curso.';
+
 export const texts = Object.freeze({
   semana: Object.freeze({
     motriz: '1.ª semana',
@@ -32,7 +34,42 @@ export const texts = Object.freeze({
   disponibleProximamente: 'Disponible próximamente',
   situacion: Object.freeze({
     enCurso: 'Reto en curso',
-    noEnCurso: 'No es el reto en curso.',
+    noEnCurso: NOT_CURRENT,
   }),
   sitioExterno: '(sitio externo)',
+  encabezados: Object.freeze({
+    objetivo: 'Objetivo',
+    enQueConsiste: 'En qué consiste',
+    pasos: 'Pasos',
+    fuentes: 'Fuentes',
+    proximoReto: 'Próximo reto',
+  }),
+  tipoReto: Object.freeze({
+    motriz: 'Reto motriz',
+    tutoria: 'Reto de tutoría',
+    familia: 'Reto en familia',
+  }),
+  etiquetas: Object.freeze({
+    semana: 'Semana',
+    paraQuien: 'Para quién',
+    nombre: 'Nombre',
+    fecha: 'Fecha',
+    hora: 'Hora',
+    lugar: 'Lugar',
+    enQueConsiste: 'En qué consiste',
+  }),
+  paginas: Object.freeze({
+    inicio: 'Inicio',
+    noEncontrada: 'Página no encontrada',
+  }),
+  enlaces: Object.freeze({
+    volverAlInicio: 'Volver al inicio',
+  }),
+  // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
+  compose: Object.freeze({
+    challengeOfTheMonthHeading: (mes, tema) => `Reto del mes: ${mes} · ${tema}`,
+    challengeHeading: (mes, anio, tema) => (tema ? `Reto de ${mes} de ${anio}: ${tema}` : `Reto de ${mes} de ${anio}`),
+    challengePageTitle: (mes, curso) => `Reto de ${mes} ${curso}`,
+    notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
+  }),
 });
