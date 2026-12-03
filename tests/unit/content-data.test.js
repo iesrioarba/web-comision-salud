@@ -504,14 +504,14 @@ describe('loadSite · pendientes', () => {
     assert.equal(t?.avisoEtapas, null);
   });
 
-  it('los cuatro materiales tienen archivo, formato y tamano null', async () => {
+  it('los cinco materiales tienen archivo, formato y tamano null', async () => {
     const reto = (await loadFixture('pendientes')).retos?.[0];
     const materiales = [
       ...(reto?.motriz?.materiales ?? []),
       ...(reto?.tutoria?.materiales ?? []),
       ...(reto?.familia?.materiales ?? []),
     ];
-    assert.equal(materiales.length, 4);
+    assert.equal(materiales.length, 5);
     for (const m of materiales) {
       assert.equal(m.archivo, null, `${m.titulo}: archivo`);
       assert.equal(m.formato, null, `${m.titulo}: formato`);

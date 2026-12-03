@@ -36,6 +36,8 @@ const EXPECTED = {
     pasos: 'Pasos',
     fuentes: 'Fuentes',
     proximoReto: 'Próximo reto',
+    materiales: 'Materiales',
+    textoInfografia: 'Texto de la infografía',
   },
   tipoReto: { motriz: 'Reto motriz', tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
   etiquetas: {
@@ -61,6 +63,9 @@ const COMPOSE_CASES = [
   ['challengeTheme', ['octubre', 'Gestión del conflicto'], 'octubre · Gestión del conflicto'],
   ['challengeTheme', ['mayo', null], 'mayo'],
   ['notCurrentStatus', ['octubre', 2026], 'Reto de octubre de 2026. No es el reto en curso.'],
+  ['materialLinkText', ['Guía del tutor/a', 'PDF', '850 KB'], 'Guía del tutor/a (PDF, 850 KB)'],
+  ['materialLinkText', ['Cartel de prueba', 'Imagen PNG', '1,2 MB'], 'Cartel de prueba (Imagen PNG, 1,2 MB)'],
+  ['recipient', ['Tutor/a'], 'Para: Tutor/a'],
 ];
 const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
 
