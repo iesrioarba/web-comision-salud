@@ -2,6 +2,7 @@
 // contracts/paginas-web.md). Congelado en profundidad: nada los cambia en
 // ejecución. Las plantillas los reciben como dato global `texts`.
 const NOT_CURRENT = 'No es el reto en curso.';
+const TO_ANNOUNCE = 'Por anunciar';
 
 export const texts = Object.freeze({
   semana: Object.freeze({
@@ -30,7 +31,8 @@ export const texts = Object.freeze({
     'todo-el-centro': 'Todo el centro',
   }),
   porConfirmar: 'Por confirmar',
-  porAnunciar: 'Por anunciar',
+  porAnunciar: TO_ANNOUNCE,
+  proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
   disponibleProximamente: 'Disponible próximamente',
   situacion: Object.freeze({
     enCurso: 'Reto en curso',
@@ -66,6 +68,8 @@ export const texts = Object.freeze({
   }),
   enlaces: Object.freeze({
     volverAlInicio: 'Volver al inicio',
+    verCalendario: 'Ver el calendario del curso',
+    calendario: 'Calendario',
   }),
   // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
   compose: Object.freeze({
@@ -75,6 +79,10 @@ export const texts = Object.freeze({
     challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
     notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
     materialLinkText: (titulo, formato, tamano) => `${titulo} (${formato}, ${tamano})`,
+    calendarHeading: (curso) => `Calendario del curso ${curso}`,
+    calendarMonth: (mes, tema) => `${mes} · ${tema ?? TO_ANNOUNCE}`,
+    nextChallenge: (mes, tema) => (tema ? `Próximo reto: ${mes} · ${tema}` : `${mes} · ${TO_ANNOUNCE}`),
+    lastPublishedLink: (mes, nombre) => `Ver el último reto publicado: ${mes} · ${nombre}`,
     recipient: (destinatarioTexto) => `Para: ${destinatarioTexto}`,
   }),
 });
