@@ -60,9 +60,9 @@ En este orden (US1, escenario 5: orden lógico con teclado y lector de pantalla)
 3. «Objetivo» y su texto. Descripción (párrafos).
 4. Pasos, si hay: lista **ordenada** (`ol`) con el texto exacto (FR-006).
 5. Los tres retos, cada uno como sección con su encabezado y en este orden:
-   - **Reto motriz** · «1.ª semana» (+ fechas si las hay) · Para quién: «Todo el centro»
-     · «En el recreo» · «Lo ha diseñado alumnado de 2.º de Bachillerato» · Nombre ·
-     Fecha · Hora · Lugar · En qué consiste · Materiales.
+   - **Reto motriz** · «En el recreo» · «Lo ha diseñado alumnado de 2.º de Bachillerato» ·
+     «1.ª semana» (+ fechas si las hay) · Para quién: «Todo el centro» · Nombre · Fecha ·
+     Hora · Lugar · En qué consiste · Materiales.
    - **Reto de tutoría** · «2.ª y 3.ª semanas» · Para quién: «Cada grupo con su tutor/a»
      · Nombre · En qué consiste · aviso de adaptación por etapas si procede (FR-030) ·
      Materiales.
