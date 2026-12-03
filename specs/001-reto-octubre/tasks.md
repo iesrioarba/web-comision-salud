@@ -444,7 +444,7 @@ de US1 está integrado (T019 modifica `challenge.njk`).
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Escribir los escenarios de materiales en `tests/e2e/materials.spec.js` (en rojo)
+- [x] T018 [P] [US2] Escribir los escenarios de materiales en `tests/e2e/materials.spec.js` (en rojo)
   - **Rama**: `tarea/001-T018-materiales` (primer commit) · **Depende de**: T017
   - **Casos**:
     - Proyecto `completo`: cada material aparece dentro de la sección de su reto (US2-1 a US2-3); con `archivo`, el texto del enlace incluye título, formato y tamaño, p. ej. «<título> (PDF, <n> KB)», y aparte «Para: <destinatario>» con «Alumnado», «Familias», «Tutor/a» o «Todo el centro» (FR-008); el enlace descarga el fichero (respuesta 200); la infografía tiene la sección «Texto de la infografía» con su `version_texto` completo y en el mismo orden, en el HTML (FR-010, SC-007); `ficha` y `justificante` muestran «Se entrega en papel o por la plataforma educativa, no a través de esta web» (FR-011).
@@ -476,7 +476,7 @@ de US1 está integrado (T019 modifica `challenge.njk`).
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Crear `src/_includes/partials/material.njk` e integrarlo en `src/_includes/partials/challenge.njk`, con los textos nuevos en `src/lib/texts.js`
+- [x] T019 [US2] Crear `src/_includes/partials/material.njk` e integrarlo en `src/_includes/partials/challenge.njk`, con los textos nuevos en `src/lib/texts.js`
   - **Rama**: `tarea/001-T018-materiales` · **Depende de**: T018
   - **Objetivo**: «Material (dentro de cada reto)» de contracts/paginas-web.md: lista (`ul`) de materiales; enlace normal (sin JS, sin `download`); sin `archivo` → título + «Disponible próximamente» sin enlace. Todo según la «Interfaz (notas de Michel, 2026-12-03)» de T018, a), c) y d).
   - **Ficheros**: `src/_includes/partials/material.njk` (nuevo), `src/_includes/partials/challenge.njk` y `src/lib/texts.js`. Nada más (ni `src/lib/content.js`, ni `src/_data/texts.js`, ni `eleventy.config.js`).
