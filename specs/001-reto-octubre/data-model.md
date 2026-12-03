@@ -55,10 +55,10 @@ lo genera el panel: `{curso}-{mes}.yml` (p. ej. `2026-2027-octubre.yml`).
 | `curso` | texto | sí | `^\d{4}-\d{4}$`. El de `curso.yml` o uno anterior (los retos pasados siguen consultables); el tema solo se toma de `curso.yml` si es del mismo curso |
 | `mes` | mes | sí | Único por `curso` (script) |
 | `estado` | `borrador` \| `publicado` | sí | Por defecto `borrador` (ADR 0011) |
-| `nombre` | texto | sí | ≤ 80. Ej.: «Resolver, no ganar» |
-| `objetivo` | texto largo | sí | ≤ 600 |
-| `descripcion` | texto largo | sí | ≤ 1 500; párrafos separados por línea en blanco |
-| `pasos` | lista de texto | no | 0 a 10 elementos, cada uno ≤ 200; se muestran como lista numerada en orden (FR-006) |
+| `nombre` | texto | sí | ≤ 80; no puede ser solo espacios. Ej.: «Resolver, no ganar» |
+| `objetivo` | texto largo | sí | ≤ 600; no puede ser solo espacios |
+| `descripcion` | texto largo | sí | ≤ 1 500; no puede ser solo espacios; párrafos separados por línea en blanco |
+| `pasos` | lista de texto | no | 0 a 10 elementos, cada uno ≤ 200 y no solo espacios; se muestran como lista numerada en orden (FR-006) |
 | `fuentes` | lista de **Fuente** | sí si `publicado` | ≥ 1 si `publicado` (principio IV, FR-016) |
 | `motriz` | **Reto motriz** | sí | |
 | `tutoria` | **Reto de tutoría** | sí | |
@@ -73,14 +73,14 @@ longitudes) pero no se le exigen `fuentes`; no genera página ni aparece en el c
 
 | Campo | Tipo | Obligatorio | Reglas |
 |---|---|---|---|
-| `titulo` | texto | sí | ≤ 200. Ej.: «Modelo de los Mensajes-Yo (Thomas Gordon)» |
+| `titulo` | texto | sí | ≤ 200; no puede ser solo espacios. Ej.: «Modelo de los Mensajes-Yo (Thomas Gordon)» |
 | `url` | texto | no | `^https://` ; ≤ 300. Se muestra como enlace externo con aviso |
 
 ### Reto (parte común de motriz, tutoría y familia)
 
 | Campo | Tipo | Obligatorio | Reglas |
 |---|---|---|---|
-| `nombre` | texto | motriz: sí; tutoría y familia: no | ≤ 80. Vacío en tutoría/familia → se muestra el nombre del tipo («Reto de tutoría», «Reto en familia»). Ver HUECO en el plan |
+| `nombre` | texto | motriz: sí; tutoría y familia: no | ≤ 80; en motriz, no puede ser solo espacios (en tutoría y familia, solo espacios cuenta como vacío). Vacío en tutoría/familia → se muestra el nombre del tipo («Reto de tutoría», «Reto en familia»). Ver HUECO en el plan |
 | `descripcion` | texto largo | no | ≤ 1 200. Vacío → «Por confirmar» |
 | `desde`, `hasta` | fecha | no | Las dos o ninguna; `hasta` ≥ `desde` (script). Vacías → solo se muestra la semana (FR-002, FR-004) |
 | `materiales` | lista de **Material** | no | 0 a 10 (FR-007) |
@@ -106,7 +106,7 @@ longitudes) pero no se le exigen `fuentes`; no genera página ni aparece en el c
 
 | Campo | Tipo | Obligatorio | Reglas |
 |---|---|---|---|
-| `titulo` | texto | sí | ≤ 120. Ej.: «Guía del tutor/a» |
+| `titulo` | texto | sí | ≤ 120; no puede ser solo espacios. Ej.: «Guía del tutor/a» |
 | `tipo` | `documento` \| `ficha` \| `justificante` \| `cartel` \| `infografia` | sí | |
 | `destinatario` | `alumnado` \| `familias` \| `tutores` \| `todo-el-centro` | sí | Se muestra «Alumnado», «Familias», «Tutor/a», «Todo el centro» (FR-008) |
 | `archivo` | ruta de fichero | no | Empieza por `/materiales/` (se recomienda la subcarpeta `<curso>-<mes>/`), sin `..`; el fichero existe en `content/materiales/…` (script); extensión `pdf`, `png`, `jpg` o `jpeg` (mayúsculas o minúsculas); PNG y JPG solo si `tipo` es `cartel` o `infografia`; el resto, solo PDF; ≤ 10 MB (ADR 0013). Vacío → «Disponible próximamente», sin enlace (caso límite «material que falta») |
@@ -121,7 +121,7 @@ Esquema: [contracts/sitio.schema.json](contracts/sitio.schema.json)
 
 | Campo | Tipo | Obligatorio | Reglas |
 |---|---|---|---|
-| `genially.nombre` | texto | sí | ≤ 80. «El Arbalquimista de la salud» |
+| `genially.nombre` | texto | sí | ≤ 80; no puede ser solo espacios. «El Arbalquimista de la salud» |
 | `genially.url` | texto | sí | `^https://` ; ≤ 300. HUECO: la URL no está en la especificación |
 
 ## Relaciones

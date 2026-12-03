@@ -11,12 +11,12 @@
     "mes": { "$ref": "#/$defs/mes" },
     "estado": { "enum": ["borrador", "publicado"] },
     "nombre": { "$ref": "#/$defs/textoObligatorio80" },
-    "objetivo": { "type": "string", "minLength": 1, "maxLength": 600 },
-    "descripcion": { "type": "string", "minLength": 1, "maxLength": 1500 },
+    "objetivo": { "type": "string", "minLength": 1, "maxLength": 600, "pattern": "\\S" },
+    "descripcion": { "type": "string", "minLength": 1, "maxLength": 1500, "pattern": "\\S" },
     "pasos": {
       "anyOf": [
         { "$ref": "#/$defs/vacio" },
-        { "type": "array", "maxItems": 10, "items": { "type": "string", "minLength": 1, "maxLength": 200 } }
+        { "type": "array", "maxItems": 10, "items": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" } }
       ]
     },
     "fuentes": {

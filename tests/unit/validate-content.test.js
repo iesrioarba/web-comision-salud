@@ -554,6 +554,33 @@ describe('sitio', () => {
 });
 
 // ---------------------------------------------------------------------------
+// textos obligatorios escritos solo con espacios (hallazgo M2 del PR #24)
+// ---------------------------------------------------------------------------
+
+describe('textos obligatorios solo con espacios', () => {
+  const SPACES = '   ';
+  const EMPTY = 'No puede quedar vacío.';
+  const retoCase = (name, field, fn) => ({ name, file: NOV, field, message: EMPTY, mutate: (dir) => edit(dir, NOV, fn) });
+
+  failCases([
+    retoCase('el nombre del reto', 'nombre', (r) => { r.nombre = SPACES; }),
+    retoCase('el objetivo', 'objetivo', (r) => { r.objetivo = SPACES; }),
+    retoCase('la descripción', 'descripcion', (r) => { r.descripcion = SPACES; }),
+    retoCase('un paso', 'pasos[1]', (r) => { r.pasos[1] = SPACES; }),
+    retoCase('el título de una fuente', 'fuentes[0].titulo', (r) => { r.fuentes[0].titulo = SPACES; }),
+    retoCase('el título de un material', 'tutoria.materiales[1].titulo', (r) => { r.tutoria.materiales[1].titulo = SPACES; }),
+    retoCase('el nombre del reto motriz', 'motriz.nombre', (r) => { r.motriz.nombre = SPACES; }),
+    {
+      name: 'el nombre del Genially',
+      file: 'sitio.yml',
+      field: 'genially.nombre',
+      message: EMPTY,
+      mutate: (dir) => edit(dir, 'sitio.yml', (s) => { s.genially.nombre = SPACES; }),
+    },
+  ]);
+});
+
+// ---------------------------------------------------------------------------
 // borrador
 // ---------------------------------------------------------------------------
 
