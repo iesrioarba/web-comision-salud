@@ -145,6 +145,13 @@ async function checkRealPage(page, { url, h1, title }) {
   // Las tres secciones, en orden.
   await expect(block.locator('section.challenge-part > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
   await expect(block.locator('dl > div'), `${url} · el dl no lleva div dentro`).toHaveCount(0);
+  // Una clase por tipo de reto, para que el diseño (T020) no toque plantillas.
+  const partClasses = await block.locator('section.challenge-part').evaluateAll((els) => els.map((el) => [...el.classList].sort()));
+  expect(partClasses, `${url} · clase por tipo en cada sección`).toEqual([
+    ['challenge-part', 'challenge-part--motriz'],
+    ['challenge-part', 'challenge-part--tutoria'],
+    ['challenge-part', 'challenge-part--familia'],
+  ]);
 
   // Reto motriz.
   const motriz = await expectSectionData(page, url, 'Reto motriz', {

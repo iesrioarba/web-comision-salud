@@ -30,14 +30,63 @@ const EXPECTED = {
   disponibleProximamente: 'Disponible próximamente',
   situacion: { enCurso: 'Reto en curso', noEnCurso: 'No es el reto en curso.' },
   sitioExterno: '(sitio externo)',
+  encabezados: {
+    objetivo: 'Objetivo',
+    enQueConsiste: 'En qué consiste',
+    pasos: 'Pasos',
+    fuentes: 'Fuentes',
+    proximoReto: 'Próximo reto',
+  },
+  tipoReto: { motriz: 'Reto motriz', tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
+  etiquetas: {
+    semana: 'Semana',
+    paraQuien: 'Para quién',
+    nombre: 'Nombre',
+    fecha: 'Fecha',
+    hora: 'Hora',
+    lugar: 'Lugar',
+    enQueConsiste: 'En qué consiste',
+  },
+  paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
+  enlaces: { volverAlInicio: 'Volver al inicio' },
 };
+
+// Funciones de texts.compose: textos fijos con datos dentro. Se comprueban por
+// su resultado (no se pueden comparar con deepStrictEqual).
+const COMPOSE_CASES = [
+  ['challengeOfTheMonthHeading', ['octubre', 'Gestión del conflicto'], 'Reto del mes: octubre · Gestión del conflicto'],
+  ['challengeHeading', ['octubre', 2026, 'Gestión del conflicto'], 'Reto de octubre de 2026: Gestión del conflicto'],
+  ['challengeHeading', ['mayo', 2026, null], 'Reto de mayo de 2026'],
+  ['challengePageTitle', ['octubre', '2026-2027'], 'Reto de octubre 2026-2027'],
+  ['notCurrentStatus', ['octubre', 2026], 'Reto de octubre de 2026. No es el reto en curso.'],
+];
+const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
+
+// Sin las funciones, para comparar el resto con deepStrictEqual.
+function withoutCompose(object) {
+  const { compose, ...rest } = object;
+  return rest;
+}
 
 const NESTED = Object.keys(EXPECTED).filter((key) => typeof EXPECTED[key] === 'object');
 
 describe('texts (textos fijos)', () => {
   it('tiene exactamente las claves esperadas en el primer nivel', () => {
-    assert.deepStrictEqual(Object.keys(texts).sort(), Object.keys(EXPECTED).sort());
+    assert.deepStrictEqual(Object.keys(texts).sort(), [...Object.keys(EXPECTED), 'compose'].sort());
   });
+
+  it('«compose» tiene exactamente las funciones esperadas', () => {
+    assert.equal(typeof texts.compose, 'object', 'texts.compose debe ser un objeto');
+    assert.notEqual(texts.compose, null, 'texts.compose no debe ser null');
+    assert.deepStrictEqual(Object.keys(texts.compose).sort(), COMPOSE_NAMES);
+  });
+
+  for (const [name, args, expected] of COMPOSE_CASES) {
+    it(`compose.${name}(${args.map((a) => JSON.stringify(a)).join(', ')}) da «${expected}»`, () => {
+      assert.equal(typeof texts.compose?.[name], 'function', `texts.compose.${name} debe ser una función`);
+      assert.equal(texts.compose[name](...args), expected);
+    });
+  }
 
   for (const key of NESTED) {
     it(`«${key}» tiene exactamente las claves esperadas`, () => {
@@ -48,11 +97,13 @@ describe('texts (textos fijos)', () => {
   }
 
   it('tiene los valores esperados', () => {
-    assert.deepStrictEqual(texts, EXPECTED);
+    assert.deepStrictEqual(withoutCompose(texts), EXPECTED);
   });
 
   it('está congelado en profundidad', () => {
     assert.equal(Object.isFrozen(texts), true, 'texts debe estar congelado');
+    assert.equal(typeof texts.compose, 'object', 'texts.compose debe existir y ser un objeto');
+    assert.equal(Object.isFrozen(texts.compose), true, 'texts.compose debe estar congelado');
     for (const key of NESTED) {
       assert.equal(typeof texts[key], 'object', `texts.${key} debe existir y ser un objeto`);
       assert.equal(Object.isFrozen(texts[key]), true, `texts.${key} debe estar congelado`);
