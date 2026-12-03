@@ -6,7 +6,7 @@ pagination:
   alias: reto
 permalink: "{{ reto.url }}"
 eleventyComputed:
-  title: "Reto de {{ reto.mes }} {{ reto.curso }}"
+  title: "{{ texts.compose.challengePageTitle(reto.mes, reto.curso) }}"
 ---
-<h1>Reto de {{ reto.mes }} de {{ reto.anio }}{% if reto.tema %}: {{ reto.tema }}{% endif %}</h1>
+<h1>{{ texts.compose.challengeHeading(reto.mes, reto.anio, reto.tema) }}</h1>
 {% include "partials/challenge.njk" %}

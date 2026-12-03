@@ -1,28 +1,24 @@
-{#- Bloque «Reto del mes». Variables de entrada: reto (un elemento de site.retos) y texts. #}
-{% set partes = [
-  { datos: reto.motriz, titulo: 'Reto motriz' },
-  { datos: reto.tutoria, titulo: 'Reto de tutoría' },
-  { datos: reto.familia, titulo: 'Reto en familia' }
-] %}
+{#- Bloque del reto (contracts/paginas-web.md). Variables de entrada: reto (un elemento de site.retos) y texts. #}
+{% set partes = [reto.motriz, reto.tutoria, reto.familia] %}
 <div class="challenge">
 {%- if reto.esEnCurso %}
   <p class="challenge-status">{{ texts.situacion.enCurso }}</p>
 {%- else %}
-  <p class="challenge-status">Reto de {{ reto.mes }} de {{ reto.anio }}. {{ texts.situacion.noEnCurso }}</p>
+  <p class="challenge-status">{{ texts.compose.notCurrentStatus(reto.mes, reto.anio) }}</p>
 {%- endif %}
   <p class="challenge-theme">{{ reto.mes }}{% if reto.tema %} · {{ reto.tema }}{% endif %}</p>
   <h2>{{ reto.nombre }}</h2>
 
-  <h3>Objetivo</h3>
+  <h3>{{ texts.encabezados.objetivo }}</h3>
   <p>{{ reto.objetivo }}</p>
 
-  <h3>En qué consiste</h3>
+  <h3>{{ texts.encabezados.enQueConsiste }}</h3>
 {%- for parrafo in reto.descripcion %}
   <p>{{ parrafo }}</p>
 {%- endfor %}
 
 {%- if reto.pasos and reto.pasos.length %}
-  <h3>Pasos</h3>
+  <h3>{{ texts.encabezados.pasos }}</h3>
   <ol>
 {%- for paso in reto.pasos %}
     <li>{{ paso }}</li>
@@ -30,33 +26,32 @@
   </ol>
 {%- endif %}
 
-{%- for parte in partes %}
-{%- set datos = parte.datos %}
-  <section class="challenge-part">
-    <h3>{{ parte.titulo }}</h3>
+{%- for datos in partes %}
+  <section class="challenge-part challenge-part--{{ datos.tipo }}">
+    <h3>{{ texts.tipoReto[datos.tipo] }}</h3>
 {%- if datos.tipo == 'motriz' %}
     <p>{{ datos.recreo }}</p>
     <p>{{ datos.autoria }}</p>
 {%- endif %}
     <dl>
-      <dt>Semana</dt>
+      <dt>{{ texts.etiquetas.semana }}</dt>
       <dd>{{ datos.semana }}</dd>
 {%- if datos.fechasTexto %}
       <dd>{{ datos.fechasTexto }}</dd>
 {%- endif %}
-      <dt>Para quién</dt>
+      <dt>{{ texts.etiquetas.paraQuien }}</dt>
       <dd>{{ datos.paraQuien }}</dd>
-      <dt>Nombre</dt>
+      <dt>{{ texts.etiquetas.nombre }}</dt>
       <dd>{{ datos.nombre or texts.porConfirmar }}</dd>
 {%- if datos.tipo == 'motriz' %}
-      <dt>Fecha</dt>
+      <dt>{{ texts.etiquetas.fecha }}</dt>
       <dd>{{ datos.fechaTexto or texts.porConfirmar }}</dd>
-      <dt>Hora</dt>
+      <dt>{{ texts.etiquetas.hora }}</dt>
       <dd>{{ datos.hora or texts.porConfirmar }}</dd>
-      <dt>Lugar</dt>
+      <dt>{{ texts.etiquetas.lugar }}</dt>
       <dd>{{ datos.lugar or texts.porConfirmar }}</dd>
 {%- endif %}
-      <dt>En qué consiste</dt>
+      <dt>{{ texts.etiquetas.enQueConsiste }}</dt>
 {%- if datos.descripcion %}
       <dd>
 {%- for parrafo in datos.descripcion %}
@@ -74,7 +69,7 @@
   </section>
 {%- endfor %}
 
-  <h3>Fuentes</h3>
+  <h3>{{ texts.encabezados.fuentes }}</h3>
   <ul>
 {%- for fuente in reto.fuentes %}
     <li>

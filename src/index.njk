@@ -1,9 +1,10 @@
 ---
 layout: layouts/base.njk
-title: Inicio
+eleventyComputed:
+  title: "{{ texts.paginas.inicio }}"
 ---
 {% if site.enCurso -%}
 {% include "partials/challenge-of-the-month.njk" %}
 {%- else -%}
-<h1>Próximo reto</h1>
+<h1>{{ texts.encabezados.proximoReto }}</h1>
 {%- endif %}
