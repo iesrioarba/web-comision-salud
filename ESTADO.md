@@ -1,8 +1,8 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-11-26
+Actualizado: 2026-12-03
 
 ## Fase actual
-001: fase 6 (implementación), rama T013+T014 · 002: fase 6 pendiente (empieza al integrar la rama T013+T014)
+001: fase 6 (implementación), checkpoint MVP (US1 + US2) cerrado; siguiente, diseño (T020 + T021) · 002: fase 6 pendiente (antes de T022 + T023)
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -35,15 +35,25 @@ Actualizado: 2026-11-26
 - 2026-11-24 · Fechas como fechas de calendario (UTC): el formato no depende de la zona horaria de la máquina.
 - 2026-11-24 · Tamaños de archivo: base 1024; por debajo de 1 MB, KB enteros (mínimo 1 KB); desde 1 MB, MB con un decimal y coma decimal.
 - 2026-11-25 · Los PR de tarea se integran con merge commit, no squash, para conservar el commit en rojo.
-- 2026-11-25 · Cada PR de tarea marca sus tareas con [x] en tasks.md, en su último commit.
+- 2026-11-25 · Cada PR de tarea marca sus tareas con [x] en tasks.md. Desde el 2026-12-02, dentro del PR: los arreglos de la revisión pueden ir después de ese commit.
 - 2026-11-25 · Interfaz del validador fijada en T006: field en notación JavaScript (meses[3].tema), message solo dice qué corregir, un error por fichero + campo, cada caso negativo da exactamente un error, y los errores entre ficheros van en el que va después según sort().
 - 2026-11-25 · Un reto puede ser de un curso anterior al de curso.yml; el tema solo se toma de curso.yml si es del mismo curso (data-model.md corregido). Las reglas entre campos y entre ficheros solo se aplican a valores que ya pasan el esquema.
 - 2026-11-26 · Antes de hacer commit de pruebas en rojo, se ejecutan contra un doble vacío: todos los fallos deben ser AssertionError.
 - 2026-11-26 · Claude Code en auto mode, activado al abrir la sesión con --permission-mode auto; el repositorio sigue en modo manual por defecto. Las reglas deny siguen bloqueando (.env, MCP). La integración de los PR la hace Michel.
 - 2026-11-26 · Las tareas se ejecutan con la skill de proyecto /tarea (.claude/skills/tarea/): ciclo completo (interfaz, pruebas en rojo con doble vacío, implementación, PR) sin paradas salvo en sus PUERTAS; admite tareas sueltas y notas. El mentor revisa en el PR y Michel integra. Las tareas de contenido de la comisión y las MANUAL se hacen aparte.
 - 2026-11-26 · Lenguaje del dominio (AGENTS.md): propiedades de datos en español y camelCase (enCurso, calendario, paraQuien); funciones y nombres técnicos en inglés (loadSite).
-- 2026-11-26 · Capa de datos (loadSite): da los textos fijos y los valores ya formateados (sufijo Texto); «Por confirmar» y «Por anunciar» los ponen las plantillas. No valida: npm run build ejecuta primero el validador.
+- 2026-11-26 · Capa de datos (loadSite): da los valores ya formateados (sufijo Texto); no valida: npm run build ejecuta primero el validador.
 - 2026-11-26 · Escape: Eleventy 3 usa las opciones por defecto de Nunjucks (autoescape activado); | safe solo con content en el layout.
+- 2026-12-02 · Alcance del lanzamiento de enero: US1, US2, US4 (calendario), US5 (Genially), diseño (T020–T021), 002, T022–T024, T047, T048 y T050. El panel (T025–T041) y las pruebas con personas (T049) van después; mientras tanto, Michel publica el contenido de cada mes por PR, con el validador.
+- 2026-12-02 · Actions: concurrencia por rama, límite de 20 min en «comprobar» y artefacto de Lighthouse de 14 días (revisor, PR #23).
+- 2026-12-02 · Las protecciones de seguridad se vigilan con pruebas de mutación a mano: se rompe la protección, la prueba debe fallar, y se restaura.
+- 2026-12-02 · Diseño: cuatro propuestas en un lienzo de claude.ai (A sereno, B tres colores, C misión, D tablero). La comisión prefiere la B; Michel, la D. Si la comisión no responde, la D en dos capas: el aspecto solo en CSS y el vocabulario de juego cuando la comisión lo confirme. El juego es solo visual: nada de puntos ni progreso del alumnado (eso requiere el DPD).
+- 2026-12-03 · Las pruebas no fijan el contenido real de content/ (AGENTS.md): los datos exactos se prueban con las fixtures; sobre el proyecto real, solo estructura y textos fijos (revisor, PR #24).
+- 2026-12-03 · Todos los textos fijos de la web, etiquetas y encabezados incluidos, están en src/lib/texts.js; las plantillas no escriben texto a mano. Cada reto y cada material llevan una clase por tipo para el diseño.
+- 2026-12-03 · h1 de un reto sin tema: «Reto de <mes> de <año>», sin dos puntos (N8).
+- 2026-12-03 · Los textos obligatorios no pueden ser solo espacios (patrón \S en el contrato, PR #25).
+- 2026-12-03 · Una prueba intermitente se arregla o se aparta; nunca se relanza y se sigue.
+- 2026-12-03 · src/lib/texts.js es fichero compartido: las ramas que lo tocan se integran una detrás de otra.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -70,12 +80,17 @@ Actualizado: 2026-11-26
 - 2026-11-20 · 001-T002: acciones fijadas por SHA y Node desde .nvmrc (PR #9). La regla de main exige además que pase "comprobar".
 - 2026-11-20 · 001-T003: esquemas copiados a schemas/ (PR #10); T006 añadirá comprobar:esquemas.
 - 2026-11-21 · 001-T004: fixtures inventadas en tests/fixtures/ (PR #11); .gitattributes trata los PDF como binarios.
-- 2026-11-25 · 001-T005 + T008: interfaz fijada en tasks.md, pruebas del formato en rojo y src/lib/format.js; 14/14 en local, también con TZ=America/Los_Angeles (PR #13). Las pruebas unitarias aún no se ejecutan en Actions: entran con T013.
-- 2026-11-26 · 001-T006 + T009: interfaz enmendada en tasks.md, 88 pruebas en rojo comprobadas con un doble vacío, validador y check-schemas-sync; 102/102 en local; código revisado por el mentor (PR #15).
+- 2026-11-25 · 001-T005 + T008: interfaz fijada en tasks.md, pruebas del formato en rojo y src/lib/format.js; 14/14 en local, también con TZ=America/Los_Angeles (PR #13).
+- 2026-11-26 · 001-T006 + T009: interfaz enmendada en tasks.md, 88 pruebas en rojo comprobadas con un doble vacío, validador y check-schemas-sync; código revisado por el mentor (PR #15).
 - 2026-11-26 · Skill /tarea y regla del lenguaje del dominio en AGENTS.md (PR #17); /tarea admite tareas sueltas y notas (PR #20).
-- 2026-11-26 · 001-T007 + T010: loadSite y src/_data/site.js, 71 pruebas; primera pareja hecha con /tarea; 173/173 en local (PR #18).
-- 2026-11-26 · 001-T011: contenido real de partida de octubre, copiado de los ejemplos; comprobar:contenido en verde (PR #19).
+- 2026-11-26 · 001-T007 + T010: loadSite y src/_data/site.js, 71 pruebas; primera pareja hecha con /tarea (PR #18).
+- 2026-11-26 · 001-T011: contenido real de partida de octubre, copiado de los ejemplos (PR #19).
 - 2026-11-26 · 001-T012: esqueleto de Eleventy (base.njk con noindex y salto al contenido, 404, CSS funcional); build = validador + Eleventy (PR #21).
+- 2026-12-02 · 001-T013 + T014: npm run comprobar y la misma secuencia en Actions (caracteres invisibles, esquemas, contenido, unitarias, compilación, fixtures, HTML, enlaces, navegador con axe, Lighthouse); revisión del revisor sin bloqueantes; prueba de mutación del servidor estático (PR #23).
+- 2026-12-02 · Propuestas de diseño A, B, C y D en un lienzo de claude.ai, con el contenido real de octubre.
+- 2026-12-03 · 001-T015 + T016 + T017: portada y páginas de cada reto; textos fijos en texts.js; revisión del revisor (checkpoint US1) y pruebas del proyecto real sin datos de content/ (PR #24).
+- 2026-12-03 · Textos obligatorios que no pueden ser solo espacios (PR #25).
+- 2026-12-03 · 001-T018 + T019: materiales de cada reto; revisión del revisor (checkpoint US2); arreglo de la prueba intermitente del enlace de salto. Checkpoint MVP (US1 + US2) cerrado: 272 pruebas unitarias y 35 en navegador (PR #26).
 
 ## Pendiente en fase 0
 - Instalar OpenCode y conectarlo a Copilot Pro como plan B (sin usarlo)
@@ -87,16 +102,17 @@ Actualizado: 2026-11-26
 - Huecos del plan: sección HUECOS de specs/001-reto-octubre/plan.md
 - Crear la cuenta del centro solo para enviar correo, con verificación en dos pasos y contraseña de aplicación (será una tarea MANUAL de tasks.md).
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
-- Caracteres invisibles: regla en AGENTS.md y comprobación automática, en la rama T013+T014 (nota 3).
-- 002 añade dateNoWeekday y pendiente a src/lib/format.js: son funciones, así que por la regla del lenguaje del dominio van en inglés. Renombrar pendiente al empezar 002.
+- Diseño: respuesta de la comisión entre B y D (y si acepta el vocabulario de juego); logos de IES Río Arba y Comunidad Tauste S en buena calidad.
+- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre y URL real del Genially.
+- 002, antes de implementarla: 002-T007 da por hecho el import de format.js y los filtros en eleventy.config.js (ya no están); sus textos fijos van a texts.js; renombrar pendiente (es función: en inglés).
+- T022: comprobar:cabeceras no debe depender de octubre: pedir /, /404.html y la hoja de estilos.
+- T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
 - Auto mode: regla ask para gh pr merge (el push lo necesita /tarea).
-- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre y URL real del Genially.
-- Antes de T016 y T017: h1 de los retos sin tema (propuesta: «Reto de octubre de 2026», sin dos puntos); cambia paginas-web.md.
-- T016: reunir todos los textos fijos (capa de datos y plantillas) en un módulo y alinear el apartado «Fijo» de data-model.md; usar los valores *Texto de la capa de datos y quitar los filtros de eleventy.config.js que no se usen.
-- T048: revisar con la comisión los textos provisionales de cabecera y pie (H12) y si la cabecera lleva el nombre del proyecto.
+- T048: revisar con la comisión todos los textos de texts.js, incluidos los provisionales de cabecera y pie (H12), y si la cabecera lleva el nombre del proyecto.
 - /tarea se saltó una PUERTA en T012 (textos visibles de cabecera y pie): revisar la redacción de esa puerta.
-- Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/.
+- Vigilar la prueba del enlace de salto: si vuelve a fallar en Actions, investigar más.
+- Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones).
 
 ## Próximo paso
-Rama T013+T014 con /tarea (comprobaciones completas en local y en Actions). Después, T015 a T017 (portada y página del reto): primera demo en local para la comisión.
+Diseño (T020 + T021) con la guía de diseño de la propuesta elegida. Después, calendario (T042–T044), Genially (T045–T046), 002 y despliegue (T022–T024).
