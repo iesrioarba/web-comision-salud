@@ -30,6 +30,7 @@ const EXPECTED = {
   disponibleProximamente: 'Disponible próximamente',
   situacion: { enCurso: 'Reto en curso', noEnCurso: 'No es el reto en curso.' },
   sitioExterno: '(sitio externo)',
+  avisoContrasena: 'Necesitarás la contraseña que te dan en clase.',
   encabezados: {
     objetivo: 'Objetivo',
     enQueConsiste: 'En qué consiste',

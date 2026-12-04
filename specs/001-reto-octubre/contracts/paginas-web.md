@@ -102,6 +102,8 @@ Cada material es un elemento de lista con:
 - Texto visible: «<nombre> (sitio externo)», p. ej. «El Arbalquimista de la salud (sitio
   externo)» (FR-021).
 - Enlace normal `<a href>`: nada se carga del proveedor hasta pulsarlo (FR-022).
+- Justo después del enlace, el aviso «Necesitarás la contraseña que te dan en clase.»
+  (el Genially pide contraseña). La web nunca escribe la contraseña.
 
 ## Comprobación
 

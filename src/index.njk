@@ -6,6 +6,7 @@ eleventyComputed:
 {% if site.enCurso -%}
 {% include "partials/challenge-of-the-month.njk" %}
 <p class="calendar-link"><a href="/calendario/">{{ texts.enlaces.verCalendario }}</a></p>
+{% include "partials/genially.njk" %}
 {%- else -%}
 <h1>{{ texts.encabezados.proximoReto }}</h1>
 {% if site.proximoMes -%}
@@ -18,4 +19,5 @@ eleventyComputed:
 {%- endif %}
 <h2>{{ texts.compose.calendarHeading(site.curso) }}</h2>
 {% include "partials/calendar.njk" %}
+{% include "partials/genially.njk" %}
 {%- endif %}
