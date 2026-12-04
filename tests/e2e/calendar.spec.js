@@ -339,9 +339,9 @@ test('real · /: enlace al calendario o próximo reto con calendario, según hay
     await expectCalendarLinkBelowChallenge(page, '/');
     return;
   }
-  const kids = await mainChildren(page, '/', 6);
+  const kids = await mainChildren(page, '/', 5);
   const hasLast = kids[2] === 'p.last-published';
-  expect(kids, '/ · primeros hijos de main, en orden').toEqual(
+  expect(kids.slice(0, hasLast ? 5 : 4), '/ · primeros hijos de main, en orden').toEqual(
     hasLast ? ['h1', 'p.next-challenge', 'p.last-published', 'h2', 'ol.calendar'] : ['h1', 'p.next-challenge', 'h2', 'ol.calendar'],
   );
   await expect(page.locator('main > h1'), '/ · h1').toHaveText('Próximo reto');
