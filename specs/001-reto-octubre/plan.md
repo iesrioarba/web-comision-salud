@@ -281,7 +281,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 | H3 | Buzón de la comisión para avisos de fallo | Comisión / centro | ADR 0012 |
 | H4 | **Resuelto (2026-11-19).** El VPS está en Fráncfort (Alemania), dentro de la UE (ADR 0010) | Quienes gestionan el VPS | Nada |
 | H5 | Quién administra Pages CMS (`ADMIN_EMAILS`, al menos dos personas del centro) y cuántas personas publican | Michel y la comisión | Principio VIII |
-| H6 | URL del Genially «El Arbalquimista de la salud» | Comisión | FR-021 (el ejemplo usa una URL inventada) |
+| H6 | **Resuelto (2026-12-04).** URL del Genially «El Arbalquimista de la salud»: la real está en `content/sitio.yml` (PR #32) | Comisión | Nada |
 | H7 | Descripción y lugar del reto motriz de octubre; fechas de las semanas (ya pendientes en la especificación) | Comisión | Nada: se muestran «Por confirmar» o se omiten |
 | H8 | Ficheros de los materiales de octubre, su formato, su tamaño y el texto completo de la infografía | Comisión | US2 con datos reales |
 | H9 | ¿Los retos de tutoría y familia tienen nombre propio? FR-002 pide «nombre» pero los datos de octubre solo dan el del motriz | Comisión | Nada (confirmado: opcional; decisión 6) |
