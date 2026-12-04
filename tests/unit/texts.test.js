@@ -33,13 +33,14 @@ const EXPECTED = {
   encabezados: {
     objetivo: 'Objetivo',
     enQueConsiste: 'En qué consiste',
-    pasos: 'Pasos',
+    pasos: 'Las reglas del juego',
     fuentes: 'Fuentes',
     proximoReto: 'Próximo reto',
     materiales: 'Materiales',
     textoInfografia: 'Texto de la infografía',
   },
   tipoReto: { motriz: 'Reto motriz', tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
+  ronda: { motriz: 'Ronda 1', tutoria: 'Ronda 2', familia: 'Ronda 3' },
   etiquetas: {
     semana: 'Semana',
     paraQuien: 'Para quién',
@@ -50,7 +51,7 @@ const EXPECTED = {
     enQueConsiste: 'En qué consiste',
   },
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
-  enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el calendario del curso', calendario: 'Calendario' },
+  enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
 };
 
@@ -67,7 +68,7 @@ const COMPOSE_CASES = [
   ['materialLinkText', ['Guía del tutor/a', 'PDF', '850 KB'], 'Guía del tutor/a (PDF, 850 KB)'],
   ['materialLinkText', ['Cartel de prueba', 'Imagen PNG', '1,2 MB'], 'Cartel de prueba (Imagen PNG, 1,2 MB)'],
   ['recipient', ['Tutor/a'], 'Para: Tutor/a'],
-  ['calendarHeading', ['2026-2027'], 'Calendario del curso 2026-2027'],
+  ['calendarHeading', ['2026-2027'], 'El tablero del curso 2026-2027'],
   ['calendarMonth', ['octubre', 'Tema de prueba de octubre'], 'octubre · Tema de prueba de octubre'],
   ['calendarMonth', ['diciembre', null], 'diciembre · Por anunciar'],
   ['nextChallenge', ['enero', 'Tema de prueba de enero'], 'Próximo reto: enero · Tema de prueba de enero'],

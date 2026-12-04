@@ -127,3 +127,17 @@ test('reflujo: a 320 px no hay desplazamiento horizontal', async ({ page }, test
     expect(scroll, `${url} · scrollWidth ${scroll} > clientWidth ${client} a 320 px`).toBeLessThanOrEqual(client);
   });
 });
+
+test('nav: aria-current="page" solo en el enlace de la página actual', async ({ page }, testInfo) => {
+  await eachPage(testInfo, page, 'nav aria-current', async (url) => {
+    const entries = await page.locator('nav a').evaluateAll((els) =>
+      els.map((a) => ({ href: a.getAttribute('href'), current: a.getAttribute('aria-current') })),
+    );
+    expect(entries.length, `${url} · el nav tiene enlaces`).toBeGreaterThan(0);
+    for (const { href, current } of entries) {
+      if (href === url) expect(current, `${url} · el enlace «${href}» a la página actual`).toBe('page');
+      else expect(current, `${url} · el enlace «${href}» no debe llevar aria-current`).toBeNull();
+    }
+    expect(entries.filter((e) => e.current !== null).length, `${url} · como mucho un enlace con aria-current`).toBeLessThanOrEqual(1);
+  });
+});

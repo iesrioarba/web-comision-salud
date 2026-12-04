@@ -122,13 +122,18 @@ async function expectCalendar(page, url, expected) {
   await expect(page.locator('ol.calendar p.calendar-month-status'), `${where} · p.calendar-month-status`).toHaveCount(currents);
 }
 
-// Enlaces del nav: «Inicio» y «Calendario», en orden.
+// Enlaces del nav: «Inicio» y «El tablero», en orden.
 async function expectNav(page, url) {
   await page.goto(url);
   const links = page.getByRole('navigation').locator('a');
-  await expect(links, `${url} · enlaces del nav`).toHaveText(['Inicio', 'Calendario']);
+  await expect(links, `${url} · enlaces del nav`).toHaveText(['Inicio', 'El tablero']);
   const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')));
   expect(hrefs, `${url} · destinos del nav`).toEqual(['/', '/calendario/']);
+  for (const href of hrefs) {
+    const link = links.and(page.locator(`[href="${href}"]`));
+    if (href === url) await expect(link, `${url} · enlace de la página actual`).toHaveAttribute('aria-current', 'page');
+    else await expect(link, `${url} · «${href}» no lleva aria-current`).not.toHaveAttribute('aria-current', /.*/);
+  }
 }
 
 // Los primeros hijos de main: «etiqueta.primeraClase».
@@ -151,7 +156,7 @@ async function expectCalendarLinkBelowChallenge(page, url) {
   const link = page.locator('.challenge + p.calendar-link');
   await expect(link, `${url} · debe haber un p.calendar-link justo después de .challenge`).toHaveCount(1);
   await expect(link.locator('a'), `${url} · único enlace al calendario`).toHaveCount(1);
-  await expect(link.locator('a'), `${url} · texto del enlace`).toHaveText('Ver el calendario del curso');
+  await expect(link.locator('a'), `${url} · texto del enlace`).toHaveText('Ver el tablero del curso');
   await expect(link.locator('a'), `${url} · destino del enlace`).toHaveAttribute('href', '/calendario/');
   await expect(page.locator('ol.calendar'), `${url} · sin calendario con reto en curso`).toHaveCount(0);
   await expect(page.locator('p.next-challenge, p.last-published'), `${url} · sin próximo reto`).toHaveCount(0);
@@ -161,7 +166,7 @@ async function expectCalendarLinkBelowChallenge(page, url) {
 test('completo · /calendario/: título, h1 y calendario con noviembre en curso', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'completo');
   expectFixture('completo', { enCurso: 'content/retos/2026-2027-noviembre.yml', proximoMes: '', retos: { noviembre: { estado: 'publicado' }, diciembre: { estado: 'borrador' } } });
-  await expectCalendarPageHeading(page, '/calendario/', `Calendario del curso ${CURSO}`);
+  await expectCalendarPageHeading(page, '/calendario/', `El tablero del curso ${CURSO}`);
   await expectCalendar(page, '/calendario/', expectedMonths({ noviembre: publishedMonth('noviembre', { current: true }) }));
 });
 
@@ -171,7 +176,7 @@ test('completo · / tiene el enlace al calendario y no el calendario', async ({ 
   await expectCalendarLinkBelowChallenge(page, '/');
 });
 
-test('completo · el nav tiene «Inicio» y «Calendario»', async ({ page }, testInfo) => {
+test('completo · el nav tiene «Inicio» y «El tablero»', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'completo');
   expectFixture('completo', { enCurso: 'content/retos/2026-2027-noviembre.yml', proximoMes: '', retos: { noviembre: { estado: 'publicado' }, diciembre: { estado: 'borrador' } } });
   await expectNav(page, '/');
@@ -221,7 +226,7 @@ test('sin-reto-en-curso · / muestra el próximo reto, el último publicado y el
     'Ver el último reto publicado: noviembre · Reto de prueba de noviembre inventado',
   );
   await expect(last.locator('a'), '/ · destino del último reto').toHaveAttribute('href', retoUrl('noviembre'));
-  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(`Calendario del curso ${CURSO}`);
+  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(`El tablero del curso ${CURSO}`);
   await expect(page.locator('.challenge, p.calendar-link'), '/ · sin bloque de reto ni enlace al calendario').toHaveCount(0);
 });
 
@@ -230,10 +235,10 @@ test('sin-reto-en-curso · el calendario completo, en / y en /calendario/', asyn
   expectFixture('sin-reto-en-curso', { enCurso: '', proximoMes: 'enero', retos: { octubre: { estado: 'publicado' }, noviembre: { estado: 'publicado', nombre: 'Reto de prueba de noviembre inventado' }, diciembre: { estado: 'borrador' } } });
   await expectCalendar(page, '/', FULL_CALENDAR_NO_CURRENT());
   await expectCalendar(page, '/calendario/', FULL_CALENDAR_NO_CURRENT());
-  await expectCalendarPageHeading(page, '/calendario/', `Calendario del curso ${CURSO}`);
+  await expectCalendarPageHeading(page, '/calendario/', `El tablero del curso ${CURSO}`);
 });
 
-test('sin-reto-en-curso · el nav tiene «Inicio» y «Calendario»', async ({ page }, testInfo) => {
+test('sin-reto-en-curso · el nav tiene «Inicio» y «El tablero»', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'sin-reto-en-curso');
   expectFixture('sin-reto-en-curso', { enCurso: '', proximoMes: 'enero', retos: { octubre: { estado: 'publicado' }, noviembre: { estado: 'publicado', nombre: 'Reto de prueba de noviembre inventado' }, diciembre: { estado: 'borrador' } } });
   await expectNav(page, '/');
@@ -261,7 +266,7 @@ test('sin-reto-ni-anuncio · / dice que el próximo reto está por anunciar y mu
   expect(await mainChildren(page, '/', 4), '/ · primeros hijos de main, en orden').toEqual(['h1', 'p.next-challenge', 'h2', 'ol.calendar']);
   await expect(page.locator('main > h1'), '/ · h1').toHaveText('Próximo reto');
   await expect(page.locator('main > p.next-challenge'), '/ · próximo reto').toHaveText('El próximo reto está por anunciar');
-  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(`Calendario del curso ${CURSO}`);
+  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(`El tablero del curso ${CURSO}`);
   await expect(page.locator('p.last-published, .challenge, p.calendar-link'), '/ · sin último reto ni bloque ni enlace').toHaveCount(0);
 });
 
@@ -273,7 +278,7 @@ test('sin-reto-ni-anuncio · calendario sin enlaces ni mes en curso, en / y en /
   await expect(page.locator('ol.calendar a'), '/calendario/ · ningún enlace en el calendario').toHaveCount(0);
 });
 
-test('sin-reto-ni-anuncio · el nav tiene «Inicio» y «Calendario»', async ({ page }, testInfo) => {
+test('sin-reto-ni-anuncio · el nav tiene «Inicio» y «El tablero»', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'sin-reto-ni-anuncio');
   expectFixture('sin-reto-ni-anuncio', { enCurso: '', proximoMes: '', retos: {} });
   await expectNav(page, '/');
@@ -325,7 +330,7 @@ test('real · /calendario/: estructura del calendario y textos fijos', async ({ 
   const hasChallenge = (await page.locator('.challenge').count()) > 0;
   await page.goto('/calendario/');
   const h1 = page.getByRole('heading', { level: 1 });
-  await expect(h1, '/calendario/ · h1 «Calendario del curso <curso>»').toHaveText(/^Calendario del curso \d{4}-\d{4}$/);
+  await expect(h1, '/calendario/ · h1 «El tablero del curso <curso>»').toHaveText(/^El tablero del curso \d{4}-\d{4}$/);
   const heading = norm(await h1.textContent());
   await expect(page, '/calendario/ · título').toHaveTitle(`${heading}${TITLE_SUFFIX}`);
   await expectRealCalendar(page, '/calendario/', hasChallenge);
@@ -355,12 +360,12 @@ test('real · /: enlace al calendario o próximo reto con calendario, según hay
     const response = await page.request.get((await link.getAttribute('href')) ?? '/no-existe/');
     expect(response.status(), '/ · el último reto debe responder 200').toBe(200);
   }
-  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(/^Calendario del curso \d{4}-\d{4}$/);
+  await expect(page.locator('main > h2'), '/ · h2 del calendario').toHaveText(/^El tablero del curso \d{4}-\d{4}$/);
   await expect(page.locator('p.calendar-link'), '/ · sin enlace al calendario').toHaveCount(0);
   await expectRealCalendar(page, '/', false);
 });
 
-test('real · el nav tiene «Inicio» y «Calendario»', async ({ page }, testInfo) => {
+test('real · el nav tiene «Inicio» y «El tablero»', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'real');
   await expectNav(page, '/');
   await expectNav(page, '/calendario/');
