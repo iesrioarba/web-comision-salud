@@ -44,6 +44,7 @@ export const texts = Object.freeze({
     noEnCurso: NOT_CURRENT,
   }),
   sitioExterno: '(sitio externo)',
+  avisoContrasena: 'Necesitarás la contraseña que te dan en clase.',
   encabezados: Object.freeze({
     objetivo: 'Objetivo',
     enQueConsiste: 'En qué consiste',

@@ -6,6 +6,7 @@ eleventyComputed:
 {% if site.enCurso -%}
 {% include "partials/challenge-of-the-month.njk" %}
 <p class="calendar-link"><a href="/calendario/">{{ texts.enlaces.verCalendario }}</a></p>
+<div class="genially"><p class="genially-link">{% set link = { url: site.genially.url, text: site.genially.nombre } %}{% include "partials/external-link.njk" %}</p><p class="genially-notice">{{ texts.avisoContrasena }}</p></div>
 {%- else -%}
 <h1>{{ texts.encabezados.proximoReto }}</h1>
 {% if site.proximoMes -%}
@@ -18,4 +19,5 @@ eleventyComputed:
 {%- endif %}
 <h2>{{ texts.compose.calendarHeading(site.curso) }}</h2>
 {% include "partials/calendar.njk" %}
+<div class="genially"><p class="genially-link">{% set link = { url: site.genially.url, text: site.genially.nombre } %}{% include "partials/external-link.njk" %}</p><p class="genially-notice">{{ texts.avisoContrasena }}</p></div>
 {%- endif %}
