@@ -26,6 +26,8 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
+  /* Una URL o palabra larga no desborda */
+  overflow-wrap: break-word;
 }
 
 a {
@@ -138,6 +140,16 @@ nav a[aria-current="page"] {
 /* Contenido */
 main {
   padding-block: 2.5rem;
+  hyphens: auto;
+}
+
+/* Los títulos no se parten con guion */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  hyphens: manual;
 }
 
 main > * + * {
@@ -385,7 +397,7 @@ h5 {
 /* Calendario */
 .calendar {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
   gap: 1rem;
   margin-bottom: 0;
   padding: 0;
@@ -444,10 +456,86 @@ footer p {
   margin: 0;
 }
 
+/* Móvil: menos de 600 px (599.98px evita el hueco con el ancho 600). Sin giros, sombras de 4px. */
+@media (max-width: 599.98px) {
+  header,
+  main,
+  footer {
+    padding-inline: 1rem;
+  }
+
+  .challenge-status,
+  .challenge > ol {
+    transform: none;
+  }
+
+  .challenge,
+  .challenge > ol,
+  .challenge-part,
+  .calendar-month--current {
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .challenge {
+    padding: 1rem;
+  }
+
+  .challenge > ol,
+  .challenge-part {
+    padding: 1rem;
+  }
+
+  .materials {
+    padding: 0.75rem;
+  }
+}
+
+/* Impresión: blanco y negro, sin adornos. !important porque anula reglas de clase. */
 @media print {
   nav,
   footer,
   .skip-link {
     display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    transform: none !important;
+    border-width: 1px !important;
+    color: #000 !important;
+  }
+
+  body,
+  header,
+  .challenge-part,
+  .challenge > ol,
+  .calendar-month--current,
+  .challenge-status--current,
+  .calendar-month-status {
+    background: #fff !important;
+  }
+
+  header {
+    border-bottom: 0;
+  }
+
+  header > p > a::before {
+    display: none;
+  }
+
+  .challenge {
+    display: block;
+  }
+
+  /* Sin flex no hay gap: separación entre los hijos del bloque */
+  .challenge > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .calendar-month,
+  .material {
+    break-inside: avoid;
   }
 }
