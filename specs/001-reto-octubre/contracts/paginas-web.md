@@ -11,6 +11,8 @@ accesibilidad, que las pruebas comprueban.
   «<Página> · Comisión de Salud · IES Río Arba».
 - Puntos de referencia: `header`, `nav` (con nombre accesible), `main` (uno), `footer`.
   Enlace «Saltar al contenido» como primer elemento enfocable.
+- Menú (`nav`): enlaces «Inicio» (`/`) y «El tablero» (`/calendario/`), en ese orden. El
+  enlace de la página en la que se está lleva `aria-current="page"`; los demás, ninguno.
 - Encabezados sin saltos de nivel; un solo `h1`.
 - Sin cookies, sin peticiones a otros dominios, sin fuentes externas, sin iframes
   (FR-022, FR-024, SC-005). Cabecera CSP `default-src 'self'` (ADR 0007).
@@ -41,7 +43,7 @@ Los borradores no generan ninguna URL ni enlace (ADR 0011).
 **Si hay reto en curso** (`en_curso` con valor), en este orden:
 1. `h1`: «Reto del mes: <mes> · <tema>».
 2. El bloque **Reto del mes** completo (abajo), igual que en su página.
-3. Enlace «Ver el calendario del curso» a `/calendario/`.
+3. Enlace «Ver el tablero del curso» a `/calendario/`.
 4. Enlace al Genially (abajo).
 
 **Si no hay reto en curso** (FR-029):
@@ -49,7 +51,8 @@ Los borradores no generan ninguna URL ni enlace (ADR 0011).
 2. Texto: «Próximo reto: <mes> · <tema>» o, si falta el tema, «<mes> · Por anunciar»;
    si falta `proximo_mes`, «El próximo reto está por anunciar».
 3. Enlace «Ver el último reto publicado: <mes> · <nombre>» si hay alguno publicado.
-4. El calendario completo (mismo bloque que `/calendario/`).
+4. `h2`: «El tablero del curso <curso>» y el calendario completo (mismo bloque que
+   `/calendario/`).
 5. Enlace al Genially.
 
 ## Bloque «Reto del mes» (en `/` y en `/retos/<curso>/<mes>/`)
@@ -58,8 +61,10 @@ En este orden (US1, escenario 5: orden lógico con teclado y lector de pantalla)
 1. Situación: «Reto en curso» o «Reto de <mes> de <año>. No es el reto en curso.»
 2. Mes y tema; nombre del reto («Resolver, no ganar»).
 3. «Objetivo» y su texto. Descripción (párrafos).
-4. Pasos, si hay: lista **ordenada** (`ol`) con el texto exacto (FR-006).
-5. Los tres retos, cada uno como sección con su encabezado y en este orden:
+4. Pasos, si hay: encabezado «Las reglas del juego» y lista **ordenada** (`ol`) con el
+   texto exacto (FR-006).
+5. Los tres retos, cada uno como sección con su encabezado y en este orden. Encima del
+   encabezado de cada uno, un párrafo «Ronda 1», «Ronda 2» o «Ronda 3», por este orden:
    - **Reto motriz** · «En el recreo» · «Lo ha diseñado alumnado de 2.º de Bachillerato» ·
      «1.ª semana» (+ fechas si las hay) · Para quién: «Todo el centro» · Nombre · Fecha ·
      Hora · Lugar · En qué consiste · Materiales.
@@ -86,7 +91,7 @@ Cada material es un elemento de lista con:
 
 ## `/calendario/`
 
-- `h1`: «Calendario del curso <curso>».
+- `h1` y título de la página: «El tablero del curso <curso>».
 - Lista **ordenada** de 9 elementos, de octubre a junio (FR-018). Cada uno: mes y tema
   (o «Por anunciar»).
 - El mes en curso lleva el texto «Reto en curso» y `aria-current="true"` (FR-019).
