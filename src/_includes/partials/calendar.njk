@@ -1,0 +1,14 @@
+<ol class="calendar">
+{%- for entry in site.calendario %}
+  <li class="calendar-month{% if entry.esEnCurso %} calendar-month--current{% endif %}{% if entry.url %} calendar-month--published{% endif %}{% if not entry.tema %} calendar-month--no-theme{% endif %}">
+    {%- if entry.url %}
+    <p><a href="{{ entry.url }}"{% if entry.esEnCurso %} aria-current="true"{% endif %}>{{ texts.compose.calendarMonth(entry.mes, entry.tema) }}</a></p>
+    {%- else %}
+    <p>{{ texts.compose.calendarMonth(entry.mes, entry.tema) }}</p>
+    {%- endif %}
+    {%- if entry.esEnCurso %}
+    <p class="calendar-month-status">{{ texts.situacion.enCurso }}</p>
+    {%- endif %}
+  </li>
+{%- endfor %}
+</ol>

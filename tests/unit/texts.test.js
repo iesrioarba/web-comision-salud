@@ -50,7 +50,8 @@ const EXPECTED = {
     enQueConsiste: 'En qué consiste',
   },
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
-  enlaces: { volverAlInicio: 'Volver al inicio' },
+  enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el calendario del curso', calendario: 'Calendario' },
+  proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
 };
 
 // Funciones de texts.compose: textos fijos con datos dentro. Se comprueban por
@@ -66,6 +67,12 @@ const COMPOSE_CASES = [
   ['materialLinkText', ['Guía del tutor/a', 'PDF', '850 KB'], 'Guía del tutor/a (PDF, 850 KB)'],
   ['materialLinkText', ['Cartel de prueba', 'Imagen PNG', '1,2 MB'], 'Cartel de prueba (Imagen PNG, 1,2 MB)'],
   ['recipient', ['Tutor/a'], 'Para: Tutor/a'],
+  ['calendarHeading', ['2026-2027'], 'Calendario del curso 2026-2027'],
+  ['calendarMonth', ['octubre', 'Tema de prueba de octubre'], 'octubre · Tema de prueba de octubre'],
+  ['calendarMonth', ['diciembre', null], 'diciembre · Por anunciar'],
+  ['nextChallenge', ['enero', 'Tema de prueba de enero'], 'Próximo reto: enero · Tema de prueba de enero'],
+  ['nextChallenge', ['enero', null], 'enero · Por anunciar'],
+  ['lastPublishedLink', ['noviembre', 'Reto de prueba inventado'], 'Ver el último reto publicado: noviembre · Reto de prueba inventado'],
 ];
 const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
 

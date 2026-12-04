@@ -5,6 +5,17 @@ eleventyComputed:
 ---
 {% if site.enCurso -%}
 {% include "partials/challenge-of-the-month.njk" %}
+<p class="calendar-link"><a href="/calendario/">{{ texts.enlaces.verCalendario }}</a></p>
 {%- else -%}
 <h1>{{ texts.encabezados.proximoReto }}</h1>
+{% if site.proximoMes -%}
+<p class="next-challenge">{{ texts.compose.nextChallenge(site.proximoMes.mes, site.proximoMes.tema) }}</p>
+{%- else -%}
+<p class="next-challenge">{{ texts.proximoRetoPorAnunciar }}</p>
+{%- endif %}
+{% if site.ultimoPublicado -%}
+<p class="last-published"><a href="{{ site.ultimoPublicado.url }}">{{ texts.compose.lastPublishedLink(site.ultimoPublicado.mes, site.ultimoPublicado.nombre) }}</a></p>
+{%- endif %}
+<h2>{{ texts.compose.calendarHeading(site.curso) }}</h2>
+{% include "partials/calendar.njk" %}
 {%- endif %}

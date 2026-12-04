@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+permalink: /calendario/
+eleventyComputed:
+  title: "{{ texts.compose.calendarHeading(site.curso) }}"
+---
+<h1>{{ texts.compose.calendarHeading(site.curso) }}</h1>
+{% include "partials/calendar.njk" %}
