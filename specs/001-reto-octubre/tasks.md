@@ -807,7 +807,7 @@ grupo de US4 está integrado (comparte `src/index.njk`).
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T045 [US5] Escribir los escenarios del enlace al Genially en `tests/e2e/genially.spec.js` (en rojo)
+- [x] T045 [US5] Escribir los escenarios del enlace al Genially en `tests/e2e/genially.spec.js` (en rojo)
   - **Rama**: `tarea/001-T045-enlace-genially` (primer commit) · **Depende de**: T044
   - **Casos** (regla de AGENTS.md, «Comprobaciones», 2026-12-03: el nombre y la URL del Genially son contenido de `sitio.yml`, así que sus valores exactos se prueban con las fixtures): en `/` de los proyectos `completo` (con reto en curso) y `sin-reto-en-curso` (sin él), un enlace con el texto «Genially de prueba inventado (sitio externo)» (nombre accesible igual), `href` «https://example.org/genially-de-prueba» (el `genially.url` inventado de su `sitio.yml`), sin `target`; ningún `iframe`. En `/` del proyecto `real`, solo estructura y textos fijos: exactamente un enlace fuera de `.challenge` y del `nav` cuyo nombre accesible acaba en « (sitio externo)», con `href` que empieza por `https://` y sin `target`; ningún `iframe`; no fija el nombre ni la URL. Al cargar, 0 peticiones a su dominio (ya lo vigila `common.spec.js`). Precisados en la «Interfaz (notas de Michel, 2026-12-04)», e).
   - **Interfaz (notas de Michel, 2026-12-04)**. T045 son las pruebas en rojo de T046 (un solo commit en rojo para las dos tareas). Fija lo que comprueban las pruebas y lo que construye T046. Reglas para las dos: los datos exactos con las fixtures y sobre `real` solo estructura y textos fijos (regla de AGENTS.md, «Comprobaciones»); el texto fijo nuevo sale de `src/lib/texts.js` y no queda escrito a mano en las plantillas (tampoco en comentarios); sin `| safe`, sin filtros y sin JS. La web nunca escribe ninguna contraseña: ni en el repositorio, ni en el contenido, ni en las pruebas, ni en la PR (contracts/paginas-web.md, «Enlace al Genially»).
@@ -843,7 +843,7 @@ grupo de US4 está integrado (comparte `src/index.njk`).
 
 ### Implementation for User Story 5
 
-- [ ] T046 [US5] Añadir el enlace al Genially en `src/index.njk` (con y sin reto en curso) usando `src/_includes/partials/external-link.njk`
+- [x] T046 [US5] Añadir el enlace al Genially en `src/index.njk` (con y sin reto en curso) usando `src/_includes/partials/external-link.njk`
   - **Rama**: `tarea/001-T045-enlace-genially` · **Depende de**: T045
   - **Objetivo**: contracts/paginas-web.md, «Enlace al Genially» y «`/` · Inicio» (último punto de cada rama); FR-021, FR-022. Todo según la «Interfaz (notas de Michel, 2026-12-04)» de T045, a), c) y d).
   - **Contenido real**: además, en `content/sitio.yml`, `genially.url` pasa a `https://view.genially.com/67065607bb68ea2bf3c43b65` y se quita el comentario `# HUECO` de la URL (lo autoriza Michel el 2026-12-04; H6 del plan queda resuelto). `genially.nombre` no cambia. Ninguna contraseña en el fichero.
