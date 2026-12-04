@@ -120,7 +120,8 @@ nav ul {
   list-style: none;
 }
 
-nav a {
+nav a,
+.calendar-link a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -140,7 +141,6 @@ nav a[aria-current="page"] {
 /* Contenido */
 main {
   padding-block: 2.5rem;
-  hyphens: auto;
 }
 
 /* Los títulos no se parten con guion */
@@ -314,6 +314,18 @@ h5 {
   background: var(--familia);
 }
 
+.challenge-round {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.challenge-part > .challenge-round + h3 {
+  margin-top: 0.25rem;
+}
+
 .challenge-part > h3 {
   margin-top: 0;
 }
@@ -462,6 +474,10 @@ footer p {
   main,
   footer {
     padding-inline: 1rem;
+  }
+
+  main {
+    hyphens: auto;
   }
 
   .challenge-status,

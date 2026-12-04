@@ -14,8 +14,8 @@
     <p><a href="/">Comisión de Salud · IES Río Arba</a></p>
     <nav aria-label="Principal">
       <ul>
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/calendario/">{{ texts.enlaces.calendario }}</a></li>
+        <li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Inicio</a></li>
+        <li><a href="/calendario/"{% if page.url == '/calendario/' %} aria-current="page"{% endif %}>{{ texts.enlaces.calendario }}</a></li>
       </ul>
     </nav>
   </header>

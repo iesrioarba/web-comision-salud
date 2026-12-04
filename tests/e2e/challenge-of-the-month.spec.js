@@ -14,6 +14,7 @@ const FIXTURES = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
 const MISSING = 'Por confirmar';
 const SECTION_TITLES = ['Reto motriz', 'Reto de tutoría', 'Reto en familia'];
+const ROUNDS = ['Ronda 1', 'Ronda 2', 'Ronda 3'];
 
 function readFixtureYaml(name, relative) {
   return parse(fs.readFileSync(path.join(FIXTURES, name, relative), 'utf8'));
@@ -93,7 +94,7 @@ const PART_CLASSES = [
 ];
 const NOT_CURRENT = /^Reto de (octubre|noviembre|diciembre|enero|febrero|marzo|abril|mayo|junio) de \d{4}\. No es el reto en curso\.$/;
 
-// Orden de los hijos directos del bloque (contracts/paginas-web.md). «Pasos» y
+// Orden de los hijos directos del bloque (contracts/paginas-web.md). «Las reglas del juego» y
 // su ol solo están si el reto tiene pasos.
 function expectedChildren(hasSteps) {
   return [
@@ -127,7 +128,7 @@ async function checkBlockStructure(page, url) {
   const children = await childrenOf(block);
   const hasSteps = children.includes('ol');
   expect(children, `${url} · orden de los elementos del bloque`).toEqual(expectedChildren(hasSteps));
-  const headings = ['Objetivo', 'En qué consiste', ...(hasSteps ? ['Pasos'] : []), 'Fuentes'];
+  const headings = ['Objetivo', 'En qué consiste', ...(hasSteps ? ['Las reglas del juego'] : []), 'Fuentes'];
   await expect(block.locator(':scope > h3'), `${url} · encabezados fijos del bloque`).toHaveText(headings);
 
   const status = (await block.locator(':scope > p.challenge-status').textContent()).replace(/\s+/g, ' ').trim();
@@ -138,6 +139,8 @@ async function checkBlockStructure(page, url) {
   await expect(block.locator(':scope > h2'), `${url} · h2 con el nombre del reto`).not.toHaveText('');
 
   await expect(block.locator('section.challenge-part > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
+  await expect(block.locator('section.challenge-part > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
+  await expect(block.locator('section.challenge-part > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
   const partClasses = await block.locator('section.challenge-part').evaluateAll((els) => els.map((el) => [...el.classList].sort()));
   expect(partClasses, `${url} · clase por tipo en cada sección`).toEqual(PART_CLASSES);
   await expect(block.locator('dl > div'), `${url} · el dl no lleva div dentro`).toHaveCount(0);
@@ -153,7 +156,7 @@ async function checkBlockStructure(page, url) {
       values.forEach((v) => expect(v.text, `${where} · «${term}» no puede estar vacío (FR-004)`).not.toBe(''));
     }
   }
-  await expect(sectionOf(page, 'Reto motriz').locator(':scope > p'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
+  await expect(sectionOf(page, 'Reto motriz').locator(':scope > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
     'En el recreo',
     'Lo ha diseñado alumnado de 2.º de Bachillerato',
   ]);
@@ -296,12 +299,14 @@ async function checkCompletePage(page, { url, h1, title }) {
   await expect(block.locator(':scope > h3:text-is("En qué consiste") + p'), `${url} · descripción del reto`).toHaveText(
     'Descripción de prueba inventada del reto completo.',
   );
-  await expect(block.locator(':scope > h3:text-is("Pasos") + ol > li'), `${url} · los pasos en una ol, en orden (FR-006)`).toHaveText([
+  await expect(block.locator(':scope > h3:text-is("Las reglas del juego") + ol > li'), `${url} · los pasos en una ol, en orden (FR-006)`).toHaveText([
     'Primer paso de prueba',
     'Segundo paso de prueba',
     'Tercer paso de prueba',
   ]);
   await expect(block.locator('section.challenge-part > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
+  await expect(block.locator('section.challenge-part > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
+  await expect(block.locator('section.challenge-part > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
 
   const motriz = await expectSectionData(page, url, 'Reto motriz', {
     Semana: ['1.ª semana', 'del lunes, 9 de noviembre de 2026 al viernes, 13 de noviembre de 2026'],
@@ -312,7 +317,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     Lugar: ['Patio de ejemplo'],
     'En qué consiste': ['Actividad motriz de prueba inventada, sin datos reales.'],
   });
-  await expect(motriz.section.locator(':scope > p'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
+  await expect(motriz.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
     'En el recreo',
     'Lo ha diseñado alumnado de 2.º de Bachillerato',
   ]);
@@ -330,7 +335,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     'Descripción de prueba inventada de la tutoría.',
     'Prueba de escape: <script>alert(1)</script> y <b>negrita</b> deben verse como texto.',
   ]);
-  await expect(tutoria.section.locator(':scope > p'), `${url} · «Reto de tutoría» · aviso de adaptación por etapas (FR-030)`).toHaveText([
+  await expect(tutoria.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto de tutoría» · aviso de adaptación por etapas (FR-030)`).toHaveText([
     'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a',
   ]);
 
@@ -340,7 +345,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     Nombre: ['Reto en familia de prueba'],
     'En qué consiste': ['Descripción de prueba inventada del reto en familia.'],
   });
-  await expect(familia.section.locator(':scope > p'), `${url} · «Reto en familia» · no lleva párrafos sueltos`).toHaveCount(0);
+  await expect(familia.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto en familia» · no lleva párrafos sueltos`).toHaveCount(0);
 
   // Fuentes con url: enlace con «(sitio externo)», misma pestaña (decisión 7 del plan).
   const sources = block.locator(':scope > h3:text-is("Fuentes") + ul a');

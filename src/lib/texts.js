@@ -19,6 +19,11 @@ export const texts = Object.freeze({
     tutoria: 'Reto de tutoría',
     familia: 'Reto en familia',
   }),
+  ronda: Object.freeze({
+    motriz: 'Ronda 1',
+    tutoria: 'Ronda 2',
+    familia: 'Ronda 3',
+  }),
   recreo: 'En el recreo',
   autoria: 'Lo ha diseñado alumnado de 2.º de Bachillerato',
   avisoEtapas:
@@ -42,7 +47,7 @@ export const texts = Object.freeze({
   encabezados: Object.freeze({
     objetivo: 'Objetivo',
     enQueConsiste: 'En qué consiste',
-    pasos: 'Pasos',
+    pasos: 'Las reglas del juego',
     fuentes: 'Fuentes',
     proximoReto: 'Próximo reto',
     materiales: 'Materiales',
@@ -68,8 +73,8 @@ export const texts = Object.freeze({
   }),
   enlaces: Object.freeze({
     volverAlInicio: 'Volver al inicio',
-    verCalendario: 'Ver el calendario del curso',
-    calendario: 'Calendario',
+    verCalendario: 'Ver el tablero del curso',
+    calendario: 'El tablero',
   }),
   // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
   compose: Object.freeze({
@@ -79,7 +84,7 @@ export const texts = Object.freeze({
     challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
     notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
     materialLinkText: (titulo, formato, tamano) => `${titulo} (${formato}, ${tamano})`,
-    calendarHeading: (curso) => `Calendario del curso ${curso}`,
+    calendarHeading: (curso) => `El tablero del curso ${curso}`,
     calendarMonth: (mes, tema) => `${mes} · ${tema ?? TO_ANNOUNCE}`,
     nextChallenge: (mes, tema) => (tema ? `Próximo reto: ${mes} · ${tema}` : `${mes} · ${TO_ANNOUNCE}`),
     lastPublishedLink: (mes, nombre) => `Ver el último reto publicado: ${mes} · ${nombre}`,
