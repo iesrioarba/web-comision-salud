@@ -122,7 +122,7 @@ Esquema: [contracts/sitio.schema.json](contracts/sitio.schema.json)
 | Campo | Tipo | Obligatorio | Reglas |
 |---|---|---|---|
 | `genially.nombre` | texto | sí | ≤ 80; no puede ser solo espacios. «El Arbalquimista de la salud» |
-| `genially.url` | texto | sí | `^https://` ; ≤ 300. HUECO: la URL no está en la especificación |
+| `genially.url` | texto | sí | `^https://` ; ≤ 300. La URL real está en `content/sitio.yml` (H6 resuelto, PR #32) |
 
 ## Relaciones
 

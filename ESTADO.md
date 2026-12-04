@@ -1,8 +1,8 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-03
+Actualizado: 2026-12-04
 
 ## Fase actual
-001: fase 6 (implementación), checkpoint MVP (US1 + US2) cerrado; siguiente, diseño (T020 + T021) · 002: fase 6 pendiente (antes de T022 + T023)
+001: fase 6 (implementación); integrados el diseño (T020–T021), el calendario (T042–T044) y el Genially (T045–T046) · 002: revisión de sus tareas y después fase 6 (antes de T022 + T023)
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -54,6 +54,11 @@ Actualizado: 2026-12-03
 - 2026-12-03 · Los textos obligatorios no pueden ser solo espacios (patrón \S en el contrato, PR #25).
 - 2026-12-03 · Una prueba intermitente se arregla o se aparta; nunca se relanza y se sigue.
 - 2026-12-03 · src/lib/texts.js es fichero compartido: las ramas que lo tocan se integran una detrás de otra.
+- 2026-12-04 · La comisión eligió el diseño D «El tablero del curso». Vocabulario de juego confirmado el 2026-12-04; se mantiene «Reto en curso». Guía en docs/diseno/tablero.md.
+- 2026-12-04 · Instagram y Classroom no se enlazan por ahora.
+- 2026-12-04 · La contraseña del Genially nunca aparece en la web (ni en el código ni en el contenido).
+- 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza Michel.
+- 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -91,6 +96,12 @@ Actualizado: 2026-12-03
 - 2026-12-03 · 001-T015 + T016 + T017: portada y páginas de cada reto; textos fijos en texts.js; revisión del revisor (checkpoint US1) y pruebas del proyecto real sin datos de content/ (PR #24).
 - 2026-12-03 · Textos obligatorios que no pueden ser solo espacios (PR #25).
 - 2026-12-03 · 001-T018 + T019: materiales de cada reto; revisión del revisor (checkpoint US2); arreglo de la prueba intermitente del enlace de salto. Checkpoint MVP (US1 + US2) cerrado: 272 pruebas unitarias y 35 en navegador (PR #26).
+- 2026-12-04 · 001-T042 + T043 + T044: calendario (PR #28).
+- 2026-12-04 · Guía de diseño del tablero en docs/diseno/tablero.md (PR #29).
+- 2026-12-04 · 001-T020 + T021: diseño D «El tablero del curso» (PR #30).
+- 2026-12-04 · Vocabulario de juego y aria-current (PR #31).
+- 2026-12-04 · 001-T045 + T046: enlace al Genially con aviso de contraseña y URL real; bloque en el parcial src/_includes/partials/genially.njk (PR #32).
+- 2026-12-04 · Recorrido manual de T046 con teclado y VoiceOver en Safari (proyecto real y fixture sin-reto-en-curso): hecho y anotado en el PR #32. NVDA con Chrome queda para T047.
 
 ## Pendiente en fase 0
 - Instalar OpenCode y conectarlo a Copilot Pro como plan B (sin usarlo)
@@ -102,8 +113,8 @@ Actualizado: 2026-12-03
 - Huecos del plan: sección HUECOS de specs/001-reto-octubre/plan.md
 - Crear la cuenta del centro solo para enviar correo, con verificación en dos pasos y contraseña de aplicación (será una tarea MANUAL de tasks.md).
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
-- Diseño: respuesta de la comisión entre B y D (y si acepta el vocabulario de juego); logos de IES Río Arba y Comunidad Tauste S en buena calidad.
-- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre y URL real del Genially.
+- Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
+- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre.
 - 002, antes de implementarla: 002-T007 da por hecho el import de format.js y los filtros en eleventy.config.js (ya no están); sus textos fijos van a texts.js; renombrar pendiente (es función: en inglés).
 - T022: comprobar:cabeceras no debe depender de octubre: pedir /, /404.html y la hoja de estilos.
 - T043: añadir el proyecto completo a su comprobación.
@@ -112,7 +123,15 @@ Actualizado: 2026-12-03
 - T048: revisar con la comisión todos los textos de texts.js, incluidos los provisionales de cabecera y pie (H12), y si la cabecera lleva el nombre del proyecto.
 - /tarea se saltó una PUERTA en T012 (textos visibles de cabecera y pie): revisar la redacción de esa puerta.
 - Vigilar la prueba del enlace de salto: si vuelve a fallar en Actions, investigar más.
-- Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones).
+- Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones); el revisor, con escritura solo en $TMPDIR; T047 C2: encabezados con el Genially sin reto en curso y lectura seguida del aviso; T047 C4: URL del Genially al imprimir; :not(.challenge a) depende de Chromium; claude doctor por el fallo de actualización automática.
+- Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI; (c) T047: probar con VoiceOver en iPhone con la web desplegada.
+
+## Pendiente para enero
+- 002 (páginas legales): revisión de sus tareas y luego implementación.
+- T022–T024: despliegue; comprobar:cabeceras sin depender de octubre.
+- T047: comprobaciones a mano (NVDA con Chrome incluido).
+- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge.
+- T050: estreno.
 
 ## Próximo paso
-Diseño (T020 + T021) con la guía de diseño de la propuesta elegida. Después, calendario (T042–T044), Genially (T045–T046), 002 y despliegue (T022–T024).
+PR de revisión de las tareas de 002.

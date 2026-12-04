@@ -1,4 +1,4 @@
-# Ejemplo de contrato: content/sitio.yml
+# Datos generales de la web: el Genially del proyecto.
 genially:
   nombre: "El Arbalquimista de la salud"
   url: "https://view.genially.com/67065607bb68ea2bf3c43b65"

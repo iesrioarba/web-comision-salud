@@ -1,4 +1,4 @@
-# Ejemplo de contrato: content/curso.yml (temas de spec.md, «Contexto»)
+# Curso actual: tema de cada mes, reto en curso y próximo reto.
 curso: "2026-2027"
 meses:
   - { mes: octubre, tema: "Gestión del conflicto" }
