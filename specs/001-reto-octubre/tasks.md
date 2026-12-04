@@ -809,16 +809,47 @@ grupo de US4 está integrado (comparte `src/index.njk`).
 
 - [ ] T045 [US5] Escribir los escenarios del enlace al Genially en `tests/e2e/genially.spec.js` (en rojo)
   - **Rama**: `tarea/001-T045-enlace-genially` (primer commit) · **Depende de**: T044
-  - **Casos** (regla de AGENTS.md, «Comprobaciones», 2026-12-03: el nombre y la URL del Genially son contenido de `sitio.yml`, así que sus valores exactos se prueban con las fixtures): en `/` de los proyectos `completo` (con reto en curso) y `sin-reto-en-curso` (sin él), un enlace con el texto «Genially de prueba inventado (sitio externo)» (nombre accesible igual), `href` «https://example.org/genially-de-prueba» (el `genially.url` inventado de su `sitio.yml`), sin `target`; ningún `iframe`. En `/` del proyecto `real`, solo estructura y textos fijos: exactamente un enlace fuera de `.challenge` y del `nav` cuyo nombre accesible acaba en « (sitio externo)», con `href` que empieza por `https://` y sin `target`; ningún `iframe`; no fija el nombre ni la URL. Al cargar, 0 peticiones a su dominio (ya lo vigila `common.spec.js`).
-  - **Hecho cuando**: las pruebas existen y fallan porque no hay enlace.
-  - **Comprobación**: `npx playwright test tests/e2e/genially.spec.js` falla, en local, antes del primer commit.
+  - **Casos** (regla de AGENTS.md, «Comprobaciones», 2026-12-03: el nombre y la URL del Genially son contenido de `sitio.yml`, así que sus valores exactos se prueban con las fixtures): en `/` de los proyectos `completo` (con reto en curso) y `sin-reto-en-curso` (sin él), un enlace con el texto «Genially de prueba inventado (sitio externo)» (nombre accesible igual), `href` «https://example.org/genially-de-prueba» (el `genially.url` inventado de su `sitio.yml`), sin `target`; ningún `iframe`. En `/` del proyecto `real`, solo estructura y textos fijos: exactamente un enlace fuera de `.challenge` y del `nav` cuyo nombre accesible acaba en « (sitio externo)», con `href` que empieza por `https://` y sin `target`; ningún `iframe`; no fija el nombre ni la URL. Al cargar, 0 peticiones a su dominio (ya lo vigila `common.spec.js`). Precisados en la «Interfaz (notas de Michel, 2026-12-04)», e).
+  - **Interfaz (notas de Michel, 2026-12-04)**. T045 son las pruebas en rojo de T046 (un solo commit en rojo para las dos tareas). Fija lo que comprueban las pruebas y lo que construye T046. Reglas para las dos: los datos exactos con las fixtures y sobre `real` solo estructura y textos fijos (regla de AGENTS.md, «Comprobaciones»); el texto fijo nuevo sale de `src/lib/texts.js` y no queda escrito a mano en las plantillas (tampoco en comentarios); sin `| safe`, sin filtros y sin JS. La web nunca escribe ninguna contraseña: ni en el repositorio, ni en el contenido, ni en las pruebas, ni en la PR (contracts/paginas-web.md, «Enlace al Genially»).
+    - a) `src/lib/texts.js` (T046): una clave nueva en el primer nivel del objeto `texts`, congelada como las demás: `avisoContrasena: 'Necesitarás la contraseña que te dan en clase.'`. Lo demás no cambia.
+    - b) `tests/unit/texts.test.js` (T045, en rojo): añade a `EXPECTED` `avisoContrasena` con ese valor (la prueba compara el conjunto exacto de claves, así que sin esto `npm test` falla al añadir la clave). Lo demás del fichero no cambia.
+    - c) `src/index.njk` (T046), en las dos ramas, como último hijo de `main`:
+      ```
+      <div class="genially"><p class="genially-link">{% set link = { url: site.genially.url, text: site.genially.nombre } %}{% include "partials/external-link.njk" %}</p><p class="genially-notice">{{ texts.avisoContrasena }}</p></div>
+      ```
+      - Con reto en curso, justo detrás de `p.calendar-link`. Sin reto en curso, justo detrás de `ol.calendar` (el `include` de `calendar.njk`).
+      - Sin `h2` ni otro texto visible nuevo; sin `target`, sin `rel`, sin `iframe`. `external-link.njk` no cambia (T016): da «<nombre> (sitio externo)» como texto y nombre accesible.
+    - d) Diseño D (`docs/diseno/tablero.md`, pieza «Genially»), en `src/assets/css/main.css` (T046). No lo comprueban las pruebas salvo axe (contraste) y el reflujo a 320 px de `common.spec.js`:
+      - `.genially`: bloque con fondo tinta, texto blanco, radio 22 px y borde 3 px tinta.
+      - La «etiqueta amarilla» es el propio enlace (`.genially-link a`), como pastilla: fondo `--yellow`, texto tinta, borde 3 px, al menos 44 px de alto; puede partirse en dos líneas sin desbordar a 320 px.
+      - Foco visible sobre el fondo tinta: el `:focus-visible` global usa contorno tinta, que no se ve sobre tinta; hace falta una regla propia para el enlace del bloque.
+      - Móvil (< 600 px) e impresión: las reglas de T021. En impresión, `.genially` y su enlace con fondo blanco y texto negro (se añaden a la lista de fondos blancos de `@media print`).
+    - e) Pruebas en navegador (T045): `tests/e2e/genially.spec.js`, con el patrón de `calendar.spec.js` (ESM; una prueba por proyecto con `test.skip(testInfo.project.name !== '<proyecto>', …)`; assert previo sobre la fixture leída con `yaml`; textos exactos con `toHaveText`). Casos:
+      - `completo` y `sin-reto-en-curso`:
+        - Assert previo: su `sitio.yml` tiene `genially.nombre` «Genially de prueba inventado» y `genially.url` «https://example.org/genially-de-prueba».
+        - En `/`, un único `div.genially`, y es el último hijo de `main` (`main > div.genially:last-child`).
+        - Dentro, `p.genially-link` con un solo enlace; nombre accesible exacto «Genially de prueba inventado (sitio externo)»; `href` exacto «https://example.org/genially-de-prueba»; sin atributo `target`.
+        - Justo después (`p.genially-link + p.genially-notice`), el texto exacto «Necesitarás la contraseña que te dan en clase.».
+        - Hermano anterior de `div.genially`: `p.calendar-link` en `completo`; `ol.calendar` en `sin-reto-en-curso`.
+        - Ningún `iframe` en la página.
+      - `real` (ni nombre ni URL de `content/`): en `main`, fuera de `.challenge`, exactamente un enlace cuyo nombre accesible acaba en « (sitio externo)»; está dentro de `div.genially`; su `href` empieza por `https://`; sin `target`. Justo después, `p.genially-notice` con el texto fijo exacto. Ningún `iframe`.
+      - Las 0 peticiones al cargar siguen a cargo de `common.spec.js`.
+      - Rojo con doble vacío (como en T042 h): `texts.test.js` contra el `src/lib/texts.js` actual y la e2e contra la compilación actual (`npm run build && npm run build:fixtures` sin T046). Todos los fallos deben ser de aserción (`AssertionError` o `expect`), ninguno de módulo inexistente, de sintaxis ni porque se agote el tiempo de la prueba entera. Deben fallar los casos de `genially.spec.js` de los tres proyectos y el de `texts.test.js`.
+    - f) Pruebas existentes: ninguna cambia salvo `texts.test.js` (b). `calendar.spec.js` solo comprueba el hermano siguiente (`.challenge + p.calendar-link`) y los primeros hijos de `main` (`mainChildren` corta con `slice(0, count)`), nunca la lista entera ni el último hijo: sigue valiendo con `div.genially` al final. `challenge-of-the-month.spec.js` y `materials.spec.js` no miran los hijos de `main`. `common.spec.js` ya cubre `/` (axe, privacidad, reflujo a 320 px).
+    - g) Qué no cambia: `src/lib/content.js`, `src/lib/format.js`, `src/_data/`, `eleventy.config.js`, `schemas/`, los contratos, las fixtures, `playwright.config.js`, `linkinator.config.json` (ya salta los enlaces externos), `lighthouserc.json` y todas las plantillas salvo `src/index.njk`.
+  - **Ficheros**: `tests/e2e/genially.spec.js` (nuevo) y `tests/unit/texts.test.js` (b).
+  - **Hecho cuando**: las pruebas existen y fallan porque no hay bloque del Genially ni clave `avisoContrasena` en `texts`.
+  - **Comprobación**: `npm run build && npm run build:fixtures && npx playwright test tests/e2e/genially.spec.js` falla en los casos de e), en local, antes del primer commit; `node --test tests/unit/texts.test.js` falla contra el `texts.js` actual; todos los fallos son de aserción (e).
 
 ### Implementation for User Story 5
 
 - [ ] T046 [US5] Añadir el enlace al Genially en `src/index.njk` (con y sin reto en curso) usando `src/_includes/partials/external-link.njk`
   - **Rama**: `tarea/001-T045-enlace-genially` · **Depende de**: T045
-  - **Hecho cuando**: pasan los casos de T045 y `npm run comprobar` sigue en verde.
-  - **Comprobación**: `npx playwright test tests/e2e/genially.spec.js` en verde; `npm run comprobar` con código 0; con lector de pantalla se oye «(sitio externo)» (anotado en la PR); PR del grupo en verde.
+  - **Objetivo**: contracts/paginas-web.md, «Enlace al Genially» y «`/` · Inicio» (último punto de cada rama); FR-021, FR-022. Todo según la «Interfaz (notas de Michel, 2026-12-04)» de T045, a), c) y d).
+  - **Contenido real**: además, en `content/sitio.yml`, `genially.url` pasa a `https://view.genially.com/67065607bb68ea2bf3c43b65` y se quita el comentario `# HUECO` de la URL (lo autoriza Michel el 2026-12-04; H6 del plan queda resuelto). `genially.nombre` no cambia. Ninguna contraseña en el fichero.
+  - **Ficheros**: `src/lib/texts.js` (a), `src/index.njk` (c, las dos ramas), `src/assets/css/main.css` (d) y `content/sitio.yml` (solo `genially.url` y su comentario). Nada más.
+  - **Hecho cuando**: pasan los casos de T045 y `npm run comprobar` sigue en verde; el texto del aviso está solo en `src/lib/texts.js`.
+  - **Comprobación**: `npx playwright test tests/e2e/genially.spec.js` en verde; `node --test tests/unit/` con código 0; `grep -rn "| safe" src/_includes/partials src/*.njk` no devuelve nada; `grep -rnE "Necesitarás|contraseña|sitio externo" src/_includes src/*.njk` no devuelve nada; `grep -n "HUECO\|example.org" content/sitio.yml` no devuelve nada; `git diff --quiet main -- src/lib/content.js src/lib/format.js src/_data eleventy.config.js schemas tests/fixtures src/_includes` con código 0; `npm run comprobar` con código 0; recorrido con teclado de `/` con y sin reto en curso (foco visible en la pastilla sobre el fondo tinta) y con lector de pantalla se oye «(sitio externo)» y el aviso después (anotado en la PR); PR del grupo en verde.
 
 **Checkpoint**: US5 funciona. Revisión del subagente `revisor` sobre la PR del grupo
 antes de integrar (cierre de historia).
