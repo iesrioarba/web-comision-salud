@@ -59,6 +59,7 @@ test('real · un enlace externo en div.genially con el aviso fijo', async ({ pag
   await expect(external, 'debe haber exactamente un enlace externo fuera de .challenge').toHaveCount(1);
   const inBlock = page.locator('main div.genially a').filter({ hasText: /\(sitio externo\)$/ });
   await expect(inBlock, 'el enlace externo debe estar dentro de div.genially').toHaveCount(1);
+  await expect(page.locator('main div.genially a'), 'el nombre accesible del enlace debe acabar en « (sitio externo)»').toHaveAccessibleName(/ \(sitio externo\)$/);
   await expect(page.locator('main div.genially a[href^="https://"]:not([target])'), 'el href debe empezar por https:// y no llevar target').toHaveCount(1);
   await expect(page.locator('div.genially p.genially-link + p.genially-notice'), 'el aviso fijo de contraseña debe ir justo después del enlace').toHaveText(NOTICE);
   await expect(page.locator('iframe'), 'no debe haber iframe').toHaveCount(0);
