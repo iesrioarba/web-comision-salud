@@ -28,6 +28,7 @@
 
 {%- for datos in partes %}
   <section class="challenge-part challenge-part--{{ datos.tipo }}">
+    <p class="challenge-round">{{ texts.ronda[datos.tipo] }}</p>
     <h3>{{ texts.tipoReto[datos.tipo] }}</h3>
 {%- if datos.tipo == 'motriz' %}
     <p>{{ datos.recreo }}</p>
