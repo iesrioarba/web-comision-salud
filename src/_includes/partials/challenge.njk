@@ -2,7 +2,7 @@
 {% set partes = [reto.motriz, reto.tutoria, reto.familia] %}
 <div class="challenge">
 {%- if reto.esEnCurso %}
-  <p class="challenge-status">{{ texts.situacion.enCurso }}</p>
+  <p class="challenge-status challenge-status--current">{{ texts.situacion.enCurso }}</p>
 {%- else %}
   <p class="challenge-status">{{ texts.compose.notCurrentStatus(reto.mes, reto.anio) }}</p>
 {%- endif %}
