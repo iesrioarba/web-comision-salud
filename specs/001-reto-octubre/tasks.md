@@ -497,13 +497,13 @@ completo antes de seguir.
 Ninguna otra tarea depende de estas: US3, US4 y US5 pueden avanzar sin ellas, y deberán
 seguir en verde cuando se apliquen.
 
-- [ ] T020 [BLOQUEADA] Diseño visual base (colores, tipografía del sistema, disposición) en `src/assets/css/main.css`
+- [x] T020 [BLOQUEADA] Diseño visual base (colores, tipografía del sistema, disposición) en `src/assets/css/main.css`
   - **Rama**: `tarea/001-T020-diseno-base` · **Depende de**: T019 y el desbloqueo
   - **Límites**: CSS ≤ 20 KB transferidos, 0 fuentes web, 0 imágenes decorativas pesadas (ADR 0013); contraste AA; foco visible; la situación de un reto nunca solo por color (FR-019, FR-028); no se cambian plantillas salvo clases necesarias, ni textos.
   - **Hecho cuando**: `npm run comprobar` en verde (axe 0 infracciones, incluido contraste; Lighthouse dentro del presupuesto).
   - **Comprobación**: `npm run comprobar`; quickstart C1 (teclado) descrito en la PR.
 
-- [ ] T021 [BLOQUEADA] Adaptación a móvil, zoom e impresión en `src/assets/css/main.css`
+- [x] T021 [BLOQUEADA] Adaptación a móvil, zoom e impresión en `src/assets/css/main.css`
   - **Rama**: `tarea/001-T021-movil-zoom-impresion` · **Depende de**: T020
   - **Hecho cuando**: a 320 px y al 200 % no hay desplazamiento horizontal; al imprimir `/retos/2026-2027/octubre/` solo sale el contenido, legible y sin menús (caso límite «Impresión»).
   - **Comprobación**: `npm run comprobar`; quickstart C4 y C5 descritos en la PR; prueba en Playwright con ventana de 320 px que comprueba `scrollWidth <= clientWidth` en las páginas (añadida a `tests/e2e/common.spec.js`, escrita primero y en rojo en la misma rama).

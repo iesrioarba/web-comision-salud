@@ -1,5 +1,40 @@
-/* Solo lo funcional. El diseño visual va en T020 y T021. */
+/* Diseño «El tablero del curso» (docs/diseno/tablero.md). Sin fuentes web, imágenes ni animaciones. */
 
+:root {
+  --ink: #1f1b16;
+  --paper: #fff8ec;
+  --dot: #eadcc2;
+  --white: #ffffff;
+  --yellow: #ffd23f;
+  --motriz: #ffb680;
+  --tutoria: #9ccbff;
+  --familia: #93e0ae;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  /* Una URL o palabra larga no desborda */
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--ink);
+}
+
+/* Foco visible (T012) */
 :focus-visible {
   outline: 3px solid #1a1a1a;
   outline-offset: 2px;
@@ -31,10 +66,476 @@
   top: 0;
 }
 
+/* Contenedor de 1120 px centrado */
+header,
+main,
+footer {
+  padding-inline: max(2rem, calc((100% - 1120px) / 2));
+}
+
+/* Cabecera */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  background: var(--paper);
+  border-bottom: 3px solid var(--ink);
+}
+
+header > p {
+  margin: 0;
+}
+
+header > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+
+/* Dado del logo, solo con CSS */
+header > p > a::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  margin-right: 0.6rem;
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  background-color: var(--yellow);
+  background-image:
+    radial-gradient(circle at 30% 30%, var(--ink) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 70% 70%, var(--ink) 0 3px, transparent 3.5px);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 1.1rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* Contenido */
+main {
+  padding-block: 2.5rem;
+  hyphens: auto;
+}
+
+/* Los títulos no se parten con guion */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  hyphens: manual;
+}
+
+main > * + * {
+  margin-top: 4rem;
+}
+
+main > h1 + * {
+  margin-top: 1.5rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+h4,
+h5 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+/* Especificidad 0: no pisa los márgenes entre bloques */
+:where(main p) {
+  margin: 0;
+}
+
+/* Bloque principal: el reto del mes */
+.challenge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  padding: 2rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.challenge > * {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.challenge > h3 {
+  margin-top: 1rem;
+}
+
+.challenge > p + p {
+  margin-top: 0.25rem;
+}
+
+/* Pastilla de situación */
+.challenge-status {
+  flex: 0 1 auto;
+  max-width: max-content;
+  padding: 0.25rem 1rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  transform: rotate(-2deg);
+}
+
+.challenge-status--current {
+  background: var(--yellow);
+}
+
+.challenge-theme {
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Los 4 pasos */
+.challenge > ol {
+  margin-block: 1rem;
+  padding: 1.5rem;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  list-style: none;
+  counter-reset: paso;
+  transform: rotate(1.2deg);
+}
+
+.challenge > ol > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  counter-increment: paso;
+}
+
+.challenge > ol > li + li {
+  margin-top: 0.75rem;
+}
+
+.challenge > ol > li::before {
+  content: counter(paso);
+  content: counter(paso) / "";
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Los tres retos */
+.challenge-part {
+  flex: 1 1 300px;
+  align-self: stretch;
+  margin-top: 0.5rem;
+  padding: 1.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.challenge-part--motriz {
+  background: var(--motriz);
+}
+
+.challenge-part--tutoria {
+  background: var(--tutoria);
+}
+
+.challenge-part--familia {
+  background: var(--familia);
+}
+
+.challenge-part > h3 {
+  margin-top: 0;
+}
+
+.challenge-part > * + * {
+  margin-top: 1rem;
+}
+
+.challenge-part dl {
+  margin-bottom: 0;
+}
+
+.challenge-part dt {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.challenge-part dt:first-child {
+  margin-top: 0;
+}
+
+.challenge-part dd {
+  margin: 0;
+}
+
+.challenge-part dd p + p {
+  margin-top: 0.5rem;
+}
+
+/* Materiales */
+.materials {
+  margin-block: 0.5rem 0;
+  padding: 1rem;
+  list-style: none;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+.material + .material {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.material a {
+  font-weight: 800;
+}
+
+.material p + p {
+  font-size: 1rem;
+}
+
+.infographic-text {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed var(--ink);
+}
+
+.infographic-text p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Fuentes */
+.challenge > ul {
+  margin-top: 0.5rem;
+  padding: 1rem 1rem 1rem 2.5rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+}
+
+.challenge > ul li + li {
+  margin-top: 0.5rem;
+}
+
+/* Calendario */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  gap: 1rem;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mes;
+}
+
+.calendar-month {
+  padding: 1rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  counter-increment: mes;
+}
+
+.calendar-month::before {
+  content: counter(mes);
+  content: counter(mes) / "";
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.calendar-month--current {
+  background: var(--yellow);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.calendar-month--no-theme {
+  border-style: dashed;
+}
+
+.calendar-month-status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.125rem 0.75rem;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Pie */
+footer {
+  padding-block: 1.5rem;
+  background: var(--paper);
+  border-top: 3px solid var(--ink);
+  font-size: 1rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Móvil: menos de 600 px (599.98px evita el hueco con el ancho 600). Sin giros, sombras de 4px. */
+@media (max-width: 599.98px) {
+  header,
+  main,
+  footer {
+    padding-inline: 1rem;
+  }
+
+  .challenge-status,
+  .challenge > ol {
+    transform: none;
+  }
+
+  .challenge,
+  .challenge > ol,
+  .challenge-part,
+  .calendar-month--current {
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .challenge {
+    padding: 1rem;
+  }
+
+  .challenge > ol,
+  .challenge-part {
+    padding: 1rem;
+  }
+
+  .materials {
+    padding: 0.75rem;
+  }
+}
+
+/* Impresión: blanco y negro, sin adornos. !important porque anula reglas de clase. */
 @media print {
   nav,
   footer,
   .skip-link {
     display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    transform: none !important;
+    border-width: 1px !important;
+    color: #000 !important;
+  }
+
+  body,
+  header,
+  .challenge-part,
+  .challenge > ol,
+  .calendar-month--current,
+  .challenge-status--current,
+  .calendar-month-status {
+    background: #fff !important;
+  }
+
+  header {
+    border-bottom: 0;
+  }
+
+  header > p > a::before {
+    display: none;
+  }
+
+  .challenge {
+    display: block;
+  }
+
+  /* Sin flex no hay gap: separación entre los hijos del bloque */
+  .challenge > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .calendar-month,
+  .material {
+    break-inside: avoid;
   }
 }

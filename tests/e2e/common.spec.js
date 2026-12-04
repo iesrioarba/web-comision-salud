@@ -115,3 +115,15 @@ test('privacidad: sin cookies, sin peticiones externas, sin iframe, form ni scri
     }
   });
 });
+
+// 320 px CSS equivale a 1280 px al 400 % y cubre el 200 % (WCAG 1.4.10, reflujo).
+test('reflujo: a 320 px no hay desplazamiento horizontal', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await eachPage(testInfo, page, 'reflujo', async (url) => {
+    const [scroll, client] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.clientWidth,
+    ]);
+    expect(scroll, `${url} · scrollWidth ${scroll} > clientWidth ${client} a 320 px`).toBeLessThanOrEqual(client);
+  });
+});
