@@ -128,7 +128,7 @@ Actualizado: 2026-12-04
 
 ## Pendiente para enero
 - 002 (páginas legales): revisión de sus tareas y luego implementación.
-- T022–T024: despliegue; comprobar:cabeceras sin depender de octubre.
+- T022–T024: despliegue; comprobar:cabeceras sin depender de octubre (pedir /, /404.html y el CSS); T024 es manual.
 - T047: comprobaciones a mano (NVDA con Chrome incluido).
 - T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge.
 - T050: estreno.
