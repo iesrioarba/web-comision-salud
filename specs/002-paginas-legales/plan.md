@@ -4,6 +4,14 @@
 
 **Input**: Feature specification from `/specs/002-paginas-legales/spec.md`
 
+> **Enmienda 2026-12-04** (planificador, pendiente del visto bueno de Michel): se alinea
+> con el código de la 001 ya en `main`. Sin filtros de Eleventy (la capa de datos da los
+> valores ya formateados), textos fijos en `src/lib/texts.js`, nombres técnicos en
+> inglés, pruebas que no fijan los datos reales, `legal.yml` en las fixtures `completo`
+> y `pendientes`, prueba del panel con configuración propia y sincronía de esquemas de
+> varias funcionalidades. Detalle en [tasks.md](tasks.md), «Patrón vigente e interfaz
+> común», y en «Decisiones propuestas en la enmienda» (abajo).
+
 ## Summary
 
 Tres páginas nuevas (`/accesibilidad/`, `/aviso-legal/`, `/privacidad/`) en la misma web
@@ -30,10 +38,12 @@ ejecutor. Ver [research.md](research.md).
 
 **Storage**: ficheros del repositorio en `src/legal/` (tres `.md` y `datos.yml`).
 
-**Testing**: `node:test` (`check-legal`, `check-review-date`), Playwright + axe
-(`common.spec.js` ampliado y `legal-pages.spec.js`), `linkinator`, `html-validate`,
-`comprobar:cabeceras` (404 con enlaces y registros sin IP); `tests/panel/` solo a mano;
-comprobaciones manuales en [quickstart.md](quickstart.md).
+**Testing**: `node:test` (`check-legal`, `legal-data`, `check-review-date`, `format`,
+`texts`, `check-schemas-sync`), Playwright + axe (`common.spec.js` ampliado y
+`legal-pages.spec.js`, con los proyectos `real`, `completo` y `pendientes`),
+`linkinator`, `html-validate`, `comprobar:cabeceras` (404 con enlaces y registros sin
+IP); `tests/panel/` solo a mano, con `playwright.panel.config.js`; comprobaciones
+manuales en [quickstart.md](quickstart.md).
 
 **Target Platform**: la de la 001 (navegadores actuales; nginx 1.30.6 en Easypanel).
 
@@ -47,9 +57,10 @@ Lighthouse CI las recorre al estar en `_site/` a profundidad ≤ 3).
 español claro para 12 años (FR-004); nada de datos personales en el repositorio
 (FR-025: suplente por cargo); los permisos mínimos del `GITHUB_TOKEN`.
 
-**Scale/Scope**: 3 páginas, 1 fichero de datos, 2 scripts, 1 flujo nuevo, 1 paso nuevo en
-«comprobar», 1 guía, ajustes en `base.njk`, `common.spec.js`, nginx y `check-headers.js`
-de la 001.
+**Scale/Scope**: 3 páginas, 1 fichero de datos, 1 módulo de datos, 2 scripts, 1 flujo
+nuevo, 2 pasos nuevos en «comprobar», 1 guía, ajustes en `base.njk`, `texts.js`,
+`format.js`, `main.css`, `common.spec.js`, `check-schemas-sync.js`, `build-fixtures.js`,
+nginx y `check-headers.js` de la 001.
 
 Ningún «NEEDS CLARIFICATION» técnico: lo que depende de terceros o del centro está en
 [HUECOS](#huecos).
@@ -111,21 +122,32 @@ specs/002-paginas-legales/
 ```text
 src/legal/                          # LO QUE EDITA el mantenedor o el suplente (FR-024, FR-026)
 ├── datos.yml                       # Datos del centro, contacto, declaración, tratamiento
-├── declaracion-accesibilidad.md    # /accesibilidad/
+├── declaracion-accesibilidad.md    # /accesibilidad/ (prosa + {{ texts… }} y {{ legal… }})
 ├── aviso-legal.md                  # /aviso-legal/
 ├── privacidad.md                   # /privacidad/
-└── legal.11tydata.js               # Carga y valida datos.yml (o LEGAL_DATA_FILE); njk,md
+└── legal.11tydata.js               # layout, templateEngineOverride njk,md, title y actualizadoTexto
+src/lib/legal.js                    # loadLegal(file): datos en camelCase y …Texto ya formateados
+src/_data/legal.js                  # Dato global `legal` (LEGAL_DATA_FILE o src/legal/datos.yml)
+src/lib/texts.js                    # (001) + clave `legal` y funciones de `compose`
+src/lib/format.js                   # (001) + formatDateWithoutWeekday
+src/_includes/layouts/legal.njk     # h1, «Última actualización» y div.legal
 src/_includes/layouts/base.njk      # (001) pie con «Información legal» (FR-002)
-src/lib/format.js                   # (001) filtro `pendiente` y fecha larga
+src/_includes/partials/legal-*.njk  # Bloques generados (contenido no accesible, encargados)
+src/assets/css/main.css             # (001) estilos de div.legal y del pie (diseño D)
 schemas/legal.schema.json           # Copia de contracts/legal.schema.json
-scripts/check-legal.js              # comprobar:legal [--panel | --estreno]
+scripts/check-legal.js              # comprobar:legal [--panel | --estreno]; también en build
 scripts/check-review-date.js        # Aviso anual (FR-027)
+scripts/check-schemas-sync.js       # (001) compara con los contratos de 001 y 002
+scripts/build-fixtures.js           # (001) + LEGAL_DATA_FILE si la fixture trae legal.yml
 tests/unit/check-legal.test.js
+tests/unit/legal-data.test.js
 tests/unit/check-review-date.test.js
 tests/e2e/common.spec.js            # (001) + tres enlaces del pie en todas las páginas
-tests/e2e/legal-pages.spec.js       # Estructura y «Pendiente de confirmar»
-tests/fixtures/legal-pendientes/    # Contenido de la 001 + legal.yml INVENTADO con null
+tests/e2e/legal-pages.spec.js       # real: estructura; completo y pendientes: datos exactos
+tests/fixtures/completo/legal.yml   # INVENTADO, todo relleno
+tests/fixtures/pendientes/legal.yml # INVENTADO, null donde se puede
 tests/panel/panel-accessibility.spec.js  # Solo a mano, en T030 de la 001 (R6)
+playwright.panel.config.js          # Configuración propia de tests/panel/ (fuera de comprobar)
 nginx/nginx.conf                    # (en la rama de T023 de la 001) sin registros (ADR 0018)
 scripts/check-headers.js            # (001, T022) + 404 con enlaces y registros sin IP
 .github/workflows/despliegue.yml    # (001) + comprobar:legal y «Aviso de revisión»
@@ -144,17 +166,23 @@ ANTES de T023.
 
 ### 1. Textos legales, datos del centro y «Pendiente de confirmar» (ADR 0017)
 
-- Markdown por página + `datos.yml` validado; `null` → «Pendiente de confirmar» con el
-  filtro `pendiente`; el esquema prohíbe vacío y «pendiente» escrito a mano (FR-022).
+- Markdown por página + `datos.yml` validado; `null` → «Pendiente de confirmar» en los
+  valores `…Texto` que da la capa de datos (`loadLegal`, sin filtros: enmienda
+  2026-12-04); el esquema prohíbe vacío y «pendiente» escrito a mano (FR-022). Los
+  títulos, encabezados y frases fijas salen de `src/lib/texts.js`; la prosa, del `.md`.
 - FR-023 con `scripts/check-legal.js` (tabla en [data-model.md](data-model.md)):
   canal obligatorio siempre (bloquea «comprobar»); `--panel` como requisito de T040;
   `--estreno` explícito en T050 y automático en cuanto `_site/index.html` no lleva
   `noindex`.
-- Las fixtures de la 001 siguen igual; se añade `tests/fixtures/legal-pendientes/` con
-  un `legal.yml` inventado (todo `null` salvo el canal: `accesibilidad@example.org`).
-  `build:fixtures` usa `LEGAL_DATA_FILE` si la carpeta trae `legal.yml`.
-- Fecha de cada página en el front matter (`actualizado`); fechas de la declaración en
-  `datos.yml`.
+- Enmienda 2026-12-04: sin fixture nueva (cada carpeta de fixtures es un proyecto de
+  Playwright); `tests/fixtures/completo/legal.yml` (todo relleno) y
+  `tests/fixtures/pendientes/legal.yml` (todo `null` salvo el canal:
+  `accesibilidad@example.org`), inventados. `scripts/build-fixtures.js` usa
+  `LEGAL_DATA_FILE` si la carpeta trae `legal.yml`.
+- `npm run build` ejecuta `comprobar:legal` (modo base) antes de Eleventy, como el
+  validador de contenido; la capa de datos no valida.
+- Fecha de cada página en el front matter (`actualizado`, entre comillas); fechas de la
+  declaración en `datos.yml`.
 
 ### 2. FR-019: nginx y proxy (ADR 0018)
 
@@ -184,8 +212,9 @@ ANTES de T023.
 
 ### 4. Accesibilidad del panel en el ensayo T030 de la 001 (FR-011a, SC-009)
 
-- `tests/panel/panel-accessibility.spec.js` (fuera de `comprobar`; `testDir` propio o
-  proyecto `panel` sin servidor web): con `PANEL_URL`, abre el panel en modo visible,
+- `tests/panel/panel-accessibility.spec.js` (fuera de `comprobar`, con su propia
+  `playwright.panel.config.js`: un proyecto `panel` dentro de `playwright.config.js`
+  arrancaría todos los servidores y entraría en `comprobar:web`; enmienda 2026-12-04): con `PANEL_URL`, abre el panel en modo visible,
   pausa para que la persona entre a mano (sin guardar la sesión en disco) y pasa axe
   (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`) en: inicio de sesión, lista de entradas,
   edición de un reto, subida de un material, lista de materiales y, si es administradora,
@@ -198,7 +227,9 @@ ANTES de T023.
 ### 5. Enlaces del pie en todas las páginas, 404 incluida (FR-002, SC-001)
 
 - `nav` «Información legal» en el `footer` de `base.njk` con rutas absolutas;
-  `aria-current="page"` en la página actual.
+  `aria-current="page"` en la página actual con el mismo patrón que la cabecera
+  (`page.url`); textos de `texts.legal`. La prueba `nav: aria-current` de
+  `common.spec.js` ya cubre todos los `nav a`.
 - Comprobación: `common.spec.js` en todas las páginas de todos los proyectos;
   `linkinator`; `comprobar:cabeceras` pide una ruta inexistente a nginx y busca los tres
   enlaces en la respuesta 404.
@@ -221,7 +252,7 @@ ANTES de T023.
 | FR-002, SC-001 | `base.njk` | `common.spec.js`, linkinator, cabeceras (404) |
 | FR-003, SC-003 | Reglas comunes de la 001 | axe, html-validate, sin cookies/terceros; manual C1–C3 |
 | FR-004 | Textos | Revisión del `revisor` y de la dirección (FR-024a) |
-| FR-005, FR-022, SC-005 | `datos.yml` + filtro + esquema | unitarias + e2e con `legal-pendientes`; C4 |
+| FR-005, FR-022, SC-005 | `datos.yml` + capa de datos + esquema | unitarias + e2e con `completo` y `pendientes`; C4 |
 | FR-006 | front matter `actualizado` | e2e |
 | FR-007 | Contrato | e2e (sin `form`/`img`/`video`/`iframe`) |
 | FR-008 a FR-014, SC-004 | `declaracion-accesibilidad.md` | e2e (orden de `h2`) + C4 |
@@ -266,7 +297,7 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
 7. **T050**: añadir a los pasos `npm run comprobar:legal -- --estreno` en verde,
    `fecha_ultima_revision` posterior a la fecha de T047, `panel_comprobado` con fecha
    (SC-009), SC-002 y SC-008 hechos, y la tarea del proxy cerrada.
-8. **«Dependencies & Execution Order»**: la 002 depende de T012 (pie en `base.njk`, filtros)
+8. **«Dependencies & Execution Order»**: la 002 depende de T012 (pie en `base.njk`; los filtros ya no existen desde 001-T016)
    y de la rama T013 + T014 (`common.spec.js`, `comprobar`, flujo); la rama T022 + T023
    depende además de la tarea manual del proxy; T030 depende de la tarea de la 002 que
    crea `tests/panel/`.
@@ -288,6 +319,34 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
    (`tests/panel/`), y declaración del panel como «aún no comprobado» hasta T030.
 7. Rutas `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y la guía en
    `docs/guia-paginas-legales.md`, donde se nombra al suplente por su cargo.
+
+## Decisiones propuestas en la enmienda (2026-12-04, sin confirmar)
+
+1. **Sin filtros**: `loadLegal` (`src/lib/legal.js`) da los datos en camelCase y los
+   valores `…Texto` ya formateados (fecha sin día de la semana con la función nueva
+   `formatDateWithoutWeekday`; dato `null` → «Pendiente de confirmar»). Alternativa
+   descartada: volver a registrar filtros en `eleventy.config.js` (contradice la decisión
+   de 001-T016 y pide una excepción). Coste: más claves en la capa de datos.
+2. **Qué es texto fijo**: lo que fija `contracts/paginas-legales.md` y el aviso de
+   enlaces externos van a `src/lib/texts.js` y se prueban; la prosa explicativa va en los
+   `.md` y no la fijan las pruebas (la revisan el `revisor` y la dirección). Alternativa:
+   toda la prosa en `texts.js`. Coste: rompe la edición en el navegador de FR-026 y el
+   ADR 0017, y obliga a cambiar `texts.test.js` en cada cambio de redacción. Riesgo de
+   la propuesta: la e2e no detecta si alguien borra un párrafo obligatorio (lo cubren
+   T026 y la revisión de cada PR).
+3. **Fixtures**: `legal.yml` en `completo` y `pendientes`, sin carpeta nueva.
+   Alternativa: `tests/fixtures/legal-pendientes/` (plan original). Coste: un proyecto
+   más en todas las pruebas, lo que Michel ya descartó en 001-T018.
+4. **Prueba del panel**: `playwright.panel.config.js` propio. Alternativa: proyecto
+   `panel` en `playwright.config.js`. Riesgo: arranca todos los servidores y
+   `comprobar:web` lo ejecutaría.
+5. **Esquemas**: `check-schemas-sync.js` compara `schemas/` con los contratos de las dos
+   funcionalidades. Alternativa: leer el esquema legal desde `specs/`. Coste: el código
+   dependería de `specs/` y rompería el patrón del ADR 0008.
+6. **Layout `legal.njk`** con un segundo `{{ content | safe }}` (solo `content`, como en
+   `base.njk`). Alternativa: escribir `h1` y la fecha en cada `.md`. Coste: texto a mano
+   en el `.md` y `main > * + *` separaría cada párrafo 4rem.
+7. **Diseño D**: ver DECIDIR-14 de [tasks.md](tasks.md).
 
 ## HUECOS
 
