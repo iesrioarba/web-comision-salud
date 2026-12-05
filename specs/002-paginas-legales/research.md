@@ -26,6 +26,13 @@ dependencia ni versión nueva: usa la pila fijada en la 001 (ADR 0006, 0007, 000
   las mismas librerías del ADR 0008. El Markdown inserta los datos con
   `{{ legal.centro.cif | pendiente }}`; el filtro `pendiente` muestra «Pendiente de
   confirmar» si el valor es `null`. ADR 0017.
+- **Actualización 2026-12-04 (enmienda, sin confirmar)**: sin filtro. La capa de datos
+  (`loadLegal`, `src/lib/legal.js`) da `legal.centro.cifTexto`, ya con «Pendiente de
+  confirmar» si el valor es `null` (texto en `src/lib/texts.js`), igual que los valores
+  `…Texto` de la 001; `eleventy.config.js` no cambia (001-T016). El `.md` usa
+  `{{ legal.centro.cifTexto }}`. `templateEngineOverride` en un fichero de datos de
+  directorio funciona en Eleventy 3.1.8: lo lee de la cascada de datos al renderizar
+  (`node_modules/@11ty/eleventy/src/TemplateContent.js`, `_render`, línea 641).
 - **Razón**: FR-026 (edición en el navegador, sin terminal), FR-022 (un único sitio para
   cada dato; nunca un hueco), principio V/VI (sin dependencias nuevas). Eleventy
   preprocesa el Markdown con Liquid por defecto (`markdownTemplateEngine: "liquid"`,
