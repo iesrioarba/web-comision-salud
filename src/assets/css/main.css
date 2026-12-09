@@ -293,7 +293,7 @@ h5 {
 
 /* Los tres retos: rejilla de tarjetas. Con subgrid, cada tarjeta ocupa dos filas
    compartidas (cuerpo y materiales), así que las cajas de materiales empiezan a la
-   misma altura y miden lo mismo. Sin subgrid, cada tarjeta es un bloque como antes. */
+   misma altura; cada una mide lo que necesita. Sin subgrid, cada tarjeta es un bloque como antes. */
 .challenge > .challenge-parts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
@@ -315,13 +315,7 @@ h5 {
   }
 
   .challenge-part-materials {
-    display: flex;
-    flex-direction: column;
     margin-top: 0;
-  }
-
-  .challenge-part-materials > .materials {
-    flex: 1 1 auto;
   }
 }
 

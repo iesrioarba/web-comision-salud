@@ -50,7 +50,7 @@ Todo el texto es tinta sobre esos fondos (contraste > 8:1). Única excepción: e
 - **Reto del mes (bloque principal)**: tarjeta blanca con borde, radio 24 px y sombra 8 px. Pastilla de situación «Reto en curso» amarilla con borde 3 px y giro -2°. Si no es el reto en curso, la misma pastilla en blanco (el texto ya lo dice).
 - **Los 4 pasos** (`ol`): bloque amarillo con borde, sombra 8 px y giro 1,2°. Cada número en un cuadrado blanco de 34 px con borde 3 px y radio 9 px, con contador CSS.
 - **Los tres retos**: tarjeta del color de su semana, borde 3 px, radio 22 px, sombra 6 px. La etiqueta de semana arriba. La lista de materiales en una caja blanca con borde 2 px y radio 12 px.
-- Las cajas de materiales empiezan a la misma altura y miden lo mismo en las tres tarjetas (subgrid).
+- Las cajas de materiales empiezan a la misma altura en las tres tarjetas (subgrid); cada una mide lo que necesita.
 - **Materiales**: enlace en peso 800; «Para: …» y el aviso de entrega en texto secundario; «Disponible próximamente» sin enlace. La sección «Texto de la infografía» con un borde superior discontinuo.
 - **Calendario**: cada mes es una casilla blanca con borde 3 px y radio 18 px, con su número (1 a 9) grande (2rem, peso 900) hecho con contador CSS. Casilla actual: fondo amarillo y sombra 5 px; su «Reto en curso» como pastilla tinta con texto blanco. Casilla con reto publicado: enlace subrayado. Casilla sin tema: borde discontinuo (el texto «Por anunciar» ya lo dice).
 - **Genially**: bloque tinta con texto blanco, etiqueta amarilla, radio 22 px.
