@@ -325,8 +325,10 @@ RD 1112/2018)
   en una rama, con PR y revisión independiente antes de integrar (principio VII). La
   comisión NO las edita desde el panel.
 - **FR-024a**: Antes de la primera publicación y de cada cambio de contenido (no de
-  diseño ni de formato), la dirección del centro DEBE dar su visto bueno al texto, y ese
-  visto bueno queda anotado en la PR (sin datos personales: por cargo). La parte de
+  diseño ni de formato), el texto DEBE tener el visto bueno de la dirección del centro.
+  Lo da el webmaster del centro, por delegación escrita de la dirección (una sola vez,
+  para todos los textos legales), y queda anotado en la PR como comentario de quien
+  mantiene la web: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD» (sin datos personales: por cargo). La parte de
   privacidad de quienes editan se consulta además con el DPD antes de publicar el
   responsable, la base legal y los encargados; hasta entonces figuran como «Pendiente de
   confirmar» (FR-022).
