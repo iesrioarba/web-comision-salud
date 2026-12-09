@@ -349,6 +349,8 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
    `base.njk`). Alternativa: escribir `h1` y la fecha en cada `.md`. Coste: texto a mano
    en el `.md` y `main > * + *` separaría cada párrafo 4rem.
 7. **Diseño D**: ver DECIDIR-14 de [tasks.md](tasks.md).
+8. 2026-12-09: contrato compatible con Ajv en modo estricto (type explícito en cuatro
+   subesquemas); no cambia lo que acepta.
 
 ## HUECOS
 
