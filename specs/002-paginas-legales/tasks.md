@@ -248,7 +248,7 @@ Fuente de verdad: el código de `main` a 2026-12-04 (`src/lib/texts.js`,
 **Purpose**: datos y comprobaciones que dependen de terceros y bloquean la integración.
 Se pueden empezar ya, en paralelo con todo lo demás.
 
-- [ ] T001 [P] [MANUAL · Michel] Obtener de la dirección el canal de contacto de accesibilidad del centro (HUECO H1, DECIDIR-1) y los datos del centro ya disponibles (H2, DECIDIR-2 y DECIDIR-3); sin ficheros del repositorio
+- [x] T001 [P] [MANUAL · Michel] Obtener de la dirección el canal de contacto de accesibilidad del centro (HUECO H1, DECIDIR-1) y los datos del centro ya disponibles (H2, DECIDIR-2 y DECIDIR-3); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: —
   - **Pasos**: pedir a la dirección un canal del centro, no personal (correo institucional genérico o página del centro; caso límite «Canal de contacto de una persona»), para `accesibilidad.canal_contacto` (`tipo`: `correo` o `web`); preguntar qué datos de H2 se conocen ya (CIF, dirección postal, correo del centro, unidad que tramita las reclamaciones de accesibilidad).
   - **Hecho cuando**: el canal está confirmado por escrito por la dirección (por cargo) y se sabe qué datos de H2 hay y cuáles quedan `null`.
@@ -302,7 +302,7 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Hecho cuando**: los dos ficheros existen, el contenido de las dos fixtures sigue siendo válido y ningún dato es real.
   - **Comprobación**: `CONTENT_DIR=tests/fixtures/completo npm run comprobar:contenido` y `CONTENT_DIR=tests/fixtures/pendientes npm run comprobar:contenido` → «Contenido correcto» (el validador solo lee `curso.yml`, `sitio.yml` y `retos/`; si rechazara `legal.yml`: PARAR); `node --test tests/unit/` sigue con código 0; `grep -rhoE '[A-Za-z0-9._-]+@[A-Za-z0-9.-]+' tests/fixtures/completo/legal.yml tests/fixtures/pendientes/legal.yml | sort -u` solo devuelve direcciones `@example.org` y `protecciondatossecd@aragon.es`; `grep -niE 'pendiente' tests/fixtures/completo/legal.yml tests/fixtures/pendientes/legal.yml` no devuelve nada (tampoco en los comentarios); `git diff --quiet main -- tests/fixtures ':(exclude)tests/fixtures/completo/legal.yml' ':(exclude)tests/fixtures/pendientes/legal.yml'` con código 0. La validez frente al esquema se prueba en T006. **[regla grep/diff]**
 
-- [ ] T006 [P] Escribir las pruebas unitarias de la base legal en `tests/unit/check-legal.test.js`, `tests/unit/legal-data.test.js`, `tests/unit/format.test.js`, `tests/unit/texts.test.js` y `tests/unit/check-schemas-sync.test.js` (en rojo)
+- [x] T006 [P] Escribir las pruebas unitarias de la base legal en `tests/unit/check-legal.test.js`, `tests/unit/legal-data.test.js`, `tests/unit/format.test.js`, `tests/unit/texts.test.js` y `tests/unit/check-schemas-sync.test.js` (en rojo)
   - **Rama**: `tarea/002-T006-datos-legales` (grupo T006 + T007 + T008; primer commit) · **Depende de**: T005 integrada
   - **Interfaz que fijan las pruebas**: interfaz común B), C) (claves del grupo T006), D), E) e I).
   - **Casos**:
@@ -322,7 +322,7 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Hecho cuando**: las pruebas existen y fallan solo por aserción contra el doble vacío.
   - **Comprobación**: doble vacío (no se hace commit de él): `scripts/check-legal.js` temporal con `export function checkLegal() { return { errors: [], modeApplied: null }; }`, `src/lib/legal.js` temporal con `export async function loadLegal() { return {}; }`, `formatDateWithoutWeekday` temporal que devuelve `''`; con eso, `node --test tests/unit/` falla y todos los fallos son de aserción; sin el doble vacío, la prueba «las carpetas reales» de `check-schemas-sync` falla por aserción al añadir `schemas/legal.schema.json` (lo hace T007). Se borran los temporales antes del commit: `git status --short` solo muestra los cinco ficheros de prueba. **[regla grep/diff]**
 
-- [ ] T007 Implementar `formatDateWithoutWeekday`, la capa de datos legal, el esquema, `scripts/check-legal.js`, la sincronía de esquemas y los datos reales en `src/lib/format.js`, `src/lib/texts.js`, `src/lib/legal.js`, `src/_data/legal.js`, `src/legal/legal.11tydata.js`, `src/legal/datos.yml`, `schemas/legal.schema.json`, `scripts/check-legal.js`, `scripts/check-schemas-sync.js`, `scripts/build-fixtures.js` y `package.json`
+- [x] T007 Implementar `formatDateWithoutWeekday`, la capa de datos legal, el esquema, `scripts/check-legal.js`, la sincronía de esquemas y los datos reales en `src/lib/format.js`, `src/lib/texts.js`, `src/lib/legal.js`, `src/_data/legal.js`, `src/legal/legal.11tydata.js`, `src/legal/datos.yml`, `schemas/legal.schema.json`, `scripts/check-legal.js`, `scripts/check-schemas-sync.js`, `scripts/build-fixtures.js` y `package.json`
   - **Rama**: `tarea/002-T006-datos-legales` (después del primer commit) · **Depende de**: T006; DECIDIR-1 (cerrado el 2026-12-09) para `datos.yml`; DECIDIR-7 (fechas)
   - **Interfaz**: interfaz común A) a F) (de F, solo `legal.11tydata.js`), H) e I). En detalle:
     - `src/lib/format.js`: la función de B) y su JSDoc; nada más cambia.
@@ -339,7 +339,7 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Hecho cuando**: las pruebas de T006 pasan; `npm run build` y `npm run build:fixtures` compilan; `comprobar:esquemas` en verde con el esquema nuevo.
   - **Comprobación**: `node --test tests/unit/` con código 0; `npm run comprobar:esquemas` → «Esquemas sincronizados»; `npm run comprobar:legal` → 0 (quickstart A1); `npm run comprobar:legal -- --panel` → ≠ 0 (A2); con una copia temporal de `datos.yml` con `canal_contacto: null`, `LEGAL_DATA_FILE=<temporal> npm run build` falla con el mensaje en español antes de Eleventy; `npm run build:fixtures` compila las cuatro fixtures; `grep -nE "addFilter|format\.js" eleventy.config.js` no devuelve nada; `grep -rn "Pendiente de confirmar" src scripts | grep -v "^src/lib/texts.js:"` no devuelve nada; `grep -rnE "^export (async )?function [a-z]*[áéíóúñ]|function pendiente" src/lib scripts` no devuelve nada; `git diff --quiet main -- eleventy.config.js src/lib/content.js src/_data/site.js src/_data/texts.js src/_includes src/assets` con código 0. **[regla grep/diff]**
 
-- [ ] T008 Añadir `comprobar:legal` a `npm run comprobar`, a «comprobar» de `.github/workflows/despliegue.yml` y a la sección «Comprobaciones» de `AGENTS.md`
+- [x] T008 Añadir `comprobar:legal` a `npm run comprobar`, a «comprobar» de `.github/workflows/despliegue.yml` y a la sección «Comprobaciones» de `AGENTS.md`
   - **Rama**: `tarea/002-T006-datos-legales` · **Depende de**: T007; para integrar la PR del grupo, T001
   - **Objetivo**: FR-023 automático (plan, «Trazabilidad»); misma secuencia en local y en Actions. `comprobar:legal` va justo después de `build:fixtures` (necesita `_site/index.html` para detectar el estreno; la de dentro de `build` no lo detecta, interfaz E). En el flujo, paso con nombre «Comprobar páginas legales», en el mismo orden. En `AGENTS.md`, «Comprobaciones»: una línea `npm run comprobar:legal` (y sus variantes `-- --panel` antes de 001-T040 y `-- --estreno` en 001-T050) con qué comprueba; la línea de `comprobar:esquemas` pasa a decir «los contratos de las funcionalidades» (interfaz I); la variable `LEGAL_DATA_FILE` en la línea de «Variables».
   - **Ficheros**: `package.json` (solo `comprobar`), `.github/workflows/despliegue.yml` (solo el paso nuevo), `AGENTS.md` (solo «Comprobaciones»).
@@ -496,11 +496,12 @@ desde el pie (quickstart B: US3-1 a US3-3).
   - **Comprobación**: `npx playwright test` en verde; `node --test tests/unit/` con código 0; `npm run comprobar` con código 0 (incluido `comprobar:enlaces`: los tres enlaces del pie existen en todos los proyectos, caso límite «Página legal no encontrada»); `grep -nE "^#{1,6} [^{]" src/legal/*.md` sin salida; `grep -rnE "Aviso legal|Quién es el titular|Para qué es esta web|Enlaces a otros sitios|Pendiente de confirmar" src/_includes src/legal` no devuelve nada; `git diff main -- src/_includes/layouts/base.njk` solo añade una línea dentro del `nav` del pie; recorrido con teclado por el pie descrito en la PR; PR del grupo en verde. **[regla grep/diff]**
   - **Revisión**: Michel; subagente `revisor` (texto legal); visto bueno de la dirección anotado (T017).
 
-- [ ] T017 [MANUAL · Michel] Visto bueno de la dirección a los textos legales, anotado en cada PR (FR-024a, HUECO H11, DECIDIR-11); sin ficheros del repositorio
+- [ ] T017 [MANUAL · Michel] Visto bueno a los textos legales, dado por el webmaster del centro por delegación escrita de la dirección y anotado en cada PR (FR-024a, HUECO H11, DECIDIR-11); sin ficheros del repositorio
   - **Rama**: no aplica (se hace sobre las PR abiertas de los grupos T006 (por `datos.yml`), T009, T013 y T015, y de las ramas T028, T029 y T031) · **Depende de**: la PR correspondiente en verde
-  - **Pasos**: enviar a la dirección el texto tal como se verá (la página compilada en local o el diff), incluidas las entradas de `contenido_no_accesible` y los textos de `texts.legal`; recoger su visto bueno; anotarlo en la PR como comentario de Michel con el cargo y la fecha, sin nombres ni correos.
+  - **Pasos**: el webmaster del centro, por delegación escrita de la dirección (una sola vez, para todos los textos legales), revisa el texto tal como se verá (la página compilada en local o el diff), incluidas las entradas de `contenido_no_accesible` y los textos de `texts.legal`, y da su visto bueno; Michel lo anota en la PR como comentario, por cargo y sin nombres ni correos: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
   - **Hecho cuando**: cada PR que cambia contenido legal tiene el comentario antes de integrarse.
-  - **Comprobación**: el comentario existe en la PR («Visto bueno de la dirección (cargo), AAAA-MM-DD»).
+  - **Comprobación**: el comentario existe en la PR, con la forma «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
+  - **Resultado**: grupo T006 (PR #37, entradas de `contenido_no_accesible` de `src/legal/datos.yml`): visto bueno dado el 2026-12-09. Quedan los grupos T009, T013 y T015 y las ramas T028, T029 y T031.
 
 - [ ] T018 [MANUAL · Michel] Consultar al DPD la parte de privacidad de quienes editan (FR-024a, HUECO H3, DECIDIR-5 y DECIDIR-6); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: T014 (borrador del texto)
@@ -774,7 +775,7 @@ caducada (T019–T023), proxy compartido (T002, T027).
 | P15 | `actualizado` sin comillas se lee como fecha del YAML | Siempre entre comillas (interfaz común F) | T011, T014, T016, T022 |
 
 H1 (canal) y H6 (proxy) del plan están resueltos (2026-12-09); H2 y H4, en parte. Siguen
-abiertos los demás (H3 → T018, H4 → T003, H8/H9 → T029 y 001-T030, H10 → T007, H11 → T017).
+abiertos los demás (H3 → T018, H4 → T003, H8/H9 → T029 y 001-T030, H10 → T007). H11 resuelto (2026-12-09, DECIDIR-11).
 
 ---
 
@@ -795,11 +796,11 @@ depende de un DECIDIR abierto no se da por hecha.
 | DECIDIR-8 | Texto del aviso de enlaces externos de `/privacidad/` (`texts.legal.avisoEnlacesExternos`). Propuesta sin aprobar: «Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.» | Michel; visto bueno de la dirección (T017) | `src/lib/texts.js` y `texts.test.js` (T013, T014); `legal-pages.spec.js` (T013) |
 | DECIDIR-9 | **Cerrado** (2026-12-09): `https://sedeagpd.gob.es`, dirección de referencia de la sede electrónica de la AEPD (resolución BOE-A-2010-4854, art. 3). En T014, Michel abre la URL antes de usarla | Michel | `src/legal/privacidad.md` (T014) |
 | DECIDIR-10 | **Cerrado en parte** (confirmado por Michel, 2026-12-09): el suplente es el COFOTAP del centro (por cargo). Sigue pendiente su cuenta de GitHub (T003, T004) y, con ella, `MANTENEDORES_WEB` (H4) | Centro / Michel (plan, H4) | T003, T004, T022 |
-| DECIDIR-11 | Cómo se anota el visto bueno de la dirección en la PR sin datos personales (H11) | Michel / dirección (plan, H11) | T017 |
+| DECIDIR-11 | **Cerrado** (2026-12-09): el visto bueno lo da el webmaster del centro por delegación escrita de la dirección (una sola vez, para todos los textos legales); Michel lo anota en la PR como comentario: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD». Cómo se anota el visto bueno en la PR sin datos personales (H11) | Michel / dirección (plan, H11) | T017 |
 | DECIDIR-12 | **Cerrado** (2026-12-09): registros de acceso del proxy desactivados (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik (T002, T022). Resultado del proxy de Easypanel (H6 de la 002) | Quienes gestionan el VPS (plan, H6) | T002; prosa de «Si visitas la web» (T014) |
 | DECIDIR-13 | Qué guarda Pages CMS como «datos técnicos de la sesión» (H9) | Ensayo 001-T030 (plan, H9) | T029; `privacidad.md` |
 | DECIDIR-14 | Aspecto de las páginas legales en el diseño D (la guía no las describe): propuesta, `div.legal` como la tarjeta «Fuentes» (blanca, borde 3 px tinta, radio 18 px) y los enlaces del pie como las pastillas que ya da `nav a`; alternativa, texto sobre el papel sin tarjeta y enlaces del pie subrayados sin pastilla | Michel (la comisión eligió el diseño D, ESTADO 2026-12-04) | `src/assets/css/main.css` (T010) |
-| DECIDIR-15 | Alternativa del Genially que la comisión puede cumplir (entrada `falta-de-conformidad` de `contenido_no_accesible`; propuesta en T007) | Decide la comisión; aprueba la dirección en T017 | `src/legal/datos.yml` (T007, T031) |
+| DECIDIR-15 | **Cerrado** (2026-12-09): la comisión confirma la alternativa del Genially («Puedes pedir su contenido en otro formato por el canal de contacto de accesibilidad.»). Alternativa del Genially que la comisión puede cumplir (entrada `falta-de-conformidad` de `contenido_no_accesible`; T007) | Decide la comisión; aprueba la dirección en T017 | `src/legal/datos.yml` (T007, T031) |
 
 ## Notes
 
@@ -811,3 +812,17 @@ depende de un DECIDIR abierto no se da por hecha.
 - La 001 usa `texts.porConfirmar` («Por confirmar») y la 002 `texts.legal.pendienteDeConfirmar`
   («Pendiente de confirmar»). Se decide en 001-T048 si se unifican o no; esta funcionalidad
   no toca los textos de la 001.
+- **Para la fase 7** (revisión del PR #37, 2026-12-09; H1, H2 y la fecha de hoy de H7 ya
+  están arreglados en ese PR):
+  - H3: la regla de «pendiente» no detecta variantes con tilde («pendiénte»), con espacios
+    o guiones («pend iente»), con caracteres invisibles o de ancho completo, ni se aplica
+    a `centro.correo`, `canal_contacto.valor` ni `centro.web`.
+  - H4: un texto hecho solo de U+200B (espacio de ancho cero) pasa como no vacío.
+  - H5: `canal_contacto` sin `tipo` da dos errores (el segundo, de https://, confunde);
+    arreglo de contrato: `required: ["tipo"]` dentro de cada `if`.
+  - H6: falsos positivos de estreno (reglas más estrictas, falla con ruido): `meta` sin
+    comillas, `name="googlebot"` o `content="none"`.
+  - H7 (resto): no hay reglas para `fecha_situacion` ni `panel_comprobado` (fechas
+    futuras o fuera de orden).
+  - Si la imagen de 001-T023 solo ejecuta `npm run build`, la detección del estreno no
+    actúa en producción (dentro de `build` no hay portada): vigilarlo en 001-T023.

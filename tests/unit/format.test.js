@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   formatDate,
+  formatDateWithoutWeekday,
   formatTime,
   formatFileType,
   formatFileSize,
@@ -121,4 +122,32 @@ test('toParagraphs: separa por una línea en blanco', () => {
 test('toParagraphs: varias líneas en blanco y líneas con solo espacios no dan párrafos vacíos', () => {
   const text = 'Uno.\n\n\n\nDos.\n   \nTres.\n  \n\t\n\nCuatro.\n';
   assert.deepEqual(toParagraphs(text), ['Uno.', 'Dos.', 'Tres.', 'Cuatro.']);
+});
+
+test('formatDateWithoutWeekday: fecha larga sin día de la semana', () => {
+  assert.equal(formatDateWithoutWeekday('2026-11-19'), '19 de noviembre de 2026');
+  assert.equal(formatDateWithoutWeekday('2027-01-01'), '1 de enero de 2027');
+});
+
+test('formatDateWithoutWeekday: no depende de la zona horaria', () => {
+  withTimeZone('America/Los_Angeles', () => {
+    assert.equal(formatDateWithoutWeekday('2026-11-19'), '19 de noviembre de 2026');
+    assert.equal(formatDateWithoutWeekday('2027-01-01'), '1 de enero de 2027');
+  });
+});
+
+test('formatDateWithoutWeekday: sin U+00A0 ni U+202F', () => {
+  for (const isoDate of ['2026-11-19', '2027-01-01']) {
+    const text = formatDateWithoutWeekday(isoDate);
+    assert.equal(typeof text, 'string');
+    assertNoSpecialSpaces(text);
+  }
+});
+
+test('formatDateWithoutWeekday: una fecha imposible lanza RangeError', () => {
+  assert.throws(() => formatDateWithoutWeekday('2026-02-30'), RangeError);
+});
+
+test('formatDateWithoutWeekday: un formato distinto de AAAA-MM-DD lanza RangeError', () => {
+  assert.throws(() => formatDateWithoutWeekday('19/11/2026'), RangeError);
 });

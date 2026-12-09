@@ -54,6 +54,20 @@ const EXPECTED = {
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
   enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
+  // Grupo T006 de 002-paginas-legales (interfaz común C); los grupos T009, T013 y T015 añaden las suyas.
+  legal: {
+    pendienteDeConfirmar: 'Pendiente de confirmar',
+    situacion: {
+      'totalmente-conforme': 'totalmente conforme',
+      'parcialmente-conforme': 'parcialmente conforme',
+      'no-conforme': 'no conforme',
+    },
+    grupo: {
+      'falta-de-conformidad': 'Falta de conformidad',
+      'carga-desproporcionada': 'Carga desproporcionada',
+      'fuera-de-ambito': 'Fuera del ámbito de la legislación',
+    },
+  },
 };
 
 // Funciones de texts.compose: textos fijos con datos dentro. Se comprueban por
@@ -86,6 +100,13 @@ function withoutCompose(object) {
 
 const NESTED = Object.keys(EXPECTED).filter((key) => typeof EXPECTED[key] === 'object');
 
+// Objetos anidados un nivel más abajo (texts.legal.situacion, texts.legal.grupo): [clave, clave interior].
+const NESTED_DEEP = NESTED.flatMap((key) =>
+  Object.keys(EXPECTED[key])
+    .filter((inner) => typeof EXPECTED[key][inner] === 'object')
+    .map((inner) => [key, inner]),
+);
+
 describe('texts (textos fijos)', () => {
   it('tiene exactamente las claves esperadas en el primer nivel', () => {
     assert.deepStrictEqual(Object.keys(texts).sort(), [...Object.keys(EXPECTED), 'compose'].sort());
@@ -109,6 +130,25 @@ describe('texts (textos fijos)', () => {
       assert.equal(typeof texts[key], 'object', `texts.${key} debe ser un objeto`);
       assert.notEqual(texts[key], null, `texts.${key} no debe ser null`);
       assert.deepStrictEqual(Object.keys(texts[key]).sort(), Object.keys(EXPECTED[key]).sort());
+    });
+  }
+
+  for (const [key, inner] of NESTED_DEEP) {
+    it(`«${key}.${inner}» tiene exactamente las claves esperadas, está congelado y no se puede asignar`, () => {
+      const object = texts[key]?.[inner];
+      assert.equal(typeof object, 'object', `texts.${key}.${inner} debe ser un objeto`);
+      assert.notEqual(object, null, `texts.${key}.${inner} no debe ser null`);
+      assert.deepStrictEqual(Object.keys(object).sort(), Object.keys(EXPECTED[key][inner]).sort());
+      assert.equal(Object.isFrozen(object), true, `texts.${key}.${inner} debe estar congelado`);
+      for (const name of Object.keys(EXPECTED[key][inner])) {
+        assert.throws(
+          () => {
+            object[name] = 'otro texto';
+          },
+          TypeError,
+          `asignar texts.${key}.${inner}["${name}"] debe lanzar TypeError`,
+        );
+      }
     });
   }
 
