@@ -90,7 +90,7 @@ Resultado de la puerta: **PASA**. Se continúa a la fase 0.
 | Principio | Cómo lo cumple el diseño | Resultado |
 |---|---|---|
 | I | Contrato de páginas con los seis apartados en orden ([contracts/paginas-legales.md](contracts/paginas-legales.md)); enlaces en el pie de todas las páginas, 404 incluida; axe 0 infracciones; teclado y lector (quickstart C1, C2); panel comprobado con el mismo método (R6) y sus fallos en la declaración; aviso anual (ADR 0019) | PASA |
-| II | Sin formularios, cookies ni terceros (pruebas de la 001 aplicadas a las nuevas páginas); nginx sin registros de acceso y errores sin IP, comprobado en `docker logs` (ADR 0018); proxy verificado a mano; la privacidad describe solo lo que se hace (FR-021) | PASA con condición: resultado de la tarea del proxy |
+| II | Sin formularios, cookies ni terceros (pruebas de la 001 aplicadas a las nuevas páginas); nginx sin registros de acceso y errores sin IP, comprobado en `docker logs` (ADR 0018); proxy verificado a mano; la privacidad describe solo lo que se hace (FR-021) | PASA: registros de acceso del proxy desactivados (T002, 2026-12-09) |
 | III | — | PASA (no aplica) |
 | IV | Sin contenido de salud; visto bueno de la dirección y consulta al DPD anotados en la PR | PASA |
 | V | Markdown + un YAML de datos, editables en el navegador; el esquema y la compilación rechazan lo roto; guía del cambio (ADR 0017) | PASA |
@@ -198,6 +198,8 @@ ANTES de T023.
      de la web en Easypanel tras unas visitas. 4. Resultado por escrito (sin IP ni
      datos) como «Actualización» del ADR 0018. Si no se puede desactivar: la privacidad
      lo explica (FR-021) y Michel revisa la decisión.
+  **Resultado (2026-12-09)**: los registros de acceso del proxy estaban activos y se
+  desactivaron; se comprueban tras cada actualización o reinicio de Traefik (T002, T022).
 
 ### 3. FR-027: aviso anual (ADR 0019)
 
@@ -352,12 +354,12 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
 
 | # | Hueco | Quién lo resuelve | Bloquea |
 |---|---|---|---|
-| H1 | Canal de contacto de accesibilidad del centro (no personal) | Centro / dirección | Integrar la 002 y, por tanto, T023 de la 001 |
-| H2 | CIF, dirección postal y correo del centro; unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón | Centro | Nada hasta el estreno («Pendiente de confirmar») |
+| H1 | Canal de contacto de accesibilidad del centro (no personal) | Centro / dirección | Resuelto (2026-12-09): correo del centro (DECIDIR-1 de tasks.md) |
+| H2 | CIF, dirección postal y correo del centro; unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón | Centro | En parte (2026-12-09): CIF, dirección y correo confirmados (DECIDIR-2); la unidad sigue abierta (DECIDIR-3), «Pendiente de confirmar» hasta el estreno |
 | H3 | Responsable y base legal del tratamiento; lista de encargados (¿proveedor del VPS? ¿Google por el SMTP del ADR 0009?): NO se ha supuesto ninguno | DPD / centro | T040 de la 001 |
-| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / Michel | FR-025, SC-008, flujo anual |
+| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / Michel | En parte (2026-12-09): el suplente es el COFOTAP (por cargo); falta su cuenta de GitHub. FR-025, SC-008, flujo anual |
 | H5 | Dirección de la web (`centro.web`, FR-009): depende del dominio (H1 de la 001) | Michel | Estreno |
-| H6 | Estado real de los registros de acceso de Traefik en Easypanel, su conservación y si Easypanel deja opciones por router: sin documentación oficial | Quienes gestionan el VPS | T023 de la 001 |
+| H6 | Estado real de los registros de acceso de Traefik en Easypanel, su conservación y si Easypanel deja opciones por router: sin documentación oficial | Quienes gestionan el VPS | Resuelto (2026-12-09, T002): estaban activos y se desactivaron (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik |
 | H7 | Si la actividad del propio flujo o abrir incidencias cuenta como «actividad» para la regla de 60 días: no documentado | Comprobación en uso | Fiabilidad del aviso anual |
 | H8 | Accesibilidad de Pages CMS 2.1.8: sin información; y cómo se entra en el panel local para la pausa de Playwright | T030 de la 001 | SC-009 |
 | H9 | Qué guarda Pages CMS como «datos técnicos de la sesión» (p. ej. si guarda IP o navegador): no comprobado; la privacidad debe decirlo (FR-020, FR-021) | T030 de la 001 | Texto de `/privacidad/` |
