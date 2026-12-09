@@ -59,6 +59,7 @@ Actualizado: 2026-12-04
 - 2026-12-04 · La contraseña del Genially nunca aparece en la web (ni en el código ni en el contenido).
 - 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza Michel.
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
+- 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
 
 ## Hecho
 - Inventario de la petición de la comisión.
