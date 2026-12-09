@@ -576,6 +576,7 @@ de la rama 001-T022+T023.
 
 - [ ] T025 Comprobaciones a mano C1, C2 y C3 de `specs/002-paginas-legales/quickstart.md` en las tres páginas y en `/404.html` (comprobación manual)
   - **Depende de**: grupo T015 integrado
+  - **Dónde**: en local, sobre la compilación (`npm run build` y `node scripts/serve-static.js _site <puerto>`), antes del despliegue; no hace falta la web publicada.
   - **Pasos**: C1 teclado (se llega a los tres enlaces del pie y se recorren las páginas; foco visible sobre el diseño D, también en las pastillas del pie); C2 VoiceOver + Safari o NVDA + Chrome (navegación por encabezados; se anuncia el `nav` «Información legal»; el enlace de la página actual se anuncia como actual); C3 impresión (legibles, sin menús ni pie); además, a 320 px y al 200 % sin desplazamiento horizontal (lo comprueba también `common.spec.js`).
   - **Hecho cuando**: los puntos tienen resultado; lo que falle es una tarea nueva.
   - **Comprobación**: tabla con navegador y lector usados, en ESTADO.md o en la PR de cierre.
@@ -586,10 +587,12 @@ de la rama 001-T022+T023.
   - **Hecho cuando**: ningún apartado falta y ningún dato está inventado (SC-004, SC-005).
   - **Comprobación**: informe del `revisor` sin hallazgos abiertos.
 
-**Checkpoint (integración de la 002)**: T001, T002, T017 y los grupos o ramas T005,
-T006, T009, T012, T013, T015, T019 y T022 integrados en `main`, y T025 y T026 hechos.
-Desde aquí se puede integrar la rama 001-T022+T023. T003, T004, T018, T023 y T024 pueden
-terminar después, pero antes del estreno.
+**Checkpoint (integración de la 002)** (decisión de Michel, 2026-12-09: para desplegar
+sin anunciar bastan las tres páginas legales y sus comprobaciones a mano): T001, T002 y
+T017 (en lo que afecte a estos grupos) y los grupos o ramas T005, T006, T009, T013 y
+T015 integrados en `main`, y T025 hecho. Desde aquí se puede integrar la rama
+001-T022+T023. Van después del despliegue, pero antes del estreno (001-T050): T012, el
+grupo T019, T022 y T026, además de T003, T004, T018, T023 y T024.
 
 ---
 
@@ -648,8 +651,10 @@ fixtures `completo` y `pendientes`.
 
 - **Empieza ya**: lo que necesitaba de la 001 está en `main` (ver «Requisito de la 001»
   en la fase 2).
-- **Se integra antes** de la rama 001-T022+T023 (ver «Checkpoint (integración de la
-  002)»). Esa rama depende además de T002 (proxy) y crea `nginx/nginx.conf` y la parte
+- **Lo que pide el «Checkpoint (integración de la 002)»** (las tres páginas legales, con
+  T025 hecho) se integra antes de la rama 001-T022+T023; el resto de la 002 (T012, grupo
+  T019, T022, T026, T003, T004, T018, T023 y T024) va después, pero antes del estreno
+  (001-T050). Esa rama depende además de T002 (proxy) y crea `nginx/nginx.conf` y la parte
   de `check-headers.js` que comprueba la 404 con los tres enlaces y los registros sin IP
   (ADR 0018; ajustes 3 y 4 del plan, ya en el `tasks.md` de la 001).
 - 001-T030 usa la prueba de T012 (con `-c playwright.panel.config.js`). 001-T040 exige
@@ -661,11 +666,11 @@ fixtures `completo` y `pendientes`.
 
 - **Setup (fase 1)**: T001 a T003 desde ya; T004 tras T003.
 - **Foundational (fase 2)**: T005 → grupo T006+T007+T008 (T007 necesita T001; integración: T001).
-- **US1 (fase 3)**: grupo T009 tras el grupo T006; T012 en paralelo desde ya.
+- **US1 (fase 3)**: grupo T009 tras el grupo T006; T012 en paralelo desde ya, antes del estreno (no bloquea el despliegue).
 - **US2 (fase 4)**: grupo T013 tras el grupo T009 (ficheros compartidos) y con DECIDIR-8 cerrado; integración: T002 y T017.
 - **US3 (fase 5)**: grupo T015 tras el grupo T013. T017 sobre cada PR. T018 tras T014.
-- **US4 (fase 6)**: grupo T019 tras el grupo T006 (en paralelo con US1 a US3, salvo `package.json` y `despliegue.yml`: se integra antes o después del grupo T006, nunca a la vez); T022 tras los grupos de US1 a US3 y T019; T023 tras T004 y T021; T024 tras T022.
-- **Polish (fase 7)**: T025 → T026.
+- **US4 (fase 6)**: grupo T019 tras el grupo T006 (en paralelo con US1 a US3, salvo `package.json` y `despliegue.yml`: se integra antes o después del grupo T006, nunca a la vez); T022 tras los grupos de US1 a US3 y T019; T023 tras T004 y T021; T024 tras T022. Todo US4 va antes del estreno (001-T050), no antes del despliegue.
+- **Polish (fase 7)**: T025 (antes del despliegue, en local) → T026 (antes del estreno).
 - **Fase 8**: después de integrar la 002, ligada a la 001 como dice cada tarea; T031 la última.
 
 ### User Story Dependencies
@@ -716,8 +721,10 @@ Rama: "tarea/002-T019-aviso-revision"   # T019 (pruebas en rojo) → T020 → T0
 ### Incremental Delivery
 
 1. Base → US1 (declaración) → US2 (privacidad) → US3 (aviso legal), una rama detrás de otra.
-2. US4 en paralelo: aviso anual (grupo T019) y, al final, la guía (T022).
-3. Cierre T025 y T026 → la 002 está integrada → la 001 puede integrar T022+T023.
+2. T025 → «Checkpoint (integración de la 002)» → la 001 puede integrar T022+T023
+   (despliegue sin anunciar).
+3. Después del despliegue y antes del estreno: US4 (aviso anual, grupo T019; la guía,
+   T022), T012 y T026.
 4. Después, con la 001: T028 antes de 001-T040, T029 tras 001-T030, T031 antes de 001-T050.
 
 ---
