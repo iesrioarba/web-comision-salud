@@ -7,7 +7,8 @@
 
 Los de `specs/001-reto-octubre/quickstart.md` (Node 26.13.1, `npm ci`, Chromium de
 Playwright, Docker para las cabeceras y los registros). Datos INVENTADOS y evidentes en
-las fixtures (p. ej. `accesibilidad@example.org`, CIF `X00000000`).
+`tests/fixtures/completo/legal.yml` y `tests/fixtures/pendientes/legal.yml` (p. ej.
+`accesibilidad@example.org`, CIF `X00000000`).
 
 ## A · Automáticas (local y en «comprobar»)
 
@@ -17,8 +18,8 @@ las fixtures (p. ej. `accesibilidad@example.org`, CIF `X00000000`).
 | A2 | `npm run comprobar:legal -- --panel` | ≠ 0 mientras `responsable` o `base_legal` sean `null` |
 | A3 | `npm run comprobar:legal -- --estreno` | ≠ 0 con cualquier `null`, `en_revision: true` o `panel_comprobado: null` |
 | A4 | Compilar sin `noindex` (fixture) y `npm run comprobar:legal` | aplica solo las reglas de estreno |
-| A5 | `node --test tests/unit/` | pruebas de `check-legal` y `check-review-date` (fechas inventadas: 400, 340, 334 y 100 días tras la última revisión) en verde |
-| A6 | `npm run comprobar:web` | en cada página de cada proyecto, incluida `/404.html`: los tres enlaces del pie; en las legales: un `h1`, «Última actualización», orden de los seis `h2` de la declaración, dos `h2` de privacidad, ni `form`/`img`/`video`/`iframe`, axe 0 infracciones; fixture `legal-pendientes`: «Pendiente de confirmar» visible donde hay `null` |
+| A5 | `node --test tests/unit/` | pruebas de `check-legal`, `legal-data`, `format`, `texts`, `check-schemas-sync` y `check-review-date` (fechas inventadas: 400, 340, 334 y 100 días tras la última revisión) en verde |
+| A6 | `npm run comprobar:web` | en cada página de cada proyecto, incluida `/404.html`: los tres enlaces del pie; en las legales: un `h1`, «Última actualización», orden de los seis `h2` de la declaración, dos `h2` de privacidad, ni `form`/`img`/`video`/`iframe`, axe 0 infracciones; `real`: solo estructura y textos fijos; `completo`: los datos exactos de su `legal.yml`; `pendientes`: «Pendiente de confirmar» visible donde hay `null`. Axe, teclado (enlace de salto), reflujo a 320 px y `aria-current` del pie, en todas las páginas |
 | A7 | `npm run comprobar:enlaces` | 0 enlaces rotos (caso límite «Página legal no encontrada») |
 | A8 | `npm run comprobar:cabeceras` | la 404 de nginx contiene los tres enlaces; tras las peticiones, `docker logs` del contenedor no contiene ninguna IP ni línea de acceso (ADR 0018) |
 | A9 | Paso «Aviso de revisión» en una PR con una fecha de prueba vencida (solo en local, sin integrar) | anotación de aviso en la ejecución, trabajo en verde |
@@ -40,7 +41,7 @@ las fixtures (p. ej. `accesibilidad@example.org`, CIF `X00000000`).
 
 | # | Qué | Resultado esperado |
 |---|---|---|
-| C1 | Teclado en las tres páginas y en la 404 | se llega a los tres enlaces del pie y se recorren las páginas; foco visible |
+| C1 | Teclado en las tres páginas y en la 404 | se llega a los tres enlaces del pie y se recorren las páginas; foco visible sobre el diseño D |
 | C2 | Lector de pantalla (NVDA + Firefox o VoiceOver + Safari) | se navega por encabezados; el `nav` «Información legal» se anuncia |
 | C3 | Impresión | se imprimen legibles, sin menús ni pie |
 | C4 | Revisión contra el modelo europeo y FR-008 a FR-017 | ningún apartado falta; ningún dato inventado |
@@ -48,5 +49,5 @@ las fixtures (p. ej. `accesibilidad@example.org`, CIF `X00000000`).
 | C6 | Registros en el VPS (con quienes lo gestionan) | `docker logs` del servicio web sin IP; proxy según ADR 0018 |
 | C7 | Revisión anual simulada: lanzar a mano el flujo `revision-declaracion` con una fecha vencida en una rama de ensayo | se crea UNA incidencia asignada; una segunda ejecución no crea otra |
 | C8 | Suplente (SC-008): solo con `docs/guia-paginas-legales.md`, desde la web de GitHub, cambia `fecha_ultima_revision` en una rama y abre la PR | PR en verde, sin ayuda |
-| C9 | Panel (SC-009): `PANEL_URL=http://localhost:3000 npx playwright test tests/panel/ --headed` en el ensayo T030 de la 001, más teclado y lector | tabla de fallos → `contenido_no_accesible` con `ambito: panel` |
+| C9 | Panel (SC-009): `PANEL_URL=http://localhost:3000 npx playwright test -c playwright.panel.config.js --headed` en el ensayo T030 de la 001, más teclado y lector | tabla de fallos → `contenido_no_accesible` con `ambito: panel` |
 | C10 | SC-002 con 3 personas (alumnado de 12 a 14 incluido) | ≥ 2 encuentran el canal en < 1 min desde `/`, sin recoger datos personales |

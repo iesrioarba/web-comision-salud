@@ -21,8 +21,31 @@ edita quien mantiene la web o su suplente (FR-024), fuera de `content/`.
 - Un dato que el centro o el DPD no han confirmado vale `null`.
 - Prohibido: cadena vacía, solo espacios, o un texto que contenga «pendiente» (sin
   distinguir mayúsculas). El esquema lo rechaza (`pattern` y `not`).
-- En la página, el filtro `pendiente` convierte `null` en el texto visible «Pendiente de
-  confirmar». Nunca se muestra un hueco.
+- En la página, `null` se ve como «Pendiente de confirmar» (texto de
+  `texts.legal.pendienteDeConfirmar`): la capa de datos da cada valor que puede ser
+  `null` también como `…Texto`, ya resuelto (enmienda 2026-12-04, sin filtros). Nunca se
+  muestra un hueco.
+
+## Capa de datos (`loadLegal`, enmienda 2026-12-04)
+
+`src/lib/legal.js` lee `datos.yml` (o `LEGAL_DATA_FILE`) y devuelve el dato global
+`legal` con las claves en camelCase (lenguaje del dominio, AGENTS.md): `centro`,
+`accesibilidad` (`canalContacto` con `href`, `unidadReclamaciones`,
+`unidadReclamacionesTexto`, plazos), `declaracion` (`situacionTexto`, fechas con
+`…Texto` sin día de la semana, `panelComprobadoTexto`, `contenidoNoAccesible`, `grupos`)
+y `tratamientoEditores` (`responsableTexto`, `baseLegalTexto`, `dpdHref`, `encargados`).
+No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
+[tasks.md](tasks.md), «Patrón vigente e interfaz común», D).
+
+| Campo YAML | En `legal` | `…Texto` si es `null` |
+|---|---|---|
+| `centro.cif`, `direccion_postal`, `correo`, `web` | `cif`, `direccionPostal`, `correo`, `web` | «Pendiente de confirmar» |
+| `accesibilidad.unidad_reclamaciones` | `unidadReclamaciones` | `unidadReclamacionesTexto.nombre` y `.contacto`: «Pendiente de confirmar» |
+| `declaracion.situacion` | `situacion`, `situacionTexto` («parcialmente conforme»…) | — |
+| `declaracion.fecha_*` | `fecha…`, `fecha…Texto` («19 de noviembre de 2026») | — |
+| `declaracion.panel_comprobado` | `panelComprobado`, `panelComprobadoTexto` | `null` (= «aún sin comprobar», texto fijo propio) |
+| `tratamiento_editores.responsable`, `base_legal` | `responsable`, `baseLegal` | «Pendiente de confirmar» |
+| `tratamiento_editores.encargados` | `encargados` (lista o `null`) | la plantilla muestra «Pendiente de confirmar» |
 
 ## Entidad: Centro (`centro`)
 
@@ -73,16 +96,16 @@ edita quien mantiene la web o su suplente (FR-024), fuera de `content/`.
 | `responsable` | texto | sí | sí (no para `--panel`) | FR-020, FR-023 excepción 2 |
 | `base_legal` | texto | sí | sí (no para `--panel`) | ídem |
 | `dpd_correo` | texto | sí | no | constante `protecciondatossecd@aragon.es` (spec, Assumptions) |
-| `encargados` | lista de texto o `null` | sí | sí | cada elemento 1 a 200 caracteres |
+| `encargados` | lista de texto o `null` | sí | sí | cada elemento 1 a 200 caracteres; cómo decir «no hay encargados» está sin decidir (DECIDIR-6 de tasks.md) |
 | `lugar` | texto | sí | no | «Servidor del centro en la Unión Europea (Fráncfort, Alemania)» (ADR 0010) |
 
 ## Entidad: Página legal (front matter de cada `.md`)
 
 | Campo | Reglas |
 |---|---|
-| `title` | «Declaración de accesibilidad», «Aviso legal» o «Privacidad» |
+| `pagina` | `accesibilidad`, `avisoLegal` o `privacidad`; el `title` sale de `texts.legal.paginas[pagina]` (enmienda 2026-12-04: ningún título escrito a mano) |
 | `permalink` | `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` |
-| `actualizado` | fecha `AAAA-MM-DD` de la última actualización del contenido (FR-006); se muestra como «Última actualización: 19 de noviembre de 2026» |
+| `actualizado` | fecha `AAAA-MM-DD` **entre comillas** de la última actualización del contenido (FR-006); se muestra como «Última actualización: 19 de noviembre de 2026» (`actualizadoTexto`, calculado en `legal.11tydata.js`) |
 
 ## Transiciones
 

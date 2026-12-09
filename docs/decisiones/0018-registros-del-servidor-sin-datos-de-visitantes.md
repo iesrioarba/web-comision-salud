@@ -44,3 +44,14 @@ campos y, desde 3.3, desactivarlos por router
 - Diagnosticar fallos en producción será más difícil: se aceptan a cambio de no guardar
   datos de visitantes.
 - Cambiar la imagen de nginx exige revisar que `nginx/nginx.conf` sigue siendo válido.
+
+## Actualización (2026-12-09)
+- Los registros de acceso del proxy de Easypanel (Traefik) estaban activados
+  (`TRAEFIK_ACCESSLOG=true`) y guardaban la IP, la página y el navegador de cada visita
+  en los registros de Docker del contenedor, en la práctica hasta el siguiente reinicio.
+- Michel los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik
+  de Easypanel y en el servicio), comprobó con una petición real que no se registra nada,
+  borró el contenedor anterior con sus registros, comprobó que no hay agregación de
+  registros (Loki u otro) y avisó a quienes gestionan el VPS.
+- Registros de acceso del proxy: desactivados; se comprueban tras cada actualización o
+  reinicio de Traefik (guía, 002-T022).
