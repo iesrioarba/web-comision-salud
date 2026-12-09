@@ -95,7 +95,8 @@ const PART_CLASSES = [
 const NOT_CURRENT = /^Reto de (octubre|noviembre|diciembre|enero|febrero|marzo|abril|mayo|junio) de \d{4}\. No es el reto en curso\.$/;
 
 // Orden de los hijos directos del bloque (contracts/paginas-web.md). «Las reglas del juego» y
-// su ol solo están si el reto tiene pasos.
+// su ol solo están si el reto tiene pasos. Las tres secciones van juntas en div.challenge-parts
+// (diseño: materiales alineados con subgrid).
 function expectedChildren(hasSteps) {
   return [
     'p.challenge-status',
@@ -106,9 +107,7 @@ function expectedChildren(hasSteps) {
     'h3',
     'p',
     ...(hasSteps ? ['h3', 'ol'] : []),
-    'section.challenge-part',
-    'section.challenge-part',
-    'section.challenge-part',
+    'div.challenge-parts',
     'h3',
     'ul',
   ];
@@ -118,6 +117,26 @@ async function childrenOf(block) {
   return block.evaluate((el) =>
     [...el.children].map((c) => (c.classList.length ? `${c.tagName.toLowerCase()}.${c.classList[0]}` : c.tagName.toLowerCase())),
   );
+}
+
+// div.challenge-parts con exactamente las tres secciones, en orden; en cada sección,
+// .challenge-part-body primero y .challenge-part-materials segundo y último solo si hay materiales.
+async function checkParts(block, url) {
+  const parts = block.locator(':scope > div.challenge-parts');
+  await expect(parts, `${url} · un único div.challenge-parts`).toHaveCount(1);
+  expect(await childrenOf(parts), `${url} · div.challenge-parts tiene exactamente las tres secciones`).toEqual([
+    'section.challenge-part',
+    'section.challenge-part',
+    'section.challenge-part',
+  ]);
+  const sections = parts.locator(':scope > section.challenge-part');
+  for (let i = 0; i < 3; i += 1) {
+    const section = sections.nth(i);
+    const hasMaterials = (await section.locator('ul.materials').count()) > 0;
+    expect(await childrenOf(section), `${url} · sección ${i + 1} · cuerpo y, si hay materiales, caja de materiales al final`).toEqual(
+      hasMaterials ? ['div.challenge-part-body', 'div.challenge-part-materials'] : ['div.challenge-part-body'],
+    );
+  }
 }
 
 // Estructura y textos fijos del bloque, sin mirar los datos de la comisión.
@@ -138,9 +157,10 @@ async function checkBlockStructure(page, url) {
   ).toBe(true);
   await expect(block.locator(':scope > h2'), `${url} · h2 con el nombre del reto`).not.toHaveText('');
 
-  await expect(block.locator('section.challenge-part > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
-  await expect(block.locator('section.challenge-part > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
-  await expect(block.locator('section.challenge-part > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
+  await checkParts(block, url);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
   const partClasses = await block.locator('section.challenge-part').evaluateAll((els) => els.map((el) => [...el.classList].sort()));
   expect(partClasses, `${url} · clase por tipo en cada sección`).toEqual(PART_CLASSES);
   await expect(block.locator('dl > div'), `${url} · el dl no lleva div dentro`).toHaveCount(0);
@@ -156,7 +176,7 @@ async function checkBlockStructure(page, url) {
       values.forEach((v) => expect(v.text, `${where} · «${term}» no puede estar vacío (FR-004)`).not.toBe(''));
     }
   }
-  await expect(sectionOf(page, 'Reto motriz').locator(':scope > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
+  await expect(sectionOf(page, 'Reto motriz').locator(':scope > .challenge-part-body > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
     'En el recreo',
     'Lo ha diseñado alumnado de 2.º de Bachillerato',
   ]);
@@ -304,9 +324,10 @@ async function checkCompletePage(page, { url, h1, title }) {
     'Segundo paso de prueba',
     'Tercer paso de prueba',
   ]);
-  await expect(block.locator('section.challenge-part > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
-  await expect(block.locator('section.challenge-part > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
-  await expect(block.locator('section.challenge-part > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
+  await checkParts(block, url);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > h3'), `${url} · encabezados de las tres secciones, en orden`).toHaveText(SECTION_TITLES);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > p.challenge-round'), `${url} · rondas de las tres secciones, en orden`).toHaveText(ROUNDS);
+  await expect(block.locator('section.challenge-part > .challenge-part-body > p.challenge-round:first-child + h3'), `${url} · la ronda es el primer hijo de cada sección, justo antes del h3`).toHaveCount(3);
 
   const motriz = await expectSectionData(page, url, 'Reto motriz', {
     Semana: ['1.ª semana', 'del lunes, 9 de noviembre de 2026 al viernes, 13 de noviembre de 2026'],
@@ -317,7 +338,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     Lugar: ['Patio de ejemplo'],
     'En qué consiste': ['Actividad motriz de prueba inventada, sin datos reales.'],
   });
-  await expect(motriz.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
+  await expect(motriz.section.locator(':scope > .challenge-part-body > p:not(.challenge-round)'), `${url} · «Reto motriz» · recreo y autoría (FR-003)`).toHaveText([
     'En el recreo',
     'Lo ha diseñado alumnado de 2.º de Bachillerato',
   ]);
@@ -335,7 +356,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     'Descripción de prueba inventada de la tutoría.',
     'Prueba de escape: <script>alert(1)</script> y <b>negrita</b> deben verse como texto.',
   ]);
-  await expect(tutoria.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto de tutoría» · aviso de adaptación por etapas (FR-030)`).toHaveText([
+  await expect(tutoria.section.locator(':scope > .challenge-part-body > p:not(.challenge-round)'), `${url} · «Reto de tutoría» · aviso de adaptación por etapas (FR-030)`).toHaveText([
     'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a',
   ]);
 
@@ -345,7 +366,7 @@ async function checkCompletePage(page, { url, h1, title }) {
     Nombre: ['Reto en familia de prueba'],
     'En qué consiste': ['Descripción de prueba inventada del reto en familia.'],
   });
-  await expect(familia.section.locator(':scope > p:not(.challenge-round)'), `${url} · «Reto en familia» · no lleva párrafos sueltos`).toHaveCount(0);
+  await expect(familia.section.locator(':scope > .challenge-part-body > p:not(.challenge-round)'), `${url} · «Reto en familia» · no lleva párrafos sueltos`).toHaveCount(0);
 
   // Fuentes con url: enlace con «(sitio externo)», misma pestaña (decisión 7 del plan).
   const sources = block.locator(':scope > h3:text-is("Fuentes") + ul a');

@@ -40,8 +40,8 @@ async function expectMaterials(page, url, sectionTitle, items) {
   const where = `${url} · «${sectionTitle}»`;
   const section = sectionOf(page, sectionTitle);
   await expect(section, `${where} · debe haber una sección con ese h3`).toHaveCount(1);
-  await expect(section.locator(':scope > h4'), `${where} · un único h4 «Materiales»`).toHaveText([MATERIALS_HEADING]);
-  await expect(section.locator(':scope > h4 + ul.materials'), `${where} · el h4 va seguido de ul.materials`).toHaveCount(1);
+  await expect(section.locator(':scope > .challenge-part-materials > h4'), `${where} · un único h4 «Materiales»`).toHaveText([MATERIALS_HEADING]);
+  await expect(section.locator(':scope > .challenge-part-materials > h4 + ul.materials'), `${where} · el h4 va seguido de ul.materials`).toHaveCount(1);
   await expect(section.locator('ul.materials'), `${where} · una sola lista de materiales`).toHaveCount(1);
   const list = section.locator('ul.materials');
   await expect(list.locator(':scope > li'), `${where} · número de materiales`).toHaveCount(items.length);
@@ -109,12 +109,13 @@ async function checkRealPage(page, url) {
     const where = `${url} · «${title}»`;
     const section = sectionOf(page, title);
     await expect(section, `${where} · debe haber una sección con ese h3`).toHaveCount(1);
-    if ((await section.locator(':scope > h4').count()) === 0) {
+    if ((await section.locator(':scope > .challenge-part-materials > h4').count()) === 0) {
       await expect(section.locator('ul.materials'), `${where} · sin h4 no hay lista`).toHaveCount(0);
+      await expect(section.locator('.challenge-part-materials'), `${where} · sin materiales no hay caja de materiales`).toHaveCount(0);
       continue;
     }
-    await expect(section.locator(':scope > h4'), `${where} · un único h4 «Materiales»`).toHaveText([MATERIALS_HEADING]);
-    await expect(section.locator(':scope > h4 + ul.materials'), `${where} · h4 seguido de un único ul.materials`).toHaveCount(1);
+    await expect(section.locator(':scope > .challenge-part-materials > h4'), `${where} · un único h4 «Materiales»`).toHaveText([MATERIALS_HEADING]);
+    await expect(section.locator(':scope > .challenge-part-materials > h4 + ul.materials'), `${where} · h4 seguido de un único ul.materials`).toHaveCount(1);
     await expect(section.locator('ul.materials'), `${where} · una sola lista`).toHaveCount(1);
     const items = section.locator('ul.materials > li');
     const total = await items.count();
