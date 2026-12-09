@@ -1,0 +1,43 @@
+# Datos de las páginas legales (aviso legal, privacidad y accesibilidad).
+# Si un dato todavía no se sabe, escribe null: la web avisará por sí sola de que
+# falta confirmarlo. Nunca escribas la palabra "pendiente" como valor.
+# Las dos entradas de contenido_no_accesible son una PROPUESTA: la dirección del
+# centro tiene que aprobarlas.
+centro:
+  nombre: "IES Río Arba"
+  dependencia: "Departamento de Educación del Gobierno de Aragón"
+  cif: Q5068417D
+  direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"
+  correo: iestauste@educa.aragon.es
+  web: null
+accesibilidad:
+  canal_contacto:
+    tipo: correo
+    valor: iestauste@educa.aragon.es
+  unidad_reclamaciones: null
+  plazo_respuesta_dias_habiles: 20
+  plazo_contenido_panel_dias_lectivos: 5
+declaracion:
+  situacion: parcialmente-conforme
+  en_revision: true
+  fecha_situacion: "2026-12-09"
+  fecha_preparacion: "2026-12-09"
+  fecha_ultima_revision: "2026-12-09"
+  panel_comprobado: null
+  contenido_no_accesible:
+    - contenido: "Materiales PDF aún sin revisar"
+      grupo: falta-de-conformidad
+      ambito: web
+      motivo: "Todavía no se ha revisado su accesibilidad."
+      alternativa: "Puedes pedirlos en formato accesible por el canal de contacto de accesibilidad."
+    - contenido: "Juego interactivo “El Arbalquimista de la salud” (Genially)"
+      grupo: falta-de-conformidad
+      ambito: web
+      motivo: "Todavía no se ha revisado su accesibilidad: uso con teclado, con lector de pantalla y textos alternativos."
+      alternativa: "Puedes pedir su contenido en otro formato por el canal de contacto de accesibilidad."
+tratamiento_editores:
+  responsable: null
+  base_legal: null
+  dpd_correo: protecciondatossecd@aragon.es
+  encargados: null
+  lugar: "Servidor del centro en la Unión Europea (Fráncfort, Alemania)"

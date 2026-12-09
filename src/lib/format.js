@@ -13,19 +13,17 @@ const DATE_FORMAT = new Intl.DateTimeFormat('es-ES', {
   timeZone: 'UTC',
 });
 
+const DATE_FORMAT_WITHOUT_WEEKDAY = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 const FIRST_YEAR_MONTHS = ['octubre', 'noviembre', 'diciembre'];
 
-/**
- * Formatea una fecha de calendario 'YYYY-MM-DD' en español largo.
- * Se trata como fecha de calendario (UTC), así que no depende de la zona
- * horaria de la máquina. Si Intl usara U+00A0 o U+202F, se sustituyen por un
- * espacio normal. Ejemplo: '2026-10-09' -> 'viernes, 9 de octubre de 2026'.
- * Una fecha con formato distinto de 'YYYY-MM-DD' o inexistente (p. ej.
- * 2026-02-30) lanza RangeError.
- * @param {string} isoDate Fecha 'YYYY-MM-DD'.
- * @returns {string}
- */
-export function formatDate(isoDate) {
+// Lógica común de formatDate y formatDateWithoutWeekday.
+function formatCalendarDate(isoDate, formatter) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate));
   if (!match) {
     throw new RangeError(`Fecha no válida: ${isoDate}`);
@@ -39,7 +37,33 @@ export function formatDate(isoDate) {
   ) {
     throw new RangeError(`Fecha no válida: ${isoDate}`);
   }
-  return DATE_FORMAT.format(date).replace(NON_STANDARD_SPACES, ' ');
+  return formatter.format(date).replace(NON_STANDARD_SPACES, ' ');
+}
+
+/**
+ * Formatea una fecha de calendario 'YYYY-MM-DD' en español largo.
+ * Se trata como fecha de calendario (UTC), así que no depende de la zona
+ * horaria de la máquina. Si Intl usara U+00A0 o U+202F, se sustituyen por un
+ * espacio normal. Ejemplo: '2026-10-09' -> 'viernes, 9 de octubre de 2026'.
+ * Una fecha con formato distinto de 'YYYY-MM-DD' o inexistente (p. ej.
+ * 2026-02-30) lanza RangeError.
+ * @param {string} isoDate Fecha 'YYYY-MM-DD'.
+ * @returns {string}
+ */
+export function formatDate(isoDate) {
+  return formatCalendarDate(isoDate, DATE_FORMAT);
+}
+
+/**
+ * Formatea una fecha de calendario 'YYYY-MM-DD' en español largo, sin el día
+ * de la semana. Mismas reglas que formatDate (UTC, sin U+00A0 ni U+202F,
+ * RangeError si el formato o la fecha no son válidos).
+ * Ejemplo: '2026-11-19' -> '19 de noviembre de 2026'.
+ * @param {string} isoDate Fecha 'YYYY-MM-DD'.
+ * @returns {string}
+ */
+export function formatDateWithoutWeekday(isoDate) {
+  return formatCalendarDate(isoDate, DATE_FORMAT_WITHOUT_WEEKDAY);
 }
 
 /**

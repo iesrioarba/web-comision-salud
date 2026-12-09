@@ -77,6 +77,20 @@ export const texts = Object.freeze({
     verCalendario: 'Ver el tablero del curso',
     calendario: 'El tablero',
   }),
+  // Páginas legales (002-paginas-legales); los demás grupos añaden sus claves.
+  legal: Object.freeze({
+    pendienteDeConfirmar: 'Pendiente de confirmar',
+    situacion: Object.freeze({
+      'totalmente-conforme': 'totalmente conforme',
+      'parcialmente-conforme': 'parcialmente conforme',
+      'no-conforme': 'no conforme',
+    }),
+    grupo: Object.freeze({
+      'falta-de-conformidad': 'Falta de conformidad',
+      'carga-desproporcionada': 'Carga desproporcionada',
+      'fuera-de-ambito': 'Fuera del ámbito de la legislación',
+    }),
+  }),
   // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
   compose: Object.freeze({
     challengeOfTheMonthHeading: (mes, tema) => `Reto del mes: ${mes} · ${tema}`,
