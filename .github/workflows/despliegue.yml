@@ -39,6 +39,8 @@ jobs:
         run: npm run build
       - name: Compilar las fixtures
         run: npm run build:fixtures
+      - name: Comprobar páginas legales
+        run: npm run comprobar:legal
       - name: Validar el HTML generado
         run: npm run validar
       - name: Comprobar los enlaces
