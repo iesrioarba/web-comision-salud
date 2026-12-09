@@ -12,8 +12,10 @@ const run = promisify(execFile);
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SCHEMAS_DIR = path.join(ROOT, 'schemas');
 const CONTRACTS_DIR = path.join(ROOT, 'specs', '001-reto-octubre', 'contracts');
+const CONTRACTS_DIR_002 = path.join(ROOT, 'specs', '002-paginas-legales', 'contracts');
 const SCRIPT = path.join(ROOT, 'scripts', 'check-schemas-sync.js');
 const NAMES = ['curso.schema.json', 'reto.schema.json', 'sitio.schema.json'];
+const LEGAL = 'legal.schema.json';
 
 // Copia las carpetas reales de esquemas a una carpeta temporal que se borra al terminar.
 async function copyDirs(t) {
@@ -30,10 +32,30 @@ async function copyDirs(t) {
   return { schemas, contracts };
 }
 
+// Copia con dos carpetas de contratos: schemas/ con los cuatro esquemas, contratos de la 001 con
+// los tres primeros y contratos de la 002 con el legal. El legal sale del contrato de la 002 (no de
+// schemas/, donde lo crea T007).
+async function copyDirsWithList(t) {
+  const { schemas, contracts } = await copyDirs(t);
+  const contracts002 = path.join(path.dirname(contracts), 'contracts-002');
+  await fs.mkdir(contracts002);
+  await fs.copyFile(path.join(CONTRACTS_DIR_002, LEGAL), path.join(contracts002, LEGAL));
+  await fs.copyFile(path.join(CONTRACTS_DIR_002, LEGAL), path.join(schemas, LEGAL));
+  return { schemas, contracts, contracts002 };
+}
+
+// Llama con una lista de carpetas; si la función no la admite y lanza un error, la prueba falla por aserción.
+async function mismatchesWithList(schemas, contractsDirs) {
+  try {
+    return (await checkSchemasSync(schemas, contractsDirs)).mismatches;
+  } catch (err) {
+    return assert.fail(`checkSchemasSync(schemas, [carpetas]) lanzó ${err.code ?? err.name}: ${err.message}`);
+  }
+}
+
 describe('checkSchemasSync: carpetas reales', () => {
-  it('las carpetas reales de esquemas y contratos no tienen diferencias', async () => {
-    const { mismatches } = await checkSchemasSync(SCHEMAS_DIR, CONTRACTS_DIR);
-    assert.deepEqual(mismatches, []);
+  it('las carpetas reales de esquemas y contratos (001 y 002) no tienen diferencias', async () => {
+    assert.deepEqual(await mismatchesWithList(SCHEMAS_DIR, [CONTRACTS_DIR, CONTRACTS_DIR_002]), []);
   });
 
   it('una copia temporal sin tocar tampoco tiene diferencias', async (t) => {
@@ -75,6 +97,31 @@ describe('checkSchemasSync: diferencias', () => {
     await fs.rm(path.join(contracts, 'curso.schema.json'));
     const { mismatches } = await checkSchemasSync(schemas, contracts);
     assert.deepEqual(mismatches, ['curso.schema.json']);
+  });
+});
+
+describe('checkSchemasSync: lista de carpetas de contratos', () => {
+  it('con cada esquema en una sola carpeta y sin cambios no hay diferencias', async (t) => {
+    const { schemas, contracts, contracts002 } = await copyDirsWithList(t);
+    assert.deepEqual(await mismatchesWithList(schemas, [contracts, contracts002]), []);
+  });
+
+  it('un esquema que está en las dos carpetas de contratos es una diferencia con su nombre', async (t) => {
+    const { schemas, contracts, contracts002 } = await copyDirsWithList(t);
+    await fs.copyFile(path.join(CONTRACTS_DIR_002, LEGAL), path.join(contracts, LEGAL));
+    assert.deepEqual(await mismatchesWithList(schemas, [contracts, contracts002]), [LEGAL]);
+  });
+
+  it('un esquema de schemas/ que no está en ninguna carpeta de contratos es una diferencia con su nombre', async (t) => {
+    const { schemas, contracts, contracts002 } = await copyDirsWithList(t);
+    await fs.rm(path.join(contracts002, LEGAL));
+    assert.deepEqual(await mismatchesWithList(schemas, [contracts, contracts002]), [LEGAL]);
+  });
+
+  it('un esquema de las carpetas de contratos que no está en schemas/ es una diferencia con su nombre', async (t) => {
+    const { schemas, contracts, contracts002 } = await copyDirsWithList(t);
+    await fs.rm(path.join(schemas, LEGAL));
+    assert.deepEqual(await mismatchesWithList(schemas, [contracts, contracts002]), [LEGAL]);
   });
 });
 
