@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse, stringify } from 'yaml';
-import { checkLegal } from '../../scripts/check-legal.js';
+import { checkLegal, todayInMadrid } from '../../scripts/check-legal.js';
 
 // Todo el contenido de las fixtures es inventado (AGENTS.md, privacidad).
 
@@ -508,5 +508,63 @@ describe('check-legal como orden', () => {
     const result = await runCommand(t, file);
     assert.equal(result.status, 0, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
     assert.equal(result.stdout.trim(), 'Datos legales correctos (base)');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Hallazgos de la revisión del PR #37 (H1, H2 y la fecha de hoy de H7)
+// ---------------------------------------------------------------------------
+
+describe('check-legal: tipo incorrecto (revisión, H1)', () => {
+  it('lugar: null da un solo error, de tipo, sin la palabra «pendiente»', async () => {
+    const base = await fixture('completo');
+    assert.equal(typeof base.tratamiento_editores.lugar, 'string', 'completo debe traer lugar como texto');
+    const result = run(await changed('completo', (d) => { d.tratamiento_editores.lugar = null; }));
+    assertOneError(result, 'tratamiento_editores.lugar');
+    assert.ok(!/pendiente/i.test(result.errors[0].message), `El mensaje no debe hablar de «pendiente»: ${show(result.errors)}`);
+    assert.ok(/texto/i.test(result.errors[0].message), `El mensaje debe pedir un texto: ${show(result.errors)}`);
+  });
+
+  it('un número en un texto que admite null da un solo error, de tipo, sin «pendiente»', async () => {
+    const result = run(await changed('completo', (d) => { d.centro.direccion_postal = 123; }));
+    assertOneError(result, 'centro.direccion_postal');
+    assert.ok(!/pendiente/i.test(result.errors[0].message), `El mensaje no debe hablar de «pendiente»: ${show(result.errors)}`);
+  });
+});
+
+describe('check-legal: la detección del estreno no se engaña (revisión, H2)', () => {
+  const head = (inner) =>
+    `<!doctype html><html lang="es"><head><meta charset="utf-8">${inner}<title>Inicio</title></head><body></body></html>`;
+
+  it('un noindex dentro de un comentario HTML no cuenta: se aplica el modo estreno', async () => {
+    const html = head('<!-- <meta name="robots" content="noindex"> -->');
+    assert.ok(html.includes('noindex'), 'la portada de la prueba debe contener noindex dentro del comentario');
+    assert.equal(run(await fixture('completo'), 'base', { homeHtml: html }).modeApplied, 'estreno');
+  });
+
+  it('un meta con data-name="robots" no cuenta: se aplica el modo estreno', async () => {
+    const html = head('<meta data-name="robots" content="noindex">');
+    assert.equal(run(await fixture('completo'), 'base', { homeHtml: html }).modeApplied, 'estreno');
+  });
+
+  it('un noindex de verdad después de un comentario sigue contando: modo base', async () => {
+    const html = head('<!-- comentario --><meta name="robots" content="noindex">');
+    assert.equal(run(await fixture('completo'), 'base', { homeHtml: html }).modeApplied, 'base');
+  });
+});
+
+describe('check-legal: la fecha de hoy es la de Madrid (revisión, H7)', () => {
+  it('a las 00:30 de Madrid en invierno (aún el día anterior en UTC) devuelve el día de Madrid', () => {
+    const date = new Date('2026-12-09T23:30:00Z');
+    assert.equal(date.toISOString().slice(0, 10), '2026-12-09', 'en UTC todavía es el 9');
+    assert.equal(todayInMadrid(date), '2026-12-10');
+  });
+
+  it('a las 00:30 de Madrid en verano (UTC+2) devuelve el día de Madrid', () => {
+    assert.equal(todayInMadrid(new Date('2026-07-09T22:30:00Z')), '2026-07-10');
+  });
+
+  it('a mediodía devuelve el mismo día que UTC, con la forma AAAA-MM-DD', () => {
+    assert.equal(todayInMadrid(new Date('2026-03-05T12:00:00Z')), '2026-03-05');
   });
 });
