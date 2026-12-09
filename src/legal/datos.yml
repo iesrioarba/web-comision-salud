@@ -1,8 +1,6 @@
 # Datos de las páginas legales (aviso legal, privacidad y accesibilidad).
 # Si un dato todavía no se sabe, escribe null: la web avisará por sí sola de que
 # falta confirmarlo. Nunca escribas la palabra "pendiente" como valor.
-# Las dos entradas de contenido_no_accesible son una PROPUESTA: la dirección del
-# centro tiene que aprobarlas.
 centro:
   nombre: "IES Río Arba"
   dependencia: "Departamento de Educación del Gobierno de Aragón"
