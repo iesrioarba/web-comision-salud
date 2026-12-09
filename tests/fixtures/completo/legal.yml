@@ -1,0 +1,47 @@
+# Datos INVENTADOS de prueba. No son datos reales.
+centro:
+  nombre: "IES Río Arba"
+  dependencia: "Departamento de Educación del Gobierno de Aragón"
+  cif: X00000000
+  direccion_postal: "Calle Inventada 1, 00000 Ejemplo"
+  correo: centro@example.org
+  web: https://example.org
+accesibilidad:
+  canal_contacto:
+    tipo: correo
+    valor: accesibilidad@example.org
+  unidad_reclamaciones:
+    nombre: "Unidad de reclamaciones de prueba"
+    contacto: "reclamaciones@example.org"
+  plazo_respuesta_dias_habiles: 20
+  plazo_contenido_panel_dias_lectivos: 5
+declaracion:
+  situacion: no-conforme
+  en_revision: false
+  fecha_situacion: "2026-09-15"
+  fecha_preparacion: "2026-09-01"
+  fecha_ultima_revision: "2026-09-15"
+  panel_comprobado: "2026-09-10"
+  contenido_no_accesible:
+    - contenido: "Contenido de prueba uno"
+      grupo: falta-de-conformidad
+      ambito: web
+      motivo: "Motivo de prueba uno"
+      alternativa: "Alternativa de prueba uno"
+    - contenido: "Contenido de prueba dos"
+      grupo: fuera-de-ambito
+      ambito: web
+      motivo: "Motivo de prueba dos"
+    - contenido: "Contenido de prueba del panel"
+      grupo: falta-de-conformidad
+      ambito: panel
+      motivo: "Motivo de prueba del panel"
+      alternativa: "Alternativa de prueba del panel"
+tratamiento_editores:
+  responsable: "Responsable de prueba inventado"
+  base_legal: "Base legal de prueba inventada"
+  dpd_correo: protecciondatossecd@aragon.es
+  encargados:
+    - "Encargado de prueba uno"
+    - "Encargado de prueba dos"
+  lugar: "Servidor del centro en la Unión Europea (Fráncfort, Alemania)"

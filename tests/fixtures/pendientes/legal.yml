@@ -1,0 +1,38 @@
+# Datos INVENTADOS de prueba. No son datos reales.
+centro:
+  nombre: "IES Río Arba"
+  dependencia: "Departamento de Educación del Gobierno de Aragón"
+  cif: null
+  direccion_postal: null
+  correo: null
+  web: null
+accesibilidad:
+  canal_contacto:
+    tipo: correo
+    valor: accesibilidad@example.org
+  unidad_reclamaciones: null
+  plazo_respuesta_dias_habiles: 20
+  plazo_contenido_panel_dias_lectivos: 5
+declaracion:
+  situacion: parcialmente-conforme
+  en_revision: true
+  fecha_situacion: "2026-10-01"
+  fecha_preparacion: "2026-10-01"
+  fecha_ultima_revision: "2026-10-01"
+  panel_comprobado: null
+  contenido_no_accesible:
+    - contenido: "Contenido de prueba A"
+      grupo: falta-de-conformidad
+      ambito: web
+      motivo: "Motivo de prueba A"
+      alternativa: "Alternativa de prueba A"
+    - contenido: "Contenido de prueba B"
+      grupo: fuera-de-ambito
+      ambito: web
+      motivo: "Motivo de prueba B"
+tratamiento_editores:
+  responsable: null
+  base_legal: null
+  dpd_correo: protecciondatossecd@aragon.es
+  encargados: null
+  lugar: "Servidor del centro en la Unión Europea (Fráncfort, Alemania)"
