@@ -42,7 +42,7 @@ Todo el texto es tinta sobre esos fondos (contraste > 8:1). Única excepción: e
 ## Disposición
 - Contenedor: `max-width: 1120px`, centrado, `padding-inline: 2rem` (1rem en móvil).
 - Espacio entre secciones del `main`: 4rem. Entre tarjetas: 1.5rem.
-- Los tres retos: fila con `flex-wrap: wrap`, cada tarjeta `flex: 1 1 300px`.
+- Los tres retos: rejilla `display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))`; con subgrid, cada tarjeta ocupa dos filas (cuerpo y materiales).
 - Calendario: `display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem`.
 
 ## Piezas
