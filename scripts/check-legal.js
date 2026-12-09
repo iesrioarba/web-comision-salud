@@ -79,8 +79,10 @@ function translateError(err) {
     case 'additionalProperties':
       return named('Este dato no existe en el formato. Bórralo o revisa cómo está escrito.', 1, params.additionalProperty);
     case 'type':
+      // Prioridad máxima: con un tipo incorrecto (null, un número…) el «not» de
+      // «pendiente» también falla, y su mensaje no ayuda (revisión del PR #37, H1).
       if (field() === 'accesibilidad.canal_contacto') {
-        return named('El canal de contacto no puede estar pendiente: indica un correo o una dirección web.', 3);
+        return named('El canal de contacto no puede estar pendiente: indica un correo o una dirección web.', 4);
       }
       return named(
         {
@@ -90,6 +92,7 @@ function translateError(err) {
           boolean: 'Elige true o false.',
           integer: 'Escribe un número entero.',
         }[params.type] ?? 'El valor no tiene el formato esperado.',
+        4,
       );
     case 'enum':
       return named(`Elige uno de estos valores: ${params.allowedValues.join(', ')}.`);
@@ -147,11 +150,32 @@ function translateAll(ajvErrors) {
 // Reglas entre campos y por momento
 // ---------------------------------------------------------------------------
 
-const HAS_NOINDEX = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*\bcontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*>/i;
-const HAS_NOINDEX_REVERSED = /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*\bname\s*=\s*["']robots["'][^>]*>/i;
+// name y content tienen que ser atributos propios (precedidos de un espacio): data-name
+// no cuenta. Los comentarios HTML se quitan antes de buscar (revisión del PR #37, H2).
+const HAS_NOINDEX = /<meta\b[^>]*\sname\s*=\s*["']robots["'][^>]*\scontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*>/i;
+const HAS_NOINDEX_REVERSED = /<meta\b[^>]*\scontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*\sname\s*=\s*["']robots["'][^>]*>/i;
+const HTML_COMMENT = /<!--[\s\S]*?(?:-->|$)/g;
 
 function hasNoindex(html) {
-  return HAS_NOINDEX.test(html) || HAS_NOINDEX_REVERSED.test(html);
+  const withoutComments = html.replace(HTML_COMMENT, '');
+  return HAS_NOINDEX.test(withoutComments) || HAS_NOINDEX_REVERSED.test(withoutComments);
+}
+
+const MADRID_DATE = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Madrid',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/**
+ * Día de calendario de Madrid para un instante dado.
+ * @param {Date} [date] Instante (por defecto, ahora).
+ * @returns {string} 'AAAA-MM-DD'.
+ */
+export function todayInMadrid(date = new Date()) {
+  const parts = Object.fromEntries(MADRID_DATE.formatToParts(date).map((p) => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 /**
@@ -246,7 +270,7 @@ if (import.meta.main) {
   } else {
     ({ errors, modeApplied } = checkLegal(data, {
       mode,
-      today: new Date().toISOString().slice(0, 10),
+      today: todayInMadrid(),
       homeHtml: await readHome(),
     }));
   }
