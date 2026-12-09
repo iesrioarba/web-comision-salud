@@ -291,11 +291,41 @@ h5 {
   line-height: 1;
 }
 
-/* Los tres retos */
-.challenge-part {
-  flex: 1 1 300px;
-  align-self: stretch;
+/* Los tres retos: rejilla de tarjetas. Con subgrid, cada tarjeta ocupa dos filas
+   compartidas (cuerpo y materiales), así que las cajas de materiales empiezan a la
+   misma altura y miden lo mismo. Sin subgrid, cada tarjeta es un bloque como antes. */
+.challenge > .challenge-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1rem 1.5rem;
   margin-top: 0.5rem;
+}
+
+/* Sin subgrid, separación entre el cuerpo y los materiales; con subgrid la da row-gap. */
+.challenge-part-materials {
+  margin-top: 1rem;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .challenge-part {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 1rem;
+  }
+
+  .challenge-part-materials {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+  }
+
+  .challenge-part-materials > .materials {
+    flex: 1 1 auto;
+  }
+}
+
+.challenge-part {
   padding: 1.5rem;
   border: 3px solid var(--ink);
   border-radius: 22px;
@@ -322,15 +352,15 @@ h5 {
   text-transform: uppercase;
 }
 
-.challenge-part > .challenge-round + h3 {
+.challenge-part-body > .challenge-round + h3 {
   margin-top: 0.25rem;
 }
 
-.challenge-part > h3 {
+.challenge-part-body > h3 {
   margin-top: 0;
 }
 
-.challenge-part > * + * {
+.challenge-part-body > * + * {
   margin-top: 1rem;
 }
 
@@ -535,6 +565,10 @@ footer p {
     padding: 1rem;
   }
 
+  .challenge > .challenge-parts {
+    grid-template-columns: 1fr;
+  }
+
   .materials {
     padding: 0.75rem;
   }
@@ -577,8 +611,14 @@ footer p {
     display: none;
   }
 
-  .challenge {
+  .challenge,
+  .challenge > .challenge-parts,
+  .challenge-part {
     display: block;
+  }
+
+  .challenge-part + .challenge-part {
+    margin-top: 0.75rem;
   }
 
   /* Sin flex no hay gap: separación entre los hijos del bloque */

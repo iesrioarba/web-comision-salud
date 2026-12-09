@@ -26,8 +26,10 @@
   </ol>
 {%- endif %}
 
+  <div class="challenge-parts">
 {%- for datos in partes %}
   <section class="challenge-part challenge-part--{{ datos.tipo }}">
+    <div class="challenge-part-body">
     <p class="challenge-round">{{ texts.ronda[datos.tipo] }}</p>
     <h3>{{ texts.tipoReto[datos.tipo] }}</h3>
 {%- if datos.tipo == 'motriz' %}
@@ -66,16 +68,20 @@
 {%- if datos.tipo == 'tutoria' and datos.avisoEtapas %}
     <p>{{ datos.avisoEtapas }}</p>
 {%- endif %}
+    </div>
 {%- if datos.materiales and datos.materiales.length %}
+    <div class="challenge-part-materials">
     <h4>{{ texts.encabezados.materiales }}</h4>
     <ul class="materials">
 {%- for material in datos.materiales %}
 {%- include "partials/material.njk" %}
 {%- endfor %}
     </ul>
+    </div>
 {%- endif %}
   </section>
 {%- endfor %}
+  </div>
 
   <h3>{{ texts.encabezados.fuentes }}</h3>
   <ul>
