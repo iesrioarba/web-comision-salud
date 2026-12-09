@@ -567,12 +567,11 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Hecho cuando**: la PR del suplente sale en verde sin ayuda.
   - **Comprobación**: enlace a la PR (cerrada) en ESTADO.md y «sí/no» por paso, sin nombres; lo que falle en la guía es una tarea nueva.
 
-**Checkpoint**: las cuatro historias funcionan. La 002 está lista para integrarse antes
-de la rama 001-T022+T023.
+**Checkpoint**: las cuatro historias funcionan, antes del estreno (001-T050).
 
 ---
 
-## Phase 7: Polish (antes de la rama 001-T022+T023)
+## Phase 7: Polish (T025 antes del despliegue, rama 001-T022+T023; T026 antes del estreno, 001-T050)
 
 - [ ] T025 Comprobaciones a mano C1, C2 y C3 de `specs/002-paginas-legales/quickstart.md` en las tres páginas y en `/404.html` (comprobación manual)
   - **Depende de**: grupo T015 integrado
@@ -686,8 +685,8 @@ fixtures `completo` y `pendientes`.
 - `src/lib/format.js` y `tests/unit/format.test.js`: grupo T006.
 - `scripts/check-schemas-sync.js` y su prueba: grupo T006.
 - `scripts/build-fixtures.js`: grupo T006.
-- `package.json`: (001-T013+T014) → grupo T006 → grupo T019 → 001-T022+T023.
-- `.github/workflows/despliegue.yml`: (001-T013+T014) → grupo T006 → grupo T019 → 001-T022+T023 → 001-T031+T032 → 001-T033+T034.
+- `package.json`: (001-T013+T014) → grupo T006 → 001-T022+T023 → grupo T019.
+- `.github/workflows/despliegue.yml`: (001-T013+T014) → grupo T006 → 001-T022+T023 → grupo T019 → 001-T031+T032 → 001-T033+T034.
 - `src/legal/datos.yml`: grupo T006 → T028 → T029 → T031.
 - `tests/fixtures/completo/` y `tests/fixtures/pendientes/`: T005 (solo `legal.yml`); cualquier rama de la 001 que cambie esas fixtures, antes o después.
 - `AGENTS.md` («Comprobaciones»): (001-T013+T014) → grupo T006 → 001-T022+T023.
