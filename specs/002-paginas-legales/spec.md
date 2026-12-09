@@ -78,7 +78,7 @@ cómo contactar con el centro, sin ayuda.
    revisión y la fecha de esa situación.
 4. **Given** el apartado de contenido no accesible, **When** la persona lo lee, **Then**
    ve cada contenido no accesible conocido (por ejemplo, materiales en PDF aún no
-   revisados y el Genially, contenido de terceros solo enlazado) con el motivo y, si la
+   revisados y el Genially del proyecto, como falta de conformidad) con el motivo y, si la
    hay, la alternativa.
 5. **Given** el apartado de contacto, **When** la persona quiere comunicar un problema,
    pedir información accesible o presentar una queja, **Then** encuentra un canal del
@@ -194,8 +194,9 @@ y la web muestra los datos nuevos.
   (T050 de la 001) no se hace con ningún dato pendiente.
 - **Canal de contacto de una persona**: si el único canal disponible es el correo de una
   persona, no se acepta (principio VIII); el canal DEBE ser del centro.
-- **Contenido de terceros** (el Genially): se declara como contenido de terceros solo
-  enlazado, que el centro no controla, sin prometer su accesibilidad.
+- **Genially del proyecto**: «El Arbalquimista de la salud» lo ha hecho la comisión y está
+  bajo el control del centro, así que no es contenido de terceros fuera del ámbito: se
+  declara como falta de conformidad, con su motivo y su alternativa (T007, DECIDIR-15).
 - **Materiales PDF sin revisar**: se citan como contenido no accesible hasta que se
   revisen (T047 C6 de la 001), con la alternativa disponible (la versión en texto de las
   infografías, FR-010 de la 001) y el ofrecimiento de pedirlos en formato accesible.
@@ -250,7 +251,7 @@ RD 1112/2018)
   conocido, agrupado según el modelo (falta de conformidad, carga desproporcionada, o
   fuera del ámbito de la legislación), con el motivo y la alternativa accesible si la
   hay. Como mínimo: los materiales en PDF que aún no se hayan revisado y el Genially
-  como contenido de terceros solo enlazado.
+  del proyecto como falta de conformidad (está bajo el control del centro).
 - **FR-011a**: La accesibilidad del panel DEBE comprobarse con el mismo método que la
   web pública (herramientas automáticas y revisión manual con teclado y lector de
   pantalla), y sus fallos DEBEN figurar en «Contenido no accesible». Como alternativa,
