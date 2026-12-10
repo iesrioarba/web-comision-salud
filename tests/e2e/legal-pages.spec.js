@@ -521,6 +521,9 @@ test('completo · aviso legal: CIF, dirección y correo de la fixture en «Quié
   await expect(section.filter({ hasText: 'X00000000' }), 'el CIF de la fixture').not.toHaveCount(0);
   await expect(section.filter({ hasText: 'Calle Inventada 1, 00000 Ejemplo' }), 'la dirección de la fixture').not.toHaveCount(0);
   await expect(section.filter({ hasText: 'centro@example.org' }), 'el correo de la fixture').not.toHaveCount(0);
+  const mail = section.locator('a[href="mailto:centro@example.org"]');
+  await expect(mail, 'el correo del centro es un enlace mailto:').toHaveCount(1);
+  await expect(mail).toHaveText('centro@example.org');
 });
 
 test('completo · aviso legal: ningún «Pendiente de confirmar» en la página', async ({ page }, testInfo) => {
@@ -540,4 +543,5 @@ test('pendientes · aviso legal: «Pendiente de confirmar» tres veces en «Qui�
   await expect(page.locator('div.legal > h2'), 'los tres apartados existen').toHaveCount(3);
   const text = (await followingNotice(page, 'titular').allTextContents()).join('\n');
   expect(text.split(PENDING).length - 1, 'CIF, dirección y correo pendientes: tres veces').toBe(3);
+  await expect(followingNotice(page, 'titular').locator('a[href^="mailto:"]'), 'sin correo no hay enlace mailto:').toHaveCount(0);
 });
