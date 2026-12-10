@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-04
+Actualizado: 2026-12-10
 
 ## Fase actual
 001: fase 6 (implementación); integrados el diseño (T020–T021), el calendario (T042–T044) y el Genially (T045–T046) · 002: revisión de sus tareas y después fase 6 (antes de T022 + T023)
