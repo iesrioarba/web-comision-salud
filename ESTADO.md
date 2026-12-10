@@ -63,6 +63,7 @@ Fase 6 (implementación).
 - 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza Michel.
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 - 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
+- 2026-12-10 · Estreno sin panel. El estreno (001-T050) no espera al panel ni a la respuesta del DPD. 002-T028 y 002-T029 pasan al hito «con el panel»; 002-T031 deja de depender de ellas; --estreno admite panel_comprobado vacío mientras el panel no esté publicado. Corrige el choque con la decisión del 2026-12-02 (L50). El cambio de dependencias va en un PR de especificación aparte.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -166,8 +167,16 @@ Actualizado 2026-12-10, tras el #45:
      (TRAEFIK_ACCESSLOG=false y 0 líneas con HTTP/ tras una visita real).
    - comprobar:cabeceras (T022) sin depender de octubre: pedir /, /404.html
      y el CSS. T024 es manual.
-2. Antes del estreno (001-T050): 002-T012, grupo 002-T019, 002-T022
-   (guía, con la comprobación de Traefik), 002-T026, 001-T047 y 001-T048.
+2. PR de especificación «estreno sin panel»: dependencias de 002-T028,
+   T029 y T031, regla de panel_comprobado en el esquema y en
+   check-legal.js, con su prueba. No bloquea el despliegue.
+3. Antes del estreno (001-T050):
+   - tras el despliegue: 002-T027 (C5 y C6);
+   - 002-T004 (tras 002-T003), 002-T012, grupo 002-T019, 002-T022,
+     002-T023, 002-T024 y 002-T026;
+   - 002-T017: visto bueno pendiente del #43;
+   - 001-T047 y 001-T048;
+   - la última: 002-T031.
 
 Pendiente de terceros: DECIDIR-3, DECIDIR-4, 002-T018 (bloquea 001-T040,
 no el despliegue), 002-T003 y el correo de delegación de la dirección.
