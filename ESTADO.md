@@ -64,6 +64,7 @@ Fase 6 (implementación).
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 - 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
 - 2026-12-10 · Estreno sin panel. El estreno (001-T050) no espera al panel ni a la respuesta del DPD. 002-T028 y 002-T029 pasan al hito «con el panel»; 002-T031 deja de depender de ellas; --estreno admite panel_comprobado vacío mientras el panel no esté publicado. Corrige el choque con la decisión del 2026-12-02 sobre el alcance del lanzamiento. El cambio de dependencias va en un PR de especificación aparte.
+- 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -174,8 +175,9 @@ Actualizado 2026-12-10, tras el #45:
    publicados el 2026-12-10 con el formato exacto (correo del 2026-12-09).
 3. Antes del estreno (001-T050):
    - tras el despliegue: 002-T027 (C5 y C6);
-   - 002-T004 (tras 002-T003), 002-T012, grupo 002-T019, 002-T022 (guía, con la comprobación de Traefik),
-     002-T023, 002-T024 y 002-T026;
+   - 002-T004 (tras 002-T003), 002-T012, grupo 002-T019,
+     002-T022 (guía, con la comprobación de Traefik), 002-T023,
+     002-T024 y 002-T026;
    - 001-T047 y 001-T048;
    - la última: 002-T031.
 4. Después del despliegue: PR de limpieza de nombres en el repositorio
@@ -183,4 +185,4 @@ Actualizado 2026-12-10, tras el #45:
    esquemas a la vez). No se reescribe el historial de git.
 
 Pendiente de terceros: DECIDIR-3, DECIDIR-4, 002-T018 (bloquea 001-T040,
-no el despliegue), 002-T003 y el correo de delegación de la dirección.
+no el despliegue) y 002-T003.
