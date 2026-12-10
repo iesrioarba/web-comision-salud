@@ -147,8 +147,10 @@ Actualizado 2026-12-10, tras el #45:
    - nginx con la configuración del ADR 0018: access_log off y errores
      de petición solo en nivel emerg (la frase de privacidad sobre la IP
      depende de esto).
-   - La imagen debe ejecutar `comprobar`, no solo `npm run build`, para
-     que actúe la detección del estreno de `comprobar:legal`.
+   - La etapa 1 del Dockerfile ejecuta `npm run build` y después
+     `npm run comprobar:legal`, para que la detección del estreno actúe
+     también en los despliegues que no pasan por Actions. El `comprobar`
+     completo no cabe en la imagen (necesita Chromium y Docker).
    - Tras desplegar, repetir la comprobación de Traefik
      (TRAEFIK_ACCESSLOG=false y 0 líneas con HTTP/ tras una visita real).
 2. Antes del estreno (001-T050): 002-T012, grupo 002-T019, 002-T022
