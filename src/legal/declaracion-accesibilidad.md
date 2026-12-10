@@ -5,9 +5,9 @@ actualizado: "2026-12-10"
 ---
 ## {{ texts.legal.encabezados.compromiso }}
 
-{{ legal.centro.nombre }} quiere que todas las personas puedan usar esta web, también quienes usan lector de pantalla, solo teclado u otras ayudas. Para eso sigue el Real Decreto 1112/2018 (RD 1112/2018): la norma española que obliga a los centros públicos a que sus webs y aplicaciones sean accesibles. Accesible quiere decir que cualquier persona puede leerla y manejarla.
+{{ legal.centro.nombre }} quiere que todas las personas puedan usar esta web, también quienes usan lector de pantalla, solo teclado u otras ayudas. Para eso sigue el Real Decreto 1112/2018 (RD 1112/2018): la norma española que obliga al sector público a que sus webs y aplicaciones sean accesibles. Accesible quiere decir que cualquier persona puede leerla y manejarla.
 
-Dirección de esta web: {{ legal.centro.webTexto }}. Esta declaración incluye las páginas del reto del mes, el calendario y los materiales. También habla del panel de edición, que es la herramienta que usa la comisión para publicar los contenidos.
+Dirección de esta web: {{ legal.centro.webTexto }}. Esta declaración incluye las páginas del reto del mes, el calendario y los materiales. También habla del panel de edición, la herramienta con la que la comisión publicará los contenidos más adelante.
 
 ## {{ texts.legal.encabezados.situacion }}
 
@@ -29,7 +29,7 @@ Aquí se cuentan las partes de la web que todavía no son accesibles. Se agrupan
 
 Esta declaración se preparó el {{ legal.declaracion.fechaPreparacionTexto }}.
 
-Se preparó con una autoevaluación, es decir, la propia comisión revisa su web. Primero se pasan herramientas automáticas, que detectan errores como textos con poco contraste. Después se revisa a mano: se recorre la web solo con el teclado y con un lector de pantalla, que es un programa que lee en voz alta lo que hay en la pantalla.
+Se preparó con una autoevaluación, es decir, el propio centro revisa su web. Primero se pasan herramientas automáticas, que detectan errores como textos con poco contraste. Después se revisa a mano: se recorre la web solo con el teclado y con un lector de pantalla, que es un programa que lee en voz alta lo que hay en la pantalla.
 
 {{ texts.compose.lastReview(legal.declaracion.fechaUltimaRevisionTexto) }}
 
