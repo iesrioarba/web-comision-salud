@@ -10,6 +10,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 const TITLE_SUFFIX = ' · Comisión de Salud · IES Río Arba';
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+// Enlaces del pie, en el orden del contrato (002-paginas-legales); T013 y T015 la amplían.
+const LEGAL_LINKS = [['Declaración de accesibilidad', '/accesibilidad/']];
 
 function listHtml(dir, base = dir) {
   const found = [];
@@ -139,5 +141,17 @@ test('nav: aria-current="page" solo en el enlace de la página actual', async ({
       else expect(current, `${url} · el enlace «${href}» no debe llevar aria-current`).toBeNull();
     }
     expect(entries.filter((e) => e.current !== null).length, `${url} · como mucho un enlace con aria-current`).toBeLessThanOrEqual(1);
+  });
+});
+
+test('pie: enlaces legales', async ({ page }, testInfo) => {
+  await eachPage(testInfo, page, 'pie legal', async (url) => {
+    const nav = page.locator('footer nav');
+    await expect(nav, `${url} · el footer debe tener exactamente un nav`).toHaveCount(1);
+    await expect(nav, `${url} · el nav del pie debe llamarse «Información legal»`).toHaveAttribute('aria-label', 'Información legal');
+    const links = nav.locator('ul > li > a');
+    await expect(links, `${url} · número de enlaces legales`).toHaveCount(LEGAL_LINKS.length);
+    const entries = await links.evaluateAll((els) => els.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
+    expect(entries, `${url} · enlaces legales, texto y href en orden`).toEqual(LEGAL_LINKS);
   });
 });

@@ -54,7 +54,7 @@ const EXPECTED = {
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
   enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
-  // Grupo T006 de 002-paginas-legales (interfaz común C); los grupos T009, T013 y T015 añaden las suyas.
+  // Grupo T006 de 002-paginas-legales (interfaz común C); el grupo T009 añade las suyas (los grupos T013 y T015 añadirán las suyas).
   legal: {
     pendienteDeConfirmar: 'Pendiente de confirmar',
     situacion: {
@@ -67,6 +67,19 @@ const EXPECTED = {
       'carga-desproporcionada': 'Carga desproporcionada',
       'fuera-de-ambito': 'Fuera del ámbito de la legislación',
     },
+    // Grupo T009.
+    navegacion: 'Información legal',
+    paginas: { accesibilidad: 'Declaración de accesibilidad' },
+    encabezados: {
+      compromiso: 'Compromiso y alcance',
+      situacion: 'Situación de cumplimiento',
+      contenidoNoAccesible: 'Contenido no accesible',
+      preparacion: 'Preparación de la declaración',
+      contacto: 'Observaciones y datos de contacto',
+      procedimiento: 'Procedimiento de aplicación',
+    },
+    enRevision: 'Esta declaración está en revisión',
+    panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
   },
 };
 
@@ -89,6 +102,18 @@ const COMPOSE_CASES = [
   ['nextChallenge', ['enero', 'Tema de prueba de enero'], 'Próximo reto: enero · Tema de prueba de enero'],
   ['nextChallenge', ['enero', null], 'enero · Por anunciar'],
   ['lastPublishedLink', ['noviembre', 'Reto de prueba inventado'], 'Ver el último reto publicado: noviembre · Reto de prueba inventado'],
+  // Grupo T009 de 002-paginas-legales.
+  ['lastUpdated', ['19 de noviembre de 2026'], 'Última actualización: 19 de noviembre de 2026'],
+  ['complianceStatement', ['parcialmente conforme'], 'Esta web es parcialmente conforme con el RD 1112/2018'],
+  ['inPanel', ['Contenido de prueba'], 'Contenido de prueba (panel de edición)'],
+  ['alternative', ['Alternativa de prueba'], 'Alternativa: Alternativa de prueba'],
+  [
+    'panelAlternative',
+    [5],
+    'Si editas y no puedes usar el panel, envía el contenido por el canal de contacto de accesibilidad; quien mantiene la web lo publica en un máximo de 5 días lectivos',
+  ],
+  ['lastReview', ['15 de septiembre de 2026'], 'Última revisión: 15 de septiembre de 2026'],
+  ['responseDeadline', [20], '20 días hábiles'],
 ];
 const COMPOSE_NAMES = [...new Set(COMPOSE_CASES.map(([name]) => name))].sort();
 
