@@ -1,0 +1,18 @@
+{%- for grupo in legal.declaracion.grupos -%}
+<h3>{{ grupo.titulo }}</h3>
+<ul>
+{%- for e in grupo.elementos -%}
+<li>
+<p>{% if e.ambito == 'panel' %}{{ texts.compose.inPanel(e.contenido) }}{% else %}{{ e.contenido }}{% endif %}</p>
+<p>{{ e.motivo }}</p>
+{%- if e.alternativa -%}
+<p>{{ texts.compose.alternative(e.alternativa) }}</p>
+{%- endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{%- endfor -%}
+{%- if legal.declaracion.panelComprobado === null -%}
+<p>{{ texts.legal.panelSinComprobar }}</p>
+{%- endif -%}
+<p>{{ texts.compose.panelAlternative(legal.accesibilidad.plazoContenidoPanelDiasLectivos) }}</p>
