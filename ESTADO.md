@@ -34,7 +34,7 @@ Fase 6 (implementación).
 - 2026-11-19 · Las páginas legales (002: declaración de accesibilidad, aviso legal y privacidad) se integran antes de desplegar la web nueva (T023).
 - 2026-11-19 · El VPS está en Fráncfort (Alemania), dentro de la UE.
 - 2026-11-19 · Plan de 002-paginas-legales aprobado (ADR 0017 a 0019).
-- 2026-11-24 · Interfaz de src/lib/format.js fijada en T005 y T008 de tasks.md: ocho funciones (formatDate, formatTime, formatFileType, formatFileSize, formatWeekRange, yearForMonth, toParagraphs) (formatDateWithoutWeekday, 002-T007, #37), ESM con exports con nombre. Si una tarea no fija la interfaz, se fija en tasks.md, en su propio commit, antes de escribir las pruebas.
+- 2026-11-24 · Interfaz de src/lib/format.js fijada en T005 y T008 de tasks.md: ocho funciones (formatDate, formatDateWithoutWeekday, formatTime, formatFileType, formatFileSize, formatWeekRange, yearForMonth, toParagraphs), ESM con exports con nombre. Si una tarea no fija la interfaz, se fija en tasks.md, en su propio commit, antes de escribir las pruebas (002-T007, #37).
 - 2026-11-24 · Fechas como fechas de calendario (UTC): el formato no depende de la zona horaria de la máquina.
 - 2026-11-24 · Tamaños de archivo: base 1024; por debajo de 1 MB, KB enteros (mínimo 1 KB); desde 1 MB, MB con un decimal y coma decimal.
 - 2026-11-25 · Los PR de tarea se integran con merge commit, no squash, para conservar el commit en rojo.
@@ -118,7 +118,7 @@ Fase 6 (implementación).
 - 2026-12-10 · 002-T013 + T014: información de privacidad (PR #42).
 - 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
 - 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
-- 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por Michel, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
+- 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |
 |---|---|---|---|
@@ -138,7 +138,6 @@ Fase 6 (implementación).
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
 - Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
 - Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre.
-- T022: comprobar:cabeceras no debe depender de octubre: pedir /, /404.html y la hoja de estilos.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
 - Auto mode: regla ask para gh pr merge (el push lo necesita /tarea).
