@@ -1,0 +1,9 @@
+{%- if legal.tratamientoEditores.encargados -%}
+<ul>
+{%- for encargado in legal.tratamientoEditores.encargados -%}
+<li>{{ encargado }}</li>
+{%- endfor -%}
+</ul>
+{%- else -%}
+<p>{{ texts.legal.pendienteDeConfirmar }}</p>
+{%- endif -%}

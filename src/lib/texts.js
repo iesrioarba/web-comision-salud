@@ -93,6 +93,7 @@ export const texts = Object.freeze({
     navegacion: 'Información legal',
     paginas: Object.freeze({
       accesibilidad: 'Declaración de accesibilidad',
+      privacidad: 'Privacidad',
     }),
     encabezados: Object.freeze({
       compromiso: 'Compromiso y alcance',
@@ -101,9 +102,13 @@ export const texts = Object.freeze({
       preparacion: 'Preparación de la declaración',
       contacto: 'Observaciones y datos de contacto',
       procedimiento: 'Procedimiento de aplicación',
+      siVisitas: 'Si visitas la web',
+      siEditas: 'Si editas la web desde el panel',
     }),
     enRevision: 'Esta declaración está en revisión',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
+    avisoEnlacesExternos:
+      'Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.',
   }),
   // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
   compose: Object.freeze({

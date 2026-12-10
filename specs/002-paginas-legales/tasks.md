@@ -428,7 +428,7 @@ encuentra responsable, finalidad, derechos y DPD (quickstart B: US2-1 a US2-4).
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T013 [P] [US2] Escribir los escenarios de privacidad en `tests/e2e/legal-pages.spec.js`, ampliar el pie en `tests/e2e/common.spec.js` y los textos en `tests/unit/texts.test.js` (en rojo)
+- [x] T013 [P] [US2] Escribir los escenarios de privacidad en `tests/e2e/legal-pages.spec.js`, ampliar el pie en `tests/e2e/common.spec.js` y los textos en `tests/unit/texts.test.js` (en rojo)
   - **Rama**: `tarea/002-T013-privacidad` (primer commit) · **Depende de**: grupo T009 integrado (comparten `texts.js`, `texts.test.js`, `base.njk`, `common.spec.js` y `legal-pages.spec.js`); DECIDIR-8 cerrado (el valor exacto de `avisoEnlacesExternos` lo fija la prueba)
   - **Interfaz que fijan las pruebas**: interfaz común C) (claves del grupo T013), F) y G).
   - **Casos**:
@@ -445,7 +445,7 @@ encuentra responsable, finalidad, derechos y DPD (quickstart B: US2-1 a US2-4).
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Escribir `src/legal/privacidad.md` y su parcial `src/_includes/partials/legal-processors.njk`, añadir «Privacidad» al pie de `src/_includes/layouts/base.njk` y sus textos a `src/lib/texts.js`
+- [x] T014 [US2] Escribir `src/legal/privacidad.md` y su parcial `src/_includes/partials/legal-processors.njk`, añadir «Privacidad» al pie de `src/_includes/layouts/base.njk` y sus textos a `src/lib/texts.js`
   - **Rama**: `tarea/002-T013-privacidad` · **Depende de**: T013; DECIDIR-7 y DECIDIR-8 (DECIDIR-9 y DECIDIR-12 cerrados el 2026-12-09); para integrar, T017
   - **Interfaz**: interfaz común C) (grupo T013), F) y G). Front matter `pagina: privacidad`, `permalink: /privacidad/`, `actualizado` entre comillas. Dos líneas `## {{ texts.legal.encabezados.siVisitas }}` y `## {{ texts.legal.encabezados.siEditas }}`.
     - «Si visitas la web» (FR-019): prosa con lo que se hace de verdad (FR-021): sin formularios, cookies, analítica ni servicios de terceros; no se guarda nada que identifique; nginx sin registros de visitas y errores sin IP (ADR 0018); el proxy tampoco guarda las visitas (resultado de T002, 2026-12-09). Y `<p>{{ texts.legal.avisoEnlacesExternos }}</p>` (punto 8 del encargo: los enlaces externos, como el Genially, llevan a sitios con su propia política de privacidad y cookies, y esta web no carga nada de ellos; texto en DECIDIR-8).
