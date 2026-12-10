@@ -7,7 +7,7 @@ actualizado: "2026-12-10"
 
 Esta parte habla de la web pública, la que puede ver cualquiera. No habla del panel de edición.
 
-La web pública no tiene formularios, no usa cookies (los pequeños ficheros que una web guarda en tu aparato) ni analítica (programas que cuentan y siguen las visitas), y no usa servicios de otras empresas que sigan lo que haces. No se guarda nada que te identifique.
+La web pública no tiene formularios, no usa cookies (los pequeños ficheros que una web guarda en tu aparato) ni analítica (programas que cuentan y siguen las visitas), y no usa servicios de otras empresas que sigan lo que haces. Esta web no guarda nada que te identifique.
 
 El servidor de la web no guarda registros de visitas: ni tu dirección IP (el número que identifica tu conexión a internet), ni la página que pides, ni la hora. Solo guarda los errores del servidor, y esos errores no llevan tu dirección IP. El proxy, el programa que recibe las visitas antes de que lleguen al servidor, tampoco guarda las visitas.
 
@@ -37,6 +37,6 @@ Encargados del tratamiento (otras empresas que guardan o tratan los datos por cu
 
 Conservación: los datos se guardarán mientras seas persona editora. Cuando dejes de serlo, se te quitará el acceso y se borrarán tus datos del panel.
 
-Derechos: puedes pedir acceso (saber qué datos tienen sobre ti), rectificación (corregirlos), supresión (borrarlos), oposición (negarte a que se usen), limitación (que se dejen de usar de momento) y portabilidad (recibirlos para llevarlos a otro sitio). Para ejercerlos, escribe a la delegación de protección de datos, cuyo correo está más arriba.
+Derechos: puedes pedir acceso (saber qué datos tienen sobre ti), rectificación (corregirlos), supresión (borrarlos), oposición (negarte a que se usen), limitación (que se dejen de usar de momento) y portabilidad (recibirlos para llevarlos a otro sitio). Para ejercerlos, dirígete al responsable del tratamiento; también puedes escribir a la delegación de protección de datos, cuyo correo está más arriba.
 
 Reclamación: si crees que tus datos no se tratan bien, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD), el organismo público que vigila que se cumpla la ley. {% set link = { url: 'https://sedeagpd.gob.es', text: 'Sede electrónica de la AEPD' } %}{% include "partials/external-link.njk" %}
