@@ -573,12 +573,13 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
 
 ## Phase 7: Polish (T025 antes del despliegue, rama 001-T022+T023; T026 antes del estreno, 001-T050)
 
-- [ ] T025 Comprobaciones a mano C1, C2 y C3 de `specs/002-paginas-legales/quickstart.md` en las tres páginas y en `/404.html` (comprobación manual)
+- [x] T025 Comprobaciones a mano C1, C2 y C3 de `specs/002-paginas-legales/quickstart.md` en las tres páginas y en `/404.html` (comprobación manual)
   - **Depende de**: grupo T015 integrado
   - **Dónde**: en local, sobre la compilación (`npm run build` y `node scripts/serve-static.js _site <puerto>`), antes del despliegue; no hace falta la web publicada.
   - **Pasos**: C1 teclado (se llega a los tres enlaces del pie y se recorren las páginas; foco visible sobre el diseño D, también en las pastillas del pie); C2 VoiceOver + Safari o NVDA + Chrome (navegación por encabezados; se anuncia el `nav` «Información legal»; el enlace de la página actual se anuncia como actual); C3 impresión (legibles, sin menús ni pie); además, a 320 px y al 200 % sin desplazamiento horizontal (lo comprueba también `common.spec.js`).
   - **Hecho cuando**: los puntos tienen resultado; lo que falle es una tarea nueva.
   - **Comprobación**: tabla con navegador y lector usados, en ESTADO.md o en la PR de cierre.
+  - **Resultado (2026-12-10)**: C1, C2 y C3 OK en `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y `/404.html`, con Safari y VoiceOver + Safari (macOS), por Michel, en local sobre la compilación de `main` (36cb52f). Tabla en ESTADO.md. NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 - [ ] T026 Revisión de los textos contra el modelo europeo y FR-004 a FR-017 (quickstart C4)
   - **Depende de**: T025
