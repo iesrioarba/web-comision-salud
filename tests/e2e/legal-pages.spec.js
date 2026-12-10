@@ -1,4 +1,4 @@
-// Escenarios de /accesibilidad/ (US1) y /privacidad/ (US2) de 002-paginas-legales. Cada prueba es de un
+// Escenarios de /accesibilidad/ (US1), /privacidad/ (US2) y /aviso-legal/ (US3) de 002-paginas-legales. Cada prueba es de un
 // solo proyecto: «real» sirve content/ y src/legal/datos.yml, y las fixtures
 // «completo» y «pendientes» sirven su tests/fixtures/<nombre>/legal.yml, todo
 // inventado. Sobre «real» solo se comprueban estructura y textos fijos.
@@ -450,4 +450,98 @@ test('pendientes · privacidad: ningún ul de encargados', async ({ page }, test
   await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
   await expect(followingPrivacy(page, 'siEditas', 'ul'), 'ningún ul en «Si editas la web desde el panel»').toHaveCount(0);
   await expect(page.locator('main li').filter({ hasText: /Encargado de prueba/ }), 'ningún encargado').toHaveCount(0);
+});
+
+// ---------- /aviso-legal/ (US3) ----------
+
+const URL_NOTICE = '/aviso-legal/';
+const TITLE_NOTICE = 'Aviso legal · Comisión de Salud · IES Río Arba';
+const H1_NOTICE = 'Aviso legal';
+const NOTICE_HEADINGS = {
+  titular: 'Quién es el titular',
+  finalidad: 'Para qué es esta web',
+  enlacesExternos: 'Enlaces a otros sitios',
+};
+const NOTICE_ORDER = Object.keys(NOTICE_HEADINGS);
+// Constantes del esquema (contracts/legal.schema.json), no datos del archivo real.
+const CENTER_NAME = 'IES Río Arba';
+const CENTER_DEPENDENCY = 'Departamento de Educación del Gobierno de Aragón';
+
+// Como following, pero con los tres h2 de /aviso-legal/.
+function followingNotice(page, key, tag = '*') {
+  const position = NOTICE_ORDER.indexOf(key) + 1;
+  return page.locator(
+    `xpath=//div[contains(concat(" ", normalize-space(@class), " "), " legal ")]/${tag}[not(self::h2)][count(preceding-sibling::h2)=${position}]`,
+  );
+}
+
+async function openNotice(page) {
+  await page.goto(URL_NOTICE);
+  await expect(page.locator('h1'), 'la página /aviso-legal/ debe tener un h1').toHaveText(H1_NOTICE);
+}
+
+test('real · aviso legal: título, un único h1 y fecha de última actualización', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openNotice(page);
+  await expect(page, 'el title debe ser el del contrato').toHaveTitle(TITLE_NOTICE);
+  await expect(page.locator('h1'), 'debe haber un único h1').toHaveCount(1);
+  await expect(page.locator('main > p.legal-updated'), 'main > p.legal-updated con la fecha larga').toHaveText(
+    new RegExp(`^Última actualización: ${LONG_DATE}$`),
+  );
+});
+
+test('real · aviso legal: los h2 de div.legal son los tres del contrato, en orden', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openNotice(page);
+  await expect(page.locator('div.legal > h2'), 'los h2 de div.legal en orden').toHaveText(Object.values(NOTICE_HEADINGS));
+});
+
+test('real · aviso legal: «Quién es el titular» nombra al centro y a su dependencia', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openNotice(page);
+  const section = followingNotice(page, 'titular');
+  await expect(section.filter({ hasText: CENTER_NAME }), 'el nombre del centro').not.toHaveCount(0);
+  await expect(section.filter({ hasText: CENTER_DEPENDENCY }), 'la dependencia del centro').not.toHaveCount(0);
+});
+
+test('real · aviso legal: sin form, img, video, iframe ni audio en main', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openNotice(page);
+  await expect(page.locator('main form, main img, main video, main iframe, main audio')).toHaveCount(0);
+});
+
+test('completo · aviso legal: CIF, dirección y correo de la fixture en «Quién es el titular»', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  const center = readLegal('completo').centro;
+  expect(center?.cif, 'completo debe tener cif «X00000000»').toBe('X00000000');
+  expect(center?.direccion_postal, 'completo debe tener la dirección de prueba').toBe('Calle Inventada 1, 00000 Ejemplo');
+  expect(center?.correo, 'completo debe tener el correo centro@example.org').toBe('centro@example.org');
+  await openNotice(page);
+  const section = followingNotice(page, 'titular');
+  await expect(section.filter({ hasText: 'X00000000' }), 'el CIF de la fixture').not.toHaveCount(0);
+  await expect(section.filter({ hasText: 'Calle Inventada 1, 00000 Ejemplo' }), 'la dirección de la fixture').not.toHaveCount(0);
+  await expect(section.filter({ hasText: 'centro@example.org' }), 'el correo de la fixture').not.toHaveCount(0);
+  const mail = section.locator('a[href="mailto:centro@example.org"]');
+  await expect(mail, 'el correo del centro es un enlace mailto:').toHaveCount(1);
+  await expect(mail).toHaveText('centro@example.org');
+});
+
+test('completo · aviso legal: ningún «Pendiente de confirmar» en la página', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  await openNotice(page);
+  await expect(page.locator('div.legal > h2'), 'los tres apartados existen').toHaveCount(3);
+  await expect(page.getByText(PENDING), 'no debe quedar nada pendiente').toHaveCount(0);
+});
+
+test('pendientes · aviso legal: «Pendiente de confirmar» tres veces en «Quién es el titular»', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'pendientes');
+  const center = readLegal('pendientes').centro;
+  expect(center?.cif, 'pendientes debe tener cif null').toBeNull();
+  expect(center?.direccion_postal, 'pendientes debe tener direccion_postal null').toBeNull();
+  expect(center?.correo, 'pendientes debe tener correo null').toBeNull();
+  await openNotice(page);
+  await expect(page.locator('div.legal > h2'), 'los tres apartados existen').toHaveCount(3);
+  const text = (await followingNotice(page, 'titular').allTextContents()).join('\n');
+  expect(text.split(PENDING).length - 1, 'CIF, dirección y correo pendientes: tres veces').toBe(3);
+  await expect(followingNotice(page, 'titular').locator('a[href^="mailto:"]'), 'sin correo no hay enlace mailto:').toHaveCount(0);
 });

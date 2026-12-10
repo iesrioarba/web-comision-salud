@@ -54,7 +54,7 @@ const EXPECTED = {
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
   enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
-  // Grupo T006 de 002-paginas-legales (interfaz común C); el grupo T009 y T013 añaden las suyas (el grupo T015 añadirá las suyas).
+  // Grupo T006 de 002-paginas-legales (interfaz común C); los grupos T009, T013 y T015 añaden las suyas.
   legal: {
     pendienteDeConfirmar: 'Pendiente de confirmar',
     situacion: {
@@ -69,7 +69,7 @@ const EXPECTED = {
     },
     // Grupo T009.
     navegacion: 'Información legal',
-    paginas: { accesibilidad: 'Declaración de accesibilidad', privacidad: 'Privacidad' },
+    paginas: { accesibilidad: 'Declaración de accesibilidad', avisoLegal: 'Aviso legal', privacidad: 'Privacidad' },
     encabezados: {
       compromiso: 'Compromiso y alcance',
       situacion: 'Situación de cumplimiento',
@@ -80,6 +80,10 @@ const EXPECTED = {
       // Grupo T013.
       siVisitas: 'Si visitas la web',
       siEditas: 'Si editas la web desde el panel',
+      // Grupo T015.
+      titular: 'Quién es el titular',
+      finalidad: 'Para qué es esta web',
+      enlacesExternos: 'Enlaces a otros sitios',
     },
     enRevision: 'Esta declaración está en revisión',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',

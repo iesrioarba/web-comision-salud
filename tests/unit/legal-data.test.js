@@ -19,6 +19,7 @@ const KEYS = {
     'cif',
     'cifTexto',
     'correo',
+    'correoHref',
     'correoTexto',
     'dependencia',
     'direccionPostal',
@@ -110,6 +111,7 @@ describe('loadLegal: completo', () => {
       direccionPostalTexto: 'Calle Inventada 1, 00000 Ejemplo',
       correo: 'centro@example.org',
       correoTexto: 'centro@example.org',
+      correoHref: 'mailto:centro@example.org',
       web: 'https://example.org',
       webTexto: 'https://example.org',
     });
@@ -231,6 +233,7 @@ describe('loadLegal: pendientes', () => {
       direccionPostalTexto: PENDING,
       correo: null,
       correoTexto: PENDING,
+      correoHref: null,
       web: null,
       webTexto: PENDING,
     });
