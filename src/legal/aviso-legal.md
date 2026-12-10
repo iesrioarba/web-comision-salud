@@ -11,7 +11,7 @@ CIF (el número que identifica al centro ante Hacienda): {{ legal.centro.cifText
 
 Dirección postal: {{ legal.centro.direccionPostalTexto }}.
 
-Correo del centro: {{ legal.centro.correoTexto }}.
+Correo del centro: {% if legal.centro.correoHref %}<a href="{{ legal.centro.correoHref }}">{{ legal.centro.correo }}</a>{% else %}{{ legal.centro.correoTexto }}{% endif %}.
 
 ## {{ texts.legal.encabezados.finalidad }}
 
