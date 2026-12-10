@@ -1,8 +1,11 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-04
+Actualizado: 2026-12-10
 
 ## Fase actual
-001: fase 6 (implementación); integrados el diseño (T020–T021), el calendario (T042–T044) y el Genially (T045–T046) · 002: revisión de sus tareas y después fase 6 (antes de T022 + T023)
+Fase 6 (implementación).
+- 002 (páginas legales): checkpoint cumplido. Las tres páginas están en
+  main (#41–#44) y T025 está hecha (#45, 2026-12-10).
+- Siguiente grupo: 001-T022 a 001-T024 (despliegue sin anunciar).
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -31,7 +34,7 @@ Actualizado: 2026-12-04
 - 2026-11-19 · Las páginas legales (002: declaración de accesibilidad, aviso legal y privacidad) se integran antes de desplegar la web nueva (T023).
 - 2026-11-19 · El VPS está en Fráncfort (Alemania), dentro de la UE.
 - 2026-11-19 · Plan de 002-paginas-legales aprobado (ADR 0017 a 0019).
-- 2026-11-24 · Interfaz de src/lib/format.js fijada en T005 y T008 de tasks.md: siete funciones (formatDate, formatTime, formatFileType, formatFileSize, formatWeekRange, yearForMonth, toParagraphs), ESM con exports con nombre. Si una tarea no fija la interfaz, se fija en tasks.md, en su propio commit, antes de escribir las pruebas.
+- 2026-11-24 · Interfaz de src/lib/format.js fijada en T005 y T008 de tasks.md: ocho funciones (formatDate, formatDateWithoutWeekday, formatTime, formatFileType, formatFileSize, formatWeekRange, yearForMonth, toParagraphs), ESM con exports con nombre. Si una tarea no fija la interfaz, se fija en tasks.md, en su propio commit, antes de escribir las pruebas (002-T007, #37).
 - 2026-11-24 · Fechas como fechas de calendario (UTC): el formato no depende de la zona horaria de la máquina.
 - 2026-11-24 · Tamaños de archivo: base 1024; por debajo de 1 MB, KB enteros (mínimo 1 KB); desde 1 MB, MB con un decimal y coma decimal.
 - 2026-11-25 · Los PR de tarea se integran con merge commit, no squash, para conservar el commit en rojo.
@@ -60,6 +63,8 @@ Actualizado: 2026-12-04
 - 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza Michel.
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 - 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
+- 2026-12-10 · Estreno sin panel. El estreno (001-T050) no espera al panel ni a la respuesta del DPD. 002-T028 y 002-T029 pasan al hito «con el panel»; 002-T031 deja de depender de ellas; --estreno admite panel_comprobado vacío mientras el panel no esté publicado. Corrige el choque con la decisión del 2026-12-02 sobre el alcance del lanzamiento. El cambio de dependencias va en un PR de especificación aparte.
+- 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -103,7 +108,19 @@ Actualizado: 2026-12-04
 - 2026-12-04 · Vocabulario de juego y aria-current (PR #31).
 - 2026-12-04 · 001-T045 + T046: enlace al Genially con aviso de contraseña y URL real; bloque en el parcial src/_includes/partials/genially.njk (PR #32).
 - 2026-12-04 · Recorrido manual de T046 con teclado y VoiceOver en Safari (proyecto real y fixture sin-reto-en-curso): hecho y anotado en el PR #32. NVDA con Chrome queda para T047.
-- 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por Michel, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
+- 2026-12-09 · 002-T001 y 002-T002 (manuales, del webmaster): canal de contacto de accesibilidad confirmado por escrito por la dirección (DECIDIR-1 y DECIDIR-2 cerrados; DECIDIR-3 sigue abierto); registros de acceso del proxy (Traefik) desactivados y comprobados con una visita real, con aviso a quienes gestionan el VPS (DECIDIR-12, ADR 0018).
+- 2026-12-09 · 002: tareas revisadas y alineadas con el estado de la 001; el Genially, como falta de conformidad (PR #34).
+- 2026-12-09 · 002-T005: datos legales inventados en las fixtures completo y pendientes (PR #35).
+- 2026-12-09 · 002: esquema legal compatible con Ajv en modo estricto (PR #36).
+- 2026-12-09 · 002-T006 + T007 + T008: pruebas de la base legal, datos legales validados, capa de datos, esquema y comprobar:legal en npm run comprobar, en Actions y en AGENTS.md; hallazgos H1, H2 y H7 de la revisión corregidos; visto bueno del webmaster del centro por delegación de la dirección (PR #37).
+- 2026-12-09 · Diseño: materiales alineados en las tarjetas de reto (PR #38).
+- 2026-12-09 · 002: despliegue sin anunciar con las tres páginas legales; fases 6 y 7 de la 002 recortadas (PR #39).
+- 2026-12-09 · Diseño: cajas de materiales alineadas arriba y con su alto natural (PR #40).
+- 2026-12-10 · 002-T009 + T010 + T011: declaración de accesibilidad, layout legal y pie «Información legal» (PR #41).
+- 2026-12-10 · 002-T013 + T014: información de privacidad (PR #42).
+- 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
+- 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
+- 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |
 |---|---|---|---|
@@ -123,8 +140,6 @@ Actualizado: 2026-12-04
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
 - Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
 - Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre.
-- 002, antes de implementarla: 002-T007 da por hecho el import de format.js y los filtros en eleventy.config.js (ya no están); sus textos fijos van a texts.js; renombrar pendiente (es función: en inglés).
-- T022: comprobar:cabeceras no debe depender de octubre: pedir /, /404.html y la hoja de estilos.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
 - Auto mode: regla ask para gh pr merge (el push lo necesita /tarea).
@@ -135,11 +150,39 @@ Actualizado: 2026-12-04
 - Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI; (c) T047: probar con VoiceOver en iPhone con la web desplegada.
 
 ## Pendiente para enero
-- 002 (páginas legales): revisión de sus tareas y luego implementación.
-- T022–T024: despliegue; comprobar:cabeceras sin depender de octubre (pedir /, /404.html y el CSS); T024 es manual.
 - T047: comprobaciones a mano (NVDA con Chrome incluido).
 - T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge.
 - T050: estreno.
 
 ## Próximo paso
-PR de revisión de las tareas de 002.
+Actualizado 2026-12-10, tras el #45:
+1. Despliegue sin anunciar: 001-T022 a 001-T024.
+   - nginx con la configuración del ADR 0018: access_log off y errores
+     de petición solo en nivel emerg (la frase de privacidad sobre la IP
+     depende de esto).
+   - La etapa 1 del Dockerfile ejecuta `npm run build` y después
+     `npm run comprobar:legal`, para que la detección del estreno actúe
+     también en los despliegues que no pasan por Actions. El `comprobar`
+     completo no cabe en la imagen (necesita Chromium y Docker).
+   - Tras desplegar, repetir la comprobación de Traefik
+     (TRAEFIK_ACCESSLOG=false y 0 líneas con HTTP/ tras una visita real).
+   - comprobar:cabeceras: rutas según 001-T022 (sin depender de octubre).
+     001-T024 es manual.
+2. PR de especificación «estreno sin panel»: dependencias de 002-T028,
+   T029 y T031, regla de panel_comprobado en el esquema y en
+   check-legal.js, con su prueba. No bloquea el despliegue.
+   Incluye actualizar el Resultado de 002-T017: vistos buenos de #41 a #44
+   publicados el 2026-12-10 con el formato exacto (correo del 2026-12-09).
+3. Antes del estreno (001-T050):
+   - tras el despliegue: 002-T027 (C5 y C6);
+   - 002-T004 (tras 002-T003), 002-T012, grupo 002-T019,
+     002-T022 (guía, con la comprobación de Traefik), 002-T023,
+     002-T024 y 002-T026;
+   - 001-T047 y 001-T048;
+   - la última: 002-T031.
+4. Después del despliegue: PR de limpieza de nombres en el repositorio
+   («Michel» → cargo, con la gramática correcta; los dos $comment de los
+   esquemas a la vez). No se reescribe el historial de git.
+
+Pendiente de terceros: DECIDIR-3, DECIDIR-4, 002-T018 (bloquea 001-T040,
+no el despliegue) y 002-T003.
