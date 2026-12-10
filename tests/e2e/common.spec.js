@@ -13,6 +13,7 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // Enlaces del pie, en el orden del contrato (002-paginas-legales); T013 y T015 la amplían.
 const LEGAL_LINKS = [
   ['Declaración de accesibilidad', '/accesibilidad/'],
+  ['Aviso legal', '/aviso-legal/'],
   ['Privacidad', '/privacidad/'],
 ];
 
