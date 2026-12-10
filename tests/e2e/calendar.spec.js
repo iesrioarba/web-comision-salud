@@ -125,7 +125,7 @@ async function expectCalendar(page, url, expected) {
 // Enlaces del nav: «Inicio» y «El tablero», en orden.
 async function expectNav(page, url) {
   await page.goto(url);
-  const links = page.getByRole('navigation').locator('a');
+  const links = page.getByRole('navigation', { name: 'Principal' }).locator('a');
   await expect(links, `${url} · enlaces del nav`).toHaveText(['Inicio', 'El tablero']);
   const hrefs = await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')));
   expect(hrefs, `${url} · destinos del nav`).toEqual(['/', '/calendario/']);

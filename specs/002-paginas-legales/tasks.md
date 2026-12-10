@@ -364,7 +364,7 @@ encuentra el canal de contacto y el plazo de 20 días hábiles (quickstart B: US
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T009 [P] [US1] Escribir los escenarios de la declaración y del pie en `tests/e2e/legal-pages.spec.js`, `tests/e2e/common.spec.js` y `tests/unit/texts.test.js` (en rojo)
+- [x] T009 [P] [US1] Escribir los escenarios de la declaración y del pie en `tests/e2e/legal-pages.spec.js`, `tests/e2e/common.spec.js` y `tests/unit/texts.test.js` (en rojo)
   - **Rama**: `tarea/002-T009-declaracion` (primer commit) · **Depende de**: grupo T006 integrado
   - **Interfaz que fijan las pruebas**: interfaz común C) (claves del grupo T009), F), G) y K).
   - **Casos**:
@@ -381,14 +381,14 @@ encuentra el canal de contacto y el plazo de 20 días hábiles (quickstart B: US
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Crear el layout `src/_includes/layouts/legal.njk`, el `nav` «Información legal» en el `footer` de `src/_includes/layouts/base.njk` con el enlace a la declaración, los textos del grupo en `src/lib/texts.js` y los estilos de `src/assets/css/main.css`
+- [x] T010 [US1] Crear el layout `src/_includes/layouts/legal.njk`, el `nav` «Información legal» en el `footer` de `src/_includes/layouts/base.njk` con el enlace a la declaración, los textos del grupo en `src/lib/texts.js` y los estilos de `src/assets/css/main.css`
   - **Rama**: `tarea/002-T009-declaracion` · **Depende de**: T009; DECIDIR-14 (aspecto)
   - **Interfaz**: interfaz común C) (claves del grupo T009), F) (layout), G) y J).
   - **Ficheros**: `src/_includes/layouts/legal.njk` (nuevo), `src/_includes/layouts/base.njk` (solo el `nav` nuevo dentro de `footer`; ni la cabecera, ni el `<p>` del pie, ni el `noindex`), `src/lib/texts.js`, `src/assets/css/main.css`. Nada más.
   - **Hecho cuando**: «pie: enlaces legales» y `texts.test.js` pasan; las pruebas de la 001 siguen en verde sin cambios.
   - **Comprobación**: `node --test tests/unit/` con código 0; `npx playwright test tests/e2e/common.spec.js` en verde; `grep -rnE "Información legal|Declaración de accesibilidad|Última actualización|Pendiente de confirmar" src/_includes src/*.njk` no devuelve nada; `grep -rn "| safe" src/_includes/partials src/*.njk` no devuelve nada; `grep -n "| safe" src/_includes/layouts/*.njk` solo devuelve `{{ content | safe }}` (una línea en `base.njk` y una en `legal.njk`); `git diff main -- src/_includes/layouts/base.njk` solo añade líneas dentro de `<footer>`; tamaño de `main.css` ≤ 20 KB (`wc -c`). **[regla grep/diff]**
 
-- [ ] T011 [US1] Escribir la declaración en `src/legal/declaracion-accesibilidad.md` y sus bloques generados en `src/_includes/partials/legal-not-accessible.njk`
+- [x] T011 [US1] Escribir la declaración en `src/legal/declaracion-accesibilidad.md` y sus bloques generados en `src/_includes/partials/legal-not-accessible.njk`
   - **Rama**: `tarea/002-T009-declaracion` · **Depende de**: T010; DECIDIR-7 (`actualizado`); para integrar, T017 (visto bueno de la dirección)
   - **Interfaz**: interfaz común F). Front matter: `pagina: accesibilidad`, `permalink: /accesibilidad/`, `actualizado: "<AAAA-MM-DD>"` (DECIDIR-7). Seis líneas `## {{ texts.legal.encabezados.<clave> }}` en el orden del contrato. Bajo cada una, prosa en español claro para 12 años con la explicación de cada término legal (FR-004), redactada por el implementador como propuesta para la dirección (T017), y estos datos y bloques:
     - «Compromiso y alcance»: `{{ legal.centro.nombre }}`, RD 1112/2018, `{{ legal.centro.webTexto }}`, qué incluye (reto del mes, calendario, materiales) y que también se aplica al panel de edición (FR-009).

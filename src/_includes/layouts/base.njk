@@ -24,6 +24,11 @@
   </main>
   <footer>
     <p>Comisión de Salud · IES Río Arba · Tauste</p>
+    <nav aria-label="{{ texts.legal.navegacion }}">
+      <ul>
+        <li><a href="/accesibilidad/"{% if page.url == '/accesibilidad/' %} aria-current="page"{% endif %}>{{ texts.legal.paginas.accesibilidad }}</a></li>
+      </ul>
+    </nav>
   </footer>
 </body>
 </html>

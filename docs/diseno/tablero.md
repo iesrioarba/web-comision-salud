@@ -56,6 +56,7 @@ Todo el texto es tinta sobre esos fondos (contraste > 8:1). Única excepción: e
 - **Genially**: bloque tinta con texto blanco, etiqueta amarilla, radio 22 px.
 - **Fuentes**: tarjeta blanca con borde 3 px.
 - **Pie**: `border-top: 3px` tinta, fondo papel.
+- **Páginas legales** (DECIDIR-14 de la 002, aspecto A, Michel, 2026-12-09): el texto legal va dentro de una tarjeta como la de «Fuentes» (blanca, borde 3 px tinta, radio 18 px), sin vocabulario de juego. Los enlaces legales del pie (`nav` «Información legal») son pastillas como las del menú.
 
 ## T021: móvil, zoom e impresión
 - Por debajo de 600 px: sin giros, sombras a 4 px, `padding-inline: 1rem`, casillas a una columna si hace falta. A 320 px y al 200 % no hay desplazamiento horizontal.

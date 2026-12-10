@@ -513,6 +513,42 @@ h5 {
   margin-top: 1rem;
 }
 
+/* Páginas legales: tarjeta blanca como «Fuentes», con separación normal dentro */
+.legal-updated + .legal {
+  margin-top: 1.5rem;
+}
+
+.legal {
+  padding: 2rem;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+}
+
+.legal > * + * {
+  margin-top: 1rem;
+}
+
+.legal > * + h2 {
+  margin-top: 2.5rem;
+}
+
+.legal > * + h3 {
+  margin-top: 1.5rem;
+}
+
+.legal ul {
+  padding-left: 1.5rem;
+}
+
+.legal li + li {
+  margin-top: 0.75rem;
+}
+
+.legal li p + p {
+  margin-top: 0.25rem;
+}
+
 /* Pie */
 footer {
   padding-block: 1.5rem;
@@ -523,6 +559,10 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+footer nav {
+  margin-top: 1rem;
 }
 
 /* Móvil: menos de 600 px (599.98px evita el hueco con el ancho 600). Sin giros, sombras de 4px. */
@@ -550,7 +590,8 @@ footer p {
   }
 
   .challenge,
-  .genially {
+  .genially,
+  .legal {
     padding: 1rem;
   }
 

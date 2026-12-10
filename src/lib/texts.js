@@ -90,6 +90,20 @@ export const texts = Object.freeze({
       'carga-desproporcionada': 'Carga desproporcionada',
       'fuera-de-ambito': 'Fuera del ámbito de la legislación',
     }),
+    navegacion: 'Información legal',
+    paginas: Object.freeze({
+      accesibilidad: 'Declaración de accesibilidad',
+    }),
+    encabezados: Object.freeze({
+      compromiso: 'Compromiso y alcance',
+      situacion: 'Situación de cumplimiento',
+      contenidoNoAccesible: 'Contenido no accesible',
+      preparacion: 'Preparación de la declaración',
+      contacto: 'Observaciones y datos de contacto',
+      procedimiento: 'Procedimiento de aplicación',
+    }),
+    enRevision: 'Esta declaración está en revisión',
+    panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
   }),
   // Textos fijos con datos dentro: las plantillas llaman a estas funciones.
   compose: Object.freeze({
@@ -104,5 +118,13 @@ export const texts = Object.freeze({
     nextChallenge: (mes, tema) => (tema ? `Próximo reto: ${mes} · ${tema}` : `${mes} · ${TO_ANNOUNCE}`),
     lastPublishedLink: (mes, nombre) => `Ver el último reto publicado: ${mes} · ${nombre}`,
     recipient: (destinatarioTexto) => `Para: ${destinatarioTexto}`,
+    lastUpdated: (fechaTexto) => `Última actualización: ${fechaTexto}`,
+    complianceStatement: (situacionTexto) => `Esta web es ${situacionTexto} con el RD 1112/2018`,
+    inPanel: (contenido) => `${contenido} (panel de edición)`,
+    alternative: (texto) => `Alternativa: ${texto}`,
+    panelAlternative: (dias) =>
+      `Si editas y no puedes usar el panel, envía el contenido por el canal de contacto de accesibilidad; quien mantiene la web lo publica en un máximo de ${dias} días lectivos`,
+    lastReview: (fechaTexto) => `Última revisión: ${fechaTexto}`,
+    responseDeadline: (dias) => `${dias} días hábiles`,
   }),
 });
