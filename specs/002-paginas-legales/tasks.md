@@ -471,7 +471,7 @@ desde el pie (quickstart B: US3-1 a US3-3).
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T015 [P] [US3] Escribir los escenarios del aviso legal en `tests/e2e/legal-pages.spec.js`, completar el pie en `tests/e2e/common.spec.js` y los textos en `tests/unit/texts.test.js` (en rojo)
+- [x] T015 [P] [US3] Escribir los escenarios del aviso legal en `tests/e2e/legal-pages.spec.js`, completar el pie en `tests/e2e/common.spec.js` y los textos en `tests/unit/texts.test.js` (en rojo)
   - **Rama**: `tarea/002-T015-aviso-legal` (primer commit) · **Depende de**: grupo T013 integrado (mismos ficheros compartidos)
   - **Interfaz que fijan las pruebas**: interfaz común C) (grupo T015), F) y G).
   - **Casos**:
@@ -488,7 +488,7 @@ desde el pie (quickstart B: US3-1 a US3-3).
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Escribir `src/legal/aviso-legal.md`, añadir «Aviso legal» al pie de `src/_includes/layouts/base.njk` y sus textos a `src/lib/texts.js`
+- [x] T016 [US3] Escribir `src/legal/aviso-legal.md`, añadir «Aviso legal» al pie de `src/_includes/layouts/base.njk` y sus textos a `src/lib/texts.js`
   - **Rama**: `tarea/002-T015-aviso-legal` · **Depende de**: T015; DECIDIR-7; para integrar, T017
   - **Interfaz**: interfaz común C) (grupo T015), F) y G). Front matter `pagina: avisoLegal`, `permalink: /aviso-legal/`, `actualizado` entre comillas. Tres líneas `## {{ texts.legal.encabezados.<clave> }}`. «Quién es el titular» con `{{ legal.centro.nombre }}`, `{{ legal.centro.dependencia }}`, `cifTexto`, `direccionPostalTexto` y `correoTexto` (FR-016); «Para qué es esta web» en prosa (FR-016); «Enlaces a otros sitios» en prosa: no dependen del centro y el centro no responde de su contenido (FR-017). Pie: el `li` «Aviso legal» entre los otros dos (G).
   - **Ficheros**: `src/legal/aviso-legal.md` (nuevo), `src/_includes/layouts/base.njk` (solo el `li` nuevo del pie), `src/lib/texts.js`. Nada más.
