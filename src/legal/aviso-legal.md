@@ -21,4 +21,4 @@ Esta web es de la Comisión de Salud del centro. Sirve para informar de los reto
 
 Algunos enlaces de esta web llevan a otros sitios. Esos enlaces llevan al final la marca {{ texts.sitioExterno }}.
 
-Los sitios externos no dependen del centro, y el centro no responde de su contenido. El juego del proyecto en Genially es distinto: lo ha hecho la comisión, pero está guardado en Genially, que es un servicio de otra empresa.
+Los sitios externos no dependen del centro, y el centro no responde de su contenido. El juego del proyecto en Genially es una excepción: lo ha hecho la comisión y el centro responde de su contenido. Está alojado en Genially, un servicio de otra empresa con su propia política de privacidad y de cookies.
