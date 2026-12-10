@@ -103,6 +103,13 @@ Actualizado: 2026-12-04
 - 2026-12-04 · Vocabulario de juego y aria-current (PR #31).
 - 2026-12-04 · 001-T045 + T046: enlace al Genially con aviso de contraseña y URL real; bloque en el parcial src/_includes/partials/genially.njk (PR #32).
 - 2026-12-04 · Recorrido manual de T046 con teclado y VoiceOver en Safari (proyecto real y fixture sin-reto-en-curso): hecho y anotado en el PR #32. NVDA con Chrome queda para T047.
+- 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por Michel, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
+
+| Comprobación | Páginas | Navegador y lector | Resultado |
+|---|---|---|---|
+| C1 teclado (foco visible, pie, enlaces del texto) | /accesibilidad/, /aviso-legal/, /privacidad/, /404.html | Safari (macOS) | OK |
+| C2 lector de pantalla (encabezados, nav «Información legal», página actual) | las cuatro | VoiceOver + Safari (macOS) | OK |
+| C3 impresión, 200 % y 320 px | las cuatro | Safari (macOS) | OK |
 
 ## Pendiente en fase 0
 - Instalar OpenCode y conectarlo a Copilot Pro como plan B (sin usarlo)
