@@ -16,6 +16,13 @@ Comprobado el 2026-11-11:
   <https://nodejs.org/en/about/previous-releases>, última 26.13.1).
 - nginx estable: 1.30.6 (<https://nginx.org/en/download.html>); imagen
   `nginx:1.30.6-alpine3.24` (<https://hub.docker.com/_/nginx>).
+
+Actualizado el 2026-12-10 (antes de 001-T023): nginx pasa a 1.30.9, imagen
+`nginx:1.30.9-alpine3.24`. Las notas de 1.30.7, 1.30.8 y 1.30.9
+(<https://nginx.org/en/CHANGES-1.30>) son arreglos de seguridad (HTTP/2, HTTP/3, SSL,
+`resolver`, `try_files` con `alias`, `$document_root`, mp4, correo y stream) y un fallo
+de CPU con SSL hacia los backends; ninguna cambia `access_log`, `error_log`,
+`log_not_found`, `gzip`, `add_header` ni `error_page` (ADR 0018). Node sigue en 26.13.1.
 - Imagen de Node: `node:26.13.1-alpine3.24` (<https://hub.docker.com/_/node>).
 
 ## Decisión
@@ -23,7 +30,7 @@ Comprobado el 2026-11-11:
   `package.json` (`engines`) y en un fichero `.nvmrc`.
 - **Dockerfile en dos etapas**: la primera (`node:26.13.1-alpine3.24`) ejecuta
   `npm ci --omit=dev`, la validación del contenido (ADR 0008) y la compilación; la
-  segunda (`nginx:1.30.6-alpine3.24`) solo copia la carpeta generada y la configuración
+  segunda (`nginx:1.30.9-alpine3.24`) solo copia la carpeta generada y la configuración
   de nginx. Las herramientas de prueba son dependencias de desarrollo y no entran.
 - **Configuración propia de nginx** en el repositorio: compresión, caché larga para los
   materiales, páginas de error en español y cabeceras de seguridad. La cabecera
