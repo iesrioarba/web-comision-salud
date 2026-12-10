@@ -93,6 +93,7 @@ export const texts = Object.freeze({
     navegacion: 'Información legal',
     paginas: Object.freeze({
       accesibilidad: 'Declaración de accesibilidad',
+      avisoLegal: 'Aviso legal',
       privacidad: 'Privacidad',
     }),
     encabezados: Object.freeze({
@@ -104,6 +105,9 @@ export const texts = Object.freeze({
       procedimiento: 'Procedimiento de aplicación',
       siVisitas: 'Si visitas la web',
       siEditas: 'Si editas la web desde el panel',
+      titular: 'Quién es el titular',
+      finalidad: 'Para qué es esta web',
+      enlacesExternos: 'Enlaces a otros sitios',
     }),
     enRevision: 'Esta declaración está en revisión',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
