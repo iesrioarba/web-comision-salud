@@ -32,6 +32,7 @@ function buildCentro(data) {
     direccionPostalTexto: textOrPending(direccionPostal),
     correo,
     correoTexto: textOrPending(correo),
+    correoHref: correo === null ? null : `mailto:${correo}`,
     web,
     webTexto: textOrPending(web),
   };
