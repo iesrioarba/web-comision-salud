@@ -11,7 +11,10 @@ import AxeBuilder from '@axe-core/playwright';
 const TITLE_SUFFIX = ' · Comisión de Salud · IES Río Arba';
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // Enlaces del pie, en el orden del contrato (002-paginas-legales); T013 y T015 la amplían.
-const LEGAL_LINKS = [['Declaración de accesibilidad', '/accesibilidad/']];
+const LEGAL_LINKS = [
+  ['Declaración de accesibilidad', '/accesibilidad/'],
+  ['Privacidad', '/privacidad/'],
+];
 
 function listHtml(dir, base = dir) {
   const found = [];

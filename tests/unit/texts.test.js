@@ -54,7 +54,7 @@ const EXPECTED = {
   paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
   enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
-  // Grupo T006 de 002-paginas-legales (interfaz común C); el grupo T009 añade las suyas (los grupos T013 y T015 añadirán las suyas).
+  // Grupo T006 de 002-paginas-legales (interfaz común C); el grupo T009 y T013 añaden las suyas (el grupo T015 añadirá las suyas).
   legal: {
     pendienteDeConfirmar: 'Pendiente de confirmar',
     situacion: {
@@ -69,7 +69,7 @@ const EXPECTED = {
     },
     // Grupo T009.
     navegacion: 'Información legal',
-    paginas: { accesibilidad: 'Declaración de accesibilidad' },
+    paginas: { accesibilidad: 'Declaración de accesibilidad', privacidad: 'Privacidad' },
     encabezados: {
       compromiso: 'Compromiso y alcance',
       situacion: 'Situación de cumplimiento',
@@ -77,9 +77,15 @@ const EXPECTED = {
       preparacion: 'Preparación de la declaración',
       contacto: 'Observaciones y datos de contacto',
       procedimiento: 'Procedimiento de aplicación',
+      // Grupo T013.
+      siVisitas: 'Si visitas la web',
+      siEditas: 'Si editas la web desde el panel',
     },
     enRevision: 'Esta declaración está en revisión',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
+    // Grupo T013 (DECIDIR-8, cerrado el 2026-12-10).
+    avisoEnlacesExternos:
+      'Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.',
   },
 };
 

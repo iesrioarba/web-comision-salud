@@ -1,4 +1,4 @@
-// Escenarios de /accesibilidad/ (002-paginas-legales, US1). Cada prueba es de un
+// Escenarios de /accesibilidad/ (US1) y /privacidad/ (US2) de 002-paginas-legales. Cada prueba es de un
 // solo proyecto: «real» sirve content/ y src/legal/datos.yml, y las fixtures
 // «completo» y «pendientes» sirven su tests/fixtures/<nombre>/legal.yml, todo
 // inventado. Sobre «real» solo se comprueban estructura y textos fijos.
@@ -315,4 +315,139 @@ test('pendientes · ningún p, li ni dd vacío en main', async ({ page }, testIn
   await openDeclaration(page);
   await expect(page.locator('main p, main li, main dd').first(), 'main tiene contenido').toBeVisible();
   await expect(page.locator('main p, main li, main dd').filter({ hasNotText: /\S/ }), 'ningún elemento vacío').toHaveCount(0);
+});
+
+// ---------- /privacidad/ (US2) ----------
+
+const URL_PRIVACY = '/privacidad/';
+const TITLE_PRIVACY = 'Privacidad · Comisión de Salud · IES Río Arba';
+const H1_PRIVACY = 'Privacidad';
+const PRIVACY_HEADINGS = { siVisitas: 'Si visitas la web', siEditas: 'Si editas la web desde el panel' };
+const PRIVACY_ORDER = Object.keys(PRIVACY_HEADINGS);
+const EXTERNAL_LINKS_NOTICE =
+  'Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.';
+// Constante del esquema (contracts/legal.schema.json): correo de la delegación de protección de datos.
+const DPD_MAIL = 'protecciondatossecd@aragon.es';
+
+// Como following, pero con los dos h2 de /privacidad/.
+function followingPrivacy(page, key, tag = '*') {
+  const position = PRIVACY_ORDER.indexOf(key) + 1;
+  return page.locator(
+    `xpath=//div[contains(concat(" ", normalize-space(@class), " "), " legal ")]/${tag}[not(self::h2)][count(preceding-sibling::h2)=${position}]`,
+  );
+}
+
+async function openPrivacy(page) {
+  await page.goto(URL_PRIVACY);
+  await expect(page.locator('h1'), 'la página /privacidad/ debe tener un h1').toHaveText(H1_PRIVACY);
+}
+
+// Assert previo de los datos de tratamiento_editores de «completo».
+function expectCompletoEditors() {
+  const editors = readLegal('completo').tratamiento_editores;
+  expect(editors?.responsable, 'completo debe tener el responsable de prueba').toBe('Responsable de prueba inventado');
+  expect(editors?.base_legal, 'completo debe tener la base legal de prueba').toBe('Base legal de prueba inventada');
+  expect(editors?.encargados, 'completo debe tener dos encargados de prueba').toEqual(['Encargado de prueba uno', 'Encargado de prueba dos']);
+}
+
+// Assert previo de los datos de tratamiento_editores de «pendientes».
+function expectPendientesEditors() {
+  const editors = readLegal('pendientes').tratamiento_editores;
+  expect(editors?.responsable, 'pendientes debe tener responsable null').toBeNull();
+  expect(editors?.base_legal, 'pendientes debe tener base_legal null').toBeNull();
+  expect(editors?.encargados, 'pendientes debe tener encargados null').toBeNull();
+}
+
+test('real · privacidad: título, un único h1 y fecha de última actualización', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  await expect(page, 'el title debe ser el del contrato').toHaveTitle(TITLE_PRIVACY);
+  await expect(page.locator('h1'), 'debe haber un único h1').toHaveCount(1);
+  await expect(page.locator('main > p.legal-updated'), 'main > p.legal-updated con la fecha larga').toHaveText(
+    new RegExp(`^Última actualización: ${LONG_DATE}$`),
+  );
+});
+
+test('real · privacidad: los h2 de div.legal son los dos del contrato, en orden', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  await expect(page.locator('div.legal > h2'), 'los h2 de div.legal en orden').toHaveText(Object.values(PRIVACY_HEADINGS));
+});
+
+test('real · privacidad: «Si visitas la web» lleva el aviso de enlaces externos', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  await expect(
+    followingPrivacy(page, 'siVisitas', 'p').filter({ hasText: exactly(EXTERNAL_LINKS_NOTICE) }),
+    'un p con el aviso de enlaces externos',
+  ).toHaveCount(1);
+});
+
+test('real · privacidad: «Si editas la web desde el panel» enlaza al DPD por correo', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  await expect(
+    followingPrivacy(page, 'siEditas').locator(`a[href="mailto:${DPD_MAIL}"]`),
+    'un enlace mailto: al DPD',
+  ).toHaveCount(1);
+});
+
+test('real · privacidad: el enlace a la AEPD acaba en «(sitio externo)» y no abre otra pestaña', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  const links = followingPrivacy(page, 'siEditas').locator('a[href^="https://"]');
+  await expect(links, 'un único enlace https en «Si editas la web desde el panel»').toHaveCount(1);
+  expect(await links.first().textContent(), 'el nombre del enlace debe acabar en « (sitio externo)»').toMatch(/ \(sitio externo\)$/);
+  await expect(links.first(), 'sin target').not.toHaveAttribute('target', /.*/);
+});
+
+test('real · privacidad: sin form, img, video, iframe ni audio en main', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await openPrivacy(page);
+  await expect(page.locator('main form, main img, main video, main iframe, main audio')).toHaveCount(0);
+});
+
+test('completo · privacidad: responsable y base legal de la fixture en «Si editas la web desde el panel»', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompletoEditors();
+  await openPrivacy(page);
+  const section = followingPrivacy(page, 'siEditas');
+  await expect(section.filter({ hasText: 'Responsable de prueba inventado' }), 'el responsable de la fixture').not.toHaveCount(0);
+  await expect(section.filter({ hasText: 'Base legal de prueba inventada' }), 'la base legal de la fixture').not.toHaveCount(0);
+});
+
+test('completo · privacidad: un ul con los dos encargados en «Si editas la web desde el panel»', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompletoEditors();
+  await openPrivacy(page);
+  const items = followingPrivacy(page, 'siEditas', 'ul').locator('li').filter({ hasText: /Encargado de prueba/ });
+  await expect(items, 'dos li de encargados').toHaveCount(2);
+  await expect(items.nth(0)).toHaveText(exactly('Encargado de prueba uno'));
+  await expect(items.nth(1)).toHaveText(exactly('Encargado de prueba dos'));
+});
+
+test('completo · privacidad: ningún «Pendiente de confirmar» en la página', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompletoEditors();
+  await openPrivacy(page);
+  await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
+  await expect(page.getByText(PENDING), 'no debe quedar nada pendiente').toHaveCount(0);
+});
+
+test('pendientes · privacidad: «Pendiente de confirmar» tres veces en «Si editas la web desde el panel»', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'pendientes');
+  expectPendientesEditors();
+  await openPrivacy(page);
+  await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
+  const text = (await followingPrivacy(page, 'siEditas').allTextContents()).join('\n');
+  expect(text.split(PENDING).length - 1, 'responsable, base legal y encargados pendientes: tres veces').toBe(3);
+});
+
+test('pendientes · privacidad: ningún ul de encargados', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'pendientes');
+  expectPendientesEditors();
+  await openPrivacy(page);
+  await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
+  await expect(followingPrivacy(page, 'siEditas', 'ul'), 'ningún ul en «Si editas la web desde el panel»').toHaveCount(0);
+  await expect(page.locator('main li').filter({ hasText: /Encargado de prueba/ }), 'ningún encargado').toHaveCount(0);
 });
