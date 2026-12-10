@@ -142,4 +142,17 @@ Actualizado: 2026-12-04
 - T050: estreno.
 
 ## Próximo paso
-PR de revisión de las tareas de 002.
+Actualizado 2026-12-10, tras el #45:
+1. Despliegue sin anunciar: 001-T022 a 001-T024.
+   - nginx con la configuración del ADR 0018: access_log off y errores
+     de petición solo en nivel emerg (la frase de privacidad sobre la IP
+     depende de esto).
+   - La imagen debe ejecutar `comprobar`, no solo `npm run build`, para
+     que actúe la detección del estreno de `comprobar:legal`.
+   - Tras desplegar, repetir la comprobación de Traefik
+     (TRAEFIK_ACCESSLOG=false y 0 líneas con HTTP/ tras una visita real).
+2. Antes del estreno (001-T050): 002-T012, grupo 002-T019, 002-T022
+   (guía, con la comprobación de Traefik), 002-T026, 001-T047 y 001-T048.
+
+Pendiente de terceros: DECIDIR-3, DECIDIR-4, 002-T018 (bloquea 001-T040,
+no el despliegue), 002-T003 y el correo de delegación de la dirección.
