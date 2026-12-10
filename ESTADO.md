@@ -2,7 +2,10 @@
 Actualizado: 2026-12-10
 
 ## Fase actual
-001: fase 6 (implementación); integrados el diseño (T020–T021), el calendario (T042–T044) y el Genially (T045–T046) · 002: revisión de sus tareas y después fase 6 (antes de T022 + T023)
+Fase 6 (implementación).
+- 002 (páginas legales): checkpoint cumplido. Las tres páginas están en
+  main (#41–#44) y T025 está hecha (#45, 2026-12-10).
+- Siguiente grupo: 001-T022 a 001-T024 (despliegue sin anunciar).
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
