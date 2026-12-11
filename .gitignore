@@ -14,3 +14,6 @@ _site-fixtures/
 test-results/
 playwright-report/
 .lighthouseci/
+
+# Informes locales de cada grupo (AGENTS.md, «Flujo de un grupo»)
+informes/

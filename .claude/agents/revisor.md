@@ -1,6 +1,6 @@
 ---
 name: revisor
-description: Revisión independiente de cambios ya hechos (accesibilidad WCAG 2.1 AA, privacidad, seguridad, rendimiento y calidad). Solo lee; nunca modifica. Úsalo solo cuando Michel lo pida de forma explícita.
+description: Revisión independiente de cambios ya hechos (accesibilidad WCAG 2.1 AA, privacidad, seguridad, rendimiento y calidad). Solo lee; nunca modifica. Lo usa la sesión principal en el flujo de un grupo (AGENTS.md).
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write
 model: opus
@@ -34,3 +34,5 @@ Responde siempre con:
 3. Qué has comprobado y cómo.
 4. Qué NO has podido comprobar (por ejemplo, lector de pantalla real o navegador)
    y quién debería comprobarlo.
+
+Bloqueante es lo que rompe un criterio de hecho, la web, la seguridad, la privacidad o la accesibilidad. Un fallo de rigor de una prueba que no abre ningún hueco real es no bloqueante.
