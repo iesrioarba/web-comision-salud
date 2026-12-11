@@ -43,6 +43,7 @@ No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
 | `accesibilidad.unidad_reclamaciones` | `unidadReclamaciones` | `unidadReclamacionesTexto.nombre` y `.contacto`: «Pendiente de confirmar» |
 | `declaracion.situacion` | `situacion`, `situacionTexto` («parcialmente conforme»…) | — |
 | `declaracion.fecha_*` | `fecha…`, `fecha…Texto` («19 de noviembre de 2026») | — |
+| `declaracion.panel_publicado` | `panelPublicado` | no admite `null` |
 | `declaracion.panel_comprobado` | `panelComprobado`, `panelComprobadoTexto` | `null` (= «aún sin comprobar», texto fijo propio) |
 | `tratamiento_editores.responsable`, `base_legal` | `responsable`, `baseLegal` | «Pendiente de confirmar» |
 | `tratamiento_editores.encargados` | `encargados` (lista o `null`) | la plantilla muestra «Pendiente de confirmar» |
@@ -76,7 +77,8 @@ No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
 | `fecha_situacion` | fecha `AAAA-MM-DD` | sí | no | — |
 | `fecha_preparacion` | fecha | sí | no | ≤ `fecha_ultima_revision` |
 | `fecha_ultima_revision` | fecha | sí | no | no futura; base del aviso anual (FR-015, FR-027) |
-| `panel_comprobado` | fecha o `null` | sí | sí | fecha del ensayo de accesibilidad del panel (SC-009); `null` = aún sin comprobar (`--estreno` lo exige no nulo) |
+| `panel_publicado` | booleano | sí | no | `true` cuando el panel está en uso (lo pone 001-T040); con `false`, `--estreno` admite `panel_comprobado` y `tratamiento_editores.*` en `null` y las páginas dicen que el panel aún no está en uso (enmienda 2026-12-10, estreno sin panel) |
+| `panel_comprobado` | fecha o `null` | sí | sí | fecha del ensayo de accesibilidad del panel (SC-009); `null` = aún sin comprobar (`--estreno` lo exige no nulo si `panel_publicado` es `true`) |
 | `contenido_no_accesible` | lista de Contenido no accesible | sí | no | sin número mínimo: la lista refleja la situación real (hoy, PDF sin revisar y Genially, FR-011) y la revisan la dirección y el subagente revisor |
 
 ### Contenido no accesible (elemento de la lista)
@@ -123,4 +125,4 @@ Dato legal:   null («Pendiente de confirmar») ──▶ valor confirmado (con 
 |---|---|---|
 | Siempre («comprobar») | `npm run comprobar:legal` | esquema; `canal_contacto` no nulo |
 | Antes de invitar a nadie al panel (T040 de la 001) | `npm run comprobar:legal -- --panel` | además `responsable` y `base_legal` no nulos |
-| Estreno (T050 de la 001); automático si `_site/index.html` no lleva `noindex` | `npm run comprobar:legal -- --estreno` | ningún `null`; `en_revision: false`; `panel_comprobado` no nulo |
+| Estreno (T050 de la 001); automático si `_site/index.html` no lleva `noindex` | `npm run comprobar:legal -- --estreno` | ningún `null`; `en_revision: false`; `panel_comprobado` no nulo. Con `panel_publicado: false`, `panel_comprobado` y `tratamiento_editores.*` pueden ser `null` (enmienda 2026-12-10) |

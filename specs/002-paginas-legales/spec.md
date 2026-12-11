@@ -317,7 +317,10 @@ RD 1112/2018)
   - el responsable y la base legal del tratamiento de los correos de quienes editan:
     DEBEN estar confirmados y publicados antes de dar acceso al panel a ninguna persona
     (T040 de la 001);
-  - en el estreno (T050 de la 001), ningún dato legal puede estar pendiente.
+  - en el estreno (T050 de la 001), ningún dato legal puede estar pendiente. Enmienda
+    2026-12-10 (estreno sin panel): mientras el panel no esté publicado, los datos del
+    tratamiento de quienes editan y la fecha de comprobación del panel pueden seguir
+    pendientes; la web dice entonces que el panel aún no está en uso.
 
 **Mantenimiento**
 
@@ -391,7 +394,8 @@ Ningún dato de visitantes se recoge con esta funcionalidad.
 - **SC-008**: Antes del estreno hay un mantenedor suplente nombrado y, en una prueba,
   actualiza la fecha de la última revisión de la declaración solo con la guía del cambio,
   sin ayuda.
-- **SC-009**: Antes del estreno, la accesibilidad del panel se ha comprobado con
+- **SC-009**: Antes de abrir el panel (T040 de la 001; enmienda 2026-12-10: el estreno ya
+  no espera al panel), la accesibilidad del panel se ha comprobado con
   herramientas automáticas, teclado y lector de pantalla, y cada fallo encontrado figura
   en la declaración.
 

@@ -16,7 +16,7 @@ Playwright, Docker para las cabeceras y los registros). Datos INVENTADOS y evide
 |---|---|---|
 | A1 | `npm run comprobar:legal` | 0 con `src/legal/datos.yml`; ≠ 0 y mensaje en español si `canal_contacto` es `null`, si un valor es `""` o contiene «pendiente» |
 | A2 | `npm run comprobar:legal -- --panel` | ≠ 0 mientras `responsable` o `base_legal` sean `null` |
-| A3 | `npm run comprobar:legal -- --estreno` | ≠ 0 con cualquier `null`, `en_revision: true` o `panel_comprobado: null` |
+| A3 | `npm run comprobar:legal -- --estreno` | ≠ 0 con cualquier `null`, `en_revision: true` o `panel_comprobado: null`; con `panel_publicado: false` admite `panel_comprobado` y `tratamiento_editores.*` en `null` |
 | A4 | Compilar sin `noindex` (fixture) y `npm run comprobar:legal` | aplica solo las reglas de estreno |
 | A5 | `node --test tests/unit/` | pruebas de `check-legal`, `legal-data`, `format`, `texts`, `check-schemas-sync` y `check-review-date` (fechas inventadas: 400, 340, 334 y 100 días tras la última revisión) en verde |
 | A6 | `npm run comprobar:web` | en cada página de cada proyecto, incluida `/404.html`: los tres enlaces del pie; en las legales: un `h1`, «Última actualización», orden de los seis `h2` de la declaración, dos `h2` de privacidad, ni `form`/`img`/`video`/`iframe`, axe 0 infracciones; `real`: solo estructura y textos fijos; `completo`: los datos exactos de su `legal.yml`; `pendientes`: «Pendiente de confirmar» visible donde hay `null`. Axe, teclado (enlace de salto), reflujo a 320 px y `aria-current` del pie, en todas las páginas |

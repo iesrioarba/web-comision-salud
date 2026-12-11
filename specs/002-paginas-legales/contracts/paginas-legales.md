@@ -51,7 +51,9 @@ puntos de referencia, sin cookies ni terceros, sin JavaScript, impresión sin me
 3. «Contenido no accesible»: un `h3` por cada grupo con elementos («Falta de
    conformidad», «Carga desproporcionada», «Fuera del ámbito de la legislación»); en
    cada uno, lista con contenido, motivo y, si hay, «Alternativa: …»; los del panel
-   llevan «(panel de edición)». Si `panel_comprobado` es `null`: texto fijo «La
+   llevan «(panel de edición)». Si `panel_publicado` es `false`: texto fijo «El panel de
+   edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a
+   usarlo» (enmienda 2026-12-10). Si no, y `panel_comprobado` es `null`: texto fijo «La
    accesibilidad del panel de edición aún no se ha comprobado» en «Falta de
    conformidad». Siempre: la alternativa del panel («Si editas y no puedes usar el
    panel, envía el contenido por el canal de contacto de accesibilidad; quien mantiene
@@ -84,7 +86,9 @@ contenido).
   DPD (`mailto:`), finalidad, base legal, datos (correo y datos técnicos de la sesión),
   cookie técnica de sesión, lugar, encargados, conservación, derechos y cómo ejercerlos,
   reclamación ante la AEPD (enlace «(sitio externo)» con `partials/external-link.njk`;
-  URL en DECIDIR-9).
+  URL en DECIDIR-9). Si `panel_publicado` es `false` (enmienda 2026-12-10): en su lugar,
+  que el panel aún no está en uso, que la web no trata datos de quienes la editan, que
+  esta parte se completará antes de usarlo, y el DPD (`mailto:`).
 
 ## Aviso de revisión anual (FR-027, ADR 0019)
 

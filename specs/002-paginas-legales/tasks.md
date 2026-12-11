@@ -501,7 +501,7 @@ desde el pie (quickstart B: US3-1 a US3-3).
   - **Pasos**: el webmaster del centro, por delegación escrita de la dirección (una sola vez, para todos los textos legales), revisa el texto tal como se verá (la página compilada en local o el diff), incluidas las entradas de `contenido_no_accesible` y los textos de `texts.legal`, y da su visto bueno; Michel lo anota en la PR como comentario, por cargo y sin nombres ni correos: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
   - **Hecho cuando**: cada PR que cambia contenido legal tiene el comentario antes de integrarse.
   - **Comprobación**: el comentario existe en la PR, con la forma «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
-  - **Resultado**: grupo T006 (PR #37, entradas de `contenido_no_accesible` de `src/legal/datos.yml`): visto bueno dado el 2026-12-09. Quedan los grupos T009, T013 y T015 y las ramas T028, T029 y T031.
+  - **Resultado**: grupo T006 (PR #37, entradas de `contenido_no_accesible` de `src/legal/datos.yml`): visto bueno dado el 2026-12-09. Grupos T009, T013 y T015 (PR #41 a #44): vistos buenos publicados el 2026-12-10 con el formato exacto (correo del 2026-12-09); los comentarios anteriores quedan como historia. Quedan la PR del grupo «estreno sin panel» y las ramas T028, T029 y T031.
 
 - [ ] T018 [MANUAL · Michel] Consultar al DPD la parte de privacidad de quienes editan (FR-024a, HUECO H3, DECIDIR-5 y DECIDIR-6); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: T014 (borrador del texto)
@@ -604,29 +604,13 @@ rojo» es una orden sobre `src/legal/datos.yml` (`comprobar:legal`), no una prue
 fije los datos reales (interfaz común A); el aspecto de cada caso ya lo prueban las
 fixtures `completo` y `pendientes`.
 
+### Antes del estreno (001-T050)
+
 - [ ] T027 Comprobaciones C5 y C6 en la web publicada (comprobación manual con quienes gestionan el VPS)
   - **Depende de**: 001-T023 integrado y desplegado; T002
   - **Pasos**: C5 herramientas del navegador en `/accesibilidad/`, `/aviso-legal/` y `/privacidad/` publicadas: 0 cookies y 0 peticiones a terceros; C6 tras unas visitas, `docker logs` del servicio web en el VPS sin IP ni líneas de acceso, y el proxy según la actualización del ADR 0018.
   - **Hecho cuando**: C5 y C6 dan el resultado esperado (SC-007); si no, PARAR (la privacidad no sería verdad, FR-021).
   - **Comprobación**: resultado descrito, sin IP, en ESTADO.md.
-
-- [ ] T028 [US4] Rellenar los datos del tratamiento tras la consulta al DPD en `src/legal/datos.yml` (antes de 001-T040)
-  - **Rama**: `tarea/002-T028-datos-tratamiento` · **Depende de**: T018; DECIDIR-6 si el DPD dice que no hay encargados
-  - **Primer commit (en rojo)**: ninguno de código; se anota en la PR la salida de `npm run comprobar:legal -- --panel` antes del cambio (≠ 0, nombra `tratamiento_editores.responsable` y `tratamiento_editores.base_legal`).
-  - **Después**: `responsable`, `base_legal` y `encargados` según T018 (cada elemento 1 a 200 caracteres; si no hay encargados, lo que diga DECIDIR-6); si cambia lo que se trata, ajustar la prosa de `privacidad.md` y su `actualizado` (FR-021).
-  - **Ficheros**: `src/legal/datos.yml` y, si hace falta, `src/legal/privacidad.md`.
-  - **Hecho cuando**: `npm run comprobar:legal -- --panel` sale con 0.
-  - **Comprobación**: salida de `npm run comprobar:legal -- --panel` antes y después (quickstart A2); `npm run comprobar` con código 0; `git diff --name-only main` solo lista `src/legal/datos.yml` y, si acaso, `src/legal/privacidad.md`; PR en verde con el visto bueno de la dirección (T017) y la referencia a la consulta al DPD. **[regla grep/diff]**
-  - **Revisión**: Michel y subagente `revisor` (texto legal).
-
-- [ ] T029 [US4] Añadir a la declaración y a la privacidad el resultado del ensayo de accesibilidad del panel (001-T030) en `src/legal/datos.yml` y `src/legal/privacidad.md`
-  - **Rama**: `tarea/002-T029-resultado-panel` · **Depende de**: 001-T030 (tabla de fallos), T012; H9 resuelto en 001-T030 (DECIDIR-13)
-  - **Primer commit (en rojo)**: ninguno de código; se anota en la PR que la salida de `npm run comprobar:legal -- --estreno` antes del cambio incluye `declaracion.panel_comprobado`.
-  - **Después**: en `datos.yml`, `panel_comprobado` = fecha del ensayo y una entrada por fallo en `contenido_no_accesible` con `ambito: panel` (sin datos personales); en `privacidad.md`, qué guarda de verdad Pages CMS como «datos técnicos de la sesión» (H9, FR-021); `actualizado` de las páginas que cambien.
-  - **Ficheros**: `src/legal/datos.yml`, `src/legal/privacidad.md` y, si cambia su `actualizado`, `src/legal/declaracion-accesibilidad.md`.
-  - **Hecho cuando**: la salida de `--estreno` ya no incluye `declaracion.panel_comprobado` y la declaración refleja la tabla de 001-T030 (SC-009); la e2e de `real` sigue en verde sin cambios (no depende de los datos).
-  - **Comprobación**: salida de `npm run comprobar:legal -- --estreno` antes y después; `npx playwright test tests/e2e/legal-pages.spec.js` en verde; `npm run comprobar` con código 0; `git diff --name-only main` solo lista esos ficheros; revisión de la página compilada contra la tabla de 001-T030 descrita en la PR; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
-  - **Revisión**: Michel y subagente `revisor` (texto legal).
 
 - [ ] T030 Prueba con personas SC-002 (quickstart C10) (comprobación manual, fase 7 del método (revisión)). Es 002-T030, distinta de 001-T030 (ensayo del panel)
   - **Depende de**: 001-T023 desplegado (o en local con `npm run build`), T025
@@ -635,12 +619,38 @@ fixtures `completo` y `pendientes`.
   - **Comprobación**: tabla con resultados agregados, sin nombres.
 
 - [ ] T031 [US4] Actualizar la declaración y los datos legales para el estreno (001-T047 → 001-T050) en `src/legal/datos.yml` y `src/legal/*.md`
-  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T024, T027, T028, T029, 002-T030; DECIDIR-2, -3 y -4 cerrados
+  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T024, T027, 002-T030; DECIDIR-2, -3 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10)
   - **Primer commit (en rojo)**: ninguno de código; se anota en la PR la salida de `npm run comprobar:legal -- --estreno` antes del cambio (falla con la lista de lo pendiente; quickstart A3).
-  - **Después**: ningún `null` (CIF, dirección, correo y `web` del centro, unidad de reclamaciones…); `situacion` según el resultado de 001-T047; `en_revision: false`; `fecha_situacion` y `fecha_ultima_revision` = fecha de esta actualización, posterior a la de 001-T047 (SC-006); `contenido_no_accesible` al día (PDF revisados en 001-T047 C6 salen de la lista); `actualizado` de cada página que cambie.
+  - **Después**: ningún `null` (CIF, dirección, correo y `web` del centro, unidad de reclamaciones…), salvo `panel_comprobado` y `tratamiento_editores.*`, que siguen en `null` mientras `panel_publicado` sea `false`; `situacion` según el resultado de 001-T047; `en_revision: false`; `fecha_situacion` y `fecha_ultima_revision` = fecha de esta actualización, posterior a la de 001-T047 (SC-006); `contenido_no_accesible` al día (PDF revisados en 001-T047 C6 salen de la lista); `actualizado` de cada página que cambie.
   - **Ficheros**: `src/legal/datos.yml` y los `.md` de `src/legal/` cuyo texto o `actualizado` cambie.
   - **Hecho cuando**: `npm run comprobar:legal -- --estreno` sale con 0 y la PR está integrada antes de 001-T050.
   - **Comprobación**: salida de la orden antes y después; `npm run comprobar` con código 0; `git diff --name-only main` solo lista ficheros de `src/legal/`; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
+  - **Revisión**: Michel y subagente `revisor` (texto legal).
+
+
+### Hito «Con el panel» (antes de 001-T040; enmienda 2026-12-10, estreno sin panel)
+
+El estreno (001-T050) no espera al panel ni a la respuesta del DPD (decisión de Michel del
+2026-12-10). Mientras `declaracion.panel_publicado` sea `false`, `--estreno` admite
+`panel_comprobado` y `tratamiento_editores.*` en `null`, y las páginas dicen que el panel
+aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publicado: true`.
+
+- [ ] T028 [US4] Rellenar los datos del tratamiento tras la consulta al DPD en `src/legal/datos.yml` (hito «Con el panel», antes de 001-T040)
+  - **Rama**: `tarea/002-T028-datos-tratamiento` · **Depende de**: T018; DECIDIR-6 si el DPD dice que no hay encargados
+  - **Primer commit (en rojo)**: ninguno de código; se anota en la PR la salida de `npm run comprobar:legal -- --panel` antes del cambio (≠ 0, nombra `tratamiento_editores.responsable` y `tratamiento_editores.base_legal`).
+  - **Después**: `responsable`, `base_legal` y `encargados` según T018 (cada elemento 1 a 200 caracteres; si no hay encargados, lo que diga DECIDIR-6); si cambia lo que se trata, ajustar la prosa de `privacidad.md` y su `actualizado` (FR-021).
+  - **Ficheros**: `src/legal/datos.yml` y, si hace falta, `src/legal/privacidad.md`.
+  - **Hecho cuando**: `npm run comprobar:legal -- --panel` sale con 0.
+  - **Comprobación**: salida de `npm run comprobar:legal -- --panel` antes y después (quickstart A2); `npm run comprobar` con código 0; `git diff --name-only main` solo lista `src/legal/datos.yml` y, si acaso, `src/legal/privacidad.md`; PR en verde con el visto bueno de la dirección (T017) y la referencia a la consulta al DPD. **[regla grep/diff]**
+  - **Revisión**: Michel y subagente `revisor` (texto legal).
+
+- [ ] T029 [US4] Añadir a la declaración y a la privacidad el resultado del ensayo de accesibilidad del panel (001-T030) en `src/legal/datos.yml` y `src/legal/privacidad.md` (hito «Con el panel», antes de 001-T040)
+  - **Rama**: `tarea/002-T029-resultado-panel` · **Depende de**: 001-T030 (tabla de fallos), T012; H9 resuelto en 001-T030 (DECIDIR-13)
+  - **Primer commit (en rojo)**: ninguno de código. Mientras `panel_publicado` sea `false`, `--estreno` no pide `panel_comprobado`; por eso la orden se ejecuta sobre una copia temporal de `src/legal/datos.yml` con `panel_publicado: true`, fuera del repositorio y sin commit: `LEGAL_DATA_FILE=<copia> npm run comprobar:legal -- --estreno`. Se anota en la PR que su salida antes del cambio incluye `declaracion.panel_comprobado`.
+  - **Después**: en `datos.yml`, `panel_comprobado` = fecha del ensayo y una entrada por fallo en `contenido_no_accesible` con `ambito: panel` (sin datos personales); `panel_publicado` sigue en `false` (lo pone a `true` 001-T040); en `privacidad.md`, la parte que se ve con el panel publicado (`{% if legal.declaracion.panelPublicado %}`) pasa a presente y dice qué guarda de verdad Pages CMS como «datos técnicos de la sesión» (H9, FR-021); `actualizado` de las páginas que cambien.
+  - **Ficheros**: `src/legal/datos.yml`, `src/legal/privacidad.md` y, si cambia su `actualizado`, `src/legal/declaracion-accesibilidad.md`.
+  - **Hecho cuando**: la salida de `--estreno` sobre la copia con `panel_publicado: true` ya no incluye `declaracion.panel_comprobado` y la declaración refleja la tabla de 001-T030 (SC-009); la e2e de `real` sigue en verde sin cambios (no depende de los datos).
+  - **Comprobación**: salida de `LEGAL_DATA_FILE=<copia> npm run comprobar:legal -- --estreno` antes y después; `npx playwright test tests/e2e/legal-pages.spec.js` en verde; `npm run comprobar` con código 0; `git diff --name-only main` solo lista esos ficheros; revisión de la página compilada contra la tabla de 001-T030 descrita en la PR; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
   - **Revisión**: Michel y subagente `revisor` (texto legal).
 
 ---
@@ -658,7 +668,8 @@ fixtures `completo` y `pendientes`.
   de `check-headers.js` que comprueba la 404 con los tres enlaces y los registros sin IP
   (ADR 0018; ajustes 3 y 4 del plan, ya en el `tasks.md` de la 001).
 - 001-T030 usa la prueba de T012 (con `-c playwright.panel.config.js`). 001-T040 exige
-  T028 integrado y desplegado. 001-T050 exige T031 integrado y desplegado.
+  T028 y T029 integrados y desplegados, y pone `panel_publicado: true`. 001-T050 exige T031
+  integrado y desplegado, no T028 ni T029 (estreno sin panel, 2026-12-10).
 - 001-T048 (revisión de textos con la comisión) puede cambiar `src/lib/texts.js` y el
   pie de `base.njk`: se integra antes o después de cada grupo de la 002, nunca a la vez.
 
@@ -671,7 +682,7 @@ fixtures `completo` y `pendientes`.
 - **US3 (fase 5)**: grupo T015 tras el grupo T013. T017 sobre cada PR. T018 tras T014.
 - **US4 (fase 6)**: grupo T019 tras el grupo T006 (en paralelo con US1 a US3, salvo `package.json` y `despliegue.yml`: se integra antes o después del grupo T006, nunca a la vez); T022 tras los grupos de US1 a US3 y T019; T023 tras T004 y T021; T024 tras T022. Todo US4 va antes del estreno (001-T050), no antes del despliegue.
 - **Polish (fase 7)**: T025 (antes del despliegue, en local) → T026 (antes del estreno).
-- **Fase 8**: después de integrar la 002, ligada a la 001 como dice cada tarea; T031 la última.
+- **Fase 8**: después de integrar la 002, ligada a la 001 como dice cada tarea. Antes del estreno: T027, T030 y T031 (la última). Hito «Con el panel», antes de 001-T040: T028 y T029.
 
 ### User Story Dependencies
 
@@ -688,7 +699,7 @@ fixtures `completo` y `pendientes`.
 - `scripts/build-fixtures.js`: grupo T006.
 - `package.json`: (001-T013+T014) → grupo T006 → 001-T022+T023 → grupo T019.
 - `.github/workflows/despliegue.yml`: (001-T013+T014) → grupo T006 → 001-T022+T023 → grupo T019 → 001-T031+T032 → 001-T033+T034.
-- `src/legal/datos.yml`: grupo T006 → T028 → T029 → T031.
+- `src/legal/datos.yml`: grupo T006 → grupo «estreno sin panel» → T031 → T028 → T029 → 001-T040.
 - `tests/fixtures/completo/` y `tests/fixtures/pendientes/`: T005 (solo `legal.yml`); cualquier rama de la 001 que cambie esas fixtures, antes o después.
 - `AGENTS.md` («Comprobaciones»): (001-T013+T014) → grupo T006 → 001-T022+T023.
 
@@ -725,7 +736,7 @@ Rama: "tarea/002-T019-aviso-revision"   # T019 (pruebas en rojo) → T020 → T0
    (despliegue sin anunciar).
 3. Después del despliegue y antes del estreno: US4 (aviso anual, grupo T019; la guía,
    T022), T012 y T026.
-4. Después, con la 001: T028 antes de 001-T040, T029 tras 001-T030, T031 antes de 001-T050.
+4. Después, con la 001: T031 antes de 001-T050; hito «Con el panel»: T028, y T029 tras 001-T030, ambas antes de 001-T040.
 
 ---
 
