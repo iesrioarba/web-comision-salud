@@ -47,6 +47,7 @@ const KEYS = {
     'grupos',
     'panelComprobado',
     'panelComprobadoTexto',
+    'panelPublicado',
     'situacion',
     'situacionTexto',
   ],
@@ -143,6 +144,7 @@ describe('loadLegal: completo', () => {
     assert.equal(declaracion.fechaUltimaRevisionTexto, '15 de septiembre de 2026');
     assert.equal(declaracion.panelComprobado, '2026-09-10');
     assert.equal(declaracion.panelComprobadoTexto, '10 de septiembre de 2026');
+    assert.equal(declaracion.panelPublicado, true);
   });
 
   it('declaracion: contenido no accesible en el orden del YAML, con alternativa null si falta', async () => {
@@ -256,6 +258,7 @@ describe('loadLegal: pendientes', () => {
     const declaracion = await section('pendientes', 'declaracion');
     assert.equal(declaracion.panelComprobado, null);
     assert.equal(declaracion.panelComprobadoTexto, null);
+    assert.equal(declaracion.panelPublicado, false);
     assert.equal(declaracion.situacion, 'parcialmente-conforme');
     assert.equal(declaracion.situacionTexto, 'parcialmente conforme');
     assert.equal(declaracion.enRevision, true);
@@ -264,7 +267,7 @@ describe('loadLegal: pendientes', () => {
     assert.equal(declaracion.fechaUltimaRevisionTexto, '1 de octubre de 2026');
   });
 
-  it('declaracion: dos entradas y dos grupos de un elemento', async () => {
+  it('declaracion: sin las entradas del panel (panel_publicado false): dos entradas y dos grupos de un elemento', async () => {
     const declaracion = await section('pendientes', 'declaracion');
     assert.deepEqual(declaracion.contenidoNoAccesible, [
       {
@@ -289,6 +292,8 @@ describe('loadLegal: pendientes', () => {
         ['fuera-de-ambito', 'Fuera del ámbito de la legislación', ['Contenido de prueba B']],
       ],
     );
+    assert.ok(!declaracion.grupos.some((g) => g.grupo === 'carga-desproporcionada'), 'el grupo que solo tenía una entrada de panel no debe salir');
+    assert.ok(!declaracion.contenidoNoAccesible.some((e) => e.ambito === 'panel'), 'ninguna entrada de panel');
   });
 
   it('tratamientoEditores: responsable y base legal pendientes, encargados null', async () => {

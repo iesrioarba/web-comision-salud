@@ -21,6 +21,8 @@ declaracion:
   fecha_situacion: "2026-12-09"
   fecha_preparacion: "2026-12-09"
   fecha_ultima_revision: "2026-12-09"
+  # true cuando el panel esté en uso (lo pone 001-T040).
+  panel_publicado: false
   panel_comprobado: null
   contenido_no_accesible:
     - contenido: "Materiales PDF aún sin revisar"

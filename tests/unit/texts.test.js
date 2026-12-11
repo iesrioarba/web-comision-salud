@@ -92,6 +92,7 @@ const EXPECTED = {
     },
     enRevision: 'Esta declaración está en revisión',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
+    panelNoEnUso: 'El panel de edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a usarlo.',
     // Grupo T013 (DECIDIR-8, cerrado el 2026-12-10).
     avisoEnlacesExternos:
       'Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.',

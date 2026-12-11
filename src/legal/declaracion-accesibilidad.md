@@ -1,7 +1,7 @@
 ---
 pagina: accesibilidad
 permalink: /accesibilidad/
-actualizado: "2026-12-10"
+actualizado: "2026-12-11"
 ---
 ## {{ texts.legal.encabezados.compromiso }}
 

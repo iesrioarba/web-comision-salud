@@ -1,7 +1,7 @@
 ---
 pagina: privacidad
 permalink: /privacidad/
-actualizado: "2026-12-10"
+actualizado: "2026-12-11"
 ---
 ## {{ texts.legal.encabezados.siVisitas }}
 
@@ -15,7 +15,8 @@ El servidor de la web no guarda registros de visitas: ni tu dirección IP (el n�
 
 ## {{ texts.legal.encabezados.siEditas }}
 
-Esta parte habla de las personas de la comisión que editarán la web. El panel de edición todavía no existe: llegará más adelante. Por eso esto es lo que se hará cuando el panel esté en marcha, y se actualizará esta página antes de empezar a usarlo.
+{% if legal.declaracion.panelPublicado %}
+Esta parte habla de las personas de la comisión que editan la web con el panel de edición.
 
 Responsable del tratamiento (quien decide para qué y cómo se usan los datos): {{ legal.tratamientoEditores.responsableTexto }}.
 
@@ -40,3 +41,9 @@ Conservación: los datos se guardarán mientras seas persona editora. Cuando dej
 Derechos: puedes pedir acceso (saber qué datos tienen sobre ti), rectificación (corregirlos), supresión (borrarlos), oposición (negarte a que se usen), limitación (que se dejen de usar de momento) y portabilidad (recibirlos para llevarlos a otro sitio). Para ejercerlos, dirígete al responsable del tratamiento; también puedes escribir a la delegación de protección de datos, cuyo correo está más arriba.
 
 Reclamación: si crees que tus datos no se tratan bien, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD), el organismo público que vigila que se cumpla la ley. {% set link = { url: 'https://sedeagpd.gob.es', text: 'Sede electrónica de la AEPD' } %}{% include "partials/external-link.njk" %}
+
+{% else %}
+Esta parte habla de las personas de la comisión que editarán la web. El panel de edición todavía no está en uso, así que esta web no trata ningún dato de las personas que la editan. Antes de empezar a usar el panel, esta parte explicará qué datos se tratarán, para qué, quién es el responsable y cómo ejercer tus derechos.
+
+Si tienes dudas sobre tus datos, puedes escribir a la delegación de protección de datos (la oficina a la que puedes preguntar por tus datos): <a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>.
+{% endif %}

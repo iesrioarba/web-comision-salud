@@ -59,7 +59,9 @@ function buildAccesibilidad(data) {
 
 function buildDeclaracion(data) {
   const panelComprobado = orNull(data.panel_comprobado);
-  const contenidoNoAccesible = (data.contenido_no_accesible ?? []).map((item) => ({
+  // Con el panel sin usar (panel_publicado false) no se muestran las entradas del panel.
+  const entries = (data.contenido_no_accesible ?? []).filter((item) => data.panel_publicado !== false || item.ambito !== 'panel');
+  const contenidoNoAccesible = entries.map((item) => ({
     contenido: item.contenido,
     grupo: item.grupo,
     ambito: item.ambito,
@@ -81,6 +83,7 @@ function buildDeclaracion(data) {
     fechaPreparacionTexto: formatDateWithoutWeekday(data.fecha_preparacion),
     fechaUltimaRevision: data.fecha_ultima_revision,
     fechaUltimaRevisionTexto: formatDateWithoutWeekday(data.fecha_ultima_revision),
+    panelPublicado: data.panel_publicado,
     panelComprobado,
     // null = «aún sin comprobar» (texto propio de la plantilla), no el texto de dato pendiente.
     panelComprobadoTexto: formatDateOrNull(panelComprobado),

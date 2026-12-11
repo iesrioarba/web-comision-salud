@@ -12,7 +12,11 @@
 {%- endfor -%}
 </ul>
 {%- endfor -%}
-{%- if legal.declaracion.panelComprobado === null -%}
+{%- if legal.declaracion.panelPublicado === false -%}
+<p>{{ texts.legal.panelNoEnUso }}</p>
+{%- elif legal.declaracion.panelComprobado === null -%}
 <p>{{ texts.legal.panelSinComprobar }}</p>
 {%- endif -%}
+{%- if legal.declaracion.panelPublicado -%}
 <p>{{ texts.compose.panelAlternative(legal.accesibilidad.plazoContenidoPanelDiasLectivos) }}</p>
+{%- endif -%}

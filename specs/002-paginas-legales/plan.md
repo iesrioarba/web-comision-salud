@@ -258,7 +258,7 @@ ANTES de T023.
 | FR-006 | front matter `actualizado` | e2e |
 | FR-007 | Contrato | e2e (sin `form`/`img`/`video`/`iframe`) |
 | FR-008 a FR-014, SC-004 | `declaracion-accesibilidad.md` | e2e (orden de `h2`) + C4 |
-| FR-011a, SC-009 | `tests/panel/` en T030; `ambito: panel` | C9; `--estreno` exige `panel_comprobado` |
+| FR-011a, SC-009 | `tests/panel/` en T030; `ambito: panel` | C9; `--estreno` exige `panel_comprobado` si `panel_publicado` (enmienda 2026-12-10) |
 | FR-015, SC-006 | `fecha_ultima_revision` | `--estreno`; aviso anual; T050 compara con T047 |
 | FR-016, FR-017 | `aviso-legal.md` | e2e + C4 |
 | FR-018 a FR-020 | `privacidad.md` | e2e + C4 |
@@ -298,7 +298,7 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
    (teclado, lector e impresión), porque su resultado actualiza la declaración.
 7. **T050**: añadir a los pasos `npm run comprobar:legal -- --estreno` en verde,
    `fecha_ultima_revision` posterior a la fecha de T047, `panel_comprobado` con fecha
-   (SC-009), SC-002 y SC-008 hechos, y la tarea del proxy cerrada.
+   (SC-009) si el panel está publicado (enmienda 2026-12-10), SC-002 y SC-008 hechos, y la tarea del proxy cerrada.
 8. **«Dependencies & Execution Order»**: la 002 depende de T012 (pie en `base.njk`; los filtros ya no existen desde 001-T016)
    y de la rama T013 + T014 (`common.spec.js`, `comprobar`, flujo); la rama T022 + T023
    depende además de la tarea manual del proxy; T030 depende de la tarea de la 002 que

@@ -19,6 +19,7 @@ declaracion:
   fecha_situacion: "2026-10-01"
   fecha_preparacion: "2026-10-01"
   fecha_ultima_revision: "2026-10-01"
+  panel_publicado: false
   panel_comprobado: null
   contenido_no_accesible:
     - contenido: "Contenido de prueba A"
@@ -30,6 +31,10 @@ declaracion:
       grupo: fuera-de-ambito
       ambito: web
       motivo: "Motivo de prueba B"
+    - contenido: "Contenido de prueba C"
+      grupo: carga-desproporcionada
+      ambito: panel
+      motivo: "Motivo de prueba C"
 tratamiento_editores:
   responsable: null
   base_legal: null
