@@ -16,7 +16,7 @@ El servidor de la web no guarda registros de visitas: ni tu dirección IP (el n�
 ## {{ texts.legal.encabezados.siEditas }}
 
 {% if legal.declaracion.panelPublicado %}
-Esta parte habla de las personas de la comisión que editarán la web. El panel de edición todavía no existe: llegará más adelante. Por eso esto es lo que se hará cuando el panel esté en marcha, y se actualizará esta página antes de empezar a usarlo.
+Esta parte habla de las personas de la comisión que editan la web con el panel de edición.
 
 Responsable del tratamiento (quien decide para qué y cómo se usan los datos): {{ legal.tratamientoEditores.responsableTexto }}.
 

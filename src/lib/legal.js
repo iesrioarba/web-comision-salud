@@ -59,7 +59,9 @@ function buildAccesibilidad(data) {
 
 function buildDeclaracion(data) {
   const panelComprobado = orNull(data.panel_comprobado);
-  const contenidoNoAccesible = (data.contenido_no_accesible ?? []).map((item) => ({
+  // Con el panel sin usar (panel_publicado false) no se muestran las entradas del panel.
+  const entries = (data.contenido_no_accesible ?? []).filter((item) => data.panel_publicado !== false || item.ambito !== 'panel');
+  const contenidoNoAccesible = entries.map((item) => ({
     contenido: item.contenido,
     grupo: item.grupo,
     ambito: item.ambito,
