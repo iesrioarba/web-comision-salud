@@ -71,10 +71,10 @@ export function evaluateCsp(route, value) {
       failures.push(`${route}: Content-Security-Policy debe tener ${name} ${expected} exactamente (tiene: ${name} ${sources.join(' ')}).`);
     }
   }
+  // CSP exacta: cualquier otra directiva (*-elem, *-attr, report-uri, img-src...) sobra.
   for (const [name, sources] of Object.entries(directives)) {
-    if (!name.endsWith('-src') || name === 'default-src') continue;
-    const extra = sources.filter((source) => source !== SELF);
-    if (extra.length > 0) failures.push(`${route}: Content-Security-Policy permite orígenes distintos de 'self' en ${name} (${extra.join(' ')}).`);
+    if (name in REQUIRED_DIRECTIVES) continue;
+    failures.push(`${route}: Content-Security-Policy tiene una directiva que sobra: ${[name, ...sources].join(' ')}. Solo debe llevar ${Object.entries(REQUIRED_DIRECTIVES).map(([n, v]) => `${n} ${v}`).join('; ')}.`);
   }
   return failures;
 }
@@ -160,6 +160,24 @@ function rawRequest(port, payload) {
     socket.on('error', reject);
     socket.on('close', () => resolve(Buffer.concat(chunks).toString('utf8')));
   });
+}
+
+/**
+ * Lee `docker logs` hasta que dos lecturas seguidas son iguales (máximo 10 × 100 ms).
+ * Con `error_log emerg` no aparece ninguna línea de petición que sirva de señal, así que
+ * se usa la estabilidad de la salida; después main() sigue exigiendo «start worker process».
+ */
+async function readLogsWhenStable(container) {
+  let previous = null;
+  let logs = run('docker', ['logs', container]);
+  for (let i = 0; i < 10; i += 1) {
+    const text = `${logs.stdout}\n${logs.stderr}`;
+    if (text === previous) break;
+    previous = text;
+    await new Promise((r) => setTimeout(r, 100));
+    logs = run('docker', ['logs', container]);
+  }
+  return logs;
 }
 
 async function waitForServer(port) {
@@ -252,9 +270,7 @@ async function main() {
       failures.push('/: no viene comprimida con Accept-Encoding: gzip (falta Content-Encoding: gzip).');
     }
 
-    // nginx escribe los errores de forma asíncrona: se espera antes de leer los logs.
-    await new Promise((r) => setTimeout(r, 300));
-    const logs = run('docker', ['logs', container]);
+    const logs = await readLogsWhenStable(container);
     const logText = `${logs.stdout}\n${logs.stderr}`;
     if (logs.status !== 0) {
       failures.push(`docker logs: el comando falló (código ${logs.status}): ${logs.stderr.trim()}`);
