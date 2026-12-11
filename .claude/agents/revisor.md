@@ -1,6 +1,6 @@
 ---
 name: revisor
-description: Revisión independiente de cambios ya hechos (accesibilidad WCAG 2.1 AA, privacidad, seguridad, rendimiento y calidad). Solo lee; nunca modifica. Úsalo solo cuando Michel lo pida de forma explícita.
+description: Revisión independiente de cambios ya hechos (accesibilidad WCAG 2.1 AA, privacidad, seguridad, rendimiento y calidad). Solo lee; nunca modifica. Lo usa la sesión principal en el flujo de un grupo (AGENTS.md).
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write
 model: opus

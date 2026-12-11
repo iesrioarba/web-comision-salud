@@ -41,10 +41,13 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
 - **Coordinador: la sesión principal.** Habla con Michel, lleva las fases y su puerta,
   y hace las fases 1 a 3 en diálogo con él. Decide cuándo delegar y revisa lo que
   devuelven los subagentes antes de darlo por bueno.
-- **Subagentes** (`.claude/agents/`), solo cuando Michel lo pida de forma explícita:
-  - `planificador` (Opus): fases 4 y 5, a partir de documentos ya aprobados.
+- **Subagentes** (`.claude/agents/`):
+  - `planificador` (Opus): fases 4 y 5, a partir de documentos ya aprobados. Solo cuando
+    Michel lo pida de forma explícita.
   - `implementador` (Sonnet): una tarea de `tasks.md` cada vez.
   - `revisor` (Opus, solo lectura): revisa frente a la tarea, el plan y estas reglas.
+  - En la fase 6, la sesión principal usa el implementador y el revisor por defecto, sin
+    pedir permiso cada vez, según «Flujo de un grupo (fase 6)».
 - Quien escribe algo no es quien lo revisa.
 
 ## Reglas que nada puede romper
@@ -86,12 +89,47 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
    pruebas en rojo, después la implementación.
 3. Cambios pequeños. No toques lo que la tarea no pide.
 4. Ejecuta las comprobaciones (abajo). Una tarea no está hecha sin ellas en verde.
-5. El subagente `implementador` no hace commit ni push: Michel revisa el diff y hace el
-   commit convencional, el push y la PR. Commits convencionales: `tipo: descripción en español`
+5. El subagente `implementador` no hace commit ni push: la sesión principal revisa su diff
+   y hace los commits convencionales, el push y la PR. Michel integra. Commits
+   convencionales: `tipo: descripción en español`
    (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `style`, `ci`).
 6. Actualiza `ESTADO.md` y marca la tarea en `tasks.md`.
 7. Nunca hagas `git push --force`, no borres ramas remotas ni reescribas historia publicada.
    Las ramas `ensayo/…` son de usar y tirar: se borran al terminar el ensayo.
+
+## Flujo de un grupo (fase 6)
+Un grupo es una rama con una o varias tareas de `tasks.md`. Lo orquesta la sesión principal.
+
+0. Comprobaciones previas: rama desde `main` actualizado, Docker si el grupo lo necesita,
+   tareas de las que depende marcadas `[x]`. Si algo falla, parar.
+1. Implementador: prueba en rojo. La sesión principal la ejecuta ella misma y guarda la
+   salida real.
+2. Implementador: implementación. La sesión principal ejecuta `npm run comprobar` ella
+   misma (no vale el resumen del subagente) y guarda la salida y el código de salida.
+3. Commits convencionales, push y PR (sin integrar).
+4. Revisor sobre la PR. Clasifica cada hallazgo: bloqueante o no.
+5. Bloqueantes: el implementador corrige y se repiten 2 y 4 solo sobre la corrección.
+   Como máximo dos vueltas; si a la segunda sigue habiendo bloqueantes, parar y avisar
+   a Michel.
+6. Los no bloqueantes se anotan en el `tasks.md` de la funcionalidad («Para la fase 7»)
+   y no se resuelven en el grupo.
+7. Informe del grupo: en la descripción de la PR y en `informes/<rama>.md` (carpeta en
+   `.gitignore`). Contiene las salidas reales (rojo, verde, códigos de salida), los
+   hallazgos del revisor y cómo se resolvieron, y lo anotado para la fase 7. Sin
+   resúmenes donde hay salidas.
+
+Puertas de Michel (la sesión principal para y pregunta):
+- decisiones de producto, legales o de privacidad;
+- textos legales visibles (necesitan su visto bueno);
+- integrar;
+- desplegar;
+- Easypanel o el VPS;
+- escribir en GitHub en nombre de Michel (comentarios, vistos buenos);
+- cambios fuera del alcance del grupo;
+- dos fallos seguidos de la misma comprobación.
+
+`ESTADO.md` se actualiza una vez por sesión, al cerrarla, en un solo commit.
+Lo que aparezca y no bloquee se anota y no se resuelve a mitad del grupo.
 
 ## Comprobaciones
 - Todas, en el orden de Actions: `npm run comprobar`.

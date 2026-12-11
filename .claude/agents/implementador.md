@@ -1,6 +1,6 @@
 ---
 name: implementador
-description: Implementa UNA tarea ya especificada de specs/NNN-nombre/tasks.md, con su comprobación. Úsalo solo cuando Michel lo pida de forma explícita.
+description: Implementa UNA tarea ya especificada de specs/NNN-nombre/tasks.md, con su comprobación. Lo usa la sesión principal en el flujo de un grupo (AGENTS.md).
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 ---
