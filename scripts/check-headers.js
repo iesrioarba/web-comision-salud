@@ -4,11 +4,16 @@
 // Necesita Docker. Recoge todos los fallos y los dice todos.
 import { spawnSync } from 'node:child_process';
 import http from 'node:http';
+import net from 'node:net';
 import { hasNoindex } from './check-legal.js';
 
 const IMAGE = 'web-comision-salud-cabeceras';
 const LEGAL_LINKS = ['/accesibilidad/', '/aviso-legal/', '/privacidad/'];
-const IP_PATTERN = /\b\d{1,3}(\.\d{1,3}){3}\b/;
+const IPV4_PATTERN = /\b\d{1,3}(\.\d{1,3}){3}\b/;
+const IPV6_FULL_PATTERN = /(?:^|[^0-9a-f:])(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}(?![0-9a-f:])/i;
+const IPV6_SHORT_PATTERN = /(?:^|[^0-9a-f:])(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?::(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,6})?(?![0-9a-f:])/i;
+const CLIENT_PATTERN = /\bclient:/i;
+const WORKER_START = /start worker process/;
 const ACCESS_LINE = /\bGET \//;
 
 /** Ruta del primer `<link rel="stylesheet">` de un HTML, o null. */
@@ -26,11 +31,11 @@ export function noindexRequired(homeHtml) {
   return hasNoindex(homeHtml);
 }
 
-/** Líneas de los logs que contienen una IP o una línea de acceso `GET /`. */
+/** Líneas de los logs que contienen una IP (v4 o v6), «client:» o una línea de acceso `GET /`. */
 export function findLogProblems(logs) {
   const problems = [];
   for (const line of logs.split(/\r?\n/)) {
-    if (IP_PATTERN.test(line)) problems.push({ kind: 'ip', line });
+    if (IPV4_PATTERN.test(line) || IPV6_FULL_PATTERN.test(line) || IPV6_SHORT_PATTERN.test(line) || CLIENT_PATTERN.test(line)) problems.push({ kind: 'ip', line });
     else if (ACCESS_LINE.test(line)) problems.push({ kind: 'acceso', line });
   }
   return problems;
@@ -39,6 +44,39 @@ export function findLogProblems(logs) {
 /** Enlaces legales que faltan en un HTML. */
 export function missingLegalLinks(html) {
   return LEGAL_LINKS.filter((href) => !new RegExp(`href=["']${href}["']`).test(html));
+}
+
+const SELF = "'self'";
+const REQUIRED_DIRECTIVES = { 'default-src': SELF, 'frame-ancestors': "'none'", 'base-uri': SELF, 'form-action': "'none'" };
+
+/** Directivas de una CSP: { nombre: [fuentes] } (la primera aparición de cada nombre manda). */
+export function parseCsp(value) {
+  const directives = {};
+  for (const part of [value].flat().join(';').split(';')) {
+    const [name, ...sources] = part.trim().split(/\s+/);
+    if (name && !(name.toLowerCase() in directives)) directives[name.toLowerCase()] = sources;
+  }
+  return directives;
+}
+
+/** Fallos de una CSP en español (lista vacía si es válida). */
+export function evaluateCsp(route, value) {
+  if (!value) return [`${route}: falta la cabecera Content-Security-Policy.`];
+  const failures = [];
+  const directives = parseCsp(value);
+  for (const [name, expected] of Object.entries(REQUIRED_DIRECTIVES)) {
+    const sources = directives[name];
+    if (!sources) failures.push(`${route}: Content-Security-Policy no incluye ${name} ${expected}.`);
+    else if (sources.length !== 1 || sources[0] !== expected) {
+      failures.push(`${route}: Content-Security-Policy debe tener ${name} ${expected} exactamente (tiene: ${name} ${sources.join(' ')}).`);
+    }
+  }
+  for (const [name, sources] of Object.entries(directives)) {
+    if (!name.endsWith('-src') || name === 'default-src') continue;
+    const extra = sources.filter((source) => source !== SELF);
+    if (extra.length > 0) failures.push(`${route}: Content-Security-Policy permite orígenes distintos de 'self' en ${name} (${extra.join(' ')}).`);
+  }
+  return failures;
 }
 
 /**
@@ -50,21 +88,49 @@ export function missingLegalLinks(html) {
 export function evaluateHeaders(route, res, { csp = true, noindex = true } = {}) {
   const failures = [];
   const header = (name) => res.headers[name.toLowerCase()];
-  if (csp) {
-    const value = header('content-security-policy');
-    if (!value) failures.push(`${route}: falta la cabecera Content-Security-Policy.`);
-    else if (!/(^|;)\s*default-src\s+'self'(\s|;|$)/.test([value].flat().join(';'))) {
-      failures.push(`${route}: Content-Security-Policy no incluye default-src 'self' (vale: ${value}).`);
-    }
-  }
+  if (csp) failures.push(...evaluateCsp(route, header('content-security-policy')));
   if (noindex) {
     const value = header('x-robots-tag');
     if (!value || !/\bnoindex\b/i.test([value].flat().join(','))) {
       failures.push(`${route}: falta la cabecera X-Robots-Tag: noindex.`);
     }
   }
+  const nosniff = header('x-content-type-options');
+  if (!nosniff || [nosniff].flat().join(',').trim().toLowerCase() !== 'nosniff') {
+    failures.push(`${route}: falta la cabecera X-Content-Type-Options: nosniff.`);
+  }
+  const referrer = header('referrer-policy');
+  if (!referrer || [referrer].flat().join(',').trim().toLowerCase() !== 'no-referrer') {
+    failures.push(`${route}: falta la cabecera Referrer-Policy: no-referrer.`);
+  }
+  const server = header('server');
+  if (server !== undefined && [server].flat().join(',').trim() !== 'nginx') {
+    failures.push(`${route}: la cabecera Server enseña la versión (vale: ${[server].flat().join(',')}); debe ser solo «nginx».`);
+  }
   if (header('set-cookie')) failures.push(`${route}: la respuesta trae Set-Cookie y no debe traer ninguna cookie.`);
   return failures;
+}
+
+/** Interpreta el texto crudo de una respuesta HTTP; null si no empieza por `HTTP/`. */
+export function parseRawResponse(text) {
+  const [head] = text.split(/\r?\n\r?\n/);
+  const [statusLine, ...lines] = head.split(/\r?\n/);
+  const match = statusLine.match(/^HTTP\/\d(?:\.\d)?\s+(\d{3})/);
+  if (!match) return null;
+  const headers = {};
+  for (const line of lines) {
+    const i = line.indexOf(':');
+    if (i < 1) continue;
+    const name = line.slice(0, i).trim().toLowerCase();
+    const value = line.slice(i + 1).trim();
+    headers[name] = name in headers ? [headers[name], value].flat() : value;
+  }
+  return { status: Number(match[1]), headers, body: text.slice(head.length) };
+}
+
+/** True si el HTML declara lang="es". */
+export function isSpanishPage(html) {
+  return /<html[^>]*\blang=["']es["']/i.test(html);
 }
 
 function run(cmd, args) {
@@ -81,6 +147,18 @@ function get(port, route, headers = {}) {
     req.setTimeout(10000, () => req.destroy(new Error('tiempo agotado')));
     req.on('error', reject);
     req.end();
+  });
+}
+
+/** Envía bytes tal cual por un socket y devuelve lo que responda el servidor ('' si calla). */
+function rawRequest(port, payload) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    const socket = net.connect({ host: '127.0.0.1', port }, () => socket.write(payload));
+    socket.setTimeout(5000, () => socket.destroy());
+    socket.on('data', (c) => chunks.push(c));
+    socket.on('error', reject);
+    socket.on('close', () => resolve(Buffer.concat(chunks).toString('utf8')));
   });
 }
 
@@ -134,25 +212,39 @@ async function main() {
     const homeHtml = home.body.toString('utf8');
     // Mientras la portada que sirve el contenedor lleve noindex, no hay estreno (ADR 0016).
     const noindex = noindexRequired(homeHtml);
-    const routes = ['/', '/calendario/', '/privacidad/', '/404.html'];
+    const routes = ['/', '/calendario/', '/privacidad/', '/404.html', '/50x.html'];
     const css = findStylesheetHref(homeHtml);
-    if (css) routes.push(css);
-    else failures.push('/: la portada no tiene ningún <link rel="stylesheet">.');
+    // Directorio sin índice (el de la hoja de estilos): nginx daría 403; debe acabar en 404.
+    let noIndexDir = null;
+    if (css) {
+      routes.push(css);
+      noIndexDir = css.slice(0, css.lastIndexOf('/') + 1);
+    } else failures.push('/: la portada no tiene ningún <link rel="stylesheet">.');
     const missing = '/esta-ruta-no-existe/';
+    const expected = { '/404.html': 200, '/50x.html': 200, [missing]: 404 };
+    if (noIndexDir) expected[noIndexDir] = 404;
+    const spanish = ['/404.html', '/50x.html', missing, noIndexDir].filter(Boolean);
 
-    for (const route of [...routes, missing]) {
+    for (const route of [...routes, missing, ...(noIndexDir ? [noIndexDir] : [])]) {
       const res = await get(port, route);
-      if (route === missing) {
-        if (res.status !== 404) failures.push(`${route}: debería responder 404 y responde ${res.status}.`);
-      } else if (route !== '/404.html' && res.status !== 200) {
-        failures.push(`${route}: debería responder 200 y responde ${res.status}.`);
-      }
+      const wanted = expected[route] ?? 200;
+      if (res.status !== wanted) failures.push(`${route}: debería responder ${wanted} y responde ${res.status}.`);
       failures.push(...evaluateHeaders(route, res, { csp: true, noindex }));
+      const html = res.body.toString('utf8');
+      if (spanish.includes(route) && !isSpanishPage(html)) failures.push(`${route}: la página no está en español (falta lang="es").`);
       if (route === missing) {
-        const html = res.body.toString('utf8');
-        if (!/<html[^>]*\blang=["']es["']/i.test(html)) failures.push(`${route}: la página 404 no está en español (falta lang="es").`);
         for (const href of missingLegalLinks(html)) failures.push(`${route}: la página 404 no tiene el enlace legal ${href} en el pie.`);
       }
+    }
+
+    // Petición mal formada: nginx responde 400; si responde HTTP, con las cabeceras de seguridad.
+    const raw = await rawRequest(port, 'GARBAGE\r\n\r\n');
+    const parsed = parseRawResponse(raw);
+    if (!parsed) {
+      failures.push(`petición mal formada: nginx no respondió con HTTP (respuesta: «${raw.slice(0, 60).trim()}»).`);
+    } else {
+      if (parsed.status !== 400) failures.push(`petición mal formada: debería responder 400 y responde ${parsed.status}.`);
+      failures.push(...evaluateHeaders('petición mal formada', parsed, { csp: true, noindex }));
     }
 
     const gz = await get(port, '/', { 'Accept-Encoding': 'gzip' });
@@ -160,9 +252,19 @@ async function main() {
       failures.push('/: no viene comprimida con Accept-Encoding: gzip (falta Content-Encoding: gzip).');
     }
 
+    // nginx escribe los errores de forma asíncrona: se espera antes de leer los logs.
+    await new Promise((r) => setTimeout(r, 300));
     const logs = run('docker', ['logs', container]);
-    for (const p of findLogProblems(`${logs.stdout}\n${logs.stderr}`)) {
-      failures.push(`docker logs: ${p.kind === 'ip' ? 'aparece una IP' : 'hay una línea de acceso GET /'} (${p.line.trim()}).`);
+    const logText = `${logs.stdout}\n${logs.stderr}`;
+    if (logs.status !== 0) {
+      failures.push(`docker logs: el comando falló (código ${logs.status}): ${logs.stderr.trim()}`);
+    } else if (logText.trim() === '') {
+      failures.push('docker logs vacío: no se puede comprobar que los logs no guardan IP.');
+    } else if (!WORKER_START.test(logText)) {
+      failures.push('docker logs no contiene el arranque de nginx («start worker process»): no se puede fiar de la comprobación.');
+    }
+    for (const p of findLogProblems(logText)) {
+      failures.push(`docker logs: ${p.kind === 'ip' ? 'aparece una IP o «client:»' : 'hay una línea de acceso GET /'} (${p.line.trim()}).`);
     }
   } catch (err) {
     failures.push(`Error al comprobar: ${err.message}`);
