@@ -71,9 +71,11 @@ export const texts = Object.freeze({
   paginas: Object.freeze({
     inicio: 'Inicio',
     noEncontrada: 'Página no encontrada',
+    errorServidor: 'Error del servidor',
   }),
   enlaces: Object.freeze({
     volverAlInicio: 'Volver al inicio',
+    errorServidorAviso: 'Algo ha fallado en el servidor. Inténtalo de nuevo en unos minutos.',
     verCalendario: 'Ver el tablero del curso',
     calendario: 'El tablero',
   }),

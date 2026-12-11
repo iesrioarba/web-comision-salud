@@ -12,4 +12,6 @@ RUN npm run build && npm run comprobar:legal
 FROM nginx:1.30.9-alpine3.24
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+# Se vacía la carpeta de nginx: solo se publica lo generado.
+RUN rm -rf /usr/share/nginx/html/*
 COPY --from=build /app/_site/ /usr/share/nginx/html/
