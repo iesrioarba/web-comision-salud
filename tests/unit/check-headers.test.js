@@ -54,10 +54,21 @@ const GOOD_HEADERS = {
 };
 
 describe('evaluateCsp', () => {
-  it('acepta la CSP completa', () => {
+  it('acepta la CSP completa (solo las cuatro directivas)', () => {
     assert.deepEqual(evaluateCsp('/', GOOD_CSP), []);
-    assert.deepEqual(evaluateCsp('/', `${GOOD_CSP}; img-src 'self'`), []);
   });
+  for (const extra of [
+    '; script-src-elem https://cdn.ejemplo.invalid',
+    "; style-src-attr 'unsafe-inline'",
+    '; report-uri https://ejemplo.invalid/r',
+    "; img-src 'self'",
+  ]) {
+    it(`rechaza una directiva de más (CSP exacta): ${extra.slice(2)}`, () => {
+      const f = evaluateCsp('/', `${GOOD_CSP}${extra}`);
+      assert.equal(f.length, 1);
+      assert.match(f[0], /sobra/);
+    });
+  }
   it('rechaza default-src con más orígenes', () => {
     assert.notEqual(evaluateCsp('/', GOOD_CSP.replace("default-src 'self'", "default-src 'self' https://cdn.ejemplo.invalid")).length, 0);
     assert.notEqual(evaluateCsp('/', GOOD_CSP.replace("default-src 'self'", "default-src 'self' 'unsafe-inline'")).length, 0);
