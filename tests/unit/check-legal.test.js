@@ -47,6 +47,13 @@ async function changed(name, fn) {
   return data;
 }
 
+// Fija panel_publicado en memoria (y, si se pide, más cambios), sin fiarse del valor de la fixture.
+const withPanel = (name, published, extra = () => {}) =>
+  changed(name, (d) => {
+    d.declaracion.panel_publicado = published;
+    extra(d);
+  });
+
 const run = (data, mode = 'base', extra = {}) => checkLegal(data, { mode, today: TODAY, homeHtml: null, ...extra });
 const fieldsOf = (errors) => errors.map((e) => e.field).sort();
 const show = (errors) => JSON.stringify(errors, null, 2);
@@ -303,6 +310,20 @@ describe('check-legal: esquema (un solo error por caso)', () => {
   }
 });
 
+describe('check-legal: panel_publicado (enmienda 2026-12-10)', () => {
+  it('completo sin panel_publicado da un solo error en declaracion.panel_publicado', async () => {
+    const data = await changed('completo', (d) => { delete d.declaracion.panel_publicado; });
+    assertOneError(run(data, 'base'), 'declaracion.panel_publicado');
+  });
+
+  for (const [name, value] of [['null', null], ['el texto «sí»', 'sí']]) {
+    it(`completo con panel_publicado ${name} da un solo error con «Elige true o false.»`, async () => {
+      const data = await changed('completo', (d) => { d.declaracion.panel_publicado = value; });
+      assertOneError(run(data, 'base'), 'declaracion.panel_publicado', 'Elige true o false.');
+    });
+  }
+});
+
 describe('check-legal: valores límite del esquema', () => {
   it('contenido de 200 caracteres pasa', async () => {
     const data = await changed('completo', (d) => {
@@ -400,11 +421,45 @@ describe('check-legal: modo panel', () => {
     ]);
     assert.equal(result.errors.length, 2, show(result.errors));
   });
+
+  it('pendientes con panel_publicado false sigue fallando por responsable y base_legal', async () => {
+    const result = run(await withPanel('pendientes', false), 'panel');
+    assert.deepEqual(fieldsOf(result.errors), [
+      'tratamiento_editores.base_legal',
+      'tratamiento_editores.responsable',
+    ]);
+    assert.equal(result.errors.length, 2, show(result.errors));
+  });
 });
 
 describe('check-legal: modo estreno', () => {
-  it('pendientes falla y nombra cada campo null, en_revision y panel_comprobado, un error por campo', async () => {
-    const result = run(await fixture('pendientes'), 'estreno');
+  it('pendientes con panel_publicado false: solo los datos del centro, la unidad y en_revision, un error por campo', async () => {
+    const result = run(await withPanel('pendientes', false), 'estreno');
+    assert.equal(result.modeApplied, 'estreno');
+    assert.deepEqual(fieldsOf(result.errors), [
+      'accesibilidad.unidad_reclamaciones',
+      'centro.cif',
+      'centro.correo',
+      'centro.direccion_postal',
+      'centro.web',
+      'declaracion.en_revision',
+    ]);
+    assert.equal(result.errors.length, 6, show(result.errors));
+    for (const error of result.errors) assertMessageInSpanish(error);
+  });
+
+  it('completo con panel_publicado false y panel_comprobado, responsable, base_legal y encargados null es válido', async () => {
+    const data = await withPanel('completo', false, (d) => {
+      d.declaracion.panel_comprobado = null;
+      d.tratamiento_editores.responsable = null;
+      d.tratamiento_editores.base_legal = null;
+      d.tratamiento_editores.encargados = null;
+    });
+    assertValid(run(data, 'estreno'), 'estreno');
+  });
+
+  it('pendientes con panel_publicado true falla y nombra cada campo null, en_revision y panel_comprobado, un error por campo', async () => {
+    const result = run(await withPanel('pendientes', true), 'estreno');
     assert.equal(result.modeApplied, 'estreno');
     assert.deepEqual(fieldsOf(result.errors), [
       'accesibilidad.unidad_reclamaciones',
@@ -429,8 +484,8 @@ describe('check-legal: modo estreno', () => {
     assertOneError(run(data, 'estreno'), 'declaracion.en_revision');
   });
 
-  it('completo con panel_comprobado null falla con un solo error en declaracion.panel_comprobado', async () => {
-    const data = await changed('completo', (d) => {
+  it('completo con panel_publicado true y panel_comprobado null falla con un solo error en declaracion.panel_comprobado', async () => {
+    const data = await withPanel('completo', true, (d) => {
       d.declaracion.panel_comprobado = null;
     });
     assertOneError(run(data, 'estreno'), 'declaracion.panel_comprobado');
@@ -447,6 +502,20 @@ describe('check-legal: detección del estreno', () => {
     assert.equal(result.modeApplied, 'estreno');
     assert.ok(result.errors.length > 0, 'pendientes debe fallar en estreno');
     assert.ok(fieldsOf(result.errors).includes('declaracion.en_revision'), show(result.errors));
+  });
+
+  it('con homeHtml sin noindex y panel_publicado false, pendientes da los mismos errores que el modo estreno', async () => {
+    const result = run(await withPanel('pendientes', false), 'base', { homeHtml: HOME_WITHOUT_NOINDEX });
+    assert.equal(result.modeApplied, 'estreno');
+    assert.deepEqual(fieldsOf(result.errors), [
+      'accesibilidad.unidad_reclamaciones',
+      'centro.cif',
+      'centro.correo',
+      'centro.direccion_postal',
+      'centro.web',
+      'declaracion.en_revision',
+    ]);
+    assert.equal(result.errors.length, 6, show(result.errors));
   });
 
   it('con homeHtml sin noindex, completo pasa y modeApplied es estreno', async () => {

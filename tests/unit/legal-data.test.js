@@ -47,6 +47,7 @@ const KEYS = {
     'grupos',
     'panelComprobado',
     'panelComprobadoTexto',
+    'panelPublicado',
     'situacion',
     'situacionTexto',
   ],
@@ -143,6 +144,7 @@ describe('loadLegal: completo', () => {
     assert.equal(declaracion.fechaUltimaRevisionTexto, '15 de septiembre de 2026');
     assert.equal(declaracion.panelComprobado, '2026-09-10');
     assert.equal(declaracion.panelComprobadoTexto, '10 de septiembre de 2026');
+    assert.equal(declaracion.panelPublicado, true);
   });
 
   it('declaracion: contenido no accesible en el orden del YAML, con alternativa null si falta', async () => {
@@ -256,6 +258,7 @@ describe('loadLegal: pendientes', () => {
     const declaracion = await section('pendientes', 'declaracion');
     assert.equal(declaracion.panelComprobado, null);
     assert.equal(declaracion.panelComprobadoTexto, null);
+    assert.equal(declaracion.panelPublicado, false);
     assert.equal(declaracion.situacion, 'parcialmente-conforme');
     assert.equal(declaracion.situacionTexto, 'parcialmente conforme');
     assert.equal(declaracion.enRevision, true);

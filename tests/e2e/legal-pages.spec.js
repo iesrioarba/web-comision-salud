@@ -19,6 +19,8 @@ const H1 = 'Declaración de accesibilidad';
 const PENDING = 'Pendiente de confirmar';
 const IN_REVIEW = 'Esta declaración está en revisión';
 const PANEL_UNCHECKED = 'La accesibilidad del panel de edición aún no se ha comprobado';
+const PANEL_NOT_IN_USE =
+  'El panel de edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a usarlo.';
 const PANEL_ALTERNATIVE =
   'Si editas y no puedes usar el panel, envía el contenido por el canal de contacto de accesibilidad; quien mantiene la web lo publica en un máximo de 5 días lectivos';
 const MONTHS = 'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre';
@@ -67,6 +69,7 @@ function expectCompleto() {
   const entries = legal.declaracion?.contenido_no_accesible ?? [];
   expect(legal.declaracion?.situacion, 'completo debe tener situacion «no-conforme»').toBe('no-conforme');
   expect(legal.declaracion?.en_revision, 'completo debe tener en_revision false').toBe(false);
+  expect(legal.declaracion?.panel_publicado, 'completo debe tener panel_publicado true').toBe(true);
   expect(legal.declaracion?.panel_comprobado, 'completo debe tener panel_comprobado relleno').toBeTruthy();
   expect(legal.declaracion?.fecha_ultima_revision, 'completo debe tener fecha_ultima_revision «2026-09-15»').toBe('2026-09-15');
   expect(legal.accesibilidad?.canal_contacto?.valor, 'completo debe tener el canal accesibilidad@example.org').toBe('accesibilidad@example.org');
@@ -90,6 +93,7 @@ function expectPendientes() {
   const entries = legal.declaracion?.contenido_no_accesible ?? [];
   expect(legal.declaracion?.situacion, 'pendientes debe tener situacion «parcialmente-conforme»').toBe('parcialmente-conforme');
   expect(legal.declaracion?.en_revision, 'pendientes debe tener en_revision true').toBe(true);
+  expect(legal.declaracion?.panel_publicado, 'pendientes debe tener panel_publicado false').toBe(false);
   expect(legal.declaracion?.panel_comprobado, 'pendientes debe tener panel_comprobado null').toBeNull();
   expect(legal.centro?.web, 'pendientes debe tener centro.web null').toBeNull();
   expect(legal.accesibilidad?.unidad_reclamaciones, 'pendientes debe tener unidad_reclamaciones null').toBeNull();
@@ -220,13 +224,14 @@ test('completo · «Fuera del ámbito de la legislación»: un li sin alternativ
   await expect(items.first()).not.toContainText('Alternativa:');
 });
 
-test('completo · sin h3 «Carga desproporcionada» ni aviso de panel sin comprobar', async ({ page }, testInfo) => {
+test('completo · sin h3 «Carga desproporcionada» ni avisos de panel sin comprobar o fuera de uso', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'completo');
   expectCompleto();
   await openDeclaration(page);
   await expect(page.locator('div.legal > h2').nth(2), 'el apartado «Contenido no accesible» existe').toHaveText(HEADINGS.contenidoNoAccesible);
   await expect(following(page, 'contenidoNoAccesible', 'h3').filter({ hasText: 'Carga desproporcionada' })).toHaveCount(0);
   await expect(page.getByText(PANEL_UNCHECKED), 'el panel está comprobado: no debe avisar').toHaveCount(0);
+  await expect(page.getByText(PANEL_NOT_IN_USE), 'el panel está en uso: no debe decir lo contrario').toHaveCount(0);
 });
 
 test('completo · el canal de contacto es un mailto con su dirección', async ({ page }, testInfo) => {
@@ -291,14 +296,19 @@ test('pendientes · las dos entradas, la B sin alternativa', async ({ page }, te
   await expect(entryB).not.toContainText('Alternativa:');
 });
 
-test('pendientes · aviso de panel sin comprobar en «Contenido no accesible»', async ({ page }, testInfo) => {
+test('pendientes · aviso de panel fuera de uso en «Contenido no accesible», sin el de panel sin comprobar', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'pendientes');
   expectPendientes();
   await openDeclaration(page);
   await expect(
-    following(page, 'contenidoNoAccesible').filter({ hasText: PANEL_UNCHECKED }),
-    'el aviso del panel dentro del apartado',
+    following(page, 'contenidoNoAccesible').filter({ hasText: PANEL_NOT_IN_USE }),
+    'el aviso de que el panel no está en uso, dentro del apartado',
   ).not.toHaveCount(0);
+  await expect(page.getByText(PANEL_UNCHECKED), 'no debe avisar de panel sin comprobar').toHaveCount(0);
+  await expect(
+    following(page, 'contenidoNoAccesible', 'p').filter({ hasText: exactly(PANEL_ALTERNATIVE) }),
+    'la alternativa del panel se muestra siempre',
+  ).toHaveCount(1);
 });
 
 test('pendientes · «Pendiente de confirmar» en la dirección de la web y en la unidad de reclamaciones', async ({ page }, testInfo) => {
@@ -345,6 +355,7 @@ async function openPrivacy(page) {
 // Assert previo de los datos de tratamiento_editores de «completo».
 function expectCompletoEditors() {
   const editors = readLegal('completo').tratamiento_editores;
+  expect(readLegal('completo').declaracion?.panel_publicado, 'completo debe tener panel_publicado true').toBe(true);
   expect(editors?.responsable, 'completo debe tener el responsable de prueba').toBe('Responsable de prueba inventado');
   expect(editors?.base_legal, 'completo debe tener la base legal de prueba').toBe('Base legal de prueba inventada');
   expect(editors?.encargados, 'completo debe tener dos encargados de prueba').toEqual(['Encargado de prueba uno', 'Encargado de prueba dos']);
@@ -353,6 +364,7 @@ function expectCompletoEditors() {
 // Assert previo de los datos de tratamiento_editores de «pendientes».
 function expectPendientesEditors() {
   const editors = readLegal('pendientes').tratamiento_editores;
+  expect(readLegal('pendientes').declaracion?.panel_publicado, 'pendientes debe tener panel_publicado false').toBe(false);
   expect(editors?.responsable, 'pendientes debe tener responsable null').toBeNull();
   expect(editors?.base_legal, 'pendientes debe tener base_legal null').toBeNull();
   expect(editors?.encargados, 'pendientes debe tener encargados null').toBeNull();
@@ -392,8 +404,9 @@ test('real · privacidad: «Si editas la web desde el panel» enlaza al DPD por 
   ).toHaveCount(1);
 });
 
-test('real · privacidad: el enlace a la AEPD acaba en «(sitio externo)» y no abre otra pestaña', async ({ page }, testInfo) => {
-  onlyIn(testInfo, 'real');
+test('completo · privacidad: el enlace a la AEPD acaba en «(sitio externo)» y no abre otra pestaña', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompletoEditors();
   await openPrivacy(page);
   const links = followingPrivacy(page, 'siEditas').locator('a[href^="https://"]');
   await expect(links, 'un único enlace https en «Si editas la web desde el panel»').toHaveCount(1);
@@ -434,22 +447,19 @@ test('completo · privacidad: ningún «Pendiente de confirmar» en la página',
   await expect(page.getByText(PENDING), 'no debe quedar nada pendiente').toHaveCount(0);
 });
 
-test('pendientes · privacidad: «Pendiente de confirmar» tres veces en «Si editas la web desde el panel»', async ({ page }, testInfo) => {
+test('pendientes · privacidad: el panel no está en uso, sin pendientes, sin lista y sin enlace a la AEPD', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'pendientes');
   expectPendientesEditors();
   await openPrivacy(page);
   await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
-  const text = (await followingPrivacy(page, 'siEditas').allTextContents()).join('\n');
-  expect(text.split(PENDING).length - 1, 'responsable, base legal y encargados pendientes: tres veces').toBe(3);
-});
-
-test('pendientes · privacidad: ningún ul de encargados', async ({ page }, testInfo) => {
-  onlyIn(testInfo, 'pendientes');
-  expectPendientesEditors();
-  await openPrivacy(page);
-  await expect(page.locator('div.legal > h2'), 'los dos apartados existen').toHaveCount(2);
+  const section = followingPrivacy(page, 'siEditas');
+  const text = (await section.allTextContents()).join('\n');
+  expect(text, 'no debe haber «Pendiente de confirmar»').not.toContain(PENDING);
+  expect(text, 'debe decir que el panel todavía no está en uso').toContain('El panel de edición todavía no está en uso');
+  await expect(section.locator(`a[href="mailto:${DPD_MAIL}"]`), 'un enlace mailto: al DPD').toHaveCount(1);
   await expect(followingPrivacy(page, 'siEditas', 'ul'), 'ningún ul en «Si editas la web desde el panel»').toHaveCount(0);
   await expect(page.locator('main li').filter({ hasText: /Encargado de prueba/ }), 'ningún encargado').toHaveCount(0);
+  await expect(section.locator('a[href*="sedeagpd.gob.es"]'), 'ningún enlace a la AEPD').toHaveCount(0);
 });
 
 // ---------- /aviso-legal/ (US3) ----------
