@@ -89,6 +89,23 @@ describe('evaluateCsp', () => {
     assert.equal(evaluateCsp('/', GOOD_CSP.replace("form-action 'none'", "form-action 'self'")).length, 1);
     assert.equal(evaluateCsp('/', GOOD_CSP.replace("base-uri 'self'", 'base-uri *')).length, 1);
   });
+  it('rechaza una directiva repetida (aunque cambien las mayúsculas)', () => {
+    const f = evaluateCsp('/', `${GOOD_CSP}; default-src *`);
+    assert.notEqual(f.length, 0);
+    assert.match(f.join('\n'), /repetida/);
+    assert.match(evaluateCsp('/', `${GOOD_CSP}; DEFAULT-SRC *`).join('\n'), /repetida/);
+  });
+  it('rechaza más de una cabecera Content-Security-Policy', () => {
+    const f = evaluateCsp('/', [GOOD_CSP, 'default-src *']);
+    assert.notEqual(f.length, 0);
+    assert.match(f.join('\n'), /más de una cabecera/);
+    assert.match(evaluateCsp('/', `${GOOD_CSP}, default-src *`).join('\n'), /más de una cabecera/);
+  });
+  it('no toma nombres de Object.prototype como directivas presentes', () => {
+    const f = evaluateCsp('/', "constructor 'self'; __proto__ 'self'");
+    assert.match(f.join('\n'), /sobra: constructor/);
+    assert.match(f.join('\n'), /no incluye default-src/);
+  });
   it('exige default-src', () => {
     assert.notEqual(evaluateCsp('/', "script-src 'self'").length, 0);
   });

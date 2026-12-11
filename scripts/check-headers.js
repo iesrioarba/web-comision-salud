@@ -49,31 +49,43 @@ export function missingLegalLinks(html) {
 const SELF = "'self'";
 const REQUIRED_DIRECTIVES = { 'default-src': SELF, 'frame-ancestors': "'none'", 'base-uri': SELF, 'form-action': "'none'" };
 
-/** Directivas de una CSP: { nombre: [fuentes] } (la primera aparición de cada nombre manda). */
+/**
+ * Analiza una CSP: directivas (Map nombre en minúsculas -> fuentes), nombres repetidos
+ * y número de cabeceras (valor array o valores unidos por coma). La primera aparición manda.
+ */
 export function parseCsp(value) {
-  const directives = {};
-  for (const part of [value].flat().join(';').split(';')) {
+  const headers = [value].flat();
+  const directives = new Map();
+  const repeated = [];
+  for (const part of headers.join(';').split(';')) {
     const [name, ...sources] = part.trim().split(/\s+/);
-    if (name && !(name.toLowerCase() in directives)) directives[name.toLowerCase()] = sources;
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (directives.has(key)) {
+      if (!repeated.includes(key)) repeated.push(key);
+    } else directives.set(key, sources);
   }
-  return directives;
+  const headerCount = headers.reduce((n, h) => n + String(h).split(',').length, 0);
+  return { directives, repeated, headerCount };
 }
 
 /** Fallos de una CSP en español (lista vacía si es válida). */
 export function evaluateCsp(route, value) {
-  if (!value) return [`${route}: falta la cabecera Content-Security-Policy.`];
+  if (!value || (Array.isArray(value) && value.length === 0)) return [`${route}: falta la cabecera Content-Security-Policy.`];
   const failures = [];
-  const directives = parseCsp(value);
+  const { directives, repeated, headerCount } = parseCsp(value);
+  if (headerCount > 1) failures.push(`${route}: llega más de una cabecera Content-Security-Policy; debe haber solo una.`);
+  for (const name of repeated) failures.push(`${route}: Content-Security-Policy tiene la directiva ${name} repetida; cada directiva debe aparecer una sola vez.`);
   for (const [name, expected] of Object.entries(REQUIRED_DIRECTIVES)) {
-    const sources = directives[name];
+    const sources = directives.get(name);
     if (!sources) failures.push(`${route}: Content-Security-Policy no incluye ${name} ${expected}.`);
     else if (sources.length !== 1 || sources[0] !== expected) {
       failures.push(`${route}: Content-Security-Policy debe tener ${name} ${expected} exactamente (tiene: ${name} ${sources.join(' ')}).`);
     }
   }
   // CSP exacta: cualquier otra directiva (*-elem, *-attr, report-uri, img-src...) sobra.
-  for (const [name, sources] of Object.entries(directives)) {
-    if (name in REQUIRED_DIRECTIVES) continue;
+  for (const [name, sources] of directives) {
+    if (Object.hasOwn(REQUIRED_DIRECTIVES, name)) continue;
     failures.push(`${route}: Content-Security-Policy tiene una directiva que sobra: ${[name, ...sources].join(' ')}. Solo debe llevar ${Object.entries(REQUIRED_DIRECTIVES).map(([n, v]) => `${n} ${v}`).join('; ')}.`);
   }
   return failures;
