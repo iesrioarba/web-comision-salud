@@ -93,7 +93,7 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
    y hace los commits convencionales, el push y la PR. Michel integra. Commits
    convencionales: `tipo: descripción en español`
    (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `style`, `ci`).
-6. Actualiza `ESTADO.md` y marca la tarea en `tasks.md`.
+6. Marca la tarea en `tasks.md`. `ESTADO.md` se actualiza al cerrar la sesión (ver «Flujo de un grupo»).
 7. Nunca hagas `git push --force`, no borres ramas remotas ni reescribas historia publicada.
    Las ramas `ensayo/…` son de usar y tirar: se borran al terminar el ensayo.
 
@@ -108,6 +108,9 @@ Un grupo es una rama con una o varias tareas de `tasks.md`. Lo orquesta la sesi�
    misma (no vale el resumen del subagente) y guarda la salida y el código de salida.
 3. Commits convencionales, push y PR (sin integrar).
 4. Revisor sobre la PR. Clasifica cada hallazgo: bloqueante o no.
+   Bloqueante es lo que rompe un criterio de hecho, la web, la seguridad, la privacidad o la
+   accesibilidad. Un fallo de rigor de una prueba que no abre ningún hueco real es no
+   bloqueante.
 5. Bloqueantes: el implementador corrige y se repiten 2 y 4 solo sobre la corrección.
    Como máximo dos vueltas; si a la segunda sigue habiendo bloqueantes, parar y avisar
    a Michel.
