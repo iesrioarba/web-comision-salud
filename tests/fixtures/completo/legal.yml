@@ -21,6 +21,7 @@ declaracion:
   fecha_situacion: "2026-09-15"
   fecha_preparacion: "2026-09-01"
   fecha_ultima_revision: "2026-09-15"
+  panel_publicado: true
   panel_comprobado: "2026-09-10"
   contenido_no_accesible:
     - contenido: "Contenido de prueba uno"

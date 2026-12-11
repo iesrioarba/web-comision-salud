@@ -1,5 +1,6 @@
 // Valida los datos legales (src/legal/datos.yml) contra schemas/legal.schema.json
-// y aplica las reglas entre campos y por momento (FR-023, ADR 0017).
+// y aplica las reglas entre campos y por momento (FR-023, ADR 0017). En el estreno,
+// declaracion.panel_publicado false exime de panel_comprobado y de tratamiento_editores.
 // checkLegal devuelve { errors: [{ field, message }], modeApplied }. Los mensajes
 // van en español y dicen qué corregir.
 import fsSync from 'node:fs';
@@ -218,7 +219,11 @@ export function checkLegal(data, { mode = 'base', today, homeHtml = null } = {})
     add('declaracion.fecha_ultima_revision', 'La fecha de la última revisión no puede estar en el futuro.');
   }
 
-  const notNull = modeApplied === 'estreno' ? ESTRENO_NOT_NULL : modeApplied === 'panel' ? PANEL_NOT_NULL : [];
+  // Estreno sin panel (2026-12-10): con panel_publicado false no se exigen ni la comprobación
+  // del panel ni los datos del tratamiento de editores. Si es true o no pasa el esquema, se exigen.
+  const panelNotInUse = declaracion.panel_publicado === false;
+  const estrenoNotNull = panelNotInUse ? ESTRENO_NOT_NULL.filter(([section]) => section !== 'tratamiento_editores') : ESTRENO_NOT_NULL;
+  const notNull = modeApplied === 'estreno' ? estrenoNotNull : modeApplied === 'panel' ? PANEL_NOT_NULL : [];
   for (const [section, key] of notNull) {
     if (isObject(data[section]) && data[section][key] === null) {
       add(`${section}.${key}`, `Rellena este dato: ${modeApplied === 'estreno' ? 'para el estreno' : 'para dar acceso al panel'} no puede quedar en null.`);
@@ -228,7 +233,7 @@ export function checkLegal(data, { mode = 'base', today, homeHtml = null } = {})
     if (declaracion.en_revision === true) {
       add('declaracion.en_revision', 'Para el estreno la declaración no puede estar en revisión: escribe false cuando esté revisada.');
     }
-    if (declaracion.panel_comprobado === null) {
+    if (!panelNotInUse && declaracion.panel_comprobado === null) {
       add('declaracion.panel_comprobado', 'Para el estreno hay que comprobar la accesibilidad del panel: escribe la fecha de la comprobación.');
     }
   }

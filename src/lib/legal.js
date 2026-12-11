@@ -81,6 +81,7 @@ function buildDeclaracion(data) {
     fechaPreparacionTexto: formatDateWithoutWeekday(data.fecha_preparacion),
     fechaUltimaRevision: data.fecha_ultima_revision,
     fechaUltimaRevisionTexto: formatDateWithoutWeekday(data.fecha_ultima_revision),
+    panelPublicado: data.panel_publicado,
     panelComprobado,
     // null = «aún sin comprobar» (texto propio de la plantilla), no el texto de dato pendiente.
     panelComprobadoTexto: formatDateOrNull(panelComprobado),

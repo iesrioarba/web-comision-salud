@@ -59,13 +59,14 @@
     },
     "declaracion": {
       "type": "object", "additionalProperties": false,
-      "required": ["situacion", "en_revision", "fecha_situacion", "fecha_preparacion", "fecha_ultima_revision", "panel_comprobado", "contenido_no_accesible"],
+      "required": ["situacion", "en_revision", "fecha_situacion", "fecha_preparacion", "fecha_ultima_revision", "panel_publicado", "panel_comprobado", "contenido_no_accesible"],
       "properties": {
         "situacion": { "enum": ["totalmente-conforme", "parcialmente-conforme", "no-conforme"] },
         "en_revision": { "type": "boolean" },
         "fecha_situacion": { "$ref": "#/$defs/fecha" },
         "fecha_preparacion": { "$ref": "#/$defs/fecha" },
         "fecha_ultima_revision": { "$ref": "#/$defs/fecha" },
+        "panel_publicado": { "type": "boolean" },
         "panel_comprobado": { "anyOf": [ { "$ref": "#/$defs/fecha" }, { "type": "null" } ] },
         "contenido_no_accesible": {
           "type": "array", "minItems": 0, "maxItems": 50,
