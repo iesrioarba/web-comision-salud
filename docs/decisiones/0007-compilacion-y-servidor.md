@@ -18,12 +18,19 @@ Comprobado el 2026-11-11:
   `nginx:1.30.6-alpine3.24` (<https://hub.docker.com/_/nginx>).
 - Imagen de Node: `node:26.13.1-alpine3.24` (<https://hub.docker.com/_/node>).
 
+Actualizado el 2026-12-10 (antes de 001-T023): nginx pasa a 1.30.9, imagen
+`nginx:1.30.9-alpine3.24`. Las notas de 1.30.7, 1.30.8 y 1.30.9
+(<https://nginx.org/en/CHANGES-1.30>) son arreglos de seguridad (HTTP/2, HTTP/3, SSL,
+`resolver`, `try_files` con `alias`, `$document_root`, mp4, correo y stream) y un fallo
+de CPU con SSL hacia los backends; ninguna cambia `access_log`, `error_log`,
+`log_not_found`, `gzip`, `add_header` ni `error_page` (ADR 0018). Node sigue en 26.13.1.
+
 ## Decisión
 - **Node 26.13.1** en local, en Actions y en la imagen de compilación. Se fija en
   `package.json` (`engines`) y en un fichero `.nvmrc`.
 - **Dockerfile en dos etapas**: la primera (`node:26.13.1-alpine3.24`) ejecuta
   `npm ci --omit=dev`, la validación del contenido (ADR 0008) y la compilación; la
-  segunda (`nginx:1.30.6-alpine3.24`) solo copia la carpeta generada y la configuración
+  segunda (`nginx:1.30.9-alpine3.24`) solo copia la carpeta generada y la configuración
   de nginx. Las herramientas de prueba son dependencias de desarrollo y no entran.
 - **Configuración propia de nginx** en el repositorio: compresión, caché larga para los
   materiales, páginas de error en español y cabeceras de seguridad. La cabecera
@@ -101,3 +108,23 @@ Detalle por acción:
 Las notas completas de `checkout` v6.1.0, v5.1.0 y posteriores solo retroportan
 `allow-unsafe-pr-checkout`; no cambian nada para este flujo. Actualizar una acción es una
 decisión consciente: cambiar el SHA y su comentario de versión, leer notas y anotarlo aquí.
+
+## Actualización 2026-12-11: cabeceras y página de error (revisión de la PR #47)
+Se añaden estos ajustes a la configuración de nginx y a la imagen:
+- `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'`.
+  `default-src` no cubre `frame-ancestors`, `base-uri` ni `form-action`. Sin
+  `frame-ancestors`, otra web puede incrustar esta; la web no tiene formularios, así que
+  `form-action 'none'` no quita nada; `base-uri 'self'` impide cambiar la base de las
+  rutas.
+- `X-Content-Type-Options: nosniff`: el navegador respeta el tipo de cada fichero.
+- `Referrer-Policy: no-referrer`: no se manda la dirección de origen a los sitios
+  externos a los que enlaza la web.
+- `server_tokens off`: no se revela la versión de nginx.
+- `error_page 403 =404`: una carpeta sin índice responde 404 y no revela qué directorios
+  existen.
+- Página de error propia en español, `/50x.html`, para los errores 500, 502, 503 y 504
+  (este ADR pide páginas de error en español).
+- La imagen vacía `/usr/share/nginx/html` antes de copiar la web: este ADR dice que solo
+  se publica la carpeta generada, y no la página de bienvenida de nginx.
+- Se quita `listen [::]:80`: si el kernel del servidor tiene IPv6 desactivado, nginx no
+  arrancaría.

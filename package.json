@@ -17,7 +17,8 @@
     "comprobar:enlaces": "node scripts/check-links.js",
     "comprobar:web": "playwright test",
     "comprobar:rendimiento": "lhci collect && lhci assert",
-    "comprobar": "npm run comprobar:caracteres && npm run comprobar:esquemas && npm run comprobar:contenido && npm test && npm run build && npm run build:fixtures && npm run comprobar:legal && npm run validar && npm run comprobar:enlaces && npm run comprobar:web && npm run comprobar:rendimiento"
+    "comprobar:cabeceras": "node scripts/check-headers.js",
+    "comprobar": "npm run comprobar:caracteres && npm run comprobar:esquemas && npm run comprobar:contenido && npm test && npm run build && npm run build:fixtures && npm run comprobar:legal && npm run validar && npm run comprobar:enlaces && npm run comprobar:web && npm run comprobar:rendimiento && npm run comprobar:cabeceras"
   },
   "dependencies": {
     "@11ty/eleventy": "3.1.8",

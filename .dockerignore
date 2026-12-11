@@ -1,0 +1,14 @@
+# Lo que la etapa 1 no necesita (o se regenera dentro de la imagen).
+.git
+.github
+.claude
+.specify
+.DS_Store
+node_modules
+_site
+_site-fixtures
+.lighthouseci
+test-results
+playwright-report
+.env
+.env.*

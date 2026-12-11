@@ -156,7 +156,7 @@ const HAS_NOINDEX = /<meta\b[^>]*\sname\s*=\s*["']robots["'][^>]*\scontent\s*=\s
 const HAS_NOINDEX_REVERSED = /<meta\b[^>]*\scontent\s*=\s*["'][^"']*noindex[^"']*["'][^>]*\sname\s*=\s*["']robots["'][^>]*>/i;
 const HTML_COMMENT = /<!--[\s\S]*?(?:-->|$)/g;
 
-function hasNoindex(html) {
+export function hasNoindex(html) {
   const withoutComments = html.replace(HTML_COMMENT, '');
   return HAS_NOINDEX.test(withoutComments) || HAS_NOINDEX_REVERSED.test(withoutComments);
 }

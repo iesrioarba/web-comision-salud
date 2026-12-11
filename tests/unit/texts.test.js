@@ -51,8 +51,13 @@ const EXPECTED = {
     lugar: 'Lugar',
     enQueConsiste: 'En qué consiste',
   },
-  paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada' },
-  enlaces: { volverAlInicio: 'Volver al inicio', verCalendario: 'Ver el tablero del curso', calendario: 'El tablero' },
+  paginas: { inicio: 'Inicio', noEncontrada: 'Página no encontrada', errorServidor: 'Error del servidor' },
+  enlaces: {
+    volverAlInicio: 'Volver al inicio',
+    errorServidorAviso: 'Algo ha fallado en el servidor. Inténtalo de nuevo en unos minutos.',
+    verCalendario: 'Ver el tablero del curso',
+    calendario: 'El tablero',
+  },
   proximoRetoPorAnunciar: 'El próximo reto está por anunciar',
   // Grupo T006 de 002-paginas-legales (interfaz común C); los grupos T009, T013 y T015 añaden las suyas.
   legal: {

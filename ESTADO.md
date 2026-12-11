@@ -5,7 +5,8 @@ Actualizado: 2026-12-10
 Fase 6 (implementación).
 - 002 (páginas legales): checkpoint cumplido. Las tres páginas están en
   main (#41–#44) y T025 está hecha (#45, 2026-12-10).
-- Siguiente grupo: 001-T022 a 001-T024 (despliegue sin anunciar).
+- 001-T022 y T023 hechas en la rama `tarea/001-T022-imagen-y-nginx` (nginx 1.30.9);
+  PR pendiente de revisión. Después: 001-T024 (manual).
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -120,6 +121,7 @@ Fase 6 (implementación).
 - 2026-12-10 · 002-T013 + T014: información de privacidad (PR #42).
 - 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
 - 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
+- 2026-12-10 · 001-T022 + T023: Dockerfile en dos etapas, nginx 1.30.9 con la configuración del ADR 0018, `comprobar:cabeceras` en Actions y en AGENTS.md, `site/` borrado (rama `tarea/001-T022-imagen-y-nginx`, PR pendiente). Ajustes de la revisión de la PR #47: CSP con frame-ancestors/base-uri/form-action, nosniff, Referrer-Policy, `server_tokens off`, 403 → 404, página 50x propia y sin `listen [::]:80` (ADR 0007, actualización 2026-12-11).
 - 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |
@@ -147,6 +149,7 @@ Fase 6 (implementación).
 - /tarea se saltó una PUERTA en T012 (textos visibles de cabecera y pie): revisar la redacción de esa puerta.
 - Vigilar la prueba del enlace de salto: si vuelve a fallar en Actions, investigar más.
 - Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones); el revisor, con escritura solo en $TMPDIR; T047 C2: encabezados con el Genially sin reto en curso y lectura seguida del aviso; T047 C4: URL del Genially al imprimir; :not(.challenge a) depende de Chromium; claude doctor por el fallo de actualización automática.
+- Para la fase 7, de la PR #47: (a) `/materiales/…/.gitkeep` se publica: excluir los ficheros que empiezan por punto en el passthrough de eleventy.config.js; (b) decidir en T050 si la 404 y la 50x mantienen `noindex` tras el estreno.
 - Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI; (c) T047: probar con VoiceOver en iPhone con la web desplegada.
 
 ## Pendiente para enero
@@ -156,7 +159,8 @@ Fase 6 (implementación).
 
 ## Próximo paso
 Actualizado 2026-12-10, tras el #45:
-1. Despliegue sin anunciar: 001-T022 a 001-T024.
+1. Despliegue sin anunciar: 001-T022 y T023 hechas en la rama (PR pendiente de
+   revisión); queda 001-T024.
    - nginx con la configuración del ADR 0018: access_log off y errores
      de petición solo en nivel emerg (la frase de privacidad sobre la IP
      depende de esto).
