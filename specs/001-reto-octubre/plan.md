@@ -19,7 +19,7 @@ reto en curso. La comisión lo publica sin tocar código.
 
 Enfoque técnico:
 - **Web pública estática** generada con **Eleventy 3.1.8** a partir de ficheros **YAML**
-  del repositorio y servida por **nginx 1.30.6** en el VPS del centro con Easypanel, sin
+  del repositorio y servida por **nginx 1.30.9** en el VPS del centro con Easypanel, sin
   JavaScript necesario, sin cookies y con una CSP que solo permite el propio sitio.
 - **Panel**: **Pages CMS 2.1.8** autoalojado (decisión de Michel, ADR 0005). Cada
   guardado es un commit en `main` firmado por la GitHub App de la organización.
@@ -51,7 +51,7 @@ Playwright + axe (escenarios, WCAG 2.1 AA, privacidad de red, foco), Lighthouse 
 ([quickstart.md](quickstart.md)). ADR 0014.
 
 **Target Platform**: navegadores actuales de móvil y escritorio; servidor: contenedor
-`nginx:1.30.6-alpine3.24` en el VPS del centro (Easypanel).
+`nginx:1.30.9-alpine3.24` en el VPS del centro (Easypanel).
 
 **Project Type**: web estática generada + configuración de un panel de contenido externo.
 
@@ -133,7 +133,7 @@ specs/001-reto-octubre/
 .nvmrc                          # 26.13.1
 package.json / package-lock.json  # "type": "module", engines, scripts y versiones exactas
 eleventy.config.js              # Entrada src/, salida _site/, datos YAML, copia de materiales
-Dockerfile                      # 2 etapas: node:26.13.1-alpine3.24 → nginx:1.30.6-alpine3.24
+Dockerfile                      # 2 etapas: node:26.13.1-alpine3.24 → nginx:1.30.9-alpine3.24
 nginx/default.conf              # CSP, compresión, caché de materiales, 404, sin cookies
 lighthouserc.json               # Presupuesto (ADR 0013)
 playwright.config.js            # Chromium, servidor local, proyectos con contenido real y fixtures
@@ -238,7 +238,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 |---|---|
 | [0005](../../docs/decisiones/0005-panel-de-edicion-pages-cms.md) | Pages CMS 2.1.8 autoalojado, GitHub App de la organización, colaboradores por correo (decisión de Michel) |
 | [0006](../../docs/decisiones/0006-generador-de-sitio-eleventy.md) | Eleventy 3.1.8 con Nunjucks |
-| [0007](../../docs/decisiones/0007-compilacion-y-servidor.md) | Node 26.13.1; Dockerfile en dos etapas; nginx 1.30.6 con CSP |
+| [0007](../../docs/decisiones/0007-compilacion-y-servidor.md) | Node 26.13.1; Dockerfile en dos etapas; nginx 1.30.9 con CSP |
 | [0008](../../docs/decisiones/0008-formato-y-validacion-del-contenido.md) | YAML + JSON Schema con `yaml` 2.9.1, `ajv` 8.20.0 y `ajv-formats` 3.0.1 |
 | [0009](../../docs/decisiones/0009-correo-del-panel.md) | Correo del panel por SMTP del centro |
 | [0010](../../docs/decisiones/0010-datos-de-quienes-editan.md) | Solo el correo de quien edita, en el VPS; nada en los commits |

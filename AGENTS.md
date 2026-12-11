@@ -127,7 +127,8 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
 - Vas a cambiar algo fuera del alcance de la tarea.
 
 ## Estructura
-- `site/`: lo que se publica (provisional hasta la fase 4).
+- `src/`: plantillas, textos fijos y estilos de la web (Eleventy). `content/`: contenido mensual editable.
+- `nginx/` y `Dockerfile`: servidor e imagen que se despliega.
 - `.specify/`: Spec Kit (constitución, plantillas, scripts). No se edita a mano salvo la constitución.
 - `.claude/skills/speckit-*`: las órdenes de Spec Kit. `.claude/agents/`: subagentes.
 - `specs/NNN-nombre/`: especificación, plan y tareas de cada funcionalidad.

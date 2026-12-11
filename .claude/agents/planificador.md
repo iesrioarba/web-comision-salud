@@ -35,7 +35,7 @@ Fase 5 · Tareas (procedimiento `speckit-tasks`)
   hecho comprobable y la prueba o comprobación que lo demuestra.
 
 Límites:
-- Solo escribes en `specs/` y `docs/decisiones/`. Nunca tocas código, `site/`,
+- Solo escribes en `specs/` y `docs/decisiones/`. Nunca tocas código,
   configuración, `.specify/` ni `.github/`.
 - Bash solo para los scripts de `.specify/scripts/bash/` que pida la skill y para
   consultas de solo lectura (`git status`, `git log`, `ls`). Nada de instalar ni de git commit.
