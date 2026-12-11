@@ -267,7 +267,7 @@ describe('loadLegal: pendientes', () => {
     assert.equal(declaracion.fechaUltimaRevisionTexto, '1 de octubre de 2026');
   });
 
-  it('declaracion: dos entradas y dos grupos de un elemento', async () => {
+  it('declaracion: sin las entradas del panel (panel_publicado false): dos entradas y dos grupos de un elemento', async () => {
     const declaracion = await section('pendientes', 'declaracion');
     assert.deepEqual(declaracion.contenidoNoAccesible, [
       {
@@ -292,6 +292,8 @@ describe('loadLegal: pendientes', () => {
         ['fuera-de-ambito', 'Fuera del ámbito de la legislación', ['Contenido de prueba B']],
       ],
     );
+    assert.ok(!declaracion.grupos.some((g) => g.grupo === 'carga-desproporcionada'), 'el grupo que solo tenía una entrada de panel no debe salir');
+    assert.ok(!declaracion.contenidoNoAccesible.some((e) => e.ambito === 'panel'), 'ninguna entrada de panel');
   });
 
   it('tratamientoEditores: responsable y base legal pendientes, encargados null', async () => {

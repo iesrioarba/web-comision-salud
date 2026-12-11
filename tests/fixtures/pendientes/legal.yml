@@ -31,6 +31,10 @@ declaracion:
       grupo: fuera-de-ambito
       ambito: web
       motivo: "Motivo de prueba B"
+    - contenido: "Contenido de prueba C"
+      grupo: carga-desproporcionada
+      ambito: panel
+      motivo: "Motivo de prueba C"
 tratamiento_editores:
   responsable: null
   base_legal: null

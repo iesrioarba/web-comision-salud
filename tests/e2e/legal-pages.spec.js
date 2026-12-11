@@ -99,10 +99,11 @@ function expectPendientes() {
   expect(legal.accesibilidad?.unidad_reclamaciones, 'pendientes debe tener unidad_reclamaciones null').toBeNull();
   expect(
     entries.map((e) => [e.contenido, e.grupo, e.alternativa ?? null]),
-    'pendientes debe tener dos entradas, la B sin alternativa',
+    'pendientes debe tener tres entradas, la C del panel',
   ).toEqual([
     ['Contenido de prueba A', 'falta-de-conformidad', 'Alternativa de prueba A'],
     ['Contenido de prueba B', 'fuera-de-ambito', null],
+    ['Contenido de prueba C', 'carga-desproporcionada', null],
   ]);
 }
 
@@ -152,8 +153,9 @@ test('real · contenido no accesible: h3 permitidos en orden, cada uno con su li
   }
 });
 
-test('real · contenido no accesible: la alternativa del panel con 5 días lectivos', async ({ page }, testInfo) => {
-  onlyIn(testInfo, 'real');
+test('completo · contenido no accesible: la alternativa del panel con 5 días lectivos', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompleto();
   await openDeclaration(page);
   await expect(following(page, 'contenidoNoAccesible', 'p').filter({ hasText: exactly(PANEL_ALTERNATIVE) })).toHaveCount(1);
 });
@@ -280,7 +282,7 @@ test('pendientes · situación parcialmente conforme y declaración en revisión
   await expect(section.filter({ hasText: IN_REVIEW }), 'debe decir que está en revisión').toHaveCount(1);
 });
 
-test('pendientes · las dos entradas, la B sin alternativa', async ({ page }, testInfo) => {
+test('pendientes · solo las dos entradas web, la B sin alternativa, sin la del panel', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'pendientes');
   expectPendientes();
   await openDeclaration(page);
@@ -294,9 +296,15 @@ test('pendientes · las dos entradas, la B sin alternativa', async ({ page }, te
   await expect(entryB).toHaveCount(1);
   await expect(entryB).toContainText('Motivo de prueba B');
   await expect(entryB).not.toContainText('Alternativa:');
+  await expect(page.getByText('Contenido de prueba C'), 'la entrada del panel no se muestra').toHaveCount(0);
+  await expect(page.getByText('(panel de edición)'), 'ninguna entrada marcada como del panel').toHaveCount(0);
+  await expect(
+    following(page, 'contenidoNoAccesible', 'h3').filter({ hasText: 'Carga desproporcionada' }),
+    'el grupo sin entradas no sale',
+  ).toHaveCount(0);
 });
 
-test('pendientes · aviso de panel fuera de uso en «Contenido no accesible», sin el de panel sin comprobar', async ({ page }, testInfo) => {
+test('pendientes · aviso de panel fuera de uso en «Contenido no accesible», sin el de panel sin comprobar ni la alternativa', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'pendientes');
   expectPendientes();
   await openDeclaration(page);
@@ -305,10 +313,7 @@ test('pendientes · aviso de panel fuera de uso en «Contenido no accesible», s
     'el aviso de que el panel no está en uso, dentro del apartado',
   ).not.toHaveCount(0);
   await expect(page.getByText(PANEL_UNCHECKED), 'no debe avisar de panel sin comprobar').toHaveCount(0);
-  await expect(
-    following(page, 'contenidoNoAccesible', 'p').filter({ hasText: exactly(PANEL_ALTERNATIVE) }),
-    'la alternativa del panel se muestra siempre',
-  ).toHaveCount(1);
+  await expect(page.getByText(PANEL_ALTERNATIVE), 'sin panel en uso no hay alternativa del panel').toHaveCount(0);
 });
 
 test('pendientes · «Pendiente de confirmar» en la dirección de la web y en la unidad de reclamaciones', async ({ page }, testInfo) => {
@@ -425,6 +430,9 @@ test('completo · privacidad: responsable y base legal de la fixture en «Si edi
   expectCompletoEditors();
   await openPrivacy(page);
   const section = followingPrivacy(page, 'siEditas');
+  const text = (await section.allTextContents()).join('\n');
+  expect(text, 'primer párrafo con panel en uso').toContain('Esta parte habla de las personas de la comisión que editan la web con el panel de edición.');
+  expect(text, 'ya no dice que el panel no existe').not.toContain('todavía no existe');
   await expect(section.filter({ hasText: 'Responsable de prueba inventado' }), 'el responsable de la fixture').not.toHaveCount(0);
   await expect(section.filter({ hasText: 'Base legal de prueba inventada' }), 'la base legal de la fixture').not.toHaveCount(0);
 });

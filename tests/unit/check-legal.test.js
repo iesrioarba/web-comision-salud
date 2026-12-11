@@ -117,7 +117,7 @@ describe('check-legal: esquema y fixtures', () => {
     const pendientes = await fixture('pendientes');
     assert.equal(pendientes.declaracion.en_revision, true);
     assert.equal(pendientes.declaracion.panel_comprobado, null);
-    assert.equal(pendientes.declaracion.contenido_no_accesible.length, 2);
+    assert.equal(pendientes.declaracion.contenido_no_accesible.length, 3);
     for (const [section, key] of [
       ['centro', 'cif'],
       ['centro', 'direccion_postal'],
