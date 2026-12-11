@@ -105,6 +105,7 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
 - `npm run comprobar:enlaces`: comprueba los enlaces internos de `_site/` y de cada fixture.
 - `npm run comprobar:web`: pruebas en Chromium de cada página (idioma, título, encabezados, regiones, enlace de salto, axe WCAG 2.1 AA, sin cookies, sin peticiones externas, sin `iframe`, `form` ni `script`).
 - `npm run comprobar:rendimiento`: Lighthouse CI sobre `_site/` con el presupuesto del ADR 0013; los informes quedan en `.lighthouseci/`.
+- `npm run comprobar:cabeceras`: construye la imagen Docker, la arranca y comprueba CSP, `X-Robots-Tag: noindex` mientras no haya estreno, sin cookies, página 404, compresión y `docker logs` sin IP ni líneas de acceso. Necesita Docker en local. `npm run comprobar` lo incluye (último paso).
 - Requisito: `npx playwright install chromium` (y Google Chrome para Lighthouse si no está instalado).
 - Cada compilación empieza con la salida limpia (`scripts/clean-output.js`).
 - Variables: `CONTENT_DIR` (carpeta de contenido, por defecto `content`), `LEGAL_DATA_FILE` (fichero de datos legales, por defecto `src/legal/datos.yml`; `build:fixtures` lo fija a `tests/fixtures/<nombre>/legal.yml` si la fixture lo trae) y `OUTPUT_DIR` (carpeta de salida de Eleventy, por defecto `_site`; `build:fixtures` la usa para compilar a `_site-fixtures/<nombre>/`; solo admite rutas que empiezan por `_site`).
