@@ -844,3 +844,31 @@ depende de un DECIDIR abierto no se da por hecha.
     futuras o fuera de orden).
   - Si la imagen de 001-T023 solo ejecuta `npm run build`, la detección del estreno no
     actúa en producción (dentro de `build` no hay portada): vigilarlo en 001-T023.
+- **Para la fase 7** (revisión de la PR #49, «estreno sin panel», 2026-12-11; ninguno bloqueante):
+  - N1: `spec.md` sigue sin la enmienda en el caso límite del estreno, FR-020, FR-022,
+    FR-024a, la aclaración que repite FR-022 y FR-011a (alternativa del panel sin
+    condición); `quickstart.md` A6 tampoco vale ya para `tratamiento_editores`. Añadir
+    «salvo con `panel_publicado: false` (enmienda 2026-12-10)».
+  - N2: el ADR 0017 sigue diciendo «`--estreno`, ningún dato pendiente»: falta una
+    actualización con la señal `panel_publicado` y quién la cambia (001-T040).
+  - N3: `declaracion-accesibilidad.md`, «Compromiso y alcance»: «publicará los contenidos
+    más adelante» deja de ser verdad con `panel_publicado: true`; revisarlo en 002-T029 o
+    001-T040, o hacerlo condicional.
+  - N4: `privacidad.md`, rama `true`: el resto de «Si editas» sigue en futuro; la
+    Comprobación de 001-T040 debe incluir que no quede en futuro (002-T029 lo reescribe).
+  - N5: entre 001-T037 (Pages CMS en el VPS) y 001-T040, la frase «esta web no trata ningún
+    dato de las personas que la editan» podría dejar de ser verdad (FR-021): comprobarla
+    en 001-T037 o matizarla.
+  - N6: T005 y T006 describen `pendientes` con dos entradas y `--estreno` nombrando
+    `panel_comprobado`; ahora tiene tres entradas y depende de `panel_publicado`.
+  - N7: el orden de `src/legal/datos.yml` en «Ficheros compartidos» obliga a hacer T028
+    tras T031 sin dependencia real: «T031 y, en cualquier orden respecto a ella, T028 →
+    T029 → 001-T040».
+  - N8: `specs/001-reto-octubre/tasks.md`, estrategia, paso 5: falta un punto antes de
+    «la prueba de H16 (T024) se aplaza…».
+  - N9 (decisión de Michel): el aplazamiento de 001-T024 no cubre un fallo que solo ocurra
+    en la compilación del Dockerfile en Easypanel tras un `comprobar` en verde; riesgo bajo
+    con `noindex`.
+  - Pruebas: sin e2e para el caso «panel publicado con datos del tratamiento pendientes»
+    (el aviso `panelSinComprobar` y el «Pendiente de confirmar» de encargados): la fixture
+    `pendientes` pasó a `panel_publicado: false`.
