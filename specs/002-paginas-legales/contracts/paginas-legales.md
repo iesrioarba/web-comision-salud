@@ -53,9 +53,10 @@ puntos de referencia, sin cookies ni terceros, sin JavaScript, impresión sin me
    cada uno, lista con contenido, motivo y, si hay, «Alternativa: …»; los del panel
    llevan «(panel de edición)». Si `panel_publicado` es `false`: texto fijo «El panel de
    edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a
-   usarlo.» (enmienda 2026-12-10). Si no, y `panel_comprobado` es `null`: texto fijo «La
+   usarlo.», sin las entradas con `ambito: panel` ni la alternativa del panel
+   (enmienda 2026-12-10). Si no, y `panel_comprobado` es `null`: texto fijo «La
    accesibilidad del panel de edición aún no se ha comprobado» en «Falta de
-   conformidad». Siempre: la alternativa del panel («Si editas y no puedes usar el
+   conformidad». Con el panel publicado: la alternativa del panel («Si editas y no puedes usar el
    panel, envía el contenido por el canal de contacto de accesibilidad; quien mantiene
    la web lo publica en un máximo de 5 días lectivos»).
 4. «Preparación de la declaración»: `fecha_preparacion`, método (autoevaluación con
