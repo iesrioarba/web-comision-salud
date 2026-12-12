@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-10
+Actualizado: 2026-12-12
 
 ## Fase actual
 Fase 6 (implementación).
@@ -65,6 +65,9 @@ Fase 6 (implementación).
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 - 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
 - 2026-12-10 · Estreno sin panel. El estreno (001-T050) no espera al panel ni a la respuesta del DPD. 002-T028 y 002-T029 pasan al hito «con el panel»; 002-T031 deja de depender de ellas; --estreno admite panel_comprobado vacío mientras el panel no esté publicado. Corrige el choque con la decisión del 2026-12-02 sobre el alcance del lanzamiento. El cambio de dependencias va en un PR de especificación aparte.
+- 2026-12-11 · Materiales de los retos: los .docx de la comisión se publican como PDF etiquetado (el contrato no cambia: documento, ficha y justificante, solo PDF); el .docx corregido queda como fuente fuera del repositorio. Sin nombres de persona en los metadatos. Las imágenes que se publican llevan su texto completo en version_texto.
+- 2026-12-11 · Octubre: la carta y el justificante de las familias son un único material «Carta y justificante para las familias» (tipo justificante, para que salga el aviso de entrega). Noviembre se publica en otro grupo cuando la comisión dé lo que falta.
+- 2026-12-11 · Herramientas locales para preparar materiales (no son dependencias del repositorio): LibreOffice 26.8.3, exiftool 13.68, qpdf 12.4.3 y veraPDF 1.30.4, instaladas con Homebrew.
 - 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 
 ## Hecho
@@ -122,6 +125,7 @@ Fase 6 (implementación).
 - 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
 - 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
 - 2026-12-10 · 001-T022 + T023: Dockerfile en dos etapas, nginx 1.30.9 con la configuración del ADR 0018, `comprobar:cabeceras` en Actions y en AGENTS.md, `site/` borrado (rama `tarea/001-T022-imagen-y-nginx`, PR pendiente). Ajustes de la revisión de la PR #47: CSP con frame-ancestors/base-uri/form-action, nosniff, Referrer-Policy, `server_tokens off`, 403 → 404, página 50x propia y sin `listen [::]:80` (ADR 0007, actualización 2026-12-11).
+- 2026-12-11 · Materiales reales de octubre: guía, ficha y carta con justificante en PDF etiquetado (PDF/UA-1 en veraPDF), cartel motriz con texto alternativo y sin autor, infografía sin metadatos y con su texto completo; revisión del revisor con un bloqueante corregido (rama `contenido/retos-oct-nov`, PR #50 pendiente de integrar).
 - 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |
@@ -141,7 +145,9 @@ Fase 6 (implementación).
 - Crear la cuenta del centro solo para enviar correo, con verificación en dos pasos y contraseña de aplicación (será una tarea MANUAL de tasks.md).
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
 - Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
-- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi, texto completo de la infografía de octubre.
+- Pedir a la comisión: descripción y lugar del Banco Chipi Chipi.
+- Noviembre (2026-2027), pendiente de la comisión: reto motriz, fechas, fuentes y las dos infografías con erratas corregidas («Rompiendo estereotipos en la escuela» y la generada con Gemini), que no se publican. Lo ya preparado (guía, ficha, carta con justificante en .docx y PDF etiquetado, infografía de la corresponsabilidad y su transcripción) está fuera del repositorio, en ~/Downloads/retos/preparados/2026-2027-noviembre/ (LEEME.txt). Las fuentes .docx de octubre, en ~/Downloads/retos/preparados/2026-2027-octubre/.
+- «Materiales PDF aún sin revisar» (declaración) se mantiene: cambiarlo cuando se compruebe la accesibilidad de los materiales con PAC o con lector de pantalla; el texto nuevo lo aprueban Michel y la dirección.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
 - Auto mode: regla ask para gh pr merge (el push lo necesita /tarea).

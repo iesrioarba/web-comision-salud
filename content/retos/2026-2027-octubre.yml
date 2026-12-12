@@ -1,7 +1,6 @@
 # Ejemplo de contrato: content/retos/2026-2027-octubre.yml
 # Datos de octubre tomados de specs/001-reto-octubre/spec.md («Datos reales de octubre»).
 # Lo que la comisión aún no ha dado se deja vacío: la web lo muestra «Por confirmar».
-# Los materiales no tienen fichero todavía: la web muestra «Disponible próximamente».
 curso: "2026-2027"
 mes: octubre
 estado: publicado
@@ -34,7 +33,7 @@ motriz:
     - titulo: "Cartel del reto motriz"
       tipo: cartel
       destinatario: todo-el-centro
-      archivo: ""
+      archivo: "/materiales/2026-2027-octubre/cartel-reto-motriz.pdf"
 tutoria:
   nombre: ""               # sin nombre propio en la especificación → «Reto de tutoría»
   descripcion: |-
@@ -50,24 +49,35 @@ tutoria:
     - titulo: "Guía del tutor/a"
       tipo: documento
       destinatario: tutores
-      archivo: ""
+      archivo: "/materiales/2026-2027-octubre/guia-tutoria.pdf"
     - titulo: "Ficha del alumnado"
       tipo: ficha
       destinatario: alumnado
-      archivo: ""
+      archivo: "/materiales/2026-2027-octubre/ficha-alumnado.pdf"
     - titulo: "Infografía de los 4 pasos"
       tipo: infografia
       destinatario: todo-el-centro
-      archivo: ""
-      # HUECO: el texto completo de la infografía lo da la comisión; aquí solo los 4 pasos.
+      archivo: "/materiales/2026-2027-octubre/infografia-4-pasos.jpg"
       version_texto: |-
-        1. ¿Qué ha pasado?
+        Comunidad Tauste S – Salud Integral
 
-        2. ¿Cómo lo he vivido yo?
+        Resolver, no ganar: tu reto semanal de convivencia
 
-        3. ¿Cómo lo ha vivido la otra persona?
+        De reacciones automáticas a acciones elegidas
 
-        4. ¿Qué podemos hacer ahora?
+        1. ¿Qué ha pasado? Describe los hechos objetivos sin juicios ni culpas. Evita «siempre» o «nunca».
+
+        2. ¿Cómo lo he vivido yo? Identifica tus emociones y necesidades sin atacar. Habla desde el «Yo».
+
+        3. ¿Cómo lo ha vivido él/ella? Escucha activamente sin interrumpir. Intenta comprender su punto de vista, aunque no lo compartas.
+
+        4. ¿Qué podemos hacer ahora? Busca un acuerdo que beneficie a ambas partes. Formula una petición clara y alcanzable.
+
+        Frena. Piensa. Actúa.
+
+        ¡Entrena tu asertividad para una convivencia positiva!
+
+        Logotipos del IES Río Arba y de Comunidad Tauste S.
 familia:
   nombre: ""               # → «Reto en familia»
   descripcion: |-
@@ -77,11 +87,7 @@ familia:
   desde: ""
   hasta: ""
   materiales:
-    - titulo: "Carta para las familias"
-      tipo: documento
-      destinatario: familias
-      archivo: ""
-    - titulo: "Justificante para las familias"
+    - titulo: "Carta y justificante para las familias"
       tipo: justificante
       destinatario: familias
-      archivo: ""
+      archivo: "/materiales/2026-2027-octubre/carta-y-justificante-familias.pdf"
