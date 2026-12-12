@@ -88,6 +88,6 @@ familia:
   hasta: ""
   materiales:
     - titulo: "Carta y justificante para las familias"
-      tipo: documento
+      tipo: justificante
       destinatario: familias
       archivo: "/materiales/2026-2027-octubre/carta-y-justificante-familias.pdf"
