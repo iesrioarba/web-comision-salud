@@ -1068,3 +1068,23 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
 - El implementador no hace commits: Michel revisa el diff y hace commit, push y PR de cada rama (N12, ya en AGENTS.md).
 - Las tareas [MANUAL · Michel] no las ejecuta el implementador; la sesión principal recoge sus resultados en ESTADO.md y en los ADR.
 - Ninguna tarea trata datos personales de visitantes ni datos de salud. Los únicos datos personales son los correos de quienes editan, en el VPS (ADR 0010).
+- **Para la fase 7** (revisión de la PR #50, materiales reales de octubre, 2026-12-11; ninguno bloqueante):
+  - R2: `cartel-reto-motriz.pdf` (de Canva): título y subtítulo partidos en dos H1 y dos H2,
+    y las figuras antes del título en el orden de lectura (WCAG 1.3.1 y 1.3.2). veraPDF no
+    lo detecta. Corregirlo en origen (Canva) o con un editor de etiquetas.
+  - R3: los PDF exportados con LibreOffice no tienen listas etiquetadas (L/LI): las viñetas
+    «•» y los pasos numerados de los .docx son párrafos escritos a mano. Pasarlos a listas
+    reales en los .docx de origen.
+  - R4: tablas de maquetación (recuadro del título, recuadros del registro) etiquetadas
+    como Table en la carta y la ficha; en la ficha, las preguntas de «Análisis de la
+    situación» son TD y no cabeceras de fila.
+  - R5 (para la comisión): la carta a las familias dice «¿Cómo lo ha vivido cada uno?» y
+    «¿A qué acuerdo podemos llegar?», distinto de los `pasos` del reto y de la infografía.
+  - R6 (decisión de Michel): el cartel conserva la marca de contenido generado por IA en
+    el XMP, y a la infografía se le quitaron las credenciales C2PA con los metadatos.
+    Decidir un criterio común (¿declarar el origen sintético? Reglamento europeo de IA,
+    art. 50).
+  - R7: la cabecera de `content/retos/2026-2027-octubre.yml` sigue diciendo «Ejemplo de
+    contrato».
+  - Comprobar los PDF con PAC o con un lector de pantalla real (NVDA con Acrobat,
+    VoiceOver con Vista Previa): el revisor solo ha usado veraPDF y la estructura.
