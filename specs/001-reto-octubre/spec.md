@@ -281,11 +281,16 @@ que sale de la web del centro y llega al Genially.
 - **FR-007**: Cada reto DEBE poder tener cero o más materiales descargables, mostrados
   junto al reto al que pertenecen.
 - **FR-008**: Cada material DEBE mostrar, antes de descargarlo, su nombre, para quién es
-  (alumnado, familias, tutor/a, todo el centro), su formato y su tamaño.
+  (alumnado, familias, tutor/a, todo el centro), su formato y su tamaño. El enlace de cada
+  material DEBE abrirse en una pestaña nueva y avisarlo en su propio texto, p. ej.
+  «(PDF, 101 KB, se abre en una pestaña nueva)», para que el lector de pantalla también lo
+  anuncie; no basta un icono (decisión de Michel, 2026-12-13).
 - **FR-009**: Los materiales DEBEN poder descargarse e imprimirse, y DEBEN ser accesibles
   o tener una alternativa accesible.
 - **FR-010**: Toda infografía DEBE tener en la web una versión en texto con el mismo
-  contenido completo y en el mismo orden.
+  contenido completo y en el mismo orden. Va en el HTML de la página, dentro de un
+  desplegable plegado por defecto («Ver el texto de la infografía») que se abre con
+  teclado y sin JavaScript (decisión de Michel, 2026-12-13).
 - **FR-011**: Junto a la ficha del alumnado y al justificante para las familias, la web
   DEBE indicar que se entregan en papel o por la plataforma educativa. La web NO DEBE
   recoger fichas, justificantes ni ningún otro documento o dato.
