@@ -1088,3 +1088,11 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
     contrato».
   - Comprobar los PDF con PAC o con un lector de pantalla real (NVDA con Acrobat,
     VoiceOver con Vista Previa): el revisor solo ha usado veraPDF y la estructura.
+- **Para la fase 7** (revisión de la PR #51, materiales en pestaña nueva y texto de la infografía plegado, 2026-12-13; ninguno bloqueante):
+  - P1: `quickstart.md`, apartado B (líneas 39-40): la fila de la infografía sigue diciendo «Texto de la infografía», y la de US2-1 a US2-4 no menciona el aviso de pestaña nueva ni `target`.
+  - P2: `quickstart.md`, apartado C, antes de 001-T047: C1 debe pedir llegar al `summary` con Tab y abrirlo y cerrarlo con Enter y con Espacio, viendo el foco; C2, que el enlace se anuncia con «se abre en una pestaña nueva» y el desplegable como plegado o expandido; C4, que el texto plegado se imprime también en Firefox y Safari.
+  - P3: `docs/diseno/tablero.md:54` describe la «sección «Texto de la infografía»» (ahora es un `details`) y la línea 37 el estilo de `h5`, que ya no se usa.
+  - P4: `src/assets/css/main.css`: las reglas de `h5` (líneas 151, 167 y 191) se han quedado sin uso.
+  - P5: la impresión del texto plegado depende de `::details-content` (Chrome 131+, Safari 18.4+, Firefox 143+, sin comprobar fuera de Chromium); en Safari anteriores no se imprime. El contrato ya lo admite. En papel también sale el `summary`.
+  - P6: `texts.pestanaNueva` se expone pero ninguna plantilla lo usa (`materialLinkText` usa la constante): quitarlo o usarlo.
+  - P7 (rigor de prueba): el `details` solo se abre con Enter en las pruebas (Espacio, comprobado a mano por el revisor), y axe con el texto abierto solo se pasa en `completo`.

@@ -2,11 +2,12 @@
 // proyecto: el proyecto «real» sirve content/ y cada fixture sirve su carpeta de
 // tests/fixtures/. Todo el contenido de las fixtures es inventado.
 // Localiza por semántica y por las clases de los materiales (section.challenge-part,
-// ul.materials, li.material, section.infographic-text).
+// ul.materials, li.material, details.infographic-text).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { parse } from 'yaml';
 import { formatFileSize } from '../../src/lib/format.js';
 
@@ -15,7 +16,9 @@ const FIXTURES = fileURLToPath(new URL('../fixtures/', import.meta.url));
 const DELIVERY = 'Se entrega en papel o por la plataforma educativa, no a través de esta web';
 const SOON = 'Disponible próximamente';
 const MATERIALS_HEADING = 'Materiales';
-const INFOGRAPHIC_HEADING = 'Texto de la infografía';
+const INFOGRAPHIC_SUMMARY = 'Ver el texto de la infografía';
+const NEW_TAB = 'se abre en una pestaña nueva';
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const TYPES = ['cartel', 'ficha', 'documento', 'justificante', 'infografia'];
 const SECTION_TITLES = ['Reto motriz', 'Reto de tutoría', 'Reto en familia'];
 
@@ -31,6 +34,16 @@ function sectionOf(page, title) {
   return page
     .locator('.challenge section.challenge-part')
     .filter({ has: page.getByRole('heading', { level: 3, name: title, exact: true }) });
+}
+
+// El enlace se abre en pestaña nueva, con el aviso dentro del texto (y del nombre accesible).
+async function expectNewTabLink(li, links, text, label) {
+  expect(await links.getAttribute('target'), `${label} · target _blank`).toBe('_blank');
+  expect(((await links.getAttribute('rel')) ?? '').split(/\s+/), `${label} · rel con noopener`).toContain('noopener');
+  expect(await links.getAttribute('download'), `${label} · sin download`).toBeNull();
+  const own = (await links.textContent()).trim();
+  expect(own, `${label} · el texto del enlace lleva el aviso`).toContain(`, ${NEW_TAB})`);
+  await expect(li.getByRole('link', { name: text ?? own, exact: true }), `${label} · nombre accesible del enlace`).toHaveCount(1);
 }
 
 // Comprueba la lista de materiales de una sección contra lo esperado:
@@ -58,8 +71,7 @@ async function expectMaterials(page, url, sectionTitle, items) {
       await expect(links, `${label} · un solo enlace`).toHaveCount(1);
       await expect(links, `${label} · texto del enlace`).toHaveText(item.link);
       await expect(links, `${label} · href`).toHaveAttribute('href', item.href);
-      expect(await links.getAttribute('target'), `${label} · sin target`).toBeNull();
-      expect(await links.getAttribute('download'), `${label} · sin download`).toBeNull();
+      await expectNewTabLink(li, links, item.link, label);
       const response = await page.request.get(item.href);
       expect(response.status(), `${label} · el fichero debe responder 200`).toBe(200);
     } else {
@@ -73,11 +85,21 @@ async function expectMaterials(page, url, sectionTitle, items) {
       await expect(li.getByText(DELIVERY), `${label} · sin aviso de entrega`).toHaveCount(0);
     }
 
-    const text = li.locator('section.infographic-text');
+    const text = li.locator('details.infographic-text');
     if (item.paragraphs) {
-      await expect(text, `${label} · sección del texto de la infografía`).toHaveCount(1);
-      await expect(text.locator(':scope > h5'), `${label} · h5 del texto`).toHaveText([INFOGRAPHIC_HEADING]);
-      await expect(text.locator(':scope > p'), `${label} · texto completo de la infografía, en orden`).toHaveText(item.paragraphs);
+      await expect(text, `${label} · details del texto de la infografía`).toHaveCount(1);
+      expect(await text.getAttribute('open'), `${label} · details plegado`).toBeNull();
+      expect(await text.evaluate((el) => el.firstElementChild.tagName), `${label} · primer hijo summary`).toBe('SUMMARY');
+      const summary = text.locator(':scope > summary');
+      await expect(summary, `${label} · texto del summary`).toHaveText(INFOGRAPHIC_SUMMARY, { useInnerText: true });
+      await expect(text.locator('h5'), `${label} · sin h5 dentro`).toHaveCount(0);
+      const ps = text.locator(':scope > p');
+      await expect(ps, `${label} · texto completo de la infografía, en orden`).toHaveText(item.paragraphs);
+      for (const p of await ps.all()) await expect(p, `${label} · párrafo oculto al cargar`).toBeHidden();
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      expect(await text.getAttribute('open'), `${label} · details abierto con el teclado`).not.toBeNull();
+      for (const p of await ps.all()) await expect(p, `${label} · párrafo visible tras abrir`).toBeVisible();
     } else {
       await expect(text, `${label} · solo la infografía lleva texto alternativo`).toHaveCount(0);
     }
@@ -88,7 +110,7 @@ async function expectMaterials(page, url, sectionTitle, items) {
 // AGENTS.md («Comprobaciones»): sobre el proyecto real solo estructura y textos
 // fijos; ni cuántos materiales hay, ni sus títulos, ni el texto de la infografía.
 
-const LINK_TEXT = /^.+ \((PDF|Imagen PNG|Imagen JPG), (\d+ KB|\d+,\d MB)\)$/;
+const LINK_TEXT = /^.+ \((PDF|Imagen PNG|Imagen JPG), (\d+ KB|\d+,\d MB), se abre en una pestaña nueva\)$/;
 const RECIPIENT = /^Para: (Alumnado|Familias|Tutor\/a|Todo el centro)$/;
 
 function challengeUrls(dir) {
@@ -133,9 +155,8 @@ async function checkRealPage(page, url) {
       const links = li.locator('a');
       if ((await links.count()) > 0) {
         await expect(links, `${label} · un solo enlace`).toHaveCount(1);
-        await expect(links, `${label} · texto del enlace «título (formato, tamaño)»`).toHaveText(LINK_TEXT);
-        expect(await links.getAttribute('target'), `${label} · sin target`).toBeNull();
-        expect(await links.getAttribute('download'), `${label} · sin download`).toBeNull();
+        await expect(links, `${label} · texto del enlace «título (formato, tamaño, aviso)»`).toHaveText(LINK_TEXT);
+        await expectNewTabLink(li, links, null, label);
       } else {
         await expect(li.locator(':scope > p', { hasText: new RegExp(`^${SOON}$`) }), `${label} · sin enlace, «${SOON}»`).toHaveCount(1);
       }
@@ -144,10 +165,13 @@ async function checkRealPage(page, url) {
       await expect(delivery, `${label} · aviso de entrega solo en ficha y justificante`).toHaveCount(
         type === 'ficha' || type === 'justificante' ? 1 : 0,
       );
-      const text = li.locator('section.infographic-text');
+      const text = li.locator('details.infographic-text');
       if (type === 'infografia') {
         await expect(text, `${label} · texto de la infografía`).toHaveCount(1);
-        await expect(text.locator(':scope > h5'), `${label} · h5 del texto`).toHaveText([INFOGRAPHIC_HEADING]);
+        expect(await text.getAttribute('open'), `${label} · details plegado`).toBeNull();
+        expect(await text.evaluate((el) => el.firstElementChild.tagName), `${label} · primer hijo summary`).toBe('SUMMARY');
+        await expect(text.locator(':scope > summary'), `${label} · texto del summary`).toHaveText(INFOGRAPHIC_SUMMARY, { useInnerText: true });
+        await expect(text.locator('h5'), `${label} · sin h5 dentro`).toHaveCount(0);
         const texts = (await text.locator(':scope > p').allTextContents()).map((t) => t.trim());
         expect(texts.length, `${label} · al menos un párrafo`).toBeGreaterThan(0);
         texts.forEach((t) => expect(t, `${label} · párrafo no vacío`).not.toBe(''));
@@ -192,7 +216,7 @@ function completeItems() {
     type,
     title: m.titulo,
     href: m.archivo,
-    link: `${m.titulo} (${format}, ${size(m)})`,
+    link: `${m.titulo} (${format}, ${size(m)}, ${NEW_TAB})`,
     recipient,
     ...extra,
   });
@@ -223,6 +247,32 @@ for (const url of ['/', '/retos/2026-2027/noviembre/']) {
     }
   });
 }
+
+const INFOGRAPHIC_URL = '/retos/2026-2027/noviembre/';
+
+test('completo: el texto de la infografía abierto con el teclado no tiene infracciones de axe', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  await page.goto(INFOGRAPHIC_URL);
+  const details = page.locator('details.infographic-text');
+  await expect(details, 'debe haber un solo texto de infografía').toHaveCount(1);
+  await details.locator(':scope > summary').focus();
+  await page.keyboard.press('Enter');
+  expect(await details.getAttribute('open'), 'el details debe abrirse con el teclado').not.toBeNull();
+  const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.help}`), 'axe WCAG 2.1 AA con el texto abierto').toEqual([]);
+});
+
+test('completo: al imprimir el texto de la infografía plegado se ve', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  await page.goto(INFOGRAPHIC_URL);
+  await page.emulateMedia({ media: 'print' });
+  const details = page.locator('details.infographic-text');
+  await expect(details, 'debe haber un solo texto de infografía').toHaveCount(1);
+  expect(await details.getAttribute('open'), 'el details sigue cerrado').toBeNull();
+  const ps = details.locator(':scope > p');
+  expect(await ps.count(), 'al menos un párrafo').toBeGreaterThan(0);
+  for (const p of await ps.all()) await expect(p, 'párrafo visible al imprimir').toBeVisible();
+});
 
 // ----------------------------------------------------------- pendientes
 

@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-12
+Actualizado: 2026-12-13
 
 ## Fase actual
 Fase 6 (implementación).
@@ -68,6 +68,7 @@ Fase 6 (implementación).
 - 2026-12-11 · Materiales de los retos: los .docx de la comisión se publican como PDF etiquetado (el contrato no cambia: documento, ficha y justificante, solo PDF); el .docx corregido queda como fuente fuera del repositorio. Sin nombres de persona en los metadatos. Las imágenes que se publican llevan su texto completo en version_texto.
 - 2026-12-11 · Octubre: la carta y el justificante de las familias son un único material «Carta y justificante para las familias» (tipo justificante, para que salga el aviso de entrega). Noviembre se publica en otro grupo cuando la comisión dé lo que falta.
 - 2026-12-11 · Herramientas locales para preparar materiales (no son dependencias del repositorio): LibreOffice 26.8.3, exiftool 13.68, qpdf 12.4.3 y veraPDF 1.30.4, instaladas con Homebrew.
+- 2026-12-13 · Materiales (FR-008 y FR-010 enmendados, petición de Michel): el enlace de cada material se abre en una pestaña nueva con el aviso dentro de su texto («(PDF, 101 KB, se abre en una pestaña nueva)»), para que lo lea el lector de pantalla; el texto de la infografía va en un `<details>` plegado con «Ver el texto de la infografía», sin JavaScript, y se imprime aunque esté plegado (`::details-content`). Los enlaces externos siguen en la misma pestaña.
 - 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 
 ## Hecho
@@ -125,7 +126,8 @@ Fase 6 (implementación).
 - 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
 - 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
 - 2026-12-10 · 001-T022 + T023: Dockerfile en dos etapas, nginx 1.30.9 con la configuración del ADR 0018, `comprobar:cabeceras` en Actions y en AGENTS.md, `site/` borrado (rama `tarea/001-T022-imagen-y-nginx`, PR pendiente). Ajustes de la revisión de la PR #47: CSP con frame-ancestors/base-uri/form-action, nosniff, Referrer-Policy, `server_tokens off`, 403 → 404, página 50x propia y sin `listen [::]:80` (ADR 0007, actualización 2026-12-11).
-- 2026-12-11 · Materiales reales de octubre: guía, ficha y carta con justificante en PDF etiquetado (PDF/UA-1 en veraPDF), cartel motriz con texto alternativo y sin autor, infografía sin metadatos y con su texto completo; revisión del revisor con un bloqueante corregido (rama `contenido/retos-oct-nov`, PR #50 pendiente de integrar).
+- 2026-12-13 · Materiales en pestaña nueva y texto de la infografía plegado: especificación y contrato ajustados, pruebas en rojo y en verde, revisión sin bloqueantes (rama `tarea/001-materiales-ux`, PR #51 pendiente de integrar).
+- 2026-12-11 · Materiales reales de octubre: guía, ficha y carta con justificante en PDF etiquetado (PDF/UA-1 en veraPDF), cartel motriz con texto alternativo y sin autor, infografía sin metadatos y con su texto completo; revisión del revisor con un bloqueante corregido (PR #50).
 - 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |

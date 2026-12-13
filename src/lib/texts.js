@@ -2,6 +2,7 @@
 // contracts/paginas-web.md). Congelado en profundidad: nada los cambia en
 // ejecución. Las plantillas los reciben como dato global `texts`.
 const NOT_CURRENT = 'No es el reto en curso.';
+const NEW_TAB = 'se abre en una pestaña nueva';
 const TO_ANNOUNCE = 'Por anunciar';
 
 export const texts = Object.freeze({
@@ -52,8 +53,9 @@ export const texts = Object.freeze({
     fuentes: 'Fuentes',
     proximoReto: 'Próximo reto',
     materiales: 'Materiales',
-    textoInfografia: 'Texto de la infografía',
   }),
+  pestanaNueva: NEW_TAB,
+  verTextoInfografia: 'Ver el texto de la infografía',
   tipoReto: Object.freeze({
     motriz: 'Reto motriz',
     tutoria: 'Reto de tutoría',
@@ -124,7 +126,7 @@ export const texts = Object.freeze({
     challengePageTitle: (mes, curso) => `Reto de ${mes} ${curso}`,
     challengeTheme: (mes, tema) => (tema ? `${mes} · ${tema}` : mes),
     notCurrentStatus: (mes, anio) => `Reto de ${mes} de ${anio}. ${NOT_CURRENT}`,
-    materialLinkText: (titulo, formato, tamano) => `${titulo} (${formato}, ${tamano})`,
+    materialLinkText: (titulo, formato, tamano) => `${titulo} (${formato}, ${tamano}, ${NEW_TAB})`,
     calendarHeading: (curso) => `El tablero del curso ${curso}`,
     calendarMonth: (mes, tema) => `${mes} · ${tema ?? TO_ANNOUNCE}`,
     nextChallenge: (mes, tema) => (tema ? `Próximo reto: ${mes} · ${tema}` : `${mes} · ${TO_ANNOUNCE}`),

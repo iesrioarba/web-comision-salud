@@ -1,7 +1,8 @@
-{#- Un material del reto. Variables de entrada: material (un elemento de materiales de la capa de datos) y texts. #}
+{#- Un material del reto. Variables de entrada: material (un elemento de materiales de la capa de datos) y texts.
+    El enlace se abre en pestaña nueva (aviso dentro del texto). El texto de la infografía va en un details plegado, sin JavaScript. #}
       <li class="material material--{{ material.tipo }}">
 {%- if material.archivo %}
-        <p><a href="{{ material.archivo }}">{{ texts.compose.materialLinkText(material.titulo, material.formato, material.tamano) }}</a></p>
+        <p><a href="{{ material.archivo }}" target="_blank" rel="noopener">{{ texts.compose.materialLinkText(material.titulo, material.formato, material.tamano) }}</a></p>
 {%- else %}
         <p>{{ material.titulo }}</p>
         <p>{{ texts.disponibleProximamente }}</p>
@@ -11,11 +12,11 @@
         <p>{{ material.entrega }}</p>
 {%- endif %}
 {%- if material.tipo == 'infografia' and material.versionTexto %}
-        <section class="infographic-text">
-          <h5>{{ texts.encabezados.textoInfografia }}</h5>
+        <details class="infographic-text">
+          <summary>{{ texts.verTextoInfografia }}</summary>
 {%- for parrafo in material.versionTexto %}
           <p>{{ parrafo }}</p>
 {%- endfor %}
-        </section>
+        </details>
 {%- endif %}
       </li>

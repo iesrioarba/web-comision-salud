@@ -412,6 +412,10 @@ h5 {
   border-top: 2px dashed var(--ink);
 }
 
+.infographic-text summary {
+  cursor: pointer;
+}
+
 .infographic-text p {
   margin-top: 0.5rem;
   font-size: 1rem;
@@ -615,6 +619,12 @@ footer nav {
   footer,
   .skip-link {
     display: none;
+  }
+
+  /* El texto plegado de la infografía se imprime. */
+  .infographic-text::details-content {
+    content-visibility: visible;
+    display: block;
   }
 
   *,

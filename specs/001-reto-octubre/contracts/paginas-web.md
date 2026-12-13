@@ -80,14 +80,19 @@ En este orden (US1, escenario 5: orden lógico con teclado y lector de pantalla)
 ## Material (dentro de cada reto)
 
 Cada material es un elemento de lista con:
-- Si tiene `archivo`: enlace cuyo texto incluye título, formato y tamaño, p. ej.
-  «Guía del tutor/a (PDF, 850 KB)» (enlace normal: el navegador lo abre y desde ahí se
-  guarda o se imprime); y, aparte, «Para: Tutor/a».
+- Si tiene `archivo`: enlace cuyo texto incluye título, formato, tamaño y el aviso de
+  pestaña nueva, p. ej. «Guía del tutor/a (PDF, 850 KB, se abre en una pestaña nueva)»; se
+  abre en una pestaña nueva (`target="_blank"`, `rel="noopener"`, sin `download`): el
+  navegador lo muestra y desde ahí se guarda o se imprime (FR-008, 2026-12-13); y, aparte,
+  «Para: Tutor/a». Los enlaces externos (fuentes y Genially) siguen en la misma pestaña.
 - Si no lo tiene: título + «Disponible próximamente», sin enlace.
 - Si es `ficha` o `justificante`: «Se entrega en papel o por la plataforma educativa, no a
   través de esta web» (FR-011).
-- Si es `infografia`: debajo, la sección «Texto de la infografía» con `version_texto`
-  completo y en el mismo orden (FR-010). Está en el HTML, no detrás de un botón con JS.
+- Si es `infografia`: debajo, un `<details class="infographic-text">` plegado por defecto
+  (sin `open`) con `<summary>` «Ver el texto de la infografía» y un `<p>` por párrafo de
+  `version_texto`, completo y en el mismo orden (FR-010, 2026-12-13). Está en el HTML, sin
+  JavaScript. Al imprimir se imprime también el texto, aunque esté plegado (caso límite
+  «Impresión»), en los navegadores que admiten `::details-content`.
 
 ## `/calendario/`
 
