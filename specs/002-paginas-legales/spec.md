@@ -141,7 +141,7 @@ quién es el titular, cómo contactar con el centro y qué pasa con los enlaces 
 1. **Given** cualquier página de la web, **When** la persona busca el aviso legal,
    **Then** lo encuentra en el pie con un enlace de nombre claro.
 2. **Given** el aviso legal, **When** la persona lo lee, **Then** encuentra: titular (IES
-   Río Arba, centro público del Departamento de Educación del Gobierno de Aragón), CIF
+   Río Arba, centro público del Departamento de Educación, Cultura y Deporte del Gobierno de Aragón), CIF
    del centro, dirección postal, correo de contacto del centro y finalidad de la web.
 3. **Given** el aviso legal, **When** la persona lee sobre los enlaces externos,
    **Then** queda claro que los sitios externos enlazados no dependen del centro.
@@ -274,7 +274,8 @@ RD 1112/2018)
 **Aviso legal**
 
 - **FR-016**: El aviso legal DEBE indicar: titular (IES Río Arba, centro público del
-  Departamento de Educación del Gobierno de Aragón), CIF del centro, dirección postal,
+  Departamento de Educación, Cultura y Deporte del Gobierno de Aragón; nombre corregido
+  el 2026-12-14, hallazgo H5 de T026), CIF del centro, dirección postal,
   correo de contacto del centro y finalidad de la web (informar de los retos de salud
   de la Comisión de Salud y ofrecer sus materiales).
 - **FR-017**: El aviso legal DEBE decir que los sitios externos a los que enlaza la web
@@ -409,7 +410,7 @@ Ningún dato de visitantes se recoge con esta funcionalidad.
   apartado obligatorio.
 - El plazo de respuesta a comunicaciones y quejas de accesibilidad es de veinte días
   hábiles (RD 1112/2018).
-- El contacto del Delegado de Protección de Datos del Departamento de Educación es
+- El contacto del Delegado de Protección de Datos del Departamento de Educación, Cultura y Deporte es
   protecciondatossecd@aragon.es (dato dado por Michel).
 - El servidor de la web y del panel está en Fráncfort (Alemania), dentro de la UE
   (ESTADO.md, 2026-11-19).
