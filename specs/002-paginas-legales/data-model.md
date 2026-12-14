@@ -40,7 +40,7 @@ No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
 | Campo YAML | En `legal` | `…Texto` si es `null` |
 |---|---|---|
 | `centro.cif`, `direccion_postal`, `correo`, `web` | `cif`, `direccionPostal`, `correo`, `web` | «Pendiente de confirmar» |
-| `accesibilidad.unidad_reclamaciones` | `unidadReclamaciones` | `unidadReclamacionesTexto.nombre` y `.contacto`: «Pendiente de confirmar» |
+| `accesibilidad.unidad_reclamaciones` | `unidadReclamaciones` (`{ nombre, contacto, url }`, `url` `null` si no viene) | `unidadReclamacionesTexto.nombre` y `.contacto`: «Pendiente de confirmar»; `unidadReclamacionesTexto.enlace`: `{ url, text: contacto }` si hay `url`, si no `null` |
 | `declaracion.situacion` | `situacion`, `situacionTexto` («parcialmente conforme»…) | — |
 | `declaracion.fecha_*` | `fecha…`, `fecha…Texto` («19 de noviembre de 2026») | — |
 | `declaracion.panel_publicado` | `panelPublicado` | no admite `null` |
@@ -53,7 +53,7 @@ No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
 | Campo | Tipo | Obligatorio | Puede ser `null` | Reglas |
 |---|---|---|---|---|
 | `nombre` | texto | sí | no | Constante «IES Río Arba» |
-| `dependencia` | texto | sí | no | «Departamento de Educación del Gobierno de Aragón» (FR-016) |
+| `dependencia` | texto | sí | no | Constante «Departamento de Educación, Cultura y Deporte del Gobierno de Aragón» (FR-016; hallazgo H5 de 002-T026, enmienda 2026-12-14) |
 | `cif` | texto | sí | sí | 9 caracteres, `^[A-Z0-9]{9}$` |
 | `direccion_postal` | texto | sí | sí | 1 a 200 caracteres |
 | `correo` | texto | sí | sí | formato `email`; DEBE ser del centro (revisión humana) |
@@ -64,7 +64,7 @@ No valida (lo hace `comprobar:legal` dentro de `npm run build`). Forma exacta en
 | Campo | Tipo | Obligatorio | `null` | Reglas |
 |---|---|---|---|---|
 | `canal_contacto` | objeto `{tipo, valor}` | sí | **NO** (FR-023, excepción 1) | `tipo`: `correo` o `web`; `valor`: email o `https://…`; canal del centro, no personal (revisión humana y de la dirección) |
-| `unidad_reclamaciones` | objeto `{nombre, contacto}` | sí | sí | FR-014 |
+| `unidad_reclamaciones` | objeto `{nombre, contacto, url?}` | sí | sí | FR-014; `nombre` y `contacto` obligatorios; `url` opcional, `^https://[^\s]+$`: vía de presentación, se muestra como enlace externo (DECIDIR-3, enmienda 2026-12-14) |
 | `plazo_respuesta_dias_habiles` | entero | sí | no | constante 20 (FR-013) |
 | `plazo_contenido_panel_dias_lectivos` | entero | sí | no | constante 5 (FR-011a) |
 

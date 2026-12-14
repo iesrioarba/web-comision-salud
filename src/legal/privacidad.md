@@ -1,13 +1,13 @@
 ---
 pagina: privacidad
 permalink: /privacidad/
-actualizado: "2026-12-11"
+actualizado: "2026-12-14"
 ---
 ## {{ texts.legal.encabezados.siVisitas }}
 
 Esta parte habla de la web pública, la que puede ver cualquiera. No habla del panel de edición.
 
-La web pública no tiene formularios, no usa cookies (los pequeños ficheros que una web guarda en tu aparato) ni analítica (programas que cuentan y siguen las visitas), y no usa servicios de otras empresas que sigan lo que haces. Esta web no guarda nada que te identifique.
+La web pública no tiene formularios y no usa cookies (los pequeños ficheros que una web guarda en tu aparato). Tampoco usa analítica (programas que cuentan y siguen las visitas) ni servicios de otras empresas que sigan lo que haces. Esta web no guarda nada que te identifique.
 
 El servidor de la web no guarda registros de visitas: ni tu dirección IP (el número que identifica tu conexión a internet), ni la página que pides, ni la hora. Solo guarda los errores del servidor, y esos errores no llevan tu dirección IP. El proxy, el programa que recibe las visitas antes de que lleguen al servidor, tampoco guarda las visitas.
 
@@ -20,7 +20,7 @@ Esta parte habla de las personas de la comisión que editan la web con el panel 
 
 Responsable del tratamiento (quien decide para qué y cómo se usan los datos): {{ legal.tratamientoEditores.responsableTexto }}.
 
-Delegación de protección de datos (la oficina a la que puedes preguntar por tus datos): <a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>.
+Delegado de Protección de Datos (DPD), la persona del Departamento a la que puedes preguntar por tus datos: <a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>.
 
 Finalidad (para qué se usan los datos): cuando el panel esté en marcha, se usarán para dar acceso a quienes publican contenidos en la web y para saber quién es cada persona al entrar. No se usarán para nada más.
 
@@ -38,12 +38,12 @@ Encargados del tratamiento (otras empresas que guardan o tratan los datos por cu
 
 Conservación: los datos se guardarán mientras seas persona editora. Cuando dejes de serlo, se te quitará el acceso y se borrarán tus datos del panel.
 
-Derechos: puedes pedir acceso (saber qué datos tienen sobre ti), rectificación (corregirlos), supresión (borrarlos), oposición (negarte a que se usen), limitación (que se dejen de usar de momento) y portabilidad (recibirlos para llevarlos a otro sitio). Para ejercerlos, dirígete al responsable del tratamiento; también puedes escribir a la delegación de protección de datos, cuyo correo está más arriba.
+Derechos: puedes pedir acceso (saber qué datos tienen sobre ti), rectificación (corregirlos), supresión (borrarlos), oposición (negarte a que se usen), limitación (que se dejen de usar de momento) y portabilidad (recibirlos para llevarlos a otro sitio). Para ejercerlos, dirígete al responsable del tratamiento; también puedes escribir al Delegado de Protección de Datos (DPD), cuyo correo está más arriba.
 
 Reclamación: si crees que tus datos no se tratan bien, puedes reclamar ante la Agencia Española de Protección de Datos (AEPD), el organismo público que vigila que se cumpla la ley. {% set link = { url: 'https://sedeagpd.gob.es', text: 'Sede electrónica de la AEPD' } %}{% include "partials/external-link.njk" %}
 
 {% else %}
-Esta parte habla de las personas de la comisión que editarán la web. El panel de edición todavía no está en uso, así que esta web no trata ningún dato de las personas que la editan. Antes de empezar a usar el panel, esta parte explicará qué datos se tratarán, para qué, quién es el responsable y cómo ejercer tus derechos.
+Esta parte habla de las personas de la comisión que editarán la web. El panel de edición todavía no está en uso, así que esta web no guarda ni usa ningún dato de las personas que la editan. Antes de empezar a usar el panel, esta parte explicará qué datos se tratarán, para qué, quién es el responsable y cómo ejercer tus derechos.
 
-Si tienes dudas sobre tus datos, puedes escribir a la delegación de protección de datos (la oficina a la que puedes preguntar por tus datos): <a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>.
+Si tienes dudas sobre tus datos, puedes escribir al Delegado de Protección de Datos (DPD), la persona del Departamento a la que puedes preguntar por tus datos: <a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>.
 {% endif %}

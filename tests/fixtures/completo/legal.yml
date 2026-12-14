@@ -1,7 +1,7 @@
 # Datos INVENTADOS de prueba. No son datos reales.
 centro:
   nombre: "IES Río Arba"
-  dependencia: "Departamento de Educación del Gobierno de Aragón"
+  dependencia: "Departamento de Educación, Cultura y Deporte del Gobierno de Aragón"
   cif: X00000000
   direccion_postal: "Calle Inventada 1, 00000 Ejemplo"
   correo: centro@example.org
@@ -12,7 +12,8 @@ accesibilidad:
     valor: accesibilidad@example.org
   unidad_reclamaciones:
     nombre: "Unidad de reclamaciones de prueba"
-    contacto: "reclamaciones@example.org"
+    contacto: "Trámite de reclamaciones de prueba"
+    url: "https://example.org/reclamaciones"
   plazo_respuesta_dias_habiles: 20
   plazo_contenido_panel_dias_lectivos: 5
 declaracion:

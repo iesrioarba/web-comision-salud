@@ -1,11 +1,11 @@
 ---
 pagina: accesibilidad
 permalink: /accesibilidad/
-actualizado: "2026-12-11"
+actualizado: "2026-12-14"
 ---
 ## {{ texts.legal.encabezados.compromiso }}
 
-{{ legal.centro.nombre }} quiere que todas las personas puedan usar esta web, también quienes usan lector de pantalla, solo teclado u otras ayudas. Para eso sigue el Real Decreto 1112/2018 (RD 1112/2018): la norma española que obliga al sector público a que sus webs y aplicaciones sean accesibles. Accesible quiere decir que cualquier persona puede leerla y manejarla.
+El {{ legal.centro.nombre }} se compromete a hacer accesible esta web, como pide el Real Decreto 1112/2018 (RD 1112/2018), para que todas las personas puedan usarla, también quienes usan lector de pantalla, solo teclado u otras ayudas. El RD 1112/2018 es la norma española que obliga a los organismos públicos, como los institutos, a que sus webs y aplicaciones sean accesibles. Accesible quiere decir que cualquier persona puede leerla y manejarla.
 
 Dirección de esta web: {{ legal.centro.webTexto }}. Esta declaración incluye las páginas del reto del mes, el calendario y los materiales. También habla del panel de edición, la herramienta con la que la comisión publicará los contenidos más adelante.
 
@@ -17,7 +17,7 @@ Dirección de esta web: {{ legal.centro.webTexto }}. Esta declaración incluye l
 <p>{{ texts.legal.enRevision }}</p>
 {% endif %}
 
-La norma tiene tres niveles: totalmente conforme (cumple todo lo que pide), parcialmente conforme (cumple casi todo, pero tiene algún fallo conocido) y no conforme (incumple de forma importante). Esta valoración es del {{ legal.declaracion.fechaSituacionTexto }}. Si hay cambios, se actualiza.
+La norma tiene tres niveles: totalmente conforme (cumple todo lo que pide), parcialmente conforme (cumple la mayoría de lo que pide, pero no todo) y no conforme (no cumple la mayoría de lo que pide). Esta valoración es del {{ legal.declaracion.fechaSituacionTexto }}. Si hay cambios, se actualiza.
 
 ## {{ texts.legal.encabezados.contenidoNoAccesible }}
 
@@ -47,6 +47,6 @@ Te responderemos en un plazo de {{ texts.compose.responseDeadline(legal.accesibi
 
 ## {{ texts.legal.encabezados.procedimiento }}
 
-Una reclamación es un aviso formal de que algo no se hace como debería. Puedes presentarla si no recibes respuesta en el plazo que se indica arriba, o si la respuesta no te convence.
+Este apartado explica qué puedes hacer si no te contestan a tiempo o si la respuesta no te convence: presentar una reclamación. Una reclamación es un aviso formal de que algo no se hace como debería. Puedes presentarla si no recibes respuesta en el plazo que se indica arriba, o si la respuesta no te convence.
 
-Las reclamaciones las tramita esta unidad: {{ legal.accesibilidad.unidadReclamacionesTexto.nombre }}. Para contactar con ella: {{ legal.accesibilidad.unidadReclamacionesTexto.contacto }}.
+Las reclamaciones las tramita esta unidad: {{ legal.accesibilidad.unidadReclamacionesTexto.nombre }}. Para contactar con ella: {% if legal.accesibilidad.unidadReclamacionesTexto.enlace %}{% set link = legal.accesibilidad.unidadReclamacionesTexto.enlace %}{% include "partials/external-link.njk" %}{% else %}{{ legal.accesibilidad.unidadReclamacionesTexto.contacto }}{% endif %}.

@@ -581,11 +581,12 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Comprobación**: tabla con navegador y lector usados, en ESTADO.md o en la PR de cierre.
   - **Resultado (2026-12-10)**: C1, C2 y C3 OK en `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y `/404.html`, con Safari y VoiceOver + Safari (macOS), por Michel, en local sobre la compilación de `main` (36cb52f). Tabla en ESTADO.md. NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
-- [ ] T026 Revisión de los textos contra el modelo europeo y FR-004 a FR-017 (quickstart C4)
+- [x] T026 Revisión de los textos contra el modelo europeo y FR-004 a FR-017 (quickstart C4)
   - **Depende de**: T025
   - **Pasos**: el subagente `revisor` compara las tres páginas compiladas con el modelo de la Decisión de Ejecución (UE) 2018/1523, con FR-008 a FR-021, con «español claro para 12 años» y con lo que la e2e no comprueba (prosa: tres usos del canal, mención del panel, finalidad, conservación, derechos); comprueba además que ningún texto de las páginas legales usa el vocabulario de juego del diseño D; Michel confirma.
   - **Hecho cuando**: ningún apartado falta y ningún dato está inventado (SC-004, SC-005).
   - **Comprobación**: informe del `revisor` sin hallazgos abiertos.
+  - **Resultado (2026-12-14)**: informe del `revisor` sin bloqueantes y con 8 hallazgos no bloqueantes. Michel acepta H1, H3, H4, H5 («Departamento de Educación, Cultura y Deporte del Gobierno de Aragón»), H6, H7 y H8, que se corrigen en la rama `tarea/002-decidir-3`. H2 (la parte de privacidad que se ve con el panel publicado está en futuro, y la frase «la herramienta con la que la comisión publicará los contenidos más adelante» de la declaración no depende de `panelPublicado`) se aplaza a 001-T040, con T029. Segunda revisión del `revisor` sobre la rama `tarea/002-decidir-3` (2026-12-14): los hallazgos aceptados están resueltos en las páginas compiladas y H2 está anotado; sin hallazgos abiertos de T026. Los nuevos, no bloqueantes, en «Para la fase 7» (revisión de la rama `tarea/002-decidir-3`).
 
 **Checkpoint (integración de la 002)** (decisión de Michel, 2026-12-09: para desplegar
 sin anunciar bastan las tres páginas legales y sus comprobaciones a mano): T001, T002 y
@@ -619,7 +620,7 @@ fixtures `completo` y `pendientes`.
   - **Comprobación**: tabla con resultados agregados, sin nombres.
 
 - [ ] T031 [US4] Actualizar la declaración y los datos legales para el estreno (001-T047 → 001-T050) en `src/legal/datos.yml` y `src/legal/*.md`
-  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T024, T027, 002-T030; DECIDIR-2, -3 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10)
+  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T024, T027, 002-T030; DECIDIR-2, -3 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10); DECIDIR-3 confirmado por la dirección, incluido el nombre vigente de la unidad (hallazgo H-A de la revisión de `tarea/002-decidir-3`: la página del trámite 595 no nombra el «Servicio de Información y Documentación Administrativa», sino el «Servicio de Información y Registro» como contacto)
   - **Primer commit (en rojo)**: ninguno de código; se anota en la PR la salida de `npm run comprobar:legal -- --estreno` antes del cambio (falla con la lista de lo pendiente; quickstart A3).
   - **Después**: ningún `null` (CIF, dirección, correo y `web` del centro, unidad de reclamaciones…), salvo `panel_comprobado` y `tratamiento_editores.*`, que siguen en `null` mientras `panel_publicado` sea `false`; `situacion` según el resultado de 001-T047; `en_revision: false`; `fecha_situacion` y `fecha_ultima_revision` = fecha de esta actualización, posterior a la de 001-T047 (SC-006); `contenido_no_accesible` al día (PDF revisados en 001-T047 C6 salen de la lista); `actualizado` de cada página que cambie.
   - **Ficheros**: `src/legal/datos.yml` y los `.md` de `src/legal/` cuyo texto o `actualizado` cambie.
@@ -647,8 +648,8 @@ aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publica
 - [ ] T029 [US4] Añadir a la declaración y a la privacidad el resultado del ensayo de accesibilidad del panel (001-T030) en `src/legal/datos.yml` y `src/legal/privacidad.md` (hito «Con el panel», antes de 001-T040)
   - **Rama**: `tarea/002-T029-resultado-panel` · **Depende de**: 001-T030 (tabla de fallos), T012; H9 resuelto en 001-T030 (DECIDIR-13)
   - **Primer commit (en rojo)**: ninguno de código. Mientras `panel_publicado` sea `false`, `--estreno` no pide `panel_comprobado`; por eso la orden se ejecuta sobre una copia temporal de `src/legal/datos.yml` con `panel_publicado: true`, fuera del repositorio y sin commit: `LEGAL_DATA_FILE=<copia> npm run comprobar:legal -- --estreno`. Se anota en la PR que su salida antes del cambio incluye `declaracion.panel_comprobado`.
-  - **Después**: en `datos.yml`, `panel_comprobado` = fecha del ensayo y una entrada por fallo en `contenido_no_accesible` con `ambito: panel` (sin datos personales); `panel_publicado` sigue en `false` (lo pone a `true` 001-T040); en `privacidad.md`, la parte que se ve con el panel publicado (`{% if legal.declaracion.panelPublicado %}`) pasa a presente y dice qué guarda de verdad Pages CMS como «datos técnicos de la sesión» (H9, FR-021); `actualizado` de las páginas que cambien.
-  - **Ficheros**: `src/legal/datos.yml`, `src/legal/privacidad.md` y, si cambia su `actualizado`, `src/legal/declaracion-accesibilidad.md`.
+  - **Después**: en `datos.yml`, `panel_comprobado` = fecha del ensayo y una entrada por fallo en `contenido_no_accesible` con `ambito: panel` (sin datos personales); `panel_publicado` sigue en `false` (lo pone a `true` 001-T040); en `privacidad.md`, la parte que se ve con el panel publicado (`{% if legal.declaracion.panelPublicado %}`) pasa a presente y dice qué guarda de verdad Pages CMS como «datos técnicos de la sesión» (H9, FR-021); en `declaracion-accesibilidad.md`, la frase del panel «la herramienta con la que la comisión publicará los contenidos más adelante» pasa a depender de `legal.declaracion.panelPublicado` (hallazgo H2 de T026, aplazado a 001-T040); `actualizado` de las páginas que cambien.
+  - **Ficheros**: `src/legal/datos.yml`, `src/legal/privacidad.md` y `src/legal/declaracion-accesibilidad.md` (H2 de T026).
   - **Hecho cuando**: la salida de `--estreno` sobre la copia con `panel_publicado: true` ya no incluye `declaracion.panel_comprobado` y la declaración refleja la tabla de 001-T030 (SC-009); la e2e de `real` sigue en verde sin cambios (no depende de los datos).
   - **Comprobación**: salida de `LEGAL_DATA_FILE=<copia> npm run comprobar:legal -- --estreno` antes y después; `npx playwright test tests/e2e/legal-pages.spec.js` en verde; `npm run comprobar` con código 0; `git diff --name-only main` solo lista esos ficheros; revisión de la página compilada contra la tabla de 001-T030 descrita en la PR; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
   - **Revisión**: Michel y subagente `revisor` (texto legal).
@@ -806,7 +807,7 @@ depende de un DECIDIR abierto no se da por hecha.
 |---|---|---|---|
 | DECIDIR-1 | **Cerrado** (confirmado por Michel, 2026-12-09): `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }`. Canal de contacto de accesibilidad del centro, no personal (H1) | Centro / dirección (plan, H1) | `src/legal/datos.yml` (T007); bloquea T007 y la integración del grupo T006 |
 | DECIDIR-2 | **Cerrado** (confirmado por Michel, 2026-12-09): `cif: Q5068417D`; `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`; `correo: iestauste@educa.aragon.es` (H2) | Centro (plan, H2) | `datos.yml` (`null` hasta saberlos; T007, T031); aviso legal |
-| DECIDIR-3 | Unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón y su contacto (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
+| DECIDIR-3 | **Cerrado provisionalmente** (decisión de Michel, 2026-12-14; la dirección lo confirma antes de T031): unidad «Servicio de Información y Documentación Administrativa del Gobierno de Aragón»; vía de presentación, el trámite n.º 595 de aragon.es (quejas y sugerencias), como enlace externo en `unidad_reclamaciones.url` (campo nuevo, enmienda 2026-12-14) (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
 | DECIDIR-4 | Dirección de la web (`centro.web`): es la dirección de esta web, no `www.iesrioarba.es` (H5; dominio definitivo, pregunta abierta en ESTADO.md) | Michel (plan, H5) | `datos.yml` (T031); «Compromiso y alcance» |
 | DECIDIR-5 | Responsable del tratamiento, base legal y encargados (H3) | DPD / centro (plan, H3) | `datos.yml` (T018, T028); «Si editas la web desde el panel»; bloquea 001-T040 |
 | DECIDIR-6 | Cómo se escribe «no hay encargados»: hoy `null` significa «Pendiente de confirmar», `encargados` exige al menos un elemento y `--estreno` no admite `null` | Michel (con lo que diga el DPD en T018); cambia el contrato `legal.schema.json` y data-model.md | T028, T031 |
@@ -872,6 +873,15 @@ depende de un DECIDIR abierto no se da por hecha.
   - Pruebas: sin e2e para el caso «panel publicado con datos del tratamiento pendientes»
     (el aviso `panelSinComprobar` y el «Pendiente de confirmar» de encargados): la fixture
     `pendientes` pasó a `panel_publicado: false`.
+- **Para la fase 7** (revisión de la rama `tarea/002-decidir-3`, DECIDIR-3 y hallazgos de T026, 2026-12-14; ninguno bloqueante):
+  - H-A: el nombre de la unidad de reclamaciones no aparece en la página del trámite 595 (contacto: «Servicio de Información y Registro»); lo confirma la dirección antes de T031 (anotado en T031).
+  - H-B: el partial `external-link.njk` deja un espacio antes del punto en «Para contactar con ella: … (sitio externo) .»; recortar espacios del include.
+  - H-C: la primera frase de «Compromiso y alcance» tiene unas 38 palabras; partirla en dos (FR-004).
+  - H-D: el primer párrafo de «Procedimiento de aplicación» repite la condición («si no te contestan… o si la respuesta no te convence») dos veces.
+  - H-E: en `/privacidad/`, «la persona del Departamento» no dice qué Departamento; nombrarlo o usar `legal.centro.dependencia`.
+  - H-F: líneas de tasks.md (fixtures y e2e de `/aviso-legal/`, T005 y T015) con el nombre antiguo del Departamento; el ADR 0017 no recoge `unidad_reclamaciones.url` (está en el contrato y en el data-model).
+  - H-G: el caso «url http» de `check-legal.test.js` ya pasaba por `additionalProperties`; añadir `javascript:alert(1)` o `https://a b` y una aserción `:not([target])` en la e2e de `completo`.
+  - H-H: `dependencia` es `const`: un cambio de nombre del Departamento obliga a enmendar esquema y contrato; la dirección confirma el nombre vigente (FR-024a).
 - **Para la fase 7** (revisión de la rama `tarea/002-T019-aviso-revision`, grupo T019, 2026-12-14; ninguno bloqueante; 1 y 2 conviene verlos antes de T023):
   1. `revision-declaracion.yml`: si una cuenta de `MANTENEDORES_WEB` no es válida (o la variable lleva espacios: `gh` separa por comas sin recortar) o falta la etiqueta (T004), `gh issue create` falla y no se abre la incidencia (el trabajo sale en rojo). Propuesta: reintentar sin `--assignee` con un `::warning`; la guía (T022) fija el formato `cuenta1,cuenta2`, sin espacios ni `@`.
   2. `despliegue.yml`: el paso «Aviso de revisión de la declaración» solo corre si pasan los anteriores (en local, `&&` al final de `comprobar`); una PR en rojo no muestra el aviso. Propuesta: `if: ${{ !cancelled() }}`.

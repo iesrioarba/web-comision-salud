@@ -1,9 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 import { loadLegal } from '../../src/lib/legal.js';
 
 // Todo el contenido de las fixtures es inventado (AGENTS.md, privacidad).
@@ -105,7 +106,7 @@ describe('loadLegal: completo', () => {
     const centro = await section('completo', 'centro');
     assert.deepEqual(centro, {
       nombre: 'IES Río Arba',
-      dependencia: 'Departamento de Educación del Gobierno de Aragón',
+      dependencia: 'Departamento de Educación, Cultura y Deporte del Gobierno de Aragón',
       cif: 'X00000000',
       cifTexto: 'X00000000',
       direccionPostal: 'Calle Inventada 1, 00000 Ejemplo',
@@ -121,11 +122,19 @@ describe('loadLegal: completo', () => {
   it('accesibilidad: canal de contacto con href, unidad y plazos', async () => {
     const accesibilidad = await section('completo', 'accesibilidad');
     assert.equal(accesibilidad.canalContacto?.href, 'mailto:accesibilidad@example.org');
-    const unidad = { nombre: 'Unidad de reclamaciones de prueba', contacto: 'reclamaciones@example.org' };
+    const unidad = {
+      nombre: 'Unidad de reclamaciones de prueba',
+      contacto: 'Trámite de reclamaciones de prueba',
+      url: 'https://example.org/reclamaciones',
+    };
     assert.deepEqual(accesibilidad, {
       canalContacto: { tipo: 'correo', valor: 'accesibilidad@example.org', href: 'mailto:accesibilidad@example.org' },
       unidadReclamaciones: unidad,
-      unidadReclamacionesTexto: unidad,
+      unidadReclamacionesTexto: {
+        nombre: unidad.nombre,
+        contacto: unidad.contacto,
+        enlace: { url: unidad.url, text: unidad.contacto },
+      },
       plazoRespuestaDiasHabiles: 20,
       plazoContenidoPanelDiasLectivos: 5,
     });
@@ -228,7 +237,7 @@ describe('loadLegal: pendientes', () => {
     const centro = await section('pendientes', 'centro');
     assert.deepEqual(centro, {
       nombre: 'IES Río Arba',
-      dependencia: 'Departamento de Educación del Gobierno de Aragón',
+      dependencia: 'Departamento de Educación, Cultura y Deporte del Gobierno de Aragón',
       cif: null,
       cifTexto: PENDING,
       direccionPostal: null,
@@ -241,10 +250,38 @@ describe('loadLegal: pendientes', () => {
     });
   });
 
+  it('accesibilidad: con url la unidad la lleva y el texto tiene enlace; sin url, url null y enlace null', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'legal-url-'));
+    try {
+      const base = await readYaml('completo');
+      const write = async (name, unidad) => {
+        const file = path.join(dir, name);
+        await fs.writeFile(file, stringify({ ...base, accesibilidad: { ...base.accesibilidad, unidad_reclamaciones: unidad } }));
+        return (await loadLegal(file)).accesibilidad;
+      };
+      const con = await write('con.yml', { nombre: 'Unidad de prueba', contacto: 'Trámite de prueba', url: 'https://example.org/tramite' });
+      assert.deepEqual(con.unidadReclamaciones, { nombre: 'Unidad de prueba', contacto: 'Trámite de prueba', url: 'https://example.org/tramite' });
+      assert.deepEqual(con.unidadReclamacionesTexto, {
+        nombre: 'Unidad de prueba',
+        contacto: 'Trámite de prueba',
+        enlace: { url: 'https://example.org/tramite', text: 'Trámite de prueba' },
+      });
+      const sin = await write('sin.yml', { nombre: 'Unidad de prueba', contacto: 'reclamaciones@example.org' });
+      assert.deepEqual(sin.unidadReclamaciones, { nombre: 'Unidad de prueba', contacto: 'reclamaciones@example.org', url: null });
+      assert.deepEqual(sin.unidadReclamacionesTexto, {
+        nombre: 'Unidad de prueba',
+        contacto: 'reclamaciones@example.org',
+        enlace: null,
+      });
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it('accesibilidad: la unidad es null y su texto tiene nombre y contacto pendientes', async () => {
     const accesibilidad = await section('pendientes', 'accesibilidad');
     assert.equal(accesibilidad.unidadReclamaciones, null);
-    assert.deepEqual(accesibilidad.unidadReclamacionesTexto, { nombre: PENDING, contacto: PENDING });
+    assert.deepEqual(accesibilidad.unidadReclamacionesTexto, { nombre: PENDING, contacto: PENDING, enlace: null });
     assert.deepEqual(accesibilidad.canalContacto, {
       tipo: 'correo',
       valor: 'accesibilidad@example.org',

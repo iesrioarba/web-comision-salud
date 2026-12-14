@@ -46,8 +46,9 @@ puntos de referencia, sin cookies ni terceros, sin JavaScript, impresión sin me
    (`centro.web`), qué incluye (reto del mes, calendario y materiales) y que también se
    aplica al panel de edición de la comisión.
 2. «Situación de cumplimiento»: «Esta web es <totalmente conforme | parcialmente
-   conforme | no conforme> con el RD 1112/2018» según `situacion`; si `en_revision`,
-   «Esta declaración está en revisión» y la fecha `fecha_situacion`.
+   conforme | no conforme> con el RD 1112/2018.» según `situacion`; si `en_revision`,
+   «Esta declaración está en revisión.» y la fecha `fecha_situacion` (punto final en las
+   dos frases: hallazgo H6 de 002-T026, enmienda 2026-12-14).
 3. «Contenido no accesible»: un `h3` por cada grupo con elementos («Falta de
    conformidad», «Carga desproporcionada», «Fuera del ámbito de la legislación»); en
    cada uno, lista con contenido, motivo y, si hay, «Alternativa: …»; los del panel
@@ -66,7 +67,10 @@ puntos de referencia, sin cookies ni terceros, sin JavaScript, impresión sin me
    usos de FR-013) y plazo «20 días hábiles».
 6. «Procedimiento de aplicación»: qué hacer si no hay respuesta en 20 días hábiles o no
    es satisfactoria; `unidad_reclamaciones` (nombre y contacto o «Pendiente de
-   confirmar»).
+   confirmar»). Si la unidad trae `url` (vía de presentación, p. ej. un trámite de
+   sede electrónica), el contacto sale como enlace externo con
+   `partials/external-link.njk` (texto = `contacto`, marca «(sitio externo)»); si no,
+   como texto (DECIDIR-3, enmienda 2026-12-14).
 
 ## `/aviso-legal/` (FR-016, FR-017)
 

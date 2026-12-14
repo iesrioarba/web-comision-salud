@@ -3,7 +3,7 @@
 # falta confirmarlo. Nunca escribas la palabra "pendiente" como valor.
 centro:
   nombre: "IES Río Arba"
-  dependencia: "Departamento de Educación del Gobierno de Aragón"
+  dependencia: "Departamento de Educación, Cultura y Deporte del Gobierno de Aragón"
   cif: Q5068417D
   direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"
   correo: iestauste@educa.aragon.es
@@ -12,7 +12,11 @@ accesibilidad:
   canal_contacto:
     tipo: correo
     valor: iestauste@educa.aragon.es
-  unidad_reclamaciones: null
+  # DECIDIR-3: decisión provisional de Michel (2026-12-14); la dirección lo confirma antes de 002-T031.
+  unidad_reclamaciones:
+    nombre: "Servicio de Información y Documentación Administrativa del Gobierno de Aragón"
+    contacto: "Trámite n.º 595: quejas y sugerencias sobre el funcionamiento de los servicios públicos"
+    url: "https://www.aragon.es/tramitador/-/tramite/tramitacion-quejas-sugerencias-funcionamiento-servicios-publicos-gestionados-diputacion-general-aragon"
   plazo_respuesta_dias_habiles: 20
   plazo_contenido_panel_dias_lectivos: 5
 declaracion:
@@ -30,7 +34,7 @@ declaracion:
       ambito: web
       motivo: "Todavía no se ha revisado su accesibilidad."
       alternativa: "Puedes pedirlos en formato accesible por el canal de contacto de accesibilidad."
-    - contenido: "Juego interactivo “El Arbalquimista de la salud” (Genially)"
+    - contenido: "Juego interactivo «El Arbalquimista de la salud» (Genially)"
       grupo: falta-de-conformidad
       ambito: web
       motivo: "Todavía no se ha revisado su accesibilidad: uso con teclado, con lector de pantalla y textos alternativos."

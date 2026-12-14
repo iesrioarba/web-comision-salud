@@ -113,7 +113,7 @@ export const texts = Object.freeze({
       finalidad: 'Para qué es esta web',
       enlacesExternos: 'Enlaces a otros sitios',
     }),
-    enRevision: 'Esta declaración está en revisión',
+    enRevision: 'Esta declaración está en revisión.',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
     panelNoEnUso: 'El panel de edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a usarlo.',
     avisoEnlacesExternos:
@@ -133,7 +133,7 @@ export const texts = Object.freeze({
     lastPublishedLink: (mes, nombre) => `Ver el último reto publicado: ${mes} · ${nombre}`,
     recipient: (destinatarioTexto) => `Para: ${destinatarioTexto}`,
     lastUpdated: (fechaTexto) => `Última actualización: ${fechaTexto}`,
-    complianceStatement: (situacionTexto) => `Esta web es ${situacionTexto} con el RD 1112/2018`,
+    complianceStatement: (situacionTexto) => `Esta web es ${situacionTexto} con el RD 1112/2018.`,
     inPanel: (contenido) => `${contenido} (panel de edición)`,
     alternative: (texto) => `Alternativa: ${texto}`,
     panelAlternative: (dias) =>

@@ -148,6 +148,17 @@ describe('check-legal: datos válidos', () => {
     });
   }
 
+  it('unidad_reclamaciones con url https pasa y sin url también', async () => {
+    const withUrl = await changed('completo', (d) => {
+      d.accesibilidad.unidad_reclamaciones.url = 'https://example.org/tramite';
+    });
+    assertValid(run(withUrl, 'base'), 'base');
+    const withoutUrl = await changed('completo', (d) => {
+      delete d.accesibilidad.unidad_reclamaciones.url;
+    });
+    assertValid(run(withoutUrl, 'base'), 'base');
+  });
+
   it('fecha_ultima_revision igual a today pasa', async () => {
     const data = await changed('completo', (d) => {
       d.declaracion.fecha_ultima_revision = TODAY;
@@ -164,6 +175,12 @@ const ENTRY = 'declaracion.contenido_no_accesible[0]';
 
 // [nombre, fixture, cambio, campo esperado, texto que debe contener el mensaje (opcional)]
 const SCHEMA_CASES = [
+  [
+    'unidad_reclamaciones.url con http (no https)',
+    'completo',
+    (d) => { d.accesibilidad.unidad_reclamaciones.url = 'http://example.org'; },
+    'accesibilidad.unidad_reclamaciones.url',
+  ],
   [
     'canal_contacto null',
     'completo',
