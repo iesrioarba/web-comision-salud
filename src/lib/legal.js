@@ -47,10 +47,11 @@ function buildAccesibilidad(data) {
       valor: canal.valor,
       href: canal.tipo === 'correo' ? `mailto:${canal.valor}` : canal.valor,
     },
-    unidadReclamaciones: unidad === null ? null : { nombre: unidad.nombre, contacto: unidad.contacto },
+    unidadReclamaciones: unidad === null ? null : { nombre: unidad.nombre, contacto: unidad.contacto, url: unidad.url ?? null },
     unidadReclamacionesTexto: {
       nombre: textOrPending(unidad?.nombre),
       contacto: textOrPending(unidad?.contacto),
+      enlace: unidad?.url ? { url: unidad.url, text: textOrPending(unidad.contacto) } : null,
     },
     plazoRespuestaDiasHabiles: data.plazo_respuesta_dias_habiles,
     plazoContenidoPanelDiasLectivos: data.plazo_contenido_panel_dias_lectivos,

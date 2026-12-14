@@ -91,7 +91,7 @@ const EXPECTED = {
       finalidad: 'Para qué es esta web',
       enlacesExternos: 'Enlaces a otros sitios',
     },
-    enRevision: 'Esta declaración está en revisión',
+    enRevision: 'Esta declaración está en revisión.',
     panelSinComprobar: 'La accesibilidad del panel de edición aún no se ha comprobado',
     panelNoEnUso: 'El panel de edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a usarlo.',
     // Grupo T013 (DECIDIR-8, cerrado el 2026-12-10).
@@ -121,7 +121,7 @@ const COMPOSE_CASES = [
   ['lastPublishedLink', ['noviembre', 'Reto de prueba inventado'], 'Ver el último reto publicado: noviembre · Reto de prueba inventado'],
   // Grupo T009 de 002-paginas-legales.
   ['lastUpdated', ['19 de noviembre de 2026'], 'Última actualización: 19 de noviembre de 2026'],
-  ['complianceStatement', ['parcialmente conforme'], 'Esta web es parcialmente conforme con el RD 1112/2018'],
+  ['complianceStatement', ['parcialmente conforme'], 'Esta web es parcialmente conforme con el RD 1112/2018.'],
   ['inPanel', ['Contenido de prueba'], 'Contenido de prueba (panel de edición)'],
   ['alternative', ['Alternativa de prueba'], 'Alternativa: Alternativa de prueba'],
   [
