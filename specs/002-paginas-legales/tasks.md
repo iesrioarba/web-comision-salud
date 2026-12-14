@@ -891,3 +891,4 @@ depende de un DECIDIR abierto no se da por hecha.
   6. Los mensajes `::warning` no escapan `%`, `\r` ni `\n` (`%25`, `%0D`, `%0A`); sin hueco de seguridad (se aplanan los saltos de línea).
   7. `parseIso` repite la validación de fechas de `src/lib/format.js`; valorar un analizador común.
   8. Pruebas: falta comprobar que el modo `issue` no escribe en `GITHUB_STEP_SUMMARY` y que un resumen no escribible sigue saliendo con 0 (el código lo cubre).
+  9. M1 (mentor): la casilla «comprobar que el flujo programado está activo» vive dentro de la incidencia que ese mismo flujo crea; si GitHub lo desactiva a los 60 días, no hay incidencia. Llevarlo a la guía de 002-T022 como recordatorio fuera de GitHub.
