@@ -20,7 +20,7 @@
       "required": ["nombre", "dependencia", "cif", "direccion_postal", "correo", "web"],
       "properties": {
         "nombre": { "const": "IES Río Arba" },
-        "dependencia": { "const": "Departamento de Educación del Gobierno de Aragón" },
+        "dependencia": { "const": "Departamento de Educación, Cultura y Deporte del Gobierno de Aragón" },
         "cif": { "anyOf": [ { "type": "string", "pattern": "^[A-Z0-9]{9}$" }, { "type": "null" } ] },
         "direccion_postal": { "$ref": "#/$defs/textoOPendiente" },
         "correo": { "anyOf": [ { "type": "string", "format": "email" }, { "type": "null" } ] },
@@ -48,7 +48,7 @@
             {
               "type": "object", "additionalProperties": false,
               "required": ["nombre", "contacto"],
-              "properties": { "nombre": { "$ref": "#/$defs/texto" }, "contacto": { "$ref": "#/$defs/texto" } }
+              "properties": { "nombre": { "$ref": "#/$defs/texto" }, "contacto": { "$ref": "#/$defs/texto" }, "url": { "type": "string", "pattern": "^https://[^\\s]+$" } }
             },
             { "type": "null" }
           ]
