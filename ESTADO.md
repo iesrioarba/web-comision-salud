@@ -1,12 +1,14 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-13
+Actualizado: 2026-12-14
 
 ## Fase actual
 Fase 6 (implementación).
-- 002 (páginas legales): checkpoint cumplido. Las tres páginas están en
-  main (#41–#44) y T025 está hecha (#45, 2026-12-10).
-- 001-T022 y T023 hechas en la rama `tarea/001-T022-imagen-y-nginx` (nginx 1.30.9);
-  PR pendiente de revisión. Después: 001-T024 (manual).
+- 002 (páginas legales): checkpoint cumplido. T026 hecha
+  (revisión de textos) en la PR #52 (DECIDIR-3 y hallazgos de T026); el aviso anual
+  (grupo T019: T019, T020 y T021) en la PR #53. Las dos esperan el visto bueno de Michel
+  (la #52 es texto legal) y se integran una detrás de otra (conflicto trivial al final de
+  `specs/002-paginas-legales/tasks.md`).
+- Siguiente en la 002: T022 (guía, tras integrar #52 y #53), T004 → T023 (necesita T003).
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -69,6 +71,8 @@ Fase 6 (implementación).
 - 2026-12-11 · Octubre: la carta y el justificante de las familias son un único material «Carta y justificante para las familias» (tipo justificante, para que salga el aviso de entrega). Noviembre se publica en otro grupo cuando la comisión dé lo que falta.
 - 2026-12-11 · Herramientas locales para preparar materiales (no son dependencias del repositorio): LibreOffice 26.8.3, exiftool 13.68, qpdf 12.4.3 y veraPDF 1.30.4, instaladas con Homebrew.
 - 2026-12-13 · Materiales (FR-008 y FR-010 enmendados, petición de Michel): el enlace de cada material se abre en una pestaña nueva con el aviso dentro de su texto («(PDF, 101 KB, se abre en una pestaña nueva)»), para que lo lea el lector de pantalla; el texto de la infografía va en un `<details>` plegado con «Ver el texto de la infografía», sin JavaScript, y se imprime aunque esté plegado (`::details-content`). Los enlaces externos siguen en la misma pestaña.
+- 2026-12-14 · DECIDIR-3 resuelto provisionalmente (Michel): la unidad de reclamaciones es el «Servicio de Información y Documentación Administrativa del Gobierno de Aragón», con el trámite n.º 595 de aragon.es como enlace externo (campo nuevo `unidad_reclamaciones.url`). La dirección lo confirma antes de 002-T031, incluido el nombre vigente de la unidad: la página del trámite nombra como contacto el «Servicio de Información y Registro» (revisor, PR #52).
+- 2026-12-14 · 002-T026: Michel acepta los hallazgos H1, H3 a H8 de la revisión de textos legales; la dependencia del centro pasa a «Departamento de Educación, Cultura y Deporte del Gobierno de Aragón» (H5); H2 (textos del panel en futuro) se aplaza a 001-T040 con 002-T029.
 - 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 
 ## Hecho
