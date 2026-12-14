@@ -17,7 +17,7 @@ const URL_DECLARATION = '/accesibilidad/';
 const TITLE = 'Declaración de accesibilidad · Comisión de Salud · IES Río Arba';
 const H1 = 'Declaración de accesibilidad';
 const PENDING = 'Pendiente de confirmar';
-const IN_REVIEW = 'Esta declaración está en revisión';
+const IN_REVIEW = 'Esta declaración está en revisión.';
 const PANEL_UNCHECKED = 'La accesibilidad del panel de edición aún no se ha comprobado';
 const PANEL_NOT_IN_USE =
   'El panel de edición todavía no está en uso. Se comprobará su accesibilidad antes de empezar a usarlo.';
@@ -77,6 +77,12 @@ function expectCompleto() {
   expect(legal.accesibilidad?.unidad_reclamaciones?.nombre, 'completo debe tener la unidad de reclamaciones de prueba').toBe(
     'Unidad de reclamaciones de prueba',
   );
+  expect(legal.accesibilidad?.unidad_reclamaciones?.contacto, 'completo debe tener el contacto de la unidad de prueba').toBe(
+    'Trámite de reclamaciones de prueba',
+  );
+  expect(legal.accesibilidad?.unidad_reclamaciones?.url, 'completo debe tener la url de la unidad de prueba').toBe(
+    'https://example.org/reclamaciones',
+  );
   expect(
     entries.map((e) => [e.contenido, e.grupo, e.ambito, e.alternativa ?? null]),
     'completo debe tener tres entradas de contenido no accesible',
@@ -130,7 +136,7 @@ test('real · situación de cumplimiento: una frase con una de las tres situacio
   await openDeclaration(page);
   await expect(
     following(page, 'situacion', 'p').filter({
-      hasText: /^Esta web es (totalmente conforme|parcialmente conforme|no conforme) con el RD 1112\/2018$/,
+      hasText: /^Esta web es (totalmente conforme|parcialmente conforme|no conforme) con el RD 1112\/2018\.$/,
     }),
     'un p con la frase de situación',
   ).toHaveCount(1);
@@ -193,7 +199,7 @@ test('completo · situación no conforme y sin aviso de revisión', async ({ pag
   expectCompleto();
   await openDeclaration(page);
   await expect(
-    following(page, 'situacion', 'p').filter({ hasText: exactly('Esta web es no conforme con el RD 1112/2018') }),
+    following(page, 'situacion', 'p').filter({ hasText: exactly('Esta web es no conforme con el RD 1112/2018.') }),
     'la frase de situación',
   ).toHaveCount(1);
   await expect(page.getByText(IN_REVIEW), 'no debe decir que está en revisión').toHaveCount(0);
@@ -260,6 +266,17 @@ test('completo · última revisión, dirección de la web y unidad de reclamacio
   ).not.toHaveCount(0);
 });
 
+test('completo · la unidad de reclamaciones es un enlace externo con su marca de sitio externo', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  expectCompleto();
+  await openDeclaration(page);
+  const link = following(page, 'procedimiento').locator('a[href="https://example.org/reclamaciones"]');
+  await expect(link, 'un enlace a la url de la unidad de la fixture').toHaveCount(1);
+  expect((await link.first().textContent())?.replace(/\s+/g, ' ').trim(), 'nombre accesible: contacto y marca de sitio externo').toBe(
+    'Trámite de reclamaciones de prueba (sitio externo)',
+  );
+});
+
 test('completo · ningún «Pendiente de confirmar» en la página', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'completo');
   expectCompleto();
@@ -276,7 +293,7 @@ test('pendientes · situación parcialmente conforme y declaración en revisión
   await openDeclaration(page);
   const section = following(page, 'situacion', 'p');
   await expect(
-    section.filter({ hasText: exactly('Esta web es parcialmente conforme con el RD 1112/2018') }),
+    section.filter({ hasText: exactly('Esta web es parcialmente conforme con el RD 1112/2018.') }),
     'la frase de situación',
   ).toHaveCount(1);
   await expect(section.filter({ hasText: IN_REVIEW }), 'debe decir que está en revisión').toHaveCount(1);
@@ -322,6 +339,7 @@ test('pendientes · «Pendiente de confirmar» en la dirección de la web y en l
   await openDeclaration(page);
   await expect(following(page, 'compromiso').filter({ hasText: PENDING }), 'dirección de la web pendiente').not.toHaveCount(0);
   await expect(following(page, 'procedimiento').filter({ hasText: PENDING }), 'unidad de reclamaciones pendiente').not.toHaveCount(0);
+  await expect(following(page, 'procedimiento').locator('a[href^="https://"]'), 'sin unidad no hay enlace externo').toHaveCount(0);
 });
 
 test('pendientes · ningún p, li ni dd vacío en main', async ({ page }, testInfo) => {
@@ -483,7 +501,7 @@ const NOTICE_HEADINGS = {
 const NOTICE_ORDER = Object.keys(NOTICE_HEADINGS);
 // Constantes del esquema (contracts/legal.schema.json), no datos del archivo real.
 const CENTER_NAME = 'IES Río Arba';
-const CENTER_DEPENDENCY = 'Departamento de Educación del Gobierno de Aragón';
+const CENTER_DEPENDENCY = 'Departamento de Educación, Cultura y Deporte del Gobierno de Aragón';
 
 // Como following, pero con los tres h2 de /aviso-legal/.
 function followingNotice(page, key, tag = '*') {
