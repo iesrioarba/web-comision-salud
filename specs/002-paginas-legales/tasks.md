@@ -872,3 +872,12 @@ depende de un DECIDIR abierto no se da por hecha.
   - Pruebas: sin e2e para el caso «panel publicado con datos del tratamiento pendientes»
     (el aviso `panelSinComprobar` y el «Pendiente de confirmar» de encargados): la fixture
     `pendientes` pasó a `panel_publicado: false`.
+- **Para la fase 7** (revisión de la rama `tarea/002-T019-aviso-revision`, grupo T019, 2026-12-14; ninguno bloqueante; 1 y 2 conviene verlos antes de T023):
+  1. `revision-declaracion.yml`: si una cuenta de `MANTENEDORES_WEB` no es válida (o la variable lleva espacios: `gh` separa por comas sin recortar) o falta la etiqueta (T004), `gh issue create` falla y no se abre la incidencia (el trabajo sale en rojo). Propuesta: reintentar sin `--assignee` con un `::warning`; la guía (T022) fija el formato `cuenta1,cuenta2`, sin espacios ni `@`.
+  2. `despliegue.yml`: el paso «Aviso de revisión de la declaración» solo corre si pasan los anteriores (en local, `&&` al final de `comprobar`); una PR en rojo no muestra el aviso. Propuesta: `if: ${{ !cancelled() }}`.
+  3. `check-review-date.js`, modo `issue` con error de lectura: sale vacío y el flujo dice «No toca avisar.», sin rastro. Propuesta: el motivo por stderr.
+  4. `AGENTS.md` («Comprobaciones»): falta `aviso:revision` y `comprobar:cabeceras` dice «(último paso)», que ya no es verdad. La tabla de ficheros compartidos no asignaba `AGENTS.md` al grupo T019.
+  5. `GITHUB_STEP_SUMMARY` recibe la línea en bruto `::warning title=…::…`; mejor solo el texto.
+  6. Los mensajes `::warning` no escapan `%`, `\r` ni `\n` (`%25`, `%0D`, `%0A`); sin hueco de seguridad (se aplanan los saltos de línea).
+  7. `parseIso` repite la validación de fechas de `src/lib/format.js`; valorar un analizador común.
+  8. Pruebas: falta comprobar que el modo `issue` no escribe en `GITHUB_STEP_SUMMARY` y que un resumen no escribible sigue saliendo con 0 (el código lo cubre).
