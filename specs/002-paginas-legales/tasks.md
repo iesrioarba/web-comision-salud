@@ -875,7 +875,7 @@ depende de un DECIDIR abierto no se da por hecha.
     `pendientes` pasó a `panel_publicado: false`.
 - **Para la fase 7** (revisión de la rama `tarea/002-decidir-3`, DECIDIR-3 y hallazgos de T026, 2026-12-14; ninguno bloqueante):
   - H-A: el nombre de la unidad de reclamaciones no aparece en la página del trámite 595 (contacto: «Servicio de Información y Registro»); lo confirma la dirección antes de T031 (anotado en T031).
-  - H-B: el partial `external-link.njk` deja un espacio antes del punto en «Para contactar con ella: … (sitio externo) .»; recortar espacios del include.
+  - H-B: el partial `external-link.njk` deja un espacio antes del punto en «Para contactar con ella: … (sitio externo) .»; recortar espacios del include. **Resuelto** (rama `tarea/002-HB-espacio-enlace`, 2026-12-16): comentario `{#- … -#}` al final del partial y regla e2e en `common.spec.js`.
   - H-C: la primera frase de «Compromiso y alcance» tiene unas 38 palabras; partirla en dos (FR-004).
   - H-D: el primer párrafo de «Procedimiento de aplicación» repite la condición («si no te contestan… o si la respuesta no te convence») dos veces.
   - H-E: en `/privacidad/`, «la persona del Departamento» no dice qué Departamento; nombrarlo o usar `legal.centro.dependencia`.
