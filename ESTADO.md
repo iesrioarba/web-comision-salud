@@ -1,12 +1,12 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-13
+Actualizado: 2026-12-16
 
 ## Fase actual
-Fase 6 (implementación).
-- 002 (páginas legales): checkpoint cumplido. Las tres páginas están en
-  main (#41–#44) y T025 está hecha (#45, 2026-12-10).
-- 001-T022 y T023 hechas en la rama `tarea/001-T022-imagen-y-nginx` (nginx 1.30.9);
-  PR pendiente de revisión. Después: 001-T024 (manual).
+Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
+al integrar en main, solo por Actions.
+- 002 (páginas legales): las tres páginas están en main (#41–#44); hechas T025,
+  T026 y T027, y el aviso anual (T019–T021).
+- 001-T022 y T023 hechas (#47); queda 001-T024, aplazada a antes de 001-T040.
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -70,6 +70,11 @@ Fase 6 (implementación).
 - 2026-12-11 · Herramientas locales para preparar materiales (no son dependencias del repositorio): LibreOffice 26.8.3, exiftool 13.68, qpdf 12.4.3 y veraPDF 1.30.4, instaladas con Homebrew.
 - 2026-12-13 · Materiales (FR-008 y FR-010 enmendados, petición de Michel): el enlace de cada material se abre en una pestaña nueva con el aviso dentro de su texto («(PDF, 101 KB, se abre en una pestaña nueva)»), para que lo lea el lector de pantalla; el texto de la infografía va en un `<details>` plegado con «Ver el texto de la infografía», sin JavaScript, y se imprime aunque esté plegado (`::details-content`). Los enlaces externos siguen en la misma pestaña.
 - 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
+- 2026-12-11 · 001-T024 (ensayo de fallo en Easypanel) aplazada a antes de 001-T040: Easypanel no tiene token de GitHub, solo despliega Actions.
+- 2026-12-14 · DECIDIR-3 provisional: unidad de reclamaciones = Servicio de Información y Documentación Administrativa del Gobierno de Aragón, vía el trámite n.º 595 de aragon.es (fuente: declaración de accesibilidad de aragon.es). La dirección lo confirma antes de 002-T031.
+- 2026-12-14 · Hallazgos de 002-T026 aceptados salvo H2, aplazado a 001-T040 (textos del panel en presente).
+- 2026-12-14 · Las PR se comentan, se aprueban y se integran por consola con gh.
+- Pendiente de decidir: marcar en la web las imágenes generadas con IA (R6 del #50); recomendación del mentor: sí, una línea discreta.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -125,9 +130,16 @@ Fase 6 (implementación).
 - 2026-12-10 · 002-T013 + T014: información de privacidad (PR #42).
 - 2026-12-10 · Información de privacidad: dos frases revisadas (PR #43).
 - 2026-12-10 · 002-T015 + T016: aviso legal, con el correo del centro como enlace mailto y el Genially como excepción (PR #44).
-- 2026-12-10 · 001-T022 + T023: Dockerfile en dos etapas, nginx 1.30.9 con la configuración del ADR 0018, `comprobar:cabeceras` en Actions y en AGENTS.md, `site/` borrado (rama `tarea/001-T022-imagen-y-nginx`, PR pendiente). Ajustes de la revisión de la PR #47: CSP con frame-ancestors/base-uri/form-action, nosniff, Referrer-Policy, `server_tokens off`, 403 → 404, página 50x propia y sin `listen [::]:80` (ADR 0007, actualización 2026-12-11).
-- 2026-12-13 · Materiales en pestaña nueva y texto de la infografía plegado: especificación y contrato ajustados, pruebas en rojo y en verde, revisión sin bloqueantes (rama `tarea/001-materiales-ux`, PR #51 pendiente de integrar).
-- 2026-12-11 · Materiales reales de octubre: guía, ficha y carta con justificante en PDF etiquetado (PDF/UA-1 en veraPDF), cartel motriz con texto alternativo y sin autor, infografía sin metadatos y con su texto completo; revisión del revisor con un bloqueante corregido (PR #50).
+- 2026-12-10 · #46: ESTADO actualizado tras el #45.
+- 2026-12-10 · 001-T022 + T023: Dockerfile en dos etapas, nginx 1.30.9 con la configuración del ADR 0018, `comprobar:cabeceras` en Actions y en AGENTS.md, `site/` borrado (PR #47, integrada el 2026-12-11). Ajustes de la revisión: CSP con frame-ancestors/base-uri/form-action, nosniff, Referrer-Policy, `server_tokens off`, 403 → 404, página 50x propia y sin `listen [::]:80` (ADR 0007, actualización 2026-12-11).
+- 2026-12-11 · Flujo de un grupo con orquestación de la sesión principal en AGENTS.md (PR #48).
+- 2026-12-11 · Estreno sin panel: `panel_publicado`, dependencias de 002-T028, T029 y T031 y textos legales (PR #49).
+- 2026-12-13 · Materiales en pestaña nueva y texto de la infografía plegado: especificación y contrato ajustados, pruebas en rojo y en verde, revisión sin bloqueantes (PR #51, integrada el 2026-12-13).
+- 2026-12-11 · Materiales reales de octubre: guía, ficha y carta con justificante en PDF etiquetado (PDF/UA-1 en veraPDF), cartel motriz con texto alternativo y sin autor, infografía sin metadatos y con su texto completo; revisión del revisor con un bloqueante corregido (PR #50, integrada el 2026-12-12).
+- 2026-12-14 · DECIDIR-3 provisional y hallazgos de 002-T026: unidad de reclamaciones con enlace y textos legales revisados; T026 hecha (PR #52).
+- 2026-12-14 · 002-T027 hecha: comprobado en producción, CSP exacta, Referrer-Policy no-referrer, nosniff, Server sin versión, X-Robots-Tag noindex, Traefik 0 líneas, nginx solo [notice], 0 cookies y 0 peticiones a terceros.
+- 2026-12-16 · Aviso anual de la revisión de la declaración: 002-T019 + T020 + T021 (PR #53).
+- 2026-12-16 · H-B: sin espacio antes de la puntuación tras un enlace externo (PR #55).
 - 2026-12-10 · 002-T025: comprobaciones a mano C1, C2 y C3 de las páginas legales, por el webmaster, en local sobre la compilación de main (36cb52f). NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 | Comprobación | Páginas | Navegador y lector | Resultado |
@@ -166,35 +178,18 @@ Fase 6 (implementación).
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-10, tras el #45:
-1. Despliegue sin anunciar: 001-T022 y T023 hechas en la rama (PR pendiente de
-   revisión); queda 001-T024.
-   - nginx con la configuración del ADR 0018: access_log off y errores
-     de petición solo en nivel emerg (la frase de privacidad sobre la IP
-     depende de esto).
-   - La etapa 1 del Dockerfile ejecuta `npm run build` y después
-     `npm run comprobar:legal`, para que la detección del estreno actúe
-     también en los despliegues que no pasan por Actions. El `comprobar`
-     completo no cabe en la imagen (necesita Chromium y Docker).
-   - Tras desplegar, repetir la comprobación de Traefik
-     (TRAEFIK_ACCESSLOG=false y 0 líneas con HTTP/ tras una visita real).
-   - comprobar:cabeceras: rutas según 001-T022 (sin depender de octubre).
-     001-T024 es manual.
-2. PR de especificación «estreno sin panel»: dependencias de 002-T028,
-   T029 y T031, regla de panel_comprobado en el esquema y en
-   check-legal.js, con su prueba. No bloquea el despliegue.
-   Incluye actualizar el Resultado de 002-T017: vistos buenos de #41 a #44
-   publicados el 2026-12-10 con el formato exacto (correo del 2026-12-09).
-3. Antes del estreno (001-T050):
-   - tras el despliegue: 002-T027 (C5 y C6);
-   - 002-T004 (tras 002-T003), 002-T012, grupo 002-T019,
-     002-T022 (guía, con la comprobación de Traefik), 002-T023,
-     002-T024 y 002-T026;
-   - 001-T047 y 001-T048;
-   - la última: 002-T031.
-4. Después del despliegue: PR de limpieza de nombres en el repositorio
-   («Michel» → cargo, con la gramática correcta; los dos $comment de los
-   esquemas a la vez). No se reescribe el historial de git.
+Actualizado 2026-12-16:
+1. Limpieza «Michel» → cargo en el repositorio (sin tocar la web ni reescribir el
+   historial; los dos $comment de los esquemas a la vez).
+2. 001-T047 (Michel): NVDA con Chrome y VoiceOver con iPhone sobre la web desplegada.
+3. 001-T048: la comisión revisa los textos en la web de prueba.
+4. Cuando llegue 002-T003: 002-T004, T022 (guía, con el recordatorio M1 del flujo
+   programado), T024 y T023.
+5. Cuando lleguen los datos de noviembre: grupo corto de contenido.
+6. Estreno: 002-T031 (con DECIDIR-3 confirmado, DECIDIR-4 resuelto y en_revision a
+   false tras 001-T047) y 001-T050.
+7. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
 
-Pendiente de terceros: DECIDIR-3, DECIDIR-4, 002-T018 (bloquea 001-T040,
-no el despliegue) y 002-T003.
+Pendiente de terceros: DECIDIR-3 (confirmación de la dirección), DECIDIR-4 (dominio;
+bloquea centro.web), 002-T003 (cuenta del COFOTAP), datos de noviembre (comisión) y
+002-T018 (DPD; solo para el panel).
