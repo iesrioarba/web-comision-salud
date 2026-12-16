@@ -159,3 +159,17 @@ test('pie: enlaces legales', async ({ page }, testInfo) => {
     expect(entries, `${url} · enlaces legales, texto y href en orden`).toEqual(LEGAL_LINKS);
   });
 });
+
+// Un enlace externo (texto acabado en «(sitio externo)») no puede ir seguido de
+// espacio en blanco y un signo de puntuación: el espacio queda antes del punto.
+test('enlaces externos: sin espacio antes de la puntuación que los sigue', async ({ page }, testInfo) => {
+  await eachPage(testInfo, page, 'espacio tras enlace externo', async (url) => {
+    const offenders = await page.$$eval('a', (els) =>
+      els
+        .filter((a) => a.textContent.trim().endsWith('(sitio externo)'))
+        .filter((a) => a.nextSibling?.nodeType === Node.TEXT_NODE && /^\s+[.,;:)]/.test(a.nextSibling.textContent))
+        .map((a) => a.textContent.trim()),
+    );
+    expect(offenders, `${url} · enlaces externos seguidos de espacio y puntuación: ${offenders.map((t) => `«${t}»`).join(', ')}`).toEqual([]);
+  });
+});
