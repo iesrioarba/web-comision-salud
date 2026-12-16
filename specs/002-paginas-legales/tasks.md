@@ -607,7 +607,7 @@ fixtures `completo` y `pendientes`.
 
 ### Antes del estreno (001-T050)
 
-- [ ] T027 Comprobaciones C5 y C6 en la web publicada (comprobación manual con quienes gestionan el VPS)
+- [x] T027 Comprobaciones C5 y C6 en la web publicada (comprobación manual con quienes gestionan el VPS) · comprobado en producción el 2026-12-14: CSP exacta, Referrer-Policy no-referrer, nosniff, Server sin versión, X-Robots-Tag noindex, Traefik 0 líneas, nginx solo [notice], 0 cookies y 0 peticiones a terceros
   - **Depende de**: 001-T023 integrado y desplegado; T002
   - **Pasos**: C5 herramientas del navegador en `/accesibilidad/`, `/aviso-legal/` y `/privacidad/` publicadas: 0 cookies y 0 peticiones a terceros; C6 tras unas visitas, `docker logs` del servicio web en el VPS sin IP ni líneas de acceso, y el proxy según la actualización del ADR 0018.
   - **Hecho cuando**: C5 y C6 dan el resultado esperado (SC-007); si no, PARAR (la privacidad no sería verdad, FR-021).
