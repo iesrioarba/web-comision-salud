@@ -28,7 +28,7 @@ oficial, y se leyeron las notas buscando cambios incompatibles.
 Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del actual
 `"html-validate": "^11.18.0"`) y en `package-lock.json`.
 
-## R1 · Panel de edición (decidido por Michel)
+## R1 · Panel de edición (decidido por el webmaster)
 
 - **Decisión**: Pages CMS 2.1.8 autoalojado en Easypanel con PostgreSQL; GitHub App de la
   organización instalada solo en este repositorio; colaboradores por correo; `.pages.yml`.
@@ -147,7 +147,7 @@ Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del 
   escribe directamente en `main`. GitHub permite añadir una GitHub App como excepción
   (bypass) de un ruleset
   (<https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository>).
-- **Decisión** (confirmada por Michel): ruleset con pull request obligatorio para
+- **Decisión** (confirmada por el webmaster): ruleset con pull request obligatorio para
   personas y la app de Pages CMS como excepción. «comprobar» sigue siendo obligatorio
   antes de desplegar porque lo impone el flujo (`needs: comprobar`), no la regla de rama.
 - **Controles** (ADR 0005):

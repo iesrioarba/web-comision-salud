@@ -25,8 +25,8 @@ al integrar en main, solo por Actions.
 - 2026-11-07 · Herramientas y dependencias: última versión estable, notas leídas, fijada y con ADR.
 - 2026-11-09 · Constitución 1.0.0 ratificada: 8 principios, reglas generales y gobierno (.specify/memory/constitution.md).
 - 2026-11-09 · 001-reto-octubre aclarada: los retos pasados siguen consultables; sin reto en curso, aviso de «próximo reto»; un solo reto de tutoría (la adaptación por etapas va en la guía); fechas de las semanas opcionales; el lugar y la descripción del Banco Chipi Chipi quedan como contenido pendiente.
-- 2026-11-11 · Continuidad cubierta: la organización iesrioarba tiene otros propietarios además de Michel; el VPS es del centro y lo gestionan otras personas del centro (principio VIII).
-- 2026-11-11 · Publicación: web estática + Pages CMS autoalojado en el VPS (ADR 0005). La comisión confía en el criterio de Michel.
+- 2026-11-11 · Continuidad cubierta: la organización iesrioarba tiene otros propietarios además del webmaster; el VPS es del centro y lo gestionan otras personas del centro (principio VIII).
+- 2026-11-11 · Publicación: web estática + Pages CMS autoalojado en el VPS (ADR 0005). La comisión confía en el criterio del webmaster.
 - 2026-11-11 · Plan de 001-reto-octubre: Eleventy 3.1.8, Node 26, nginx 1.30.6, contenido en YAML validado, borradores con campo estado, aviso de fallos por correo, presupuesto de rendimiento y pruebas (ADR 0006 a 0014).
 - 2026-11-11 · Constitución 1.0.1: el principio VII aclara que la revisión independiente es para el código (ADR 0015).
 - 2026-11-19 · Sin fotos de los retos. Si se publican vídeos, será una funcionalidad aparte con su especificación: nunca en el repositorio, enlazados y no incrustados, y con autorización de imagen.
@@ -43,15 +43,15 @@ al integrar en main, solo por Actions.
 - 2026-11-25 · Interfaz del validador fijada en T006: field en notación JavaScript (meses[3].tema), message solo dice qué corregir, un error por fichero + campo, cada caso negativo da exactamente un error, y los errores entre ficheros van en el que va después según sort().
 - 2026-11-25 · Un reto puede ser de un curso anterior al de curso.yml; el tema solo se toma de curso.yml si es del mismo curso (data-model.md corregido). Las reglas entre campos y entre ficheros solo se aplican a valores que ya pasan el esquema.
 - 2026-11-26 · Antes de hacer commit de pruebas en rojo, se ejecutan contra un doble vacío: todos los fallos deben ser AssertionError.
-- 2026-11-26 · Claude Code en auto mode, activado al abrir la sesión con --permission-mode auto; el repositorio sigue en modo manual por defecto. Las reglas deny siguen bloqueando (.env, MCP). La integración de los PR la hace Michel.
-- 2026-11-26 · Las tareas se ejecutan con la skill de proyecto /tarea (.claude/skills/tarea/): ciclo completo (interfaz, pruebas en rojo con doble vacío, implementación, PR) sin paradas salvo en sus PUERTAS; admite tareas sueltas y notas. El mentor revisa en el PR y Michel integra. Las tareas de contenido de la comisión y las MANUAL se hacen aparte.
+- 2026-11-26 · Claude Code en auto mode, activado al abrir la sesión con --permission-mode auto; el repositorio sigue en modo manual por defecto. Las reglas deny siguen bloqueando (.env, MCP). La integración de los PR la hace el webmaster.
+- 2026-11-26 · Las tareas se ejecutan con la skill de proyecto /tarea (.claude/skills/tarea/): ciclo completo (interfaz, pruebas en rojo con doble vacío, implementación, PR) sin paradas salvo en sus PUERTAS; admite tareas sueltas y notas. El mentor revisa en el PR y el webmaster integra. Las tareas de contenido de la comisión y las MANUAL se hacen aparte.
 - 2026-11-26 · Lenguaje del dominio (AGENTS.md): propiedades de datos en español y camelCase (enCurso, calendario, paraQuien); funciones y nombres técnicos en inglés (loadSite).
 - 2026-11-26 · Capa de datos (loadSite): da los valores ya formateados (sufijo Texto); no valida: npm run build ejecuta primero el validador.
 - 2026-11-26 · Escape: Eleventy 3 usa las opciones por defecto de Nunjucks (autoescape activado); | safe solo con content en el layout.
-- 2026-12-02 · Alcance del lanzamiento de enero: US1, US2, US4 (calendario), US5 (Genially), diseño (T020–T021), 002, T022–T024, T047, T048 y T050. El panel (T025–T041) y las pruebas con personas (T049) van después; mientras tanto, Michel publica el contenido de cada mes por PR, con el validador.
+- 2026-12-02 · Alcance del lanzamiento de enero: US1, US2, US4 (calendario), US5 (Genially), diseño (T020–T021), 002, T022–T024, T047, T048 y T050. El panel (T025–T041) y las pruebas con personas (T049) van después; mientras tanto, el webmaster publica el contenido de cada mes por PR, con el validador.
 - 2026-12-02 · Actions: concurrencia por rama, límite de 20 min en «comprobar» y artefacto de Lighthouse de 14 días (revisor, PR #23).
 - 2026-12-02 · Las protecciones de seguridad se vigilan con pruebas de mutación a mano: se rompe la protección, la prueba debe fallar, y se restaura.
-- 2026-12-02 · Diseño: cuatro propuestas en un lienzo de claude.ai (A sereno, B tres colores, C misión, D tablero). La comisión prefiere la B; Michel, la D. Si la comisión no responde, la D en dos capas: el aspecto solo en CSS y el vocabulario de juego cuando la comisión lo confirme. El juego es solo visual: nada de puntos ni progreso del alumnado (eso requiere el DPD).
+- 2026-12-02 · Diseño: cuatro propuestas en un lienzo de claude.ai (A sereno, B tres colores, C misión, D tablero). La comisión prefiere la B; el webmaster, la D. Si la comisión no responde, la D en dos capas: el aspecto solo en CSS y el vocabulario de juego cuando la comisión lo confirme. El juego es solo visual: nada de puntos ni progreso del alumnado (eso requiere el DPD).
 - 2026-12-03 · Las pruebas no fijan el contenido real de content/ (AGENTS.md): los datos exactos se prueban con las fixtures; sobre el proyecto real, solo estructura y textos fijos (revisor, PR #24).
 - 2026-12-03 · Todos los textos fijos de la web, etiquetas y encabezados incluidos, están en src/lib/texts.js; las plantillas no escriben texto a mano. Cada reto y cada material llevan una clase por tipo para el diseño.
 - 2026-12-03 · h1 de un reto sin tema: «Reto de <mes> de <año>», sin dos puntos (N8).
@@ -61,14 +61,14 @@ al integrar en main, solo por Actions.
 - 2026-12-04 · La comisión eligió el diseño D «El tablero del curso». Vocabulario de juego confirmado el 2026-12-04; se mantiene «Reto en curso». Guía en docs/diseno/tablero.md.
 - 2026-12-04 · Instagram y Classroom no se enlazan por ahora.
 - 2026-12-04 · La contraseña del Genially nunca aparece en la web (ni en el código ni en el contenido).
-- 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza Michel.
+- 2026-12-04 · El auto mode puede denegar el push y la creación de PR; en ese caso los lanza el webmaster.
 - 2026-12-04 · H6 resuelto: la URL real del Genially está en content/sitio.yml (PR #32).
 - 2026-12-09 · Despliegue sin anunciar en cuanto estén las tres páginas legales (002: T009, T013, T015 y T025). El aviso anual, la guía, la prueba del panel y la revisión de textos del revisor (T012, T019–T022, T026) van antes del estreno.
 - 2026-12-10 · Estreno sin panel. El estreno (001-T050) no espera al panel ni a la respuesta del DPD. 002-T028 y 002-T029 pasan al hito «con el panel»; 002-T031 deja de depender de ellas; --estreno admite panel_comprobado vacío mientras el panel no esté publicado. Corrige el choque con la decisión del 2026-12-02 sobre el alcance del lanzamiento. El cambio de dependencias va en un PR de especificación aparte.
 - 2026-12-11 · Materiales de los retos: los .docx de la comisión se publican como PDF etiquetado (el contrato no cambia: documento, ficha y justificante, solo PDF); el .docx corregido queda como fuente fuera del repositorio. Sin nombres de persona en los metadatos. Las imágenes que se publican llevan su texto completo en version_texto.
 - 2026-12-11 · Octubre: la carta y el justificante de las familias son un único material «Carta y justificante para las familias» (tipo justificante, para que salga el aviso de entrega). Noviembre se publica en otro grupo cuando la comisión dé lo que falta.
 - 2026-12-11 · Herramientas locales para preparar materiales (no son dependencias del repositorio): LibreOffice 26.8.3, exiftool 13.68, qpdf 12.4.3 y veraPDF 1.30.4, instaladas con Homebrew.
-- 2026-12-13 · Materiales (FR-008 y FR-010 enmendados, petición de Michel): el enlace de cada material se abre en una pestaña nueva con el aviso dentro de su texto («(PDF, 101 KB, se abre en una pestaña nueva)»), para que lo lea el lector de pantalla; el texto de la infografía va en un `<details>` plegado con «Ver el texto de la infografía», sin JavaScript, y se imprime aunque esté plegado (`::details-content`). Los enlaces externos siguen en la misma pestaña.
+- 2026-12-13 · Materiales (FR-008 y FR-010 enmendados, petición del webmaster): el enlace de cada material se abre en una pestaña nueva con el aviso dentro de su texto («(PDF, 101 KB, se abre en una pestaña nueva)»), para que lo lea el lector de pantalla; el texto de la infografía va en un `<details>` plegado con «Ver el texto de la infografía», sin JavaScript, y se imprime aunque esté plegado (`::details-content`). Los enlaces externos siguen en la misma pestaña.
 - 2026-12-10 · Correo de delegación de la dirección confirmado (fecha 2026-12-09). Vistos buenos de #41 a #44 publicados con el formato exacto; los comentarios anteriores quedan como historia.
 - 2026-12-11 · 001-T024 (ensayo de fallo en Easypanel) aplazada a antes de 001-T040: Easypanel no tiene token de GitHub, solo despliega Actions.
 - 2026-12-14 · DECIDIR-3 provisional: unidad de reclamaciones = Servicio de Información y Documentación Administrativa del Gobierno de Aragón, vía el trámite n.º 595 de aragon.es (fuente: declaración de accesibilidad de aragon.es). La dirección lo confirma antes de 002-T031.
@@ -86,15 +86,15 @@ al integrar en main, solo por Actions.
 - 2026-11-06 · Subagentes planificador (Opus), implementador (Sonnet) y revisor (Opus, solo lectura) en .claude/agents/; sección «Papeles» en AGENTS.md.
 - 2026-11-06 · Primera revisión independiente hecha; hallazgos corregidos: reglas deny ampliadas, ADR 0003, aclaraciones en el ADR 0002 y correo noreply en los commits.
 - 2026-11-07 · Spec Kit instalado en la rama chore/spec-kit y revisado; AGENTS.md y subagentes adaptados.
-- 2026-11-08 · Fase 0 cerrada con el visto bueno de Michel.
+- 2026-11-08 · Fase 0 cerrada con el visto bueno del webmaster.
 - 2026-11-09 · Fase 1 cerrada: constitución redactada con /speckit-constitution, revisada e integrada por PR.
 - 2026-11-09 · Fase 2: especificación de 001-reto-octubre (specs/001-reto-octubre/spec.md).
 - 2026-11-09 · Fase 3: /speckit-clarify con 5 preguntas; sin marcadores pendientes.
-- 2026-11-09 · Fase 3 cerrada: especificación aclarada aprobada por Michel e integrada en main (PR #3).
+- 2026-11-09 · Fase 3 cerrada: especificación aclarada aprobada por el webmaster e integrada en main (PR #3).
 - 2026-11-11 · Fase 4: plan de 001-reto-octubre con el subagente planificador, revisado y corregido.
-- 2026-11-11 · Fase 4 cerrada: plan técnico de 001-reto-octubre aprobado por Michel e integrado en main (PR #4).
+- 2026-11-11 · Fase 4 cerrada: plan técnico de 001-reto-octubre aprobado por el webmaster e integrado en main (PR #4).
 - 2026-11-19 · Fase 5: tareas de 001-reto-octubre (50) revisadas con tres pasadas de /speckit-analyze, sin críticos.
-- 2026-11-19 · 002-paginas-legales: especificación y 7 aclaraciones, aprobadas por Michel e integradas en main.
+- 2026-11-19 · 002-paginas-legales: especificación y 7 aclaraciones, aprobadas por el webmaster e integradas en main.
 - 2026-11-20 · 002: plan y tareas aprobados e integrados (PR #8).
 - 2026-11-20 · 001-T001: Node 26.13.1 y dependencias fijadas; versiones de parche actualizadas en los ADR y planes; npm audit con riesgo aceptado (ADR 0014)
 - 2026-11-20 · 001-T001 integrada en main sin PR por error (estaba en main); el diff se revisó antes. Desde hoy, la regla de main exige pull request.
@@ -161,7 +161,7 @@ al integrar en main, solo por Actions.
 - Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
 - Pedir a la comisión: descripción y lugar del Banco Chipi Chipi.
 - Noviembre (2026-2027), pendiente de la comisión: reto motriz, fechas, fuentes y las dos infografías con erratas corregidas («Rompiendo estereotipos en la escuela» y la generada con Gemini), que no se publican. Lo ya preparado (guía, ficha, carta con justificante en .docx y PDF etiquetado, infografía de la corresponsabilidad y su transcripción) está fuera del repositorio, en ~/Downloads/retos/preparados/2026-2027-noviembre/ (LEEME.txt). Las fuentes .docx de octubre, en ~/Downloads/retos/preparados/2026-2027-octubre/.
-- «Materiales PDF aún sin revisar» (declaración) se mantiene: cambiarlo cuando se compruebe la accesibilidad de los materiales con PAC o con lector de pantalla; el texto nuevo lo aprueban Michel y la dirección.
+- «Materiales PDF aún sin revisar» (declaración) se mantiene: cambiarlo cuando se compruebe la accesibilidad de los materiales con PAC o con lector de pantalla; el texto nuevo lo aprueban el webmaster y la dirección.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
 - Auto mode: regla ask para gh pr merge (el push lo necesita /tarea).
@@ -179,9 +179,9 @@ al integrar en main, solo por Actions.
 
 ## Próximo paso
 Actualizado 2026-12-16:
-1. Limpieza «Michel» → cargo en el repositorio (sin tocar la web ni reescribir el
+1. Limpieza del nombre propio → cargo en el repositorio (sin tocar la web ni reescribir el
    historial; los dos $comment de los esquemas a la vez).
-2. 001-T047 (Michel): NVDA con Chrome y VoiceOver con iPhone sobre la web desplegada.
+2. 001-T047 (webmaster): NVDA con Chrome y VoiceOver con iPhone sobre la web desplegada.
 3. 001-T048: la comisión revisa los textos en la web de prueba.
 4. Cuando llegue 002-T003: 002-T004, T022 (guía, con el recordatorio M1 del flujo
    programado), T024 y T023.

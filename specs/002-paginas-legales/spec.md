@@ -411,7 +411,7 @@ Ningún dato de visitantes se recoge con esta funcionalidad.
 - El plazo de respuesta a comunicaciones y quejas de accesibilidad es de veinte días
   hábiles (RD 1112/2018).
 - El contacto del Delegado de Protección de Datos del Departamento de Educación, Cultura y Deporte es
-  protecciondatossecd@aragon.es (dato dado por Michel).
+  protecciondatossecd@aragon.es (dato dado por el webmaster).
 - El servidor de la web y del panel está en Fráncfort (Alemania), dentro de la UE
   (ESTADO.md, 2026-11-19).
 - Los únicos datos personales que trata el proyecto son los de las personas editoras

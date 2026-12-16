@@ -34,5 +34,5 @@ se despliega si pasa «comprobar». Sin más, un reto a medio escribir o sin rev
 - Publicar es cambiar un solo campo; despublicar, también.
 - Contenido de salud sin revisar puede quedar a la vista en GitHub (no en la web). Si la
   comisión no lo acepta, se reabre este ADR con la opción de repositorio privado y clave
-  de despliegue SSH. Michel lo ha confirmado.
+  de despliegue SSH. El webmaster lo ha confirmado.
 - Este ADR se reabre si algún día se publican fotos o datos de personas.

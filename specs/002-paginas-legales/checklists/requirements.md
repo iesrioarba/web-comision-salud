@@ -31,7 +31,7 @@
 
 ## Notes
 
-- Los 2 marcadores [NEEDS CLARIFICATION] se resolvieron con Michel el 2026-11-19
+- Los 2 marcadores [NEEDS CLARIFICATION] se resolvieron con el webmaster el 2026-11-19
   (sección «Clarifications»: FR-022 a FR-026 y SC-008).
 - Los datos legales desconocidos (CIF, dirección, correo, canal de accesibilidad,
   unidad de reclamaciones, responsable y base legal, encargados, mantenimiento) no son marcadores: son contenido pendiente, listado en «Assumptions».

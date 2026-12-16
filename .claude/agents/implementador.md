@@ -21,10 +21,10 @@ Al trabajar:
 - Primero la comprobación que demuestra el criterio de hecho; después el código.
 - Cambios pequeños. No toques nada fuera del alcance de la tarea.
 - Ejecuta las comprobaciones de AGENTS.md (como mínimo `npm run validar`).
-- No hagas commit ni push. Eso lo decide Michel.
+- No hagas commit ni push. Eso lo decide el webmaster.
 
 Al terminar, responde siempre con:
 1. Qué has cambiado (ficheros y motivo, en una línea cada uno).
 2. Salida de las comprobaciones.
 3. Qué has comprobado y qué NO has comprobado.
-4. Dudas o riesgos que Michel debería revisar.
+4. Dudas o riesgos que el webmaster debería revisar.

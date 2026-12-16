@@ -65,7 +65,7 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
   App de Pages CMS escribe directamente en `main`, así que la regla deberá incluirla en
   la lista de excepciones (bypass) del ruleset, cosa que GitHub permite
   (<https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository>).
-  Confirmado por Michel (research R11).
+  Confirmado por el webmaster (research R11).
 - **Controles sobre la GitHub App** (porque escribe en `main` sin pull request):
   - La app NO DEBE tener el permiso «Workflows». Se comprueba al crearla en la fase 6.
   - «comprobar» DEBE fallar si un commit hecho por la app modifica algo fuera de
@@ -75,7 +75,7 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
 - Copias de seguridad: el contenido está en GitHub; la base de datos del panel solo
   guarda estado reconstruible (se vuelve a invitar a las personas colaboradoras).
 
-Actualización 2026-11-19 (permisos mínimos de la GitHub App, decisión de Michel): la
+Actualización 2026-11-19 (permisos mínimos de la GitHub App, decisión del webmaster): la
 documentación de Pages CMS pide, entre otros, «Administration» y «Actions» con escritura
 (<https://pagescms.org/docs/guides/installing/github-app/>, consultado el 2026-11-19).
 Se aplica mínimo privilegio: la app NO tiene «Workflows», NI «Administration» con
@@ -85,4 +85,4 @@ statuses y Email addresses de lectura. Se ensaya primero con una app de ensayo e
 (tareas T029 y T030 de `specs/001-reto-octubre/tasks.md`) y la app definitiva (T036) se
 crea con los permisos que salgan del ensayo. Si Pages CMS exige «Administration» con
 escritura, se PARA: con ese permiso la app podría cambiar los rulesets de `main` que la
-controlan, y Michel decide con un ADR nuevo.
+controlan, y el webmaster decide con un ADR nuevo.

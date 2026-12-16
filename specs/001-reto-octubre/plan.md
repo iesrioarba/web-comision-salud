@@ -6,7 +6,7 @@
 
 **Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
 
-> Borrador del subagente `planificador`. Michel ha confirmado las decisiones de la lista
+> Borrador del subagente `planificador`. El webmaster ha confirmado las decisiones de la lista
 > «Decisiones confirmadas» y los ADR 0005 a 0014 están aceptados; el paso a la fase 5
 > (tareas) sigue necesitando su visto bueno explícito.
 
@@ -21,7 +21,7 @@ Enfoque técnico:
 - **Web pública estática** generada con **Eleventy 3.1.8** a partir de ficheros **YAML**
   del repositorio y servida por **nginx 1.30.9** en el VPS del centro con Easypanel, sin
   JavaScript necesario, sin cookies y con una CSP que solo permite el propio sitio.
-- **Panel**: **Pages CMS 2.1.8** autoalojado (decisión de Michel, ADR 0005). Cada
+- **Panel**: **Pages CMS 2.1.8** autoalojado (decisión del webmaster, ADR 0005). Cada
   guardado es un commit en `main` firmado por la GitHub App de la organización.
 - **Defensa en profundidad del contenido**: validaciones del panel → validación con
   JSON Schema y reglas propias en «comprobar» → la misma validación en la compilación
@@ -83,7 +83,7 @@ documentación está en [HUECOS](#huecos).
 | II. Privacidad | Sin datos personales, ni de salud, ni cookies ni terceros | FR-024, FR-022. El acceso de la comisión implica datos mínimos de quien edita: la especificación pide un ADR en esta fase | PASA con el ADR 0010 |
 | III. No señalar | Nada de clasificaciones | La funcionalidad no muestra participación | PASA (no aplica) |
 | IV. Contenido fiable | Fuentes, revisión humana de lo hecho con IA, sin consejos médicos, retos seguros | FR-016, FR-027. La revisión es un acto de la comisión | PASA si publicar exige fuentes y revisión (ver diseño) |
-| V. Editable sin programar | Sin tocar código, sin romper el diseño | Panel decidido por Michel (ADR 0005) | PASA |
+| V. Editable sin programar | Sin tocar código, sin romper el diseño | Panel decidido por el webmaster (ADR 0005) | PASA |
 | VI. Sencilla y ligera | Presupuesto de rendimiento; dependencias con ADR y última estable | Hay que fijarlos en el plan | PASA si el plan los fija (ver diseño) |
 | VII. Calidad comprobable | Criterios comprobables; nada sin comprobaciones en verde; revisión independiente del código (constitución 1.0.1, ADR 0015) | Criterios en la especificación; el flujo actual solo valida HTML | PASA si «comprobar» se amplía |
 | VIII. Continuidad | Todo en `iesrioarba`, nada de cuentas personales, ADR | GitHub App de la organización, VPS del centro | PASA con condiciones (SMTP y administradores del panel) |
@@ -202,7 +202,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 - `npm run comprobar` ejecuta en local la misma secuencia que Actions.
 - La sección «Comprobaciones» de AGENTS.md debe listar estos scripts. La actualiza la
   tarea que crea los scripts (T013 de [tasks.md](tasks.md), y T023 para
-  `comprobar:cabeceras`), por decisión de Michel (N10 de tasks.md).
+  `comprobar:cabeceras`), por decisión del webmaster (N10 de tasks.md).
 - Secretos nuevos en GitHub (entorno `produccion`): servidor, puerto, usuario y
   contraseña SMTP, y dirección del buzón de avisos. Ninguno en el repositorio.
 
@@ -236,7 +236,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 
 | ADR | Decisión |
 |---|---|
-| [0005](../../docs/decisiones/0005-panel-de-edicion-pages-cms.md) | Pages CMS 2.1.8 autoalojado, GitHub App de la organización, colaboradores por correo (decisión de Michel) |
+| [0005](../../docs/decisiones/0005-panel-de-edicion-pages-cms.md) | Pages CMS 2.1.8 autoalojado, GitHub App de la organización, colaboradores por correo (decisión del webmaster) |
 | [0006](../../docs/decisiones/0006-generador-de-sitio-eleventy.md) | Eleventy 3.1.8 con Nunjucks |
 | [0007](../../docs/decisiones/0007-compilacion-y-servidor.md) | Node 26.13.1; Dockerfile en dos etapas; nginx 1.30.9 con CSP |
 | [0008](../../docs/decisiones/0008-formato-y-validacion-del-contenido.md) | YAML + JSON Schema con `yaml` 2.9.1, `ajv` 8.20.0 y `ajv-formats` 3.0.1 |
@@ -250,7 +250,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 
 ## Decisiones confirmadas
 
-Confirmadas por Michel el 2026-11-11, tal como estaban propuestas.
+Confirmadas por el webmaster el 2026-11-11, tal como estaban propuestas.
 
 1. Principio VII: la revisión independiente se aplica al código; el contenido publicado
    desde el panel lo cubren la revisión de la comisión (principio IV) y las
@@ -276,23 +276,23 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 
 | # | Hueco | Quién lo resuelve | Bloquea |
 |---|---|---|---|
-| H1 | Dominio de la web y del panel (`BASE_URL`, URLs de la GitHub App) | Michel con el centro | Puesta en marcha del panel |
+| H1 | Dominio de la web y del panel (`BASE_URL`, URLs de la GitHub App) | Webmaster con el centro | Puesta en marcha del panel |
 | H2 | **Resuelto (2026-11-19).** El Workspace del centro permite contraseñas de aplicación: cuenta del centro solo para enviar, `smtp.gmail.com` con contraseña de aplicación (ADR 0009) | Centro / dirección | Nada |
 | H3 | Buzón de la comisión para avisos de fallo | Comisión / centro | ADR 0012 |
 | H4 | **Resuelto (2026-11-19).** El VPS está en Fráncfort (Alemania), dentro de la UE (ADR 0010) | Quienes gestionan el VPS | Nada |
-| H5 | Quién administra Pages CMS (`ADMIN_EMAILS`, al menos dos personas del centro) y cuántas personas publican | Michel y la comisión | Principio VIII |
+| H5 | Quién administra Pages CMS (`ADMIN_EMAILS`, al menos dos personas del centro) y cuántas personas publican | Webmaster y la comisión | Principio VIII |
 | H6 | **Resuelto (2026-12-04).** URL del Genially «El Arbalquimista de la salud»: la real está en `content/sitio.yml` (PR #32) | Comisión | Nada |
 | H7 | Descripción y lugar del reto motriz de octubre; fechas de las semanas (ya pendientes en la especificación) | Comisión | Nada: se muestran «Por confirmar» o se omiten |
 | H8 | Ficheros de los materiales de octubre, su formato, su tamaño y el texto completo de la infografía | Comisión | US2 con datos reales |
 | H9 | ¿Los retos de tutoría y familia tienen nombre propio? FR-002 pide «nombre» pero los datos de octubre solo dan el del motriz | Comisión | Nada (confirmado: opcional; decisión 6) |
-| H10 | ¿Se ven los retos publicados de meses futuros? La especificación solo habla de pasados | Michel / comisión | Nada (confirmado: sí, como «no en curso»; decisión 9) |
-| H11 | Declaración de accesibilidad (principio I) y, si procede, información de privacidad (ADR 0010): no están en la especificación 001. **Decidido (2026-11-19):** van en la funcionalidad nueva 002 (páginas legales), que se integra en `main` antes que la imagen nueva (T023) y está publicada y al día en el estreno (T050) | Michel | T023 y estreno |
-| H12 | Navegación global y qué más contiene la web además del reto (cabecera, pie, otras secciones) | Michel | Diseño |
+| H10 | ¿Se ven los retos publicados de meses futuros? La especificación solo habla de pasados | Webmaster / comisión | Nada (confirmado: sí, como «no en curso»; decisión 9) |
+| H11 | Declaración de accesibilidad (principio I) y, si procede, información de privacidad (ADR 0010): no están en la especificación 001. **Decidido (2026-11-19):** van en la funcionalidad nueva 002 (páginas legales), que se integra en `main` antes que la imagen nueva (T023) y está publicada y al día en el estreno (T050) | Webmaster | T023 y estreno |
+| H12 | Navegación global y qué más contiene la web además del reto (cabecera, pie, otras secciones) | Webmaster | Diseño |
 | H13 | Diseño visual (colores, tipografía, disposición) | Skill `frontend-design`, después | Aspecto, no funcionamiento |
-| H14 | Móvil real para la prueba manual de SC-006 | Michel | Quickstart C3 |
-| H15 | Entorno de pruebas para el panel: Pages CMS lee `.pages.yml` por rama, así que se prueba en una rama de pruebas (comprobarlo en la fase 6) | Michel / implementación (fase 6) | Quickstart D6 |
+| H14 | Móvil real para la prueba manual de SC-006 | Webmaster | Quickstart C3 |
+| H15 | Entorno de pruebas para el panel: Pages CMS lee `.pages.yml` por rama, así que se prueba en una rama de pruebas (comprobarlo en la fase 6) | Webmaster / implementación (fase 6) | Quickstart D6 |
 | H16 | Comportamiento de Easypanel si falla la compilación; cómo guarda Pages CMS los campos vacíos; si fija listas de 9 elementos y carpetas por reto | Implementación (fase 6), con el VPS y el panel reales | Confianza en la defensa en profundidad |
-| H17 | Consulta al DPD sobre los datos de quienes editan (ESTADO.md solo la exige para alumnado) | Michel | ADR 0010 |
+| H17 | Consulta al DPD sobre los datos de quienes editan (ESTADO.md solo la exige para alumnado) | Webmaster | ADR 0010 |
 | H18 | Versiones de `actions/checkout` y `actions/setup-node` del flujo: no comprobadas en esta fase | Implementación | Nada |
 
 ## Notas del flujo de Spec Kit
@@ -302,7 +302,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
   agente; en cualquier caso no se crearía CLAUDE.md (ADR 0002): AGENTS.md es la única
   fuente y su sección «Comprobaciones» la actualiza la tarea T013 de [tasks.md](tasks.md)
   (N10).
-- ESTADO.md ya recoge la decisión de publicación de Michel (ADR 0005, entrada del
+- ESTADO.md ya recoge la decisión de publicación del webmaster (ADR 0005, entrada del
   2026-11-11).
 
 ## Complexity Tracking

@@ -36,7 +36,7 @@ persona colaboradora se guarda en la base de datos del panel, no en `.pages.yml`
 
 ## Consecuencias
 - La base legal y la información a las personas editoras deben revisarse con quien el
-  centro designe. HUECO: Michel decide si se consulta al DPD (ESTADO.md solo lo exige
+  centro designe. HUECO: el webmaster decide si se consulta al DPD (ESTADO.md solo lo exige
   para datos del alumnado).
 - La información de privacidad de la web debe mencionar este tratamiento si se publica
   una página de privacidad. HUECO: esa página no está en la especificación 001.

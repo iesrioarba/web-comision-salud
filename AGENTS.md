@@ -32,18 +32,21 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
   En un clon nuevo, o para cambiar de funcionalidad, se edita ese fichero o se define
   la variable `SPECIFY_FEATURE_DIRECTORY=specs/NNN-nombre`.
 
-- No se avanza de fase sin el visto bueno explícito de Michel.
+- No se avanza de fase sin el visto bueno explícito del webmaster.
 - En las fases 1 a 3 no se elige tecnología ni se escribe código.
 - Cada decisión técnica se registra como ADR en `docs/decisiones/NNNN-titulo.md`
   (Contexto, Decisión, Consecuencias).
 
 ## Papeles
-- **Coordinador: la sesión principal.** Habla con Michel, lleva las fases y su puerta,
+- **Webmaster: la persona que lleva esta web en el centro.** Dirige la sesión, da los
+  vistos buenos y decide en las puertas. En el repositorio se la nombra por el cargo,
+  nunca por su nombre.
+- **Coordinador: la sesión principal.** Habla con el webmaster, lleva las fases y su puerta,
   y hace las fases 1 a 3 en diálogo con él. Decide cuándo delegar y revisa lo que
   devuelven los subagentes antes de darlo por bueno.
 - **Subagentes** (`.claude/agents/`):
   - `planificador` (Opus): fases 4 y 5, a partir de documentos ya aprobados. Solo cuando
-    Michel lo pida de forma explícita.
+    el webmaster lo pida de forma explícita.
   - `implementador` (Sonnet): una tarea de `tasks.md` cada vez.
   - `revisor` (Opus, solo lectura): revisa frente a la tarea, el plan y estas reglas.
   - En la fase 6, la sesión principal usa el implementador y el revisor por defecto, sin
@@ -90,7 +93,7 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
 3. Cambios pequeños. No toques lo que la tarea no pide.
 4. Ejecuta las comprobaciones (abajo). Una tarea no está hecha sin ellas en verde.
 5. El subagente `implementador` no hace commit ni push: la sesión principal revisa su diff
-   y hace los commits convencionales, el push y la PR. Michel integra. Commits
+   y hace los commits convencionales, el push y la PR. El webmaster integra. Commits
    convencionales: `tipo: descripción en español`
    (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `style`, `ci`).
 6. Marca la tarea en `tasks.md`. `ESTADO.md` se actualiza al cerrar la sesión (ver «Flujo de un grupo»).
@@ -113,7 +116,7 @@ Un grupo es una rama con una o varias tareas de `tasks.md`. Lo orquesta la sesi�
    bloqueante.
 5. Bloqueantes: el implementador corrige y se repiten 2 y 4 solo sobre la corrección.
    Como máximo dos vueltas; si a la segunda sigue habiendo bloqueantes, parar y avisar
-   a Michel.
+   al webmaster.
 6. Los no bloqueantes se anotan en el `tasks.md` de la funcionalidad («Para la fase 7»)
    y no se resuelven en el grupo.
 7. Informe del grupo: en la descripción de la PR y en `informes/<rama>.md` (carpeta en
@@ -121,13 +124,13 @@ Un grupo es una rama con una o varias tareas de `tasks.md`. Lo orquesta la sesi�
    hallazgos del revisor y cómo se resolvieron, y lo anotado para la fase 7. Sin
    resúmenes donde hay salidas.
 
-Puertas de Michel (la sesión principal para y pregunta):
+Puertas del webmaster (la sesión principal para y pregunta):
 - decisiones de producto, legales o de privacidad;
 - textos legales visibles (necesitan su visto bueno);
 - integrar;
 - desplegar;
 - Easypanel o el VPS;
-- escribir en GitHub en nombre de Michel (comentarios, vistos buenos);
+- escribir en GitHub en nombre del webmaster (comentarios, vistos buenos);
 - cambios fuera del alcance del grupo;
 - dos fallos seguidos de la misma comprobación.
 

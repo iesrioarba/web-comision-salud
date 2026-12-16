@@ -9,9 +9,9 @@ description: "Lista de tareas de 002-paginas-legales (declaración de accesibili
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-> Enmienda del subagente `planificador` (fase 5, 2026-12-04), pedida por Michel para
+> Enmienda del subagente `planificador` (fase 5, 2026-12-04), pedida por el webmaster para
 > alinear la 002 con el código de la 001 que ya está en `main` (PR #24 a #33). No está
-> aprobada: necesita el visto bueno de Michel antes de la fase 6. Cambios principales:
+> aprobada: necesita el visto bueno del webmaster antes de la fase 6. Cambios principales:
 > sin filtros de Eleventy (la capa de datos da los valores ya formateados), textos fijos
 > en `src/lib/texts.js`, nombres técnicos en inglés, pruebas que no fijan los datos
 > reales, fixtures `completo` y `pendientes` en lugar de una fixture nueva, prueba del
@@ -35,7 +35,7 @@ US1 declaración (P1) → US2 privacidad (P1) → US3 aviso legal (P2) → US4 m
   ramas: ficheros distintos y sin dependencias pendientes. En un grupo, el [P] va solo en
   la primera tarea y vale para la rama entera.
 - **[Story]**: historia de usuario (US1…US4).
-- **[MANUAL · Michel]**: lleva cuentas, secretos o gestiones con terceros (centro,
+- **[MANUAL · webmaster]**: lleva cuentas, secretos o gestiones con terceros (centro,
   dirección, DPD, quienes gestionan el VPS). NO la hace el implementador. Ningún dato
   personal ni secreto se escribe en el repositorio, en `tasks.md`, en los registros ni en
   los mensajes; las personas se nombran por su cargo.
@@ -52,7 +52,7 @@ Cada tarea indica: **Rama**, **Depende de**, **Interfaz** (si crea o cambia cód
 (AGENTS.md, «Cómo se trabaja una tarea»).
 
 **Revisión independiente antes de integrar (principio VII, FR-024)**: al cierre de cada
-rama, Michel revisa el diff y lo anota en la PR. Además, el subagente `revisor` revisa
+rama, el webmaster revisa el diff y lo anota en la PR. Además, el subagente `revisor` revisa
 las PR que tocan `.github/workflows/` (grupos T006 y T019) y las que tocan los textos
 legales o sus datos (grupos T009, T013, T015 y las ramas T028, T029 y T031). Sus
 hallazgos se corrigen en la misma rama antes de integrar. Las PR que cambian el
@@ -69,7 +69,7 @@ detectara), nadie más las ejecuta. Por eso:
    tal como está escrita (todas sus órdenes, no una parte), antes de dar la tarea por
    hecha.
 2. Se vuelve a ejecutar entera **cada vez que cambie cualquier fichero de la tarea**,
-   también después de la revisión (de Michel, del mentor o del `revisor`) y antes de
+   también después de la revisión (del webmaster, del mentor o del `revisor`) y antes de
    integrar la PR.
 3. La salida (o «sin salida» y el código de salida) se pega en la PR, con el commit en
    el que se ejecutó.
@@ -82,7 +82,7 @@ Las tareas afectadas lo dicen con la marca **[regla grep/diff]** en su Comprobac
 - **Pruebas e implementación en la misma rama y la misma PR**: primer commit con las
   pruebas, comprobadas en rojo en local (doble vacío); después, la implementación; la PR
   se abre con todo en verde. El implementador no hace commits: deja las pruebas en rojo,
-  Michel las confirma y hace ese commit; luego sigue la implementación (AGENTS.md). Los
+  el webmaster las confirma y hace ese commit; luego sigue la implementación (AGENTS.md). Los
   PR de tarea se integran con merge commit, no squash (ESTADO, 2026-11-25).
 
   | Grupo | Rama | Revisor |
@@ -193,7 +193,7 @@ Fuente de verdad: el código de `main` a 2026-12-04 (`src/lib/texts.js`,
     - `compose.responseDeadline(dias)` → «<dias> días hábiles».
   - Grupo T013: `legal.paginas.privacidad: 'Privacidad'`; en `legal.encabezados`,
     `siVisitas: 'Si visitas la web'` y `siEditas: 'Si editas la web desde el panel'`;
-    `legal.avisoEnlacesExternos`: texto de DECIDIR-8 (no se escribe hasta que Michel lo
+    `legal.avisoEnlacesExternos`: texto de DECIDIR-8 (no se escribe hasta que el webmaster lo
     confirme).
   - Grupo T015: `legal.paginas.avisoLegal: 'Aviso legal'`; en `legal.encabezados`,
     `titular: 'Quién es el titular'`, `finalidad: 'Para qué es esta web'` y
@@ -236,7 +236,7 @@ Fuente de verdad: el código de `main` a 2026-12-04 (`src/lib/texts.js`,
   - Enlaces externos (AEPD): con `partials/external-link.njk` (`{% set link = { url, text } %}` antes del `include`), misma pestaña y «(sitio externo)».
 - **G) Pie** (T010, T014, T016): dentro del `footer` de `base.njk`, después del `<p>` que ya hay (no se toca: provisional, 001-T048), un
   `<nav aria-label="{{ texts.legal.navegacion }}"><ul>…</ul></nav>` con un `li` por página, en el orden final «Declaración de accesibilidad», «Aviso legal», «Privacidad»; cada enlace con ruta absoluta y el patrón de la cabecera: `<a href="/accesibilidad/"{% if page.url == '/accesibilidad/' %} aria-current="page"{% endif %}>{{ texts.legal.paginas.accesibilidad }}</a>`. La prueba `nav: aria-current` de `common.spec.js` ya recorre todos los `nav a` de cada página, también los del pie.
-- **H) Fixtures** (T005): `tests/fixtures/completo/legal.yml` (todo relleno) y `tests/fixtures/pendientes/legal.yml` (todo `null` donde el modelo lo permite), inventados. No se crea ninguna carpeta nueva en `tests/fixtures/`: cada carpeta es un proyecto de Playwright (`playwright.config.js`) y Michel ya descartó añadir uno por una sola prueba (001-T018, 2026-12-03). `scripts/build-fixtures.js` pasa `LEGAL_DATA_FILE` como en «Convenciones».
+- **H) Fixtures** (T005): `tests/fixtures/completo/legal.yml` (todo relleno) y `tests/fixtures/pendientes/legal.yml` (todo `null` donde el modelo lo permite), inventados. No se crea ninguna carpeta nueva en `tests/fixtures/`: cada carpeta es un proyecto de Playwright (`playwright.config.js`) y el webmaster ya descartó añadir uno por una sola prueba (001-T018, 2026-12-03). `scripts/build-fixtures.js` pasa `LEGAL_DATA_FILE` como en «Convenciones».
 - **I) Esquemas** (T006/T007): `schemas/legal.schema.json` es copia idéntica de `specs/002-paginas-legales/contracts/legal.schema.json`. `scripts/check-schemas-sync.js` hoy solo compara `schemas/` con los contratos de la 001 (líneas 36-39): con el esquema nuevo, `comprobar:esquemas` y la prueba «las carpetas reales…» de `tests/unit/check-schemas-sync.test.js` fallarían. Interfaz nueva, compatible: `checkSchemasSync(schemasDir, contractsDirs)` con `contractsDirs` una carpeta (texto, como hoy) o una lista de carpetas; con lista, cada `*.schema.json` de `schemas/` debe estar, idéntico, en exactamente una de las carpetas, y cada esquema de las carpetas debe estar en `schemas/`; un esquema que esté en dos carpetas de contratos es una diferencia. La orden usa `['specs/001-reto-octubre/contracts', 'specs/002-paginas-legales/contracts']`.
 - **J) Diseño D** (T010): en `src/assets/css/main.css` (fichero compartido), solo lo necesario para que las páginas legales se lean bien con el diseño de `docs/diseno/tablero.md`, sin texto nuevo y sin vocabulario de juego: (1) dentro de `.legal`, separación normal entre párrafos, listas y encabezados (hoy `main > * + *` pone 4rem entre hijos de `main`; el texto legal va dentro de `.legal` para no heredarlo); (2) el aspecto de `.legal` y de los enlaces del pie según DECIDIR-14 (propuesta: `.legal` como la tarjeta «Fuentes», blanca con borde 3 px tinta y radio 18 px, y los enlaces del pie con la pastilla que ya da `nav a`, sin CSS nuevo); (3) por debajo de 600 px, `padding` de 1rem; (4) impresión: `.legal` sin borde de color ni sombra (las reglas `@media print` de `*` ya lo cubren; el pie ya se oculta). CSS total ≤ 20 KB (ADR 0013).
 - **K) Pruebas en navegador**: `tests/e2e/legal-pages.spec.js`, con el patrón de `calendar.spec.js` y `genially.spec.js` (ESM; cada prueba de un solo proyecto con `test.skip(testInfo.project.name !== '<proyecto>', …)`; assert previo sobre el `legal.yml` de la fixture leído con `yaml`; textos exactos con `toHaveText`; los apartados se localizan como «los hermanos que siguen a su `h2` hasta el siguiente `h2`» con una función auxiliar del fichero). Proyectos: `completo` y `pendientes` (datos exactos de su `legal.yml`); `real` (solo estructura y textos fijos; ningún valor de `src/legal/datos.yml`). `tests/e2e/common.spec.js` gana una prueba «pie: enlaces legales» que corre en cada página de cada proyecto.
@@ -248,32 +248,32 @@ Fuente de verdad: el código de `main` a 2026-12-04 (`src/lib/texts.js`,
 **Purpose**: datos y comprobaciones que dependen de terceros y bloquean la integración.
 Se pueden empezar ya, en paralelo con todo lo demás.
 
-- [x] T001 [P] [MANUAL · Michel] Obtener de la dirección el canal de contacto de accesibilidad del centro (HUECO H1, DECIDIR-1) y los datos del centro ya disponibles (H2, DECIDIR-2 y DECIDIR-3); sin ficheros del repositorio
+- [x] T001 [P] [MANUAL · webmaster] Obtener de la dirección el canal de contacto de accesibilidad del centro (HUECO H1, DECIDIR-1) y los datos del centro ya disponibles (H2, DECIDIR-2 y DECIDIR-3); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: —
   - **Pasos**: pedir a la dirección un canal del centro, no personal (correo institucional genérico o página del centro; caso límite «Canal de contacto de una persona»), para `accesibilidad.canal_contacto` (`tipo`: `correo` o `web`); preguntar qué datos de H2 se conocen ya (CIF, dirección postal, correo del centro, unidad que tramita las reclamaciones de accesibilidad).
   - **Hecho cuando**: el canal está confirmado por escrito por la dirección (por cargo) y se sabe qué datos de H2 hay y cuáles quedan `null`.
-  - **Resultado (2026-12-09)**: DECIDIR-1 y DECIDIR-2 cerrados (confirmado por Michel, 2026-12-09): canal `{ tipo: correo, valor: iestauste@educa.aragon.es }`; CIF, dirección postal y correo del centro conocidos. Sigue abierto DECIDIR-3 (unidad de reclamaciones: `null` en `datos.yml`).
+  - **Resultado (2026-12-09)**: DECIDIR-1 y DECIDIR-2 cerrados (confirmado por el webmaster, 2026-12-09): canal `{ tipo: correo, valor: iestauste@educa.aragon.es }`; CIF, dirección postal y correo del centro conocidos. Sigue abierto DECIDIR-3 (unidad de reclamaciones: `null` en `datos.yml`).
   - **Comprobación**: anotación en ESTADO.md (la redacta la sesión principal) con el canal y la lista de datos de H2 «conocido / pendiente», sin nombres de personas. **Bloquea T007** (sin canal no hay `src/legal/datos.yml` válido, y no se inventa) y, por tanto, la integración del grupo T006 (ADR 0017).
 
-- [x] T002 [P] [MANUAL · Michel] Comprobar con quienes gestionan el VPS los registros de acceso del proxy (Traefik) de Easypanel (ADR 0018, HUECO H6 de la 002, DECIDIR-12); sin ficheros del repositorio
+- [x] T002 [P] [MANUAL · webmaster] Comprobar con quienes gestionan el VPS los registros de acceso del proxy (Traefik) de Easypanel (ADR 0018, HUECO H6 de la 002, DECIDIR-12); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: —
   - **Pasos** (plan, «2. FR-019»):
     1. Ver si Traefik tiene `accessLog` activo, dónde escribe y cuánto conserva.
     2. Si está activo, por orden de preferencia: desactivarlo para el router de esta web (`observability.accessLogs: false`, Traefik ≥ 3.3); o quitar los campos de cliente (`ClientAddr`, `ClientHost`); o desactivarlo en todo Traefik.
     3. Tras unas visitas, mirar también los registros del contenedor de la web en Easypanel.
-    4. Si no se puede desactivar: anotar qué se guarda, para qué y cuánto tiempo, para que T014 lo diga en `/privacidad/` (FR-021), y Michel revisa la decisión (caso límite «Proxy compartido del VPS»).
+    4. Si no se puede desactivar: anotar qué se guarda, para qué y cuánto tiempo, para que T014 lo diga en `/privacidad/` (FR-021), y el webmaster revisa la decisión (caso límite «Proxy compartido del VPS»).
   - **Hecho cuando**: el resultado está escrito, sin IP ni datos, como «Actualización» del ADR 0018 (la redacta la sesión principal).
-  - **Resultado (2026-12-09, cerrado; DECIDIR-12 cerrado)**: el proxy de Easypanel (Traefik 3.6.7) arrancaba con `TRAEFIK_ACCESSLOG=true` y guardaba en los registros de Docker de su contenedor (`json-file`, 3 × 10 MB) la IP, la página y el navegador de cada visita, en la práctica hasta el siguiente reinicio. Michel los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik de Easypanel y en el servicio), comprobó con una petición real (respuesta 200) que no se registra nada, borró el contenedor anterior con sus registros y avisó a quienes gestionan el VPS. Texto para la «Actualización» del ADR 0018 (la redacta la sesión principal, fuera de esta rama): «registros de acceso del proxy: desactivados (2026-12-09); se comprueban tras cada actualización o reinicio de Traefik». La comprobación periódica va en la guía (T022).
+  - **Resultado (2026-12-09, cerrado; DECIDIR-12 cerrado)**: el proxy de Easypanel (Traefik 3.6.7) arrancaba con `TRAEFIK_ACCESSLOG=true` y guardaba en los registros de Docker de su contenedor (`json-file`, 3 × 10 MB) la IP, la página y el navegador de cada visita, en la práctica hasta el siguiente reinicio. El webmaster los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik de Easypanel y en el servicio), comprobó con una petición real (respuesta 200) que no se registra nada, borró el contenedor anterior con sus registros y avisó a quienes gestionan el VPS. Texto para la «Actualización» del ADR 0018 (la redacta la sesión principal, fuera de esta rama): «registros de acceso del proxy: desactivados (2026-12-09); se comprueban tras cada actualización o reinicio de Traefik». La comprobación periódica va en la guía (T022).
   - **Comprobación**: la actualización del ADR dice «registros de acceso: desactivados / sin campos de cliente / activos (qué, para qué, cuánto)». **Bloquea la integración del grupo T013** (el texto de privacidad debe ser verdad) y 001-T023. No confundir con el H6 de la 001 (URL del Genially), ya resuelto.
 
-- [ ] T003 [P] [MANUAL · Michel] Suplente nombrado por el centro y su cuenta de GitHub en el equipo `comision-salud` (FR-025, HUECO H4, DECIDIR-10); sin ficheros del repositorio
+- [ ] T003 [P] [MANUAL · webmaster] Suplente nombrado por el centro y su cuenta de GitHub en el equipo `comision-salud` (FR-025, HUECO H4, DECIDIR-10); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: —
   - **Pasos**: pedir a la dirección que nombre un suplente distinto de quien mantiene la web; anotar solo su cargo o función; que la persona tenga cuenta propia de GitHub (sin cuentas compartidas) y añadirla al equipo `comision-salud` (Write: crea ramas y PR).
   - **Hecho cuando**: hay suplente nombrado por cargo y su cuenta está en el equipo.
-  - **Resultado parcial (2026-12-09)**: el suplente es el COFOTAP del centro, por cargo (confirmado por Michel, 2026-12-09; DECIDIR-10). Sigue pendiente su cuenta de GitHub en el equipo (y, con ella, T004).
+  - **Resultado parcial (2026-12-09)**: el suplente es el COFOTAP del centro, por cargo (confirmado por el webmaster, 2026-12-09; DECIDIR-10). Sigue pendiente su cuenta de GitHub en el equipo (y, con ella, T004).
   - **Comprobación**: la página del equipo lista la cuenta (descrita sin nombre); el cargo queda anotado en ESTADO.md para T022.
 
-- [ ] T004 [MANUAL · Michel] Crear la etiqueta `revision-declaracion` y la variable del repositorio `MANTENEDORES_WEB` (ADR 0019); sin ficheros del repositorio
+- [ ] T004 [MANUAL · webmaster] Crear la etiqueta `revision-declaracion` y la variable del repositorio `MANTENEDORES_WEB` (ADR 0019); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: T003
   - **Pasos**: en el repositorio, crear la etiqueta `revision-declaracion`; en «Settings → Secrets and variables → Actions → Variables», crear `MANTENEDORES_WEB` con las cuentas de GitHub de quien mantiene la web y del suplente, separadas por comas (formato que acepta `gh issue create --assignee`).
   - **Hecho cuando**: la etiqueta y la variable existen con esos nombres.
@@ -334,7 +334,7 @@ Se pueden empezar ya, en paralelo con todo lo demás.
     - `scripts/build-fixtures.js`: en el `env` de cada compilación, `LEGAL_DATA_FILE: tests/fixtures/<nombre>/legal.yml` solo si el fichero existe; si no, el `env` no lleva `LEGAL_DATA_FILE` (se quita de la copia de `process.env`, para que no se herede de quien lo lance).
     - `package.json`: `"comprobar:legal": "node scripts/check-legal.js"`; `build` pasa a `node scripts/clean-output.js && npm run comprobar:contenido && npm run comprobar:legal && eleventy` (mismo patrón que el contenido: la compilación valida antes). `comprobar` no cambia aquí (T008).
     - `src/legal/legal.11tydata.js`: F). Hasta T011 no hay ningún `.md` en `src/legal/`, así que no genera páginas.
-    - `src/legal/datos.yml`: `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }` (DECIDIR-1, confirmado por Michel, 2026-12-09); `cif: Q5068417D`, `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`, `correo: iestauste@educa.aragon.es` (DECIDIR-2, confirmado por Michel, 2026-12-09); `web: null` (DECIDIR-4 abierto: es la dirección de esta web, no la del centro) y `unidad_reclamaciones: null` (DECIDIR-3 abierto); nada inventado; `situacion: parcialmente-conforme`, `en_revision: true`, `panel_comprobado: null`; `fecha_preparacion`, `fecha_situacion` y `fecha_ultima_revision` = la fecha que fije Michel (DECIDIR-7, H10); `responsable`, `base_legal` y `encargados` `null` (H3, DECIDIR-5); `contenido_no_accesible` con las dos entradas de la situación real (FR-011; T031 las actualiza), con texto propuesto y aprobado por la dirección en T017: «Materiales PDF aún sin revisar» (`falta-de-conformidad`, `web`, alternativa: pedirlos en formato accesible por el canal) y el Genially del proyecto (`falta-de-conformidad`, `web`). El Genially «El Arbalquimista de la salud» lo ha hecho la comisión y está bajo el control del centro: NO es `fuera-de-ambito` (el RD 1112/2018 solo excluye el contenido de terceros que no está bajo el control de la entidad). Texto PROPUESTO, para aprobar en T017: `contenido` «Juego interactivo “El Arbalquimista de la salud” (Genially)»; `motivo` «Todavía no se ha revisado su accesibilidad: uso con teclado, con lector de pantalla y textos alternativos.»; `alternativa` «Puedes pedir su contenido en otro formato por el canal de contacto de accesibilidad.» (la alternativa depende de DECIDIR-15). Comentario inicial que explique `null` = «Pendiente de confirmar» y que nunca se escribe «pendiente».
+    - `src/legal/datos.yml`: `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }` (DECIDIR-1, confirmado por el webmaster, 2026-12-09); `cif: Q5068417D`, `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`, `correo: iestauste@educa.aragon.es` (DECIDIR-2, confirmado por el webmaster, 2026-12-09); `web: null` (DECIDIR-4 abierto: es la dirección de esta web, no la del centro) y `unidad_reclamaciones: null` (DECIDIR-3 abierto); nada inventado; `situacion: parcialmente-conforme`, `en_revision: true`, `panel_comprobado: null`; `fecha_preparacion`, `fecha_situacion` y `fecha_ultima_revision` = la fecha que fije el webmaster (DECIDIR-7, H10); `responsable`, `base_legal` y `encargados` `null` (H3, DECIDIR-5); `contenido_no_accesible` con las dos entradas de la situación real (FR-011; T031 las actualiza), con texto propuesto y aprobado por la dirección en T017: «Materiales PDF aún sin revisar» (`falta-de-conformidad`, `web`, alternativa: pedirlos en formato accesible por el canal) y el Genially del proyecto (`falta-de-conformidad`, `web`). El Genially «El Arbalquimista de la salud» lo ha hecho la comisión y está bajo el control del centro: NO es `fuera-de-ambito` (el RD 1112/2018 solo excluye el contenido de terceros que no está bajo el control de la entidad). Texto PROPUESTO, para aprobar en T017: `contenido` «Juego interactivo “El Arbalquimista de la salud” (Genially)»; `motivo` «Todavía no se ha revisado su accesibilidad: uso con teclado, con lector de pantalla y textos alternativos.»; `alternativa` «Puedes pedir su contenido en otro formato por el canal de contacto de accesibilidad.» (la alternativa depende de DECIDIR-15). Comentario inicial que explique `null` = «Pendiente de confirmar» y que nunca se escribe «pendiente».
   - **Ficheros**: los once de la descripción. Nada más: ni `eleventy.config.js`, ni `src/lib/content.js`, ni `src/_data/site.js`, ni `src/_data/texts.js`, ni plantillas.
   - **Hecho cuando**: las pruebas de T006 pasan; `npm run build` y `npm run build:fixtures` compilan; `comprobar:esquemas` en verde con el esquema nuevo.
   - **Comprobación**: `node --test tests/unit/` con código 0; `npm run comprobar:esquemas` → «Esquemas sincronizados»; `npm run comprobar:legal` → 0 (quickstart A1); `npm run comprobar:legal -- --panel` → ≠ 0 (A2); con una copia temporal de `datos.yml` con `canal_contacto: null`, `LEGAL_DATA_FILE=<temporal> npm run build` falla con el mensaje en español antes de Eleventy; `npm run build:fixtures` compila las cuatro fixtures; `grep -nE "addFilter|format\.js" eleventy.config.js` no devuelve nada; `grep -rn "Pendiente de confirmar" src scripts | grep -v "^src/lib/texts.js:"` no devuelve nada; `grep -rnE "^export (async )?function [a-z]*[áéíóúñ]|function pendiente" src/lib scripts` no devuelve nada; `git diff --quiet main -- eleventy.config.js src/lib/content.js src/_data/site.js src/_data/texts.js src/_includes src/assets` con código 0. **[regla grep/diff]**
@@ -345,7 +345,7 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Ficheros**: `package.json` (solo `comprobar`), `.github/workflows/despliegue.yml` (solo el paso nuevo), `AGENTS.md` (solo «Comprobaciones»).
   - **Hecho cuando**: `npm run comprobar` incluye `comprobar:legal` y falla si `canal_contacto` es `null`; el flujo tiene el paso; `AGENTS.md` tiene las líneas.
   - **Comprobación**: `npm run comprobar` con código 0; en local, sin integrar, con `canal_contacto: null`, `npm run comprobar` falla en la compilación; `git diff main -- AGENTS.md` solo cambia la sección «Comprobaciones»; `git diff main -- .github/workflows/despliegue.yml` solo añade el paso «Comprobar páginas legales» tras «Compilar las fixtures»; PR del grupo en verde y su registro muestra «Comprobar páginas legales». **[regla grep/diff]**
-  - **Revisión**: Michel revisa el diff y el subagente `revisor` revisa la PR del grupo (toca `.github/workflows/`).
+  - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (toca `.github/workflows/`).
 
 **Checkpoint**: datos legales validados, capa de datos lista y bloqueo del canal activo.
 
@@ -400,7 +400,7 @@ encuentra el canal de contacto y el plazo de 20 días hábiles (quickstart B: US
   - **Ficheros**: `src/legal/declaracion-accesibilidad.md` (nuevo), `src/_includes/partials/legal-not-accessible.njk` (nuevo). Nada más.
   - **Hecho cuando**: todas las pruebas de T009 pasan y `npm run comprobar` sigue en verde.
   - **Comprobación**: `npx playwright test tests/e2e/legal-pages.spec.js` en verde; `npm run comprobar` con código 0 (axe, reflujo a 320 px, html-validate, enlaces); `grep -nE "^#{1,6} [^{]" src/legal/*.md` no devuelve nada (ningún encabezado escrito a mano); `grep -rnE "Pendiente de confirmar|Última actualización|Última revisión|Alternativa:|días hábiles|días lectivos|aún no se ha comprobado|está en revisión|Esta web es" src/legal src/_includes` no devuelve nada; `grep -rn "| safe" src/_includes/partials src/legal` no devuelve nada; `grep -nE "^title:" src/legal/*.md` no devuelve nada; `git diff --quiet main -- eleventy.config.js src/lib/content.js src/lib/format.js` con código 0; recorrido con teclado desde `/` hasta el canal, y por el pie, descrito en la PR; PR del grupo en verde. **[regla grep/diff]**
-  - **Revisión**: Michel; subagente `revisor` (texto legal, contra el modelo de la Decisión (UE) 2018/1523 y FR-008 a FR-015; incluye los tres usos del canal y la mención del panel, que no prueba la e2e); visto bueno de la dirección anotado (T017).
+  - **Revisión**: el webmaster; subagente `revisor` (texto legal, contra el modelo de la Decisión (UE) 2018/1523 y FR-008 a FR-015; incluye los tres usos del canal y la mención del panel, que no prueba la e2e); visto bueno de la dirección anotado (T017).
 
 - [ ] T012 [P] [US1] Crear la prueba manual de accesibilidad del panel en `tests/panel/panel-accessibility.spec.js` con su propia configuración `playwright.panel.config.js`
   - **Rama**: `tarea/002-T012-prueba-panel` · **Depende de**: — (001-T013+T014 ya integrada)
@@ -449,12 +449,12 @@ encuentra responsable, finalidad, derechos y DPD (quickstart B: US2-1 a US2-4).
   - **Rama**: `tarea/002-T013-privacidad` · **Depende de**: T013; DECIDIR-7 y DECIDIR-8 (DECIDIR-9 y DECIDIR-12 cerrados el 2026-12-09); para integrar, T017
   - **Interfaz**: interfaz común C) (grupo T013), F) y G). Front matter `pagina: privacidad`, `permalink: /privacidad/`, `actualizado` entre comillas. Dos líneas `## {{ texts.legal.encabezados.siVisitas }}` y `## {{ texts.legal.encabezados.siEditas }}`.
     - «Si visitas la web» (FR-019): prosa con lo que se hace de verdad (FR-021): sin formularios, cookies, analítica ni servicios de terceros; no se guarda nada que identifique; nginx sin registros de visitas y errores sin IP (ADR 0018); el proxy tampoco guarda las visitas (resultado de T002, 2026-12-09). Y `<p>{{ texts.legal.avisoEnlacesExternos }}</p>` (punto 8 del encargo: los enlaces externos, como el Genially, llevan a sitios con su propia política de privacidad y cookies, y esta web no carga nada de ellos; texto en DECIDIR-8).
-    - «Si editas la web desde el panel» (FR-020): `{{ legal.tratamientoEditores.responsableTexto }}`, el DPD como `<a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>`, finalidad, `{{ legal.tratamientoEditores.baseLegalTexto }}`, datos (correo y datos técnicos de la sesión, sin detallar hasta 001-T030: H9, lo completa T029), cookie técnica de sesión, `{{ legal.tratamientoEditores.lugar }}`, encargados con el parcial `legal-processors.njk` (`<ul>` con un `<li>` por encargado o, si `encargados` es `null`, `<p>{{ texts.legal.pendienteDeConfirmar }}</p>`), conservación, derechos y cómo ejercerlos, y la reclamación ante la AEPD con `partials/external-link.njk` y la URL `https://sedeagpd.gob.es` (DECIDIR-9; Michel la abre antes de usarla para confirmar que funciona). Ningún encargado supuesto (H3). Se publica antes de consultar al DPD: responsable, base legal y encargados como «Pendiente de confirmar» hasta T018 y T028 (FR-022, FR-024a).
+    - «Si editas la web desde el panel» (FR-020): `{{ legal.tratamientoEditores.responsableTexto }}`, el DPD como `<a href="{{ legal.tratamientoEditores.dpdHref }}">{{ legal.tratamientoEditores.dpdCorreo }}</a>`, finalidad, `{{ legal.tratamientoEditores.baseLegalTexto }}`, datos (correo y datos técnicos de la sesión, sin detallar hasta 001-T030: H9, lo completa T029), cookie técnica de sesión, `{{ legal.tratamientoEditores.lugar }}`, encargados con el parcial `legal-processors.njk` (`<ul>` con un `<li>` por encargado o, si `encargados` es `null`, `<p>{{ texts.legal.pendienteDeConfirmar }}</p>`), conservación, derechos y cómo ejercerlos, y la reclamación ante la AEPD con `partials/external-link.njk` y la URL `https://sedeagpd.gob.es` (DECIDIR-9; el webmaster la abre antes de usarla para confirmar que funciona). Ningún encargado supuesto (H3). Se publica antes de consultar al DPD: responsable, base legal y encargados como «Pendiente de confirmar» hasta T018 y T028 (FR-022, FR-024a).
     - Pie: segundo `li` del `nav` «Información legal» (G).
   - **Ficheros**: `src/legal/privacidad.md` (nuevo), `src/_includes/partials/legal-processors.njk` (nuevo), `src/_includes/layouts/base.njk` (solo el `li` nuevo del pie), `src/lib/texts.js`. Nada más.
   - **Hecho cuando**: todas las pruebas de T013 pasan y `npm run comprobar` sigue en verde.
   - **Comprobación**: `npx playwright test tests/e2e/legal-pages.spec.js tests/e2e/common.spec.js` en verde; `node --test tests/unit/` con código 0; `npm run comprobar` con código 0; el mismo `grep -nE "^#{1,6} [^{]" src/legal/*.md` de T011 sin salida; `grep -rnE "Pendiente de confirmar|Si visitas la web|Si editas la web|sitio externo|Privacidad" src/_includes src/legal` no devuelve nada (salvo `src/_includes/partials/external-link.njk`, que no contiene el texto sino `texts.sitioExterno`: debe salir vacío); `git diff main -- src/_includes/layouts/base.njk` solo añade una línea dentro del `nav` del pie; recorrido con teclado descrito en la PR; PR del grupo en verde. **[regla grep/diff]**
-  - **Revisión**: Michel; subagente `revisor` (texto legal, FR-018 a FR-021, ADR 0018 y que el aviso de enlaces externos no diga más de lo que la web hace); visto bueno de la dirección anotado (T017).
+  - **Revisión**: el webmaster; subagente `revisor` (texto legal, FR-018 a FR-021, ADR 0018 y que el aviso de enlaces externos no diga más de lo que la web hace); visto bueno de la dirección anotado (T017).
 
 **Checkpoint**: US1 y US2 (las dos P1) funcionan.
 
@@ -494,16 +494,16 @@ desde el pie (quickstart B: US3-1 a US3-3).
   - **Ficheros**: `src/legal/aviso-legal.md` (nuevo), `src/_includes/layouts/base.njk` (solo el `li` nuevo del pie), `src/lib/texts.js`. Nada más.
   - **Hecho cuando**: todas las pruebas de T015 pasan y `npm run comprobar` sigue en verde.
   - **Comprobación**: `npx playwright test` en verde; `node --test tests/unit/` con código 0; `npm run comprobar` con código 0 (incluido `comprobar:enlaces`: los tres enlaces del pie existen en todos los proyectos, caso límite «Página legal no encontrada»); `grep -nE "^#{1,6} [^{]" src/legal/*.md` sin salida; `grep -rnE "Aviso legal|Quién es el titular|Para qué es esta web|Enlaces a otros sitios|Pendiente de confirmar" src/_includes src/legal` no devuelve nada; `git diff main -- src/_includes/layouts/base.njk` solo añade una línea dentro del `nav` del pie; recorrido con teclado por el pie descrito en la PR; PR del grupo en verde. **[regla grep/diff]**
-  - **Revisión**: Michel; subagente `revisor` (texto legal); visto bueno de la dirección anotado (T017).
+  - **Revisión**: el webmaster; subagente `revisor` (texto legal); visto bueno de la dirección anotado (T017).
 
-- [ ] T017 [MANUAL · Michel] Visto bueno a los textos legales, dado por el webmaster del centro por delegación escrita de la dirección y anotado en cada PR (FR-024a, HUECO H11, DECIDIR-11); sin ficheros del repositorio
+- [ ] T017 [MANUAL · webmaster] Visto bueno a los textos legales, dado por el webmaster del centro por delegación escrita de la dirección y anotado en cada PR (FR-024a, HUECO H11, DECIDIR-11); sin ficheros del repositorio
   - **Rama**: no aplica (se hace sobre las PR abiertas de los grupos T006 (por `datos.yml`), T009, T013 y T015, y de las ramas T028, T029 y T031) · **Depende de**: la PR correspondiente en verde
-  - **Pasos**: el webmaster del centro, por delegación escrita de la dirección (una sola vez, para todos los textos legales), revisa el texto tal como se verá (la página compilada en local o el diff), incluidas las entradas de `contenido_no_accesible` y los textos de `texts.legal`, y da su visto bueno; Michel lo anota en la PR como comentario, por cargo y sin nombres ni correos: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
+  - **Pasos**: el webmaster del centro, por delegación escrita de la dirección (una sola vez, para todos los textos legales), revisa el texto tal como se verá (la página compilada en local o el diff), incluidas las entradas de `contenido_no_accesible` y los textos de `texts.legal`, y da su visto bueno; el webmaster lo anota en la PR como comentario, por cargo y sin nombres ni correos: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
   - **Hecho cuando**: cada PR que cambia contenido legal tiene el comentario antes de integrarse.
   - **Comprobación**: el comentario existe en la PR, con la forma «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD».
   - **Resultado**: grupo T006 (PR #37, entradas de `contenido_no_accesible` de `src/legal/datos.yml`): visto bueno dado el 2026-12-09. Grupos T009, T013 y T015 (PR #41 a #44): vistos buenos publicados el 2026-12-10 con el formato exacto (correo del 2026-12-09); los comentarios anteriores quedan como historia. Quedan la PR del grupo «estreno sin panel» y las ramas T028, T029 y T031.
 
-- [ ] T018 [MANUAL · Michel] Consultar al DPD la parte de privacidad de quienes editan (FR-024a, HUECO H3, DECIDIR-5 y DECIDIR-6); sin ficheros del repositorio
+- [ ] T018 [MANUAL · webmaster] Consultar al DPD la parte de privacidad de quienes editan (FR-024a, HUECO H3, DECIDIR-5 y DECIDIR-6); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: T014 (borrador del texto)
   - **Pasos**: enviar a `protecciondatossecd@aragon.es` (por el canal que use el centro) el texto de «Si editas la web desde el panel» y preguntar: responsable, base legal, encargados (¿proveedor del VPS?, ¿Google por el SMTP del ADR 0009?) y conservación. No suponer ninguno. Si la respuesta es «no hay encargados», ver DECIDIR-6 antes de T028.
   - **Hecho cuando**: hay respuesta escrita del DPD (o de la dirección tras consultarlo) con esos datos.
@@ -546,7 +546,7 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Ficheros**: `.github/workflows/revision-declaracion.yml` (nuevo).
   - **Hecho cuando**: el flujo existe con esos permisos y pasos, y la PR del grupo está en verde.
   - **Comprobación**: revisión del YAML (permisos exactos, sin `pull_request` ni `push`); `grep -nE 'run:.*\$\{\{' .github/workflows/revision-declaracion.yml` no devuelve nada; `grep -c 'uses:' .github/workflows/revision-declaracion.yml` → 2; `gh workflow view revision-declaracion.yml` tras integrar; prueba real en T023. **[regla grep/diff]**
-  - **Revisión**: Michel revisa el diff y el subagente `revisor` revisa la PR del grupo (toca `.github/workflows/`, permisos del `GITHUB_TOKEN`, y que ningún paso `run` use `${{ }}` dentro del script).
+  - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (toca `.github/workflows/`, permisos del `GITHUB_TOKEN`, y que ningún paso `run` use `${{ }}` dentro del script).
 
 - [ ] T022 [P] [US4] Escribir la guía del cambio en `docs/guia-paginas-legales.md`
   - **Rama**: `tarea/002-T022-guia` · **Depende de**: grupos T009, T013, T015 y T019 integrados (describe lo que existe); T003 (cargo del suplente)
@@ -555,7 +555,7 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Hecho cuando**: la guía cubre todos esos puntos sin datos personales.
   - **Comprobación**: revisión del `revisor` contra esta lista; `grep -nE '@[a-z0-9-]+\.[a-z]' docs/guia-paginas-legales.md` no devuelve ningún correo personal (solo, si acaso, el del DPD); `npm run comprobar` con código 0; prueba real en T024. **[regla grep/diff]**
 
-- [ ] T023 [US4] [MANUAL · Michel] Probar el flujo anual con una fecha vencida en la rama de ensayo `ensayo/revision-declaracion` (quickstart C7)
+- [ ] T023 [US4] [MANUAL · webmaster] Probar el flujo anual con una fecha vencida en la rama de ensayo `ensayo/revision-declaracion` (quickstart C7)
   - **Rama**: `ensayo/revision-declaracion` (de usar y tirar) · **Depende de**: T004, T021 integrado (el flujo debe estar en `main` para lanzarlo a mano)
   - **Pasos**: crear la rama desde `main`; poner una `fecha_ultima_revision` inventada de hace 400 días; lanzar el flujo a mano eligiendo esa rama (`gh workflow run revision-declaracion.yml --ref ensayo/revision-declaracion`); comprobar la incidencia; lanzarlo otra vez; cerrar la incidencia de prueba y borrar la rama local y remota.
   - **Hecho cuando**: la primera ejecución crea UNA incidencia con la etiqueta y asignada a las cuentas de `MANTENEDORES_WEB`; la segunda no crea otra.
@@ -563,7 +563,7 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
 
 - [ ] T024 [US4] Prueba del suplente solo con la guía (quickstart C8, SC-008) (comprobación manual)
   - **Rama**: la crea el suplente desde la web de GitHub · **Depende de**: T003, T022 integrada
-  - **Pasos**: el suplente, sin ayuda y solo con `docs/guia-paginas-legales.md`, cambia en el navegador `fecha_ultima_revision` (o la situación) en una rama nueva y abre la PR. Michel cierra la PR sin integrarla si el cambio era solo de prueba.
+  - **Pasos**: el suplente, sin ayuda y solo con `docs/guia-paginas-legales.md`, cambia en el navegador `fecha_ultima_revision` (o la situación) en una rama nueva y abre la PR. El webmaster cierra la PR sin integrarla si el cambio era solo de prueba.
   - **Hecho cuando**: la PR del suplente sale en verde sin ayuda.
   - **Comprobación**: enlace a la PR (cerrada) en ESTADO.md y «sí/no» por paso, sin nombres; lo que falle en la guía es una tarea nueva.
 
@@ -579,16 +579,16 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Pasos**: C1 teclado (se llega a los tres enlaces del pie y se recorren las páginas; foco visible sobre el diseño D, también en las pastillas del pie); C2 VoiceOver + Safari o NVDA + Chrome (navegación por encabezados; se anuncia el `nav` «Información legal»; el enlace de la página actual se anuncia como actual); C3 impresión (legibles, sin menús ni pie); además, a 320 px y al 200 % sin desplazamiento horizontal (lo comprueba también `common.spec.js`).
   - **Hecho cuando**: los puntos tienen resultado; lo que falle es una tarea nueva.
   - **Comprobación**: tabla con navegador y lector usados, en ESTADO.md o en la PR de cierre.
-  - **Resultado (2026-12-10)**: C1, C2 y C3 OK en `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y `/404.html`, con Safari y VoiceOver + Safari (macOS), por Michel, en local sobre la compilación de `main` (36cb52f). Tabla en ESTADO.md. NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
+  - **Resultado (2026-12-10)**: C1, C2 y C3 OK en `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y `/404.html`, con Safari y VoiceOver + Safari (macOS), por el webmaster, en local sobre la compilación de `main` (36cb52f). Tabla en ESTADO.md. NVDA con Chrome y VoiceOver con iPhone quedan para 001-T047, con la web desplegada.
 
 - [x] T026 Revisión de los textos contra el modelo europeo y FR-004 a FR-017 (quickstart C4)
   - **Depende de**: T025
-  - **Pasos**: el subagente `revisor` compara las tres páginas compiladas con el modelo de la Decisión de Ejecución (UE) 2018/1523, con FR-008 a FR-021, con «español claro para 12 años» y con lo que la e2e no comprueba (prosa: tres usos del canal, mención del panel, finalidad, conservación, derechos); comprueba además que ningún texto de las páginas legales usa el vocabulario de juego del diseño D; Michel confirma.
+  - **Pasos**: el subagente `revisor` compara las tres páginas compiladas con el modelo de la Decisión de Ejecución (UE) 2018/1523, con FR-008 a FR-021, con «español claro para 12 años» y con lo que la e2e no comprueba (prosa: tres usos del canal, mención del panel, finalidad, conservación, derechos); comprueba además que ningún texto de las páginas legales usa el vocabulario de juego del diseño D; el webmaster confirma.
   - **Hecho cuando**: ningún apartado falta y ningún dato está inventado (SC-004, SC-005).
   - **Comprobación**: informe del `revisor` sin hallazgos abiertos.
-  - **Resultado (2026-12-14)**: informe del `revisor` sin bloqueantes y con 8 hallazgos no bloqueantes. Michel acepta H1, H3, H4, H5 («Departamento de Educación, Cultura y Deporte del Gobierno de Aragón»), H6, H7 y H8, que se corrigen en la rama `tarea/002-decidir-3`. H2 (la parte de privacidad que se ve con el panel publicado está en futuro, y la frase «la herramienta con la que la comisión publicará los contenidos más adelante» de la declaración no depende de `panelPublicado`) se aplaza a 001-T040, con T029. Segunda revisión del `revisor` sobre la rama `tarea/002-decidir-3` (2026-12-14): los hallazgos aceptados están resueltos en las páginas compiladas y H2 está anotado; sin hallazgos abiertos de T026. Los nuevos, no bloqueantes, en «Para la fase 7» (revisión de la rama `tarea/002-decidir-3`).
+  - **Resultado (2026-12-14)**: informe del `revisor` sin bloqueantes y con 8 hallazgos no bloqueantes. El webmaster acepta H1, H3, H4, H5 («Departamento de Educación, Cultura y Deporte del Gobierno de Aragón»), H6, H7 y H8, que se corrigen en la rama `tarea/002-decidir-3`. H2 (la parte de privacidad que se ve con el panel publicado está en futuro, y la frase «la herramienta con la que la comisión publicará los contenidos más adelante» de la declaración no depende de `panelPublicado`) se aplaza a 001-T040, con T029. Segunda revisión del `revisor` sobre la rama `tarea/002-decidir-3` (2026-12-14): los hallazgos aceptados están resueltos en las páginas compiladas y H2 está anotado; sin hallazgos abiertos de T026. Los nuevos, no bloqueantes, en «Para la fase 7» (revisión de la rama `tarea/002-decidir-3`).
 
-**Checkpoint (integración de la 002)** (decisión de Michel, 2026-12-09: para desplegar
+**Checkpoint (integración de la 002)** (decisión del webmaster, 2026-12-09: para desplegar
 sin anunciar bastan las tres páginas legales y sus comprobaciones a mano): T001, T002 y
 T017 (en lo que afecte a estos grupos) y los grupos o ramas T005, T006, T009, T013 y
 T015 integrados en `main`, y T025 hecho. Desde aquí se puede integrar la rama
@@ -626,12 +626,12 @@ fixtures `completo` y `pendientes`.
   - **Ficheros**: `src/legal/datos.yml` y los `.md` de `src/legal/` cuyo texto o `actualizado` cambie.
   - **Hecho cuando**: `npm run comprobar:legal -- --estreno` sale con 0 y la PR está integrada antes de 001-T050.
   - **Comprobación**: salida de la orden antes y después; `npm run comprobar` con código 0; `git diff --name-only main` solo lista ficheros de `src/legal/`; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
-  - **Revisión**: Michel y subagente `revisor` (texto legal).
+  - **Revisión**: el webmaster y subagente `revisor` (texto legal).
 
 
 ### Hito «Con el panel» (antes de 001-T040; enmienda 2026-12-10, estreno sin panel)
 
-El estreno (001-T050) no espera al panel ni a la respuesta del DPD (decisión de Michel del
+El estreno (001-T050) no espera al panel ni a la respuesta del DPD (decisión del webmaster del
 2026-12-10). Mientras `declaracion.panel_publicado` sea `false`, `--estreno` admite
 `panel_comprobado` y `tratamiento_editores.*` en `null`, y las páginas dicen que el panel
 aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publicado: true`.
@@ -643,7 +643,7 @@ aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publica
   - **Ficheros**: `src/legal/datos.yml` y, si hace falta, `src/legal/privacidad.md`.
   - **Hecho cuando**: `npm run comprobar:legal -- --panel` sale con 0.
   - **Comprobación**: salida de `npm run comprobar:legal -- --panel` antes y después (quickstart A2); `npm run comprobar` con código 0; `git diff --name-only main` solo lista `src/legal/datos.yml` y, si acaso, `src/legal/privacidad.md`; PR en verde con el visto bueno de la dirección (T017) y la referencia a la consulta al DPD. **[regla grep/diff]**
-  - **Revisión**: Michel y subagente `revisor` (texto legal).
+  - **Revisión**: el webmaster y subagente `revisor` (texto legal).
 
 - [ ] T029 [US4] Añadir a la declaración y a la privacidad el resultado del ensayo de accesibilidad del panel (001-T030) en `src/legal/datos.yml` y `src/legal/privacidad.md` (hito «Con el panel», antes de 001-T040)
   - **Rama**: `tarea/002-T029-resultado-panel` · **Depende de**: 001-T030 (tabla de fallos), T012; H9 resuelto en 001-T030 (DECIDIR-13)
@@ -652,7 +652,7 @@ aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publica
   - **Ficheros**: `src/legal/datos.yml`, `src/legal/privacidad.md` y `src/legal/declaracion-accesibilidad.md` (H2 de T026).
   - **Hecho cuando**: la salida de `--estreno` sobre la copia con `panel_publicado: true` ya no incluye `declaracion.panel_comprobado` y la declaración refleja la tabla de 001-T030 (SC-009); la e2e de `real` sigue en verde sin cambios (no depende de los datos).
   - **Comprobación**: salida de `LEGAL_DATA_FILE=<copia> npm run comprobar:legal -- --estreno` antes y después; `npx playwright test tests/e2e/legal-pages.spec.js` en verde; `npm run comprobar` con código 0; `git diff --name-only main` solo lista esos ficheros; revisión de la página compilada contra la tabla de 001-T030 descrita en la PR; PR en verde con el visto bueno de la dirección (T017). **[regla grep/diff]**
-  - **Revisión**: Michel y subagente `revisor` (texto legal).
+  - **Revisión**: el webmaster y subagente `revisor` (texto legal).
 
 ---
 
@@ -805,27 +805,27 @@ depende de un DECIDIR abierto no se da por hecha.
 
 | # | Qué falta | Quién lo decide (según el repositorio) | Dónde se usa |
 |---|---|---|---|
-| DECIDIR-1 | **Cerrado** (confirmado por Michel, 2026-12-09): `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }`. Canal de contacto de accesibilidad del centro, no personal (H1) | Centro / dirección (plan, H1) | `src/legal/datos.yml` (T007); bloquea T007 y la integración del grupo T006 |
-| DECIDIR-2 | **Cerrado** (confirmado por Michel, 2026-12-09): `cif: Q5068417D`; `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`; `correo: iestauste@educa.aragon.es` (H2) | Centro (plan, H2) | `datos.yml` (`null` hasta saberlos; T007, T031); aviso legal |
-| DECIDIR-3 | **Cerrado provisionalmente** (decisión de Michel, 2026-12-14; la dirección lo confirma antes de T031): unidad «Servicio de Información y Documentación Administrativa del Gobierno de Aragón»; vía de presentación, el trámite n.º 595 de aragon.es (quejas y sugerencias), como enlace externo en `unidad_reclamaciones.url` (campo nuevo, enmienda 2026-12-14) (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
-| DECIDIR-4 | Dirección de la web (`centro.web`): es la dirección de esta web, no `www.iesrioarba.es` (H5; dominio definitivo, pregunta abierta en ESTADO.md) | Michel (plan, H5) | `datos.yml` (T031); «Compromiso y alcance» |
+| DECIDIR-1 | **Cerrado** (confirmado por el webmaster, 2026-12-09): `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }`. Canal de contacto de accesibilidad del centro, no personal (H1) | Centro / dirección (plan, H1) | `src/legal/datos.yml` (T007); bloquea T007 y la integración del grupo T006 |
+| DECIDIR-2 | **Cerrado** (confirmado por el webmaster, 2026-12-09): `cif: Q5068417D`; `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`; `correo: iestauste@educa.aragon.es` (H2) | Centro (plan, H2) | `datos.yml` (`null` hasta saberlos; T007, T031); aviso legal |
+| DECIDIR-3 | **Cerrado provisionalmente** (decisión del webmaster, 2026-12-14; la dirección lo confirma antes de T031): unidad «Servicio de Información y Documentación Administrativa del Gobierno de Aragón»; vía de presentación, el trámite n.º 595 de aragon.es (quejas y sugerencias), como enlace externo en `unidad_reclamaciones.url` (campo nuevo, enmienda 2026-12-14) (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
+| DECIDIR-4 | Dirección de la web (`centro.web`): es la dirección de esta web, no `www.iesrioarba.es` (H5; dominio definitivo, pregunta abierta en ESTADO.md) | Webmaster (plan, H5) | `datos.yml` (T031); «Compromiso y alcance» |
 | DECIDIR-5 | Responsable del tratamiento, base legal y encargados (H3) | DPD / centro (plan, H3) | `datos.yml` (T018, T028); «Si editas la web desde el panel»; bloquea 001-T040 |
-| DECIDIR-6 | Cómo se escribe «no hay encargados»: hoy `null` significa «Pendiente de confirmar», `encargados` exige al menos un elemento y `--estreno` no admite `null` | Michel (con lo que diga el DPD en T018); cambia el contrato `legal.schema.json` y data-model.md | T028, T031 |
-| DECIDIR-7 | Fechas iniciales: `fecha_preparacion`, `fecha_situacion`, `fecha_ultima_revision` y el `actualizado` de cada página (H10) | Michel (plan, H10) | `datos.yml` (T007); front matter de T011, T014, T016 |
-| DECIDIR-8 | Texto del aviso de enlaces externos de `/privacidad/` (`texts.legal.avisoEnlacesExternos`). Propuesta sin aprobar: «Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.» | Michel; visto bueno de la dirección (T017) | `src/lib/texts.js` y `texts.test.js` (T013, T014); `legal-pages.spec.js` (T013) |
-| DECIDIR-9 | **Cerrado** (2026-12-09): `https://sedeagpd.gob.es`, dirección de referencia de la sede electrónica de la AEPD (resolución BOE-A-2010-4854, art. 3). En T014, Michel abre la URL antes de usarla | Michel | `src/legal/privacidad.md` (T014) |
-| DECIDIR-10 | **Cerrado en parte** (confirmado por Michel, 2026-12-09): el suplente es el COFOTAP del centro (por cargo). Sigue pendiente su cuenta de GitHub (T003, T004) y, con ella, `MANTENEDORES_WEB` (H4) | Centro / Michel (plan, H4) | T003, T004, T022 |
-| DECIDIR-11 | **Cerrado** (2026-12-09): el visto bueno lo da el webmaster del centro por delegación escrita de la dirección (una sola vez, para todos los textos legales); Michel lo anota en la PR como comentario: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD». Cómo se anota el visto bueno en la PR sin datos personales (H11) | Michel / dirección (plan, H11) | T017 |
+| DECIDIR-6 | Cómo se escribe «no hay encargados»: hoy `null` significa «Pendiente de confirmar», `encargados` exige al menos un elemento y `--estreno` no admite `null` | Webmaster (con lo que diga el DPD en T018); cambia el contrato `legal.schema.json` y data-model.md | T028, T031 |
+| DECIDIR-7 | Fechas iniciales: `fecha_preparacion`, `fecha_situacion`, `fecha_ultima_revision` y el `actualizado` de cada página (H10) | Webmaster (plan, H10) | `datos.yml` (T007); front matter de T011, T014, T016 |
+| DECIDIR-8 | Texto del aviso de enlaces externos de `/privacidad/` (`texts.legal.avisoEnlacesExternos`). Propuesta sin aprobar: «Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.» | Webmaster; visto bueno de la dirección (T017) | `src/lib/texts.js` y `texts.test.js` (T013, T014); `legal-pages.spec.js` (T013) |
+| DECIDIR-9 | **Cerrado** (2026-12-09): `https://sedeagpd.gob.es`, dirección de referencia de la sede electrónica de la AEPD (resolución BOE-A-2010-4854, art. 3). En T014, el webmaster abre la URL antes de usarla | Webmaster | `src/legal/privacidad.md` (T014) |
+| DECIDIR-10 | **Cerrado en parte** (confirmado por el webmaster, 2026-12-09): el suplente es el COFOTAP del centro (por cargo). Sigue pendiente su cuenta de GitHub (T003, T004) y, con ella, `MANTENEDORES_WEB` (H4) | Centro / webmaster (plan, H4) | T003, T004, T022 |
+| DECIDIR-11 | **Cerrado** (2026-12-09): el visto bueno lo da el webmaster del centro por delegación escrita de la dirección (una sola vez, para todos los textos legales); el webmaster lo anota en la PR como comentario: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD». Cómo se anota el visto bueno en la PR sin datos personales (H11) | Webmaster / dirección (plan, H11) | T017 |
 | DECIDIR-12 | **Cerrado** (2026-12-09): registros de acceso del proxy desactivados (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik (T002, T022). Resultado del proxy de Easypanel (H6 de la 002) | Quienes gestionan el VPS (plan, H6) | T002; prosa de «Si visitas la web» (T014) |
 | DECIDIR-13 | Qué guarda Pages CMS como «datos técnicos de la sesión» (H9) | Ensayo 001-T030 (plan, H9) | T029; `privacidad.md` |
-| DECIDIR-14 | Aspecto de las páginas legales en el diseño D (la guía no las describe): propuesta, `div.legal` como la tarjeta «Fuentes» (blanca, borde 3 px tinta, radio 18 px) y los enlaces del pie como las pastillas que ya da `nav a`; alternativa, texto sobre el papel sin tarjeta y enlaces del pie subrayados sin pastilla | Michel (la comisión eligió el diseño D, ESTADO 2026-12-04) | `src/assets/css/main.css` (T010) |
+| DECIDIR-14 | Aspecto de las páginas legales en el diseño D (la guía no las describe): propuesta, `div.legal` como la tarjeta «Fuentes» (blanca, borde 3 px tinta, radio 18 px) y los enlaces del pie como las pastillas que ya da `nav a`; alternativa, texto sobre el papel sin tarjeta y enlaces del pie subrayados sin pastilla | Webmaster (la comisión eligió el diseño D, ESTADO 2026-12-04) | `src/assets/css/main.css` (T010) |
 | DECIDIR-15 | **Cerrado** (2026-12-09): la comisión confirma la alternativa del Genially («Puedes pedir su contenido en otro formato por el canal de contacto de accesibilidad.»). Alternativa del Genially que la comisión puede cumplir (entrada `falta-de-conformidad` de `contenido_no_accesible`; T007) | Decide la comisión; aprueba la dirección en T017 | `src/legal/datos.yml` (T007, T031) |
 
 ## Notes
 
 - `.specify/extensions.yml` no existe: no hay ganchos `before_tasks` ni `after_tasks`.
-- El implementador no hace commits: Michel revisa el diff y hace commit, push y PR.
-- Las tareas [MANUAL · Michel] no las ejecuta el implementador; la sesión principal recoge
+- El implementador no hace commits: el webmaster revisa el diff y hace commit, push y PR.
+- Las tareas [MANUAL · webmaster] no las ejecuta el implementador; la sesión principal recoge
   sus resultados en ESTADO.md y en los ADR.
 - Ninguna tarea trata datos de visitantes ni de salud.
 - La 001 usa `texts.porConfirmar` («Por confirmar») y la 002 `texts.legal.pendienteDeConfirmar`
@@ -867,7 +867,7 @@ depende de un DECIDIR abierto no se da por hecha.
     T029 → 001-T040».
   - N8: `specs/001-reto-octubre/tasks.md`, estrategia, paso 5: falta un punto antes de
     «la prueba de H16 (T024) se aplaza…».
-  - N9 (decisión de Michel): el aplazamiento de 001-T024 no cubre un fallo que solo ocurra
+  - N9 (decisión del webmaster): el aplazamiento de 001-T024 no cubre un fallo que solo ocurra
     en la compilación del Dockerfile en Easypanel tras un `comprobar` en verde; riesgo bajo
     con `noindex`.
   - Pruebas: sin e2e para el caso «panel publicado con datos del tratamiento pendientes»
