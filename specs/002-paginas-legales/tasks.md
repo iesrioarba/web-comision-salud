@@ -523,7 +523,7 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T019 [P] [US4] Escribir las pruebas del aviso de revisión en `tests/unit/check-review-date.test.js` (en rojo)
+- [x] T019 [P] [US4] Escribir las pruebas del aviso de revisión en `tests/unit/check-review-date.test.js` (en rojo)
   - **Rama**: `tarea/002-T019-aviso-revision` (primer commit) · **Depende de**: grupo T006 integrado
   - **Interfaz**: `scripts/check-review-date.js` (ESM) exporta `reviewStatus(lastReview: string, today: string) → { state: 'ok' | 'proxima' | 'vencida', dueDate: string }` (`dueDate` `'YYYY-MM-DD'`), con vencimiento = `fecha_ultima_revision` + 1 año y «próxima» = faltan 30 días o menos (contrato, «Aviso de revisión anual»), y `formatReviewMessage(status, format: 'actions' | 'issue') → string`. Las fechas largas, con `formatDateWithoutWeekday` de `src/lib/format.js` (importada, no copiada). Los mensajes de Actions y de la incidencia no son textos de la web: van en el script, no en `texts.js`. Como orden: lee `LEGAL_DATA_FILE` (por defecto `src/legal/datos.yml`), admite `--today AAAA-MM-DD` y `--format actions | issue`.
   - **Casos** (fechas inventadas; quickstart A5): 100 días tras la revisión → `ok`; 334 días → `ok` (faltan 31); 340 días → `proxima`; 400 días → `vencida`; 29 de febrero → vence el 28 de febrero o el 1 de marzo (lo que diga la prueba, documentado en el JSDoc); en modo `actions`, `proxima` da `::warning title=Declaración de accesibilidad::La revisión anual vence el <fecha larga>` y `vencida` «… venció el <fecha larga>»; la orden escribe lo mismo en el fichero de `GITHUB_STEP_SUMMARY` si existe; SIEMPRE sale con 0 (FR-027: no bloquea), también si `datos.yml` no se puede leer (entonces avisa); en modo `issue`, título «Revisión anual de la declaración de accesibilidad (vence el <fecha>)» y el cuerpo con la lista de la guía (situación, contenido no accesible, contacto, encargados, flujo programado activo).
@@ -533,14 +533,14 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
 
 ### Implementation for User Story 4
 
-- [ ] T020 [US4] Implementar `scripts/check-review-date.js`, el script `aviso:revision` en `package.json` y el paso «Aviso de revisión de la declaración» en `.github/workflows/despliegue.yml`
+- [x] T020 [US4] Implementar `scripts/check-review-date.js`, el script `aviso:revision` en `package.json` y el paso «Aviso de revisión de la declaración» en `.github/workflows/despliegue.yml`
   - **Rama**: `tarea/002-T019-aviso-revision` · **Depende de**: T019
   - **Objetivo**: ADR 0019. Sin dependencias nuevas. `aviso:revision` (`node scripts/check-review-date.js --format actions`) se añade al final de `npm run comprobar` y nunca lo hace fallar. En el flujo, paso con ese nombre al final de «comprobar» (antes de guardar los informes de Lighthouse), en cada PR y en cada push a `main` (FR-027).
   - **Ficheros**: `scripts/check-review-date.js` (nuevo), `package.json` (`aviso:revision` y `comprobar`), `.github/workflows/despliegue.yml` (solo el paso nuevo).
   - **Hecho cuando**: las pruebas de T019 pasan; `npm run comprobar` sigue en verde.
   - **Comprobación**: `node --test tests/unit/` en verde; en local, sin integrar, con una copia de `datos.yml` con fecha de hace 400 días, `LEGAL_DATA_FILE=<temporal> npm run aviso:revision` imprime el `::warning` y sale con 0 (quickstart A9); `git diff main -- .github/workflows/despliegue.yml` solo añade ese paso; `git diff --quiet main -- src` con código 0. **[regla grep/diff]**
 
-- [ ] T021 [US4] Crear el flujo programado `.github/workflows/revision-declaracion.yml`
+- [x] T021 [US4] Crear el flujo programado `.github/workflows/revision-declaracion.yml`
   - **Rama**: `tarea/002-T019-aviso-revision` · **Depende de**: T020
   - **Objetivo**: ADR 0019 y contrato. `on: schedule` semanal (un `cron` fijo, p. ej. lunes a las 07:00 UTC) y `workflow_dispatch`; `permissions: { contents: read, issues: write }` y nada más; solo `actions/checkout` y `actions/setup-node`, con los mismos SHA y comentarios de versión que `despliegue.yml` (hoy `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1` y `actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0`), `persist-credentials: false` en el checkout (ADR 0007) y `node-version-file: .nvmrc`; `npm ci`; `node scripts/check-review-date.js --format issue`; si toca avisar y `gh issue list --label revision-declaracion --state open` está vacío, `gh issue create` con la etiqueta y `--assignee` desde `vars.MANTENEDORES_WEB`; `GH_TOKEN: ${{ github.token }}`. Los valores de `vars` y `github` que use un paso `run` se pasan por `env:` y se usan como variables de entorno (`$MANTENEDORES_WEB`), nunca con `${{ }}` dentro del script. `timeout-minutes` y `concurrency` como en `despliegue.yml`. Nunca crea dos. Sin secretos ni acciones de terceros.
   - **Ficheros**: `.github/workflows/revision-declaracion.yml` (nuevo).
@@ -882,3 +882,13 @@ depende de un DECIDIR abierto no se da por hecha.
   - H-F: líneas de tasks.md (fixtures y e2e de `/aviso-legal/`, T005 y T015) con el nombre antiguo del Departamento; el ADR 0017 no recoge `unidad_reclamaciones.url` (está en el contrato y en el data-model).
   - H-G: el caso «url http» de `check-legal.test.js` ya pasaba por `additionalProperties`; añadir `javascript:alert(1)` o `https://a b` y una aserción `:not([target])` en la e2e de `completo`.
   - H-H: `dependencia` es `const`: un cambio de nombre del Departamento obliga a enmendar esquema y contrato; la dirección confirma el nombre vigente (FR-024a).
+- **Para la fase 7** (revisión de la rama `tarea/002-T019-aviso-revision`, grupo T019, 2026-12-14; ninguno bloqueante; 1 y 2 conviene verlos antes de T023):
+  1. `revision-declaracion.yml`: si una cuenta de `MANTENEDORES_WEB` no es válida (o la variable lleva espacios: `gh` separa por comas sin recortar) o falta la etiqueta (T004), `gh issue create` falla y no se abre la incidencia (el trabajo sale en rojo). Propuesta: reintentar sin `--assignee` con un `::warning`; la guía (T022) fija el formato `cuenta1,cuenta2`, sin espacios ni `@`.
+  2. `despliegue.yml`: el paso «Aviso de revisión de la declaración» solo corre si pasan los anteriores (en local, `&&` al final de `comprobar`); una PR en rojo no muestra el aviso. Propuesta: `if: ${{ !cancelled() }}`.
+  3. `check-review-date.js`, modo `issue` con error de lectura: sale vacío y el flujo dice «No toca avisar.», sin rastro. Propuesta: el motivo por stderr.
+  4. `AGENTS.md` («Comprobaciones»): falta `aviso:revision` y `comprobar:cabeceras` dice «(último paso)», que ya no es verdad. La tabla de ficheros compartidos no asignaba `AGENTS.md` al grupo T019.
+  5. `GITHUB_STEP_SUMMARY` recibe la línea en bruto `::warning title=…::…`; mejor solo el texto.
+  6. Los mensajes `::warning` no escapan `%`, `\r` ni `\n` (`%25`, `%0D`, `%0A`); sin hueco de seguridad (se aplanan los saltos de línea).
+  7. `parseIso` repite la validación de fechas de `src/lib/format.js`; valorar un analizador común.
+  8. Pruebas: falta comprobar que el modo `issue` no escribe en `GITHUB_STEP_SUMMARY` y que un resumen no escribible sigue saliendo con 0 (el código lo cubre).
+  9. M1 (mentor): la casilla «comprobar que el flujo programado está activo» vive dentro de la incidencia que ese mismo flujo crea; si GitHub lo desactiva a los 60 días, no hay incidencia. Llevarlo a la guía de 002-T022 como recordatorio fuera de GitHub.

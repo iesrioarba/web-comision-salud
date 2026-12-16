@@ -1,0 +1,50 @@
+name: Revisión anual de la declaración
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: revision-declaracion
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Abrir la incidencia si toca revisar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MANTENEDORES_WEB: ${{ vars.MANTENEDORES_WEB }}
+        run: |
+          set -euo pipefail
+          node scripts/check-review-date.js --format issue > aviso.txt
+          if [ ! -s aviso.txt ]; then
+            echo "No toca avisar."
+            exit 0
+          fi
+          abiertas="$(gh issue list --label revision-declaracion --state open --json number --jq 'length')"
+          if [ "$abiertas" != "0" ]; then
+            echo "Ya hay una incidencia abierta."
+            exit 0
+          fi
+          args=(--title "$(head -n 1 aviso.txt)" --body "$(tail -n +2 aviso.txt)" --label revision-declaracion)
+          if [ -n "$MANTENEDORES_WEB" ]; then
+            args+=(--assignee "$MANTENEDORES_WEB")
+          fi
+          gh issue create "${args[@]}"
