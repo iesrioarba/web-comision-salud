@@ -53,7 +53,7 @@ dependencia ni versión nueva: usa la pila fijada en la 001 (ADR 0006, 0007, 000
   aviso a mano. `scripts/check-legal.js` (`npm run comprobar:legal`) aplica:
   1. Siempre (en «comprobar», bloquea): esquema válido y `accesibilidad.canal_contacto`
      no nulo (excepción 1).
-  2. `--panel` (lo ejecuta Michel como requisito de T040 de la 001): responsable y base
+  2. `--panel` (lo ejecuta el webmaster como requisito de T040 de la 001): responsable y base
      legal no nulos (excepción 2).
   3. `--estreno` (excepción 3): ningún `null` en todo el fichero y
      `declaracion.en_revision: false`. Además se aplica **sola** en «comprobar» cuando
@@ -105,7 +105,7 @@ dependencia ni versión nueva: usa la pila fijada en la 001 (ADR 0006, 0007, 000
   pedir, por este orden de preferencia: desactivar los registros de acceso del router
   de esta web; o quitar los campos de cliente (`ClientAddr`, `ClientHost`) del registro;
   o desactivarlos en todo Traefik. Si nada es posible: la página de privacidad dice qué
-  se guarda, para qué y cuánto tiempo (FR-021) y Michel revisa la decisión (caso
+  se guarda, para qué y cuánto tiempo (FR-021) y el webmaster revisa la decisión (caso
   límite). ADR 0018.
 
 ## R5 · Aviso de la revisión anual (FR-027)

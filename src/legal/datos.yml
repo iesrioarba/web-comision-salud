@@ -12,7 +12,7 @@ accesibilidad:
   canal_contacto:
     tipo: correo
     valor: iestauste@educa.aragon.es
-  # DECIDIR-3: decisión provisional de Michel (2026-12-14); la dirección lo confirma antes de 002-T031.
+  # DECIDIR-3: decisión provisional del webmaster (2026-12-14); la dirección lo confirma antes de 002-T031.
   unidad_reclamaciones:
     nombre: "Servicio de Información y Documentación Administrativa del Gobierno de Aragón"
     contacto: "Trámite n.º 595: quejas y sugerencias sobre el funcionamiento de los servicios públicos"

@@ -28,7 +28,7 @@ campos y, desde 3.3, desactivarlos por router
   nueva: mirar si Traefik registra accesos; si lo hace, por orden de preferencia,
   desactivarlos para el router de esta web, quitar los campos de cliente o desactivarlos
   en todo Traefik. Si no se puede, la página de privacidad dice qué se guarda, para qué y
-  cuánto tiempo (FR-021) y Michel revisa esta decisión.
+  cuánto tiempo (FR-021) y el webmaster revisa esta decisión.
 
 ## Alternativas consideradas
 | Opción | Coste | Riesgo |
@@ -49,7 +49,7 @@ campos y, desde 3.3, desactivarlos por router
 - Los registros de acceso del proxy de Easypanel (Traefik) estaban activados
   (`TRAEFIK_ACCESSLOG=true`) y guardaban la IP, la página y el navegador de cada visita
   en los registros de Docker del contenedor, en la práctica hasta el siguiente reinicio.
-- Michel los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik
+- El webmaster los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik
   de Easypanel y en el servicio), comprobó con una petición real que no se registra nada,
   borró el contenedor anterior con sus registros, comprobó que no hay agregación de
   registros (Loki u otro) y avisó a quienes gestionan el VPS.

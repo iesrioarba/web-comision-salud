@@ -134,7 +134,7 @@
           }
         },
         {
-          "$comment": "PNG y JPG solo en carteles e infografías; documento, ficha y justificante, solo PDF (decisión de Michel del 2026-11-19).",
+          "$comment": "PNG y JPG solo en carteles e infografías; documento, ficha y justificante, solo PDF (decisión del webmaster del 2026-11-19).",
           "if": {
             "required": ["tipo"],
             "properties": { "tipo": { "enum": ["documento", "ficha", "justificante"] } }

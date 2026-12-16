@@ -4,7 +4,7 @@
 
 **Input**: Feature specification from `/specs/002-paginas-legales/spec.md`
 
-> **Enmienda 2026-12-04** (planificador, pendiente del visto bueno de Michel): se alinea
+> **Enmienda 2026-12-04** (planificador, pendiente del visto bueno del webmaster): se alinea
 > con el código de la 001 ya en `main`. Sin filtros de Eleventy (la capa de datos da los
 > valores ya formateados), textos fijos en `src/lib/texts.js`, nombres técnicos en
 > inglés, pruebas que no fijan los datos reales, `legal.yml` en las fixtures `completo`
@@ -190,14 +190,14 @@ ANTES de T023.
   `stderr emerg` en `http`; `log_not_found off`.
 - `comprobar:cabeceras`: tras las peticiones, `docker logs` sin IP (`\b\d{1,3}(\.\d{1,3}){3}\b`
   salvo la de la propia orden de arranque si la hubiera) ni líneas `GET /`.
-- **Tarea MANUAL (quienes gestionan el VPS, coordinada por Michel)**, antes de T023:
+- **Tarea MANUAL (quienes gestionan el VPS, coordinada por el webmaster)**, antes de T023:
   1. Ver si Traefik de Easypanel tiene `accessLog` activo, dónde escribe y cuánto
      conserva. 2. Si está activo: desactivarlo para el router de esta web
      (`observability.accessLogs: false`, Traefik ≥ 3.3), o quitar los campos de cliente,
      o desactivarlo en todo Traefik. 3. Comprobar también los registros del contenedor
      de la web en Easypanel tras unas visitas. 4. Resultado por escrito (sin IP ni
      datos) como «Actualización» del ADR 0018. Si no se puede desactivar: la privacidad
-     lo explica (FR-021) y Michel revisa la decisión.
+     lo explica (FR-021) y el webmaster revisa la decisión.
   **Resultado (2026-12-09)**: los registros de acceso del proxy estaban activos y se
   desactivaron; se comprueban tras cada actualización o reinicio de Traefik (T002, T022).
 
@@ -273,7 +273,7 @@ ANTES de T023.
 
 ## Ajustes propuestos para `specs/001-reto-octubre/tasks.md`
 
-NO se ha tocado ese fichero. Propuestas para que Michel decida:
+NO se ha tocado ese fichero. Propuestas para que el webmaster decida:
 
 1. **T040** (invitar al panel): añadir a «Depende de» la 002 integrada y desplegada con
    `npm run comprobar:legal -- --panel` en verde (responsable y base legal confirmados
@@ -338,7 +338,7 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
    T026 y la revisión de cada PR).
 3. **Fixtures**: `legal.yml` en `completo` y `pendientes`, sin carpeta nueva.
    Alternativa: `tests/fixtures/legal-pendientes/` (plan original). Coste: un proyecto
-   más en todas las pruebas, lo que Michel ya descartó en 001-T018.
+   más en todas las pruebas, lo que el webmaster ya descartó en 001-T018.
 4. **Prueba del panel**: `playwright.panel.config.js` propio. Alternativa: proyecto
    `panel` en `playwright.config.js`. Riesgo: arranca todos los servidores y
    `comprobar:web` lo ejecutaría.
@@ -359,16 +359,16 @@ NO se ha tocado ese fichero. Propuestas para que Michel decida:
 | H1 | Canal de contacto de accesibilidad del centro (no personal) | Centro / dirección | Resuelto (2026-12-09): correo del centro (DECIDIR-1 de tasks.md) |
 | H2 | CIF, dirección postal y correo del centro; unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón | Centro | En parte (2026-12-09): CIF, dirección y correo confirmados (DECIDIR-2); la unidad sigue abierta (DECIDIR-3), «Pendiente de confirmar» hasta el estreno |
 | H3 | Responsable y base legal del tratamiento; lista de encargados (¿proveedor del VPS? ¿Google por el SMTP del ADR 0009?): NO se ha supuesto ninguno | DPD / centro | T040 de la 001 |
-| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / Michel | En parte (2026-12-09): el suplente es el COFOTAP (por cargo); falta su cuenta de GitHub. FR-025, SC-008, flujo anual |
-| H5 | Dirección de la web (`centro.web`, FR-009): depende del dominio (H1 de la 001) | Michel | Estreno |
+| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / webmaster | En parte (2026-12-09): el suplente es el COFOTAP (por cargo); falta su cuenta de GitHub. FR-025, SC-008, flujo anual |
+| H5 | Dirección de la web (`centro.web`, FR-009): depende del dominio (H1 de la 001) | Webmaster | Estreno |
 | H6 | Estado real de los registros de acceso de Traefik en Easypanel, su conservación y si Easypanel deja opciones por router: sin documentación oficial | Quienes gestionan el VPS | Resuelto (2026-12-09, T002): estaban activos y se desactivaron (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik |
 | H7 | Si la actividad del propio flujo o abrir incidencias cuenta como «actividad» para la regla de 60 días: no documentado | Comprobación en uso | Fiabilidad del aviso anual |
 | H8 | Accesibilidad de Pages CMS 2.1.8: sin información; y cómo se entra en el panel local para la pausa de Playwright | T030 de la 001 | SC-009 |
 | H9 | Qué guarda Pages CMS como «datos técnicos de la sesión» (p. ej. si guarda IP o navegador): no comprobado; la privacidad debe decirlo (FR-020, FR-021) | T030 de la 001 | Texto de `/privacidad/` |
-| H10 | Fecha de preparación de la declaración y fecha de su primera situación: se fijan al integrar | Michel | Nada |
-| H11 | Cómo se anota el visto bueno de la dirección en la PR sin datos personales (¿comentario de Michel citando el cargo y la fecha?) | Michel / dirección | FR-024a |
+| H10 | Fecha de preparación de la declaración y fecha de su primera situación: se fijan al integrar | Webmaster | Nada |
+| H11 | Cómo se anota el visto bueno de la dirección en la PR sin datos personales (¿comentario del webmaster citando el cargo y la fecha?) | Webmaster / dirección | FR-024a |
 | H12 | La spec cita «ESTADO.md, 2026-11-19» para Fráncfort, pero ESTADO.md no lo recoge; sí el ADR 0010 y el H4 del plan de la 001 | Sesión principal | Resuelto: ESTADO.md recoge ya «El VPS está en Fráncfort (Alemania), dentro de la UE» (2026-11-19) |
-| H13 | Quién recibe por el canal de accesibilidad el contenido de quien no puede usar el panel y cómo se cuentan los 5 días lectivos (calendario escolar) | Centro / Michel | Resuelto: los 5 días lectivos se cuentan desde que el contenido llega al canal de accesibilidad, según el calendario escolar de Aragón; quien lo recibe por el canal lo pasa a quien mantiene la web |
+| H13 | Quién recibe por el canal de accesibilidad el contenido de quien no puede usar el panel y cómo se cuentan los 5 días lectivos (calendario escolar) | Centro / webmaster | Resuelto: los 5 días lectivos se cuentan desde que el contenido llega al canal de accesibilidad, según el calendario escolar de Aragón; quien lo recibe por el canal lo pasa a quien mantiene la web |
 
 ## Notas del flujo de Spec Kit
 

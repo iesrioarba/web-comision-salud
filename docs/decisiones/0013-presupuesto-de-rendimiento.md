@@ -50,7 +50,7 @@ Bloquea «comprobar» si no se cumple.
   artefacto de Actions.
 
 **Comprobación a mano**, una vez por funcionalidad: la página del reto en un móvil
-Android de gama baja real con la red limitada. HUECO: qué móvil (lo decide Michel).
+Android de gama baja real con la red limitada. HUECO: qué móvil (lo decide el webmaster).
 
 ## Alternativas consideradas
 | Opción | Coste | Riesgo |
