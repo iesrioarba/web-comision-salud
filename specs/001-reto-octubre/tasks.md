@@ -1097,7 +1097,7 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - P6: `texts.pestanaNueva` se expone pero ninguna plantilla lo usa (`materialLinkText` usa la constante): quitarlo o usarlo.
   - P7 (rigor de prueba): el `details` solo se abre con Enter en las pruebas (Espacio, comprobado a mano por el revisor), y axe con el texto abierto solo se pasa en `completo`.
 - **Para la fase 7** (revisión de la PR #58, contenido del reto de noviembre, 2026-12-17; ninguno bloqueante):
-  - N1: `version_texto` de «¿Cosas de alumnas? ¿Cosas de alumnos?» dice «…mejora la convivencia **y** construye una sociedad más justa»; la imagen tiene cuatro recuadros sueltos y ninguno lleva «y». Es la única palabra añadida en las tres infografías; no cambia el sentido. Quitarla o separar los cuatro recuadros como frases (el texto sale de la orden del webmaster).
+  - N1 (RESUELTO el 2026-12-17: el párrafo queda como cuatro frases sueltas, sin «y»): `version_texto` de «¿Cosas de alumnas? ¿Cosas de alumnos?» decía «…mejora la convivencia **y** construye una sociedad más justa»; la imagen tiene cuatro recuadros sueltos y ninguno lleva «y». Es la única palabra añadida en las tres infografías; no cambia el sentido. Quitarla o separar los cuatro recuadros como frases (el texto sale de la orden del webmaster).
   - N2 (para la comisión): la cabecera de `ficha-alumnado.pdf` dice «PROYECTO COMUNIDAD TAUSTE S» (igual que en octubre; la guía y la carta dicen «PROYECTO DE SALUD INTEGRAL»). Decidir si se unifica.
   - N3 (para la comisión): la ficha dice «Entrega esta ficha firmada» pero no tiene campo de firma.
   - N4: `infografia-corresponsabilidad.png` pesa 1,9 MB (dentro del límite de 10 MB del ADR 0013); un JPG más ligero ayudaría a quien la abra desde el móvil.
