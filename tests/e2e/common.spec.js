@@ -134,6 +134,26 @@ test('reflujo: a 320 px no hay desplazamiento horizontal', async ({ page }, test
   });
 });
 
+// Un título largo del reto no debe forzar el desplazamiento horizontal. La fuente
+// se fija a monospace para no depender de las fuentes del sistema de cada máquina.
+test('reflujo: a 320 px el título largo del reto no desborda', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'completo', 'Solo en el proyecto completo');
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await page.locator('.challenge > h2').evaluate((h2) => {
+    h2.textContent = 'La balanza de la corresponsabilidad';
+    h2.style.fontFamily = 'monospace';
+  });
+  const [scroll, client] = await page.evaluate(() => [
+    document.documentElement.scrollWidth,
+    document.documentElement.clientWidth,
+  ]);
+  expect(
+    scroll,
+    `Reflujo a 320 px (WCAG 1.4.10) con el título largo del reto: scrollWidth ${scroll} > clientWidth ${client}`,
+  ).toBeLessThanOrEqual(client);
+});
+
 test('nav: aria-current="page" solo en el enlace de la página actual', async ({ page }, testInfo) => {
   await eachPage(testInfo, page, 'nav aria-current', async (url) => {
     const entries = await page.locator('nav a').evaluateAll((els) =>
