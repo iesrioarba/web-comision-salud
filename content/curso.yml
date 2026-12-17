@@ -11,6 +11,6 @@ meses:
   - { mes: mayo, tema: "Gestión del estrés" }
   - { mes: junio, tema: "Ecosalud" }
 # Reto en curso: ruta del fichero del reto, o vacío si no hay reto en curso (FR-029).
-en_curso: "content/retos/2026-2027-octubre.yml"
+en_curso: "content/retos/2026-2027-noviembre.yml"
 # Solo se usa cuando en_curso está vacío.
 proximo_mes: ""

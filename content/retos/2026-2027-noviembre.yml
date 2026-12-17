@@ -1,0 +1,165 @@
+# Reto de noviembre de 2026.
+curso: "2026-2027"
+mes: noviembre
+estado: publicado
+nombre: "La balanza de la corresponsabilidad"
+objetivo: >-
+  Hacer visibles las tareas de casa y también su planificación (la carga mental), y
+  entender que ser corresponsable, es decir, asumir una tarea de principio a fin sin que
+  nadie tenga que recordarla, es clave para la igualdad y el bienestar.
+descripcion: >-
+  Observar cómo se reparten las tareas en casa, hablarlo en familia y asumir una
+  responsabilidad concreta de principio a fin.
+pasos:
+  - "¿Qué tareas y gestiones se realizan?"
+  - "¿Cómo se distribuyen y cómo nos afecta?"
+  - "¿Cómo lo vive cada persona?"
+  - "¿Qué compromiso asumimos?"
+fuentes:
+  - titulo: "Padres y madres corresponsables, ¿una utopía real? (CSIC, Ciencia para llevar)"
+    url: "https://www.ih.csic.es/es/article/padres-madres-corresponsables-utopia-real-entrada-ciencia-llevar-blog-csic-periodico-20"
+  - titulo: "Educar en la corresponsabilidad. Propuestas para la familia y la escuela (CEAPA)"
+    url: "https://ceapa.es/wp-content/uploads/2021/03/22-EDUCAR-EN-LA-CORRESPONSABILIDAD.pdf"
+motriz:
+  nombre: "The Chair Challenge"
+  descripcion: >-
+    Introduce el tema del mes: la igualdad y la corresponsabilidad en las tareas
+    domésticas. Su lema: «Cada cuerpo es distinto, las oportunidades son las mismas».
+  fecha: "2026-11-13"
+  hora: "11:15"
+  lugar: "Gimnasio"
+  desde: "2026-11-09"
+  hasta: "2026-11-13"
+tutoria:
+  nombre: ""               # sin nombre propio → «Reto de tutoría»
+  descripcion: |-
+    Dos sesiones de 45-50 minutos separadas por una semana de práctica autónoma.
+
+    En la primera se presenta el reto y se entrega la ficha. Durante la semana, cada
+    alumno/a analiza una tarea de su casa, lo habla con su familia y asume una
+    responsabilidad. En la segunda se pone en común.
+  adaptado_por_etapas: true
+  desde: "2026-11-16"
+  hasta: "2026-11-27"
+  materiales:
+    - titulo: "Guía del tutor/a"
+      tipo: documento
+      destinatario: tutores
+      archivo: "/materiales/2026-2027-noviembre/guia-tutoria.pdf"
+    - titulo: "Ficha del alumnado"
+      tipo: ficha
+      destinatario: alumnado
+      archivo: "/materiales/2026-2027-noviembre/ficha-alumnado.pdf"
+    - titulo: "Infografía «Compartir las tareas, cuidar la salud»"
+      tipo: infografia
+      destinatario: todo-el-centro
+      archivo: "/materiales/2026-2027-noviembre/infografia-corresponsabilidad.png"
+      version_texto: |-
+        Compartir las tareas, cuidar la salud
+
+        La corresponsabilidad en las tareas domésticas también es salud
+
+        Menos estrés, más bienestar. Cuando las tareas se reparten de forma justa, disminuye el estrés y la sensación de agobio, especialmente en quienes suelen asumir más responsabilidades.
+
+        Mejor salud física. Compartir las tareas evita sobrecargas y previene problemas derivados del esfuerzo repetitivo, como dolores de espalda, lesiones o fatiga crónica.
+
+        Más tiempo para ti. Repartir las tareas te da tiempo libre para estudiar, hacer deporte, descansar o disfrutar con tu gente. Un equilibrio en las responsabilidades mejora tu calidad de vida.
+
+        Mejores relaciones. La corresponsabilidad fomenta el respeto, la cooperación y el reparto justo, evitando conflictos y creando un ambiente más sano y positivo en casa.
+
+        Salud mental más fuerte. Sentir que todos colaboran reduce la carga mental, mejora la autoestima y disminuye la ansiedad. Además, nos enseña a ser más empáticos y solidarios.
+
+        Una sociedad más saludable. La corresponsabilidad en casa también construye una sociedad más igualitaria, donde todas las personas tienen las mismas oportunidades de cuidar, trabajar y disfrutar de su tiempo.
+
+        En el centro de la imagen: La corresponsabilidad en las tareas domésticas cuida tu salud.
+
+        En resumen… Compartir las tareas domésticas es un pequeño gesto con grandes beneficios para tu salud física, mental y social.
+
+        ¡La igualdad también se vive en casa!
+    - titulo: "Infografía «¿Cosas de alumnas? ¿Cosas de alumnos?»"
+      tipo: infografia
+      destinatario: todo-el-centro
+      archivo: "/materiales/2026-2027-noviembre/infografia-cosas-de-alumnas-y-alumnos.jpg"
+      version_texto: |-
+        ¿Cosas de alumnas? ¿Cosas de alumnos? ¡Es hora de romper los estereotipos!
+
+        Estereotipos sobre las alumnas («Cosas de alumnas»): deportes «de chicas» (baile, gimnasia…); interés por la moda y la estética; ser sensible y expresar emociones; estudiar letras o cuidar; llevar el pelo largo; participar menos en deportes de contacto.
+
+        Estereotipos sobre los alumnos («Cosas de alumnos»): deportes «de chicos» (fútbol, baloncesto…); interés por la tecnología y los videojuegos; ser fuerte y no mostrar emociones; estudiar ciencias o mates; tener el pelo corto; liderar y tomar la iniciativa.
+
+        La igualdad nos hace más libres: nos permite elegir sin miedo, enriquece nuestro talento, mejora la convivencia y construye una sociedad más justa.
+
+        ¿Qué podemos hacer?
+
+        Cuestiona los estereotipos cuando los escuches.
+
+        Anima a tus amigas y amigos a probar actividades nuevas.
+
+        Valora las capacidades de cada persona, sin importar su género.
+
+        Reparte las tareas y responsabilidades por igual.
+
+        Sé un ejemplo de respeto e igualdad.
+
+        Igualdad en todo: en el deporte, en los estudios y en la vida.
+    - titulo: "Infografía «Libera tu mente»"
+      tipo: infografia
+      destinatario: todo-el-centro
+      archivo: "/materiales/2026-2027-noviembre/infografia-libera-tu-mente.jpg"
+      version_texto: |-
+        Libera tu mente: rompe los estereotipos de género y roles sexistas
+
+        ¿Qué son?
+
+        Estereotipos de género: ideas simplificadas sobre cómo deben ser hombres y mujeres.
+
+        Roles sexistas: comportamientos y tareas tradicionales asignados por género.
+
+        ¿Dónde los vemos?
+
+        Medios de comunicación: influencia de redes, TV, publicidad con clichés.
+
+        Familia y escuela: expectativas de padres, maestros y amigos.
+
+        Juguetes y productos: pasillos divididos por colores, mensajes limitantes.
+
+        Moldes antiguos (y falsos)
+
+        Masculino tradicional: fuerte, no llora, líder, competitivo, deportes, racional.
+
+        Femenino tradicional: delicada, sensible, cuidadora, cooperativa, moda, emocional.
+
+        ¿Qué consecuencias tienen?
+
+        Limitan tus opciones: cerrar puertas a estudios, hobbies y carreras.
+
+        Presión y estrés social: sensación de no encajar si eres diferente.
+
+        Autoestima baja: no sentirte suficiente por no cumplir expectativas.
+
+        Desigualdad: fomentan brechas y discriminación injustas.
+
+        ¡Pasa a la acción!
+
+        Cuestiona lo que ves: analiza mensajes sexistas en redes y medios.
+
+        Apoya a tus amigos/as: anima a otros a romper los roles tradicionales.
+
+        Sé tú mismo/a: elige tus actividades y estilo sin importar el género.
+
+        Usa lenguaje inclusivo: habla con respeto y evita generalizaciones de género.
+
+        ¡Juntos hacia la igualdad y libertad!
+familia:
+  nombre: ""               # → «Reto en familia»
+  descripcion: |-
+    Una conversación en casa de 15 a 20 minutos sobre las tareas que no se ven y cómo se
+    reparten. Al final, el alumno o la alumna asume una tarea de principio a fin. El
+    justificante se devuelve en papel o por la plataforma educativa.
+  desde: "2026-11-23"
+  hasta: "2026-11-27"
+  materiales:
+    - titulo: "Carta y justificante para las familias"
+      tipo: justificante
+      destinatario: familias
+      archivo: "/materiales/2026-2027-noviembre/carta-y-justificante-familias.pdf"
