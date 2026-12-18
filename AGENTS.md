@@ -123,6 +123,11 @@ Un grupo es una rama con una o varias tareas de `tasks.md`. Lo orquesta la sesi�
    `.gitignore`). Contiene las salidas reales (rojo, verde, códigos de salida), los
    hallazgos del revisor y cómo se resolvieron, y lo anotado para la fase 7. Sin
    resúmenes donde hay salidas.
+8. El grupo no está terminado hasta que Actions sale en verde en la PR
+   (`gh pr checks --watch`). Si falla, se diagnostica con `gh run view --log-failed`
+   antes de informar al webmaster.
+9. Después de que el webmaster integre, se comprueba que `desplegar` sale en verde
+   en `main` (`gh run list --branch main`); si falla, se diagnostica y se informa.
 
 Puertas del webmaster (la sesión principal para y pregunta):
 - decisiones de producto, legales o de privacidad;
