@@ -1106,3 +1106,8 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
 - **Para la fase 7** (revisión del arreglo de reflujo del título del reto, PR #58, 2026-12-17; ninguno bloqueante):
   - N7: el comentario de la prueba `reflujo: a 320 px el título largo del reto no desborda` (`tests/e2e/common.spec.js`) dice que `monospace` evita depender de las fuentes del sistema; en realidad `monospace` también cambia según la máquina (DejaVu Sans Mono en Linux, Menlo o Courier en macOS), aunque todas miden ~0,6 em por carácter y la prueba falla sin el arreglo con cualquiera. Precisar el comentario («fuente de ancho fijo, ancha en cualquier sistema»).
   - N8: `hyphens: auto` depende del diccionario de guiones de `es` del navegador; sin él, Chromium parte la palabra sin guion gracias a `overflow-wrap: break-word` del `body`. Lo que evita el desbordamiento es `min-width: 0`; `hyphens: auto` solo mejora la presentación. Entre 480 y 600 px el título conserva `hyphens: manual` y tampoco desborda.
+- **Para la fase 7** (revisión de la PR #59, aviso a Easypanel, 2026-12-18; ninguno bloqueante):
+  - N9: si el registro de `desplegar` muestra `HTTP 200` con código de curl 28, el aviso sí llegó (cuerpo cortado) y los reintentos lo habrán repetido; está comprobado en local, no en el ejecutor.
+  - N10: `${http:-desconocido}` casi nunca se usa (curl escribe `000`); solo cosmético.
+  - N11: AGENTS.md, paso 9: `gh run list` no muestra el trabajo `desplegar`; hace falta `gh run view <id>`. Aclarar el texto y qué hacer si el entorno `produccion` espera una aprobación.
+  - N12: no está comprobado cómo trata Easypanel dos avisos seguidos (pregunta para el webmaster).

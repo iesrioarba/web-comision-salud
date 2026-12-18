@@ -73,4 +73,19 @@ jobs:
       - name: Avisar a Easypanel
         env:
           EASYPANEL_DEPLOY_URL: ${{ secrets.EASYPANEL_DEPLOY_URL }}
-        run: curl --fail --silent --show-error --max-time 30 "$EASYPANEL_DEPLOY_URL" > /dev/null
+        run: |
+          # El repositorio es público: ni la URL ni el host pueden salir en el registro.
+          # Por eso se descarta la salida de errores de curl (nombra el host) y solo se
+          # escriben códigos y tiempos. --max-time se reinicia en cada intento.
+          # --retry reintenta solo ante tiempo agotado y HTTP 408, 429, 500, 502, 503 y 504.
+          inicio=$SECONDS
+          codigo=0
+          medidas=$(curl --fail --silent --output /dev/null \
+            --connect-timeout 10 --max-time 60 \
+            --retry 2 --retry-delay 20 \
+            --write-out '%{response_code} %{time_connect} %{time_total}' \
+            "$EASYPANEL_DEPLOY_URL" 2>/dev/null) || codigo=$?
+          read -r http conexion total <<< "$medidas"
+          echo "curl: código de salida ${codigo}, HTTP ${http:-desconocido}, conexión ${conexion:-?} s, total ${total:-?} s (último intento)"
+          echo "Paso completo, con reintentos: $((SECONDS - inicio)) s"
+          exit "$codigo"

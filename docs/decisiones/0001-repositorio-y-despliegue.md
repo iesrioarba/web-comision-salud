@@ -27,3 +27,23 @@ quieren usar GitHub para sus propios proyectos. Se aloja en una VPS con Easypane
 - Nunca se despliega código que no pase las comprobaciones.
 - El relevo del webmaster se hace añadiendo a la persona nueva como propietaria y
   quitando a la anterior, sin pasar contraseñas.
+
+## Enmienda (2026-12-18): el aviso a Easypanel tolera fallos transitorios
+- Motivo: el paso «Avisar a Easypanel» de `desplegar` falló dos veces en `main` con el
+  código 28 de curl, «Connection timed out after 30002 milliseconds» (ejecuciones del
+  2026-12-16 y del 2026-12-18, primer intento, con ejecutores en regiones
+  distintas; la repetición del 2026-12-18 funcionó). El mensaje indica que el
+  tiempo se agotó antes de completar la conexión (DNS, TCP o TLS); el registro no dice
+  cuál de ellas, ni si falla el ejecutor o el servidor.
+- Cambio: tiempo límite de conexión de 10 s y de 60 s por intento (curl los reinicia
+  en cada intento); hasta 2 reintentos con 20 s de espera, solo ante lo que `--retry`
+  considera transitorio (tiempo agotado y HTTP 408, 429, 500, 502, 503 y 504; no la
+  conexión rechazada). Al terminar se escribe el código de curl, el código HTTP, el
+  tiempo de conexión y el total.
+- Seguridad: el repositorio es público, así que se descarta la salida de errores de
+  curl (nombra el host) y solo se escriben códigos y tiempos. Si fallan todos los
+  intentos, el paso sigue fallando en rojo; no hay `continue-on-error`.
+  `permissions: {}` no cambia.
+- Un reintento puede llegar a Easypanel aunque el primer aviso sí hubiera llegado (la
+  respuesta se pierde, la petición no). Easypanel compila el `HEAD` de `main` (ADR 0007),
+  pero no está comprobado cómo trata dos avisos seguidos.
