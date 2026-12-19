@@ -73,7 +73,8 @@ lo que no se ha podido comprobar en la documentación está marcado como «compr
   iconos o ilustraciones. Ficha, justificante y
   documento: solo PDF. Cartel e infografía: PDF, PNG o JPG.»), `version_texto` (text;
   descripción «Obligatorio si es una infografía: copia aquí todo su texto, en el mismo
-  orden»).
+  orden»), `hecho_con_ia` (boolean; descripción «Marca Sí si la imagen se ha hecho con
+  ayuda de IA. Solo para carteles e infografías.»; FR-031, ADR 0020).
 - **Formato según el tipo**: PNG y JPG solo se admiten si `tipo` es `cartel` o
   `infografia`; en `documento`, `ficha` y `justificante`, solo PDF. El panel NO puede
   imponerlo: la opción `extensions` del campo `file` es fija por campo y no depende del

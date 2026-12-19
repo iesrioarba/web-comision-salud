@@ -123,7 +123,8 @@
             { "type": "string", "pattern": "^/materiales/(?!.*\\.\\.)[A-Za-z0-9._/-]+\\.([pP][dD][fF]|[pP][nN][gG]|[jJ][pP][eE]?[gG])$" }
           ]
         },
-        "version_texto": { "anyOf": [{ "$ref": "#/$defs/vacio" }, { "type": "string", "maxLength": 3000 }] }
+        "version_texto": { "anyOf": [{ "$ref": "#/$defs/vacio" }, { "type": "string", "maxLength": 3000 }] },
+        "hecho_con_ia": { "anyOf": [{ "$ref": "#/$defs/vacio" }, { "type": "boolean" }] }
       },
       "allOf": [
         {
@@ -147,6 +148,18 @@
                   { "type": "string", "pattern": "\\.[pP][dD][fF]$" }
                 ]
               }
+            }
+          }
+        },
+        {
+          "$comment": "El aviso de imagen hecha con IA solo se marca en carteles e infografías (FR-031, ADR 0020).",
+          "if": {
+            "required": ["tipo"],
+            "properties": { "tipo": { "enum": ["documento", "ficha", "justificante"] } }
+          },
+          "then": {
+            "properties": {
+              "hecho_con_ia": { "anyOf": [{ "$ref": "#/$defs/vacio" }, { "const": false }] }
             }
           }
         }

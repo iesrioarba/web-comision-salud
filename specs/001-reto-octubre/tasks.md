@@ -892,7 +892,8 @@ antes de integrar (cierre de historia).
 
 - [ ] T048 Revisar los textos fijos de las plantillas con la comisión (FR-025) y el proceso de revisión del contenido (FR-027) en `src/` y `docs/guia-publicar.md` (comprobación manual)
   - **Depende de**: T046, T039
-  - **Hecho cuando**: la comisión confirma que los textos fijos («Por confirmar», «Disponible próximamente», semanas, «Para quién», avisos de entrega y de etapas, «Próximo reto», «No es el reto en curso») son claros para alumnado de 12 a 20 años y familias; los cambios que pida son tareas nuevas.
+  - **Hecho cuando**: la comisión confirma que los textos fijos («Por confirmar», «Disponible próximamente», semanas, «Para quién», avisos de entrega y de etapas, «Próximo reto», «No es el reto en curso») son claros para alumnado de 12 a 20 años y familias; la comisión revisa también el contenido de las cuatro infografías (la de octubre y las tres de noviembre): que sea correcto y adecuado, no solo la ortografía (FR-027, ADR 0020); los cambios que pida son tareas nuevas.
+  - **Quién responde**: la comisión como grupo, con los miembros disponibles en cada momento, sin nombres; la fecha de la revisión se anota en ESTADO.md (decisión del 2026-12-19).
   - **Comprobación**: lista de textos revisados con «de acuerdo» o el cambio pedido.
 
 - [ ] T049 Pruebas con personas SC-001, SC-002 y SC-003 (comprobación manual, fase 7)
@@ -900,6 +901,13 @@ antes de integrar (cierre de historia).
   - **Pasos**: SC-001 con al menos 5 personas (alumnado, familias y tutores/as), sin recoger datos personales (solo «sí/no» y tiempo); SC-002 un tutor/a descarga la guía en < 1 minuto (necesita el fichero real, H8); SC-003 una persona de la comisión publica un reto de prueba completo en < 30 minutos solo con la guía.
   - **Hecho cuando**: los tres criterios tienen resultado medido.
   - **Comprobación**: tabla con resultados agregados, sin nombres.
+
+- [ ] T051 Aviso de las imágenes hechas con IA en cada material (FR-031, ADR 0020)
+  - **Rama**: `tarea/001-T051-aviso-ia` · **Depende de**: T019, T021 y T047 · No es requisito de T050.
+  - **Objetivo**: decisión del webmaster (2026-12-19). Campo opcional `hecho_con_ia` (sí/no) del material, vacío o ausente = no; `true` solo en `cartel` e `infografia` (esquema: tercer elemento del `allOf` de `material`, sin cambiar el orden de los otros dos, porque el validador reconoce M7 por `/allOf/1/then/`; mensaje «Solo se marca en carteles e infografías.»). Si es `true`, justo después de «Para: …», `<p class="ai-notice">` con el icono básico oficial de la UE en un `<img alt="">` (decorativo, 24 px) y el texto «Imagen creada con ayuda de IA» (`texts.avisoIa`, en la capa de datos como `avisoIa`, el texto o `null`); contracts/paginas-web.md, «Material». Contenido: los cinco materiales hechos con IA (el cartel del reto motriz y la infografía de octubre; las tres infografías de noviembre).
+  - **Ficheros**: `schemas/reto.schema.json` y su copia en `contracts/`, la fixture `completo` (noviembre), `src/assets/img/eu-ai-label-basic.svg` (nuevo, el SVG oficial sin cambios), `eleventy.config.js` (copia de `src/assets/img`), `src/lib/texts.js`, `src/lib/content.js`, `scripts/validate-content.js`, `src/_includes/partials/material.njk`, `src/assets/css/main.css`, las pruebas unitarias y e2e de materiales, y `content/retos/2026-2027-octubre.yml` y `2026-2027-noviembre.yml`. Nada de `content/materiales/`, `nginx/` ni la CSP.
+  - **Hecho cuando**: las pruebas nuevas pasan de rojo a verde; el aviso sale en los cinco materiales y en ninguno más; el icono se sirve del mismo origen como `image/svg+xml` y no se anuncia; `npm run comprobar` sigue en verde.
+  - **Comprobación**: `npm run comprobar` con código 0; tras `npm run build`, `grep -o 'class="ai-notice"' _site/retos/2026-2027/octubre/index.html | wc -l` → 2 y en noviembre → 3; `git diff --stat origin/main -- content/materiales` vacío; capturas a 1280 y 320 px; el SVG sin `<script>`, sin atributos `on…` ni referencias externas; recorrido con teclado y lector de pantalla (el aviso se oye una vez y el icono no) descrito en la PR; revisión del subagente `revisor` sobre la PR.
 
 - [ ] T050 Estreno: lista previa a producción (decisión del webmaster) y, como último paso, quitar el `noindex` de `src/_includes/layouts/base.njk` y la cabecera `X-Robots-Tag` de `nginx/default.conf`
   - **Rama**: `tarea/001-T050-estreno` (solo para el último paso) · **Depende de**: T047 y la funcionalidad 002 (páginas legales) integrada en `main`, publicada y al día
@@ -1042,6 +1050,7 @@ Rama: "tarea/001-T005-formato"      # T005 (pruebas en rojo) → T008
 | FR-028 | T016, T017, T042 |
 | FR-029 | T007, T042, T044 |
 | FR-030 | T015, T016 |
+| FR-031 | T051 |
 | SC-001 | T049 |
 | SC-002 | T049 |
 | SC-003 | T039, T041, T049 |
@@ -1102,7 +1111,7 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - R6 (decisión del webmaster): el cartel conserva la marca de contenido generado por IA en
     el XMP, y a la infografía se le quitaron las credenciales C2PA con los metadatos.
     Decidir un criterio común (¿declarar el origen sintético? Reglamento europeo de IA,
-    art. 50).
+    art. 50). RESUELTO el 2026-12-19 por T051 y el ADR 0020.
   - R7: la cabecera de `content/retos/2026-2027-octubre.yml` sigue diciendo «Ejemplo de
     contrato».
   - Comprobar los PDF con PAC o con un lector de pantalla real (NVDA con Acrobat,
@@ -1121,7 +1130,7 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - N3 (para la comisión): la ficha dice «Entrega esta ficha firmada» pero no tiene campo de firma.
   - N4: `infografia-corresponsabilidad.png` pesa 1,9 MB (dentro del límite de 10 MB del ADR 0013); un JPG más ligero ayudaría a quien la abra desde el móvil.
   - N5: sin comprobar con PAC o lector de pantalla real los tres PDF nuevos (ver nota de la PR #50); el revisor solo ha usado veraPDF y la estructura. Los PDF de LibreOffice siguen sin listas etiquetadas (R3 de la PR #50).
-  - N6: las tres infografías conservan las credenciales C2PA (marcas de contenido generado por IA), a diferencia de la de octubre (R6 de la PR #50): decidir el criterio común.
+  - N6: las tres infografías conservan las credenciales C2PA (marcas de contenido generado por IA), a diferencia de la de octubre (R6 de la PR #50): decidir el criterio común. RESUELTO el 2026-12-19 por T051 y el ADR 0020.
 - **Para la fase 7** (revisión del arreglo de reflujo del título del reto, PR #58, 2026-12-17; ninguno bloqueante):
   - N7: el comentario de la prueba `reflujo: a 320 px el título largo del reto no desborda` (`tests/e2e/common.spec.js`) dice que `monospace` evita depender de las fuentes del sistema; en realidad `monospace` también cambia según la máquina (DejaVu Sans Mono en Linux, Menlo o Courier en macOS), aunque todas miden ~0,6 em por carácter y la prueba falla sin el arreglo con cualquiera. Precisar el comentario («fuente de ancho fijo, ancha en cualquier sistema»).
   - N8: `hyphens: auto` depende del diccionario de guiones de `es` del navegador; sin él, Chromium parte la palabra sin guion gracias a `overflow-wrap: break-word` del `body`. Lo que evita el desbordamiento es `min-width: 0`; `hyphens: auto` solo mejora la presentación. Entre 480 y 600 px el título conserva `hyphens: manual` y tampoco desborda.
