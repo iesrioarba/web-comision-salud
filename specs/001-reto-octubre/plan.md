@@ -289,7 +289,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 | H11 | Declaración de accesibilidad (principio I) y, si procede, información de privacidad (ADR 0010): no están en la especificación 001. **Decidido (2026-11-19):** van en la funcionalidad nueva 002 (páginas legales), que se integra en `main` antes que la imagen nueva (T023) y está publicada y al día en el estreno (T050) | Webmaster | T023 y estreno |
 | H12 | Navegación global y qué más contiene la web además del reto (cabecera, pie, otras secciones) | Webmaster | Diseño |
 | H13 | Diseño visual (colores, tipografía, disposición) | Skill `frontend-design`, después | Aspecto, no funcionamiento |
-| H14 | Móvil real para la prueba manual de SC-006 | Webmaster | Quickstart C3 |
+| H14 | **Resuelto (2026-12-18).** Móvil real para la prueba manual de SC-006: Google Pixel 10 (Android 17), el mismo que se usó con TalkBack | Webmaster | Quickstart C3 |
 | H15 | Entorno de pruebas para el panel: Pages CMS lee `.pages.yml` por rama, así que se prueba en una rama de pruebas (comprobarlo en la fase 6) | Webmaster / implementación (fase 6) | Quickstart D6 |
 | H16 | Comportamiento de Easypanel si falla la compilación; cómo guarda Pages CMS los campos vacíos; si fija listas de 9 elementos y carpetas por reto | Implementación (fase 6), con el VPS y el panel reales | Confianza en la defensa en profundidad |
 | H17 | Consulta al DPD sobre los datos de quienes editan (ESTADO.md solo la exige para alumnado) | Webmaster | ADR 0010 |

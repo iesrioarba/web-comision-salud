@@ -50,19 +50,25 @@ salir. Los nombres de los scripts son los del plan (ADR 0014).
 
 ## C · Comprobaciones a mano (obligatorias, principio I y SC-004)
 
+Las páginas de reto se prueban con el reto en curso, no siempre con octubre.
+
 1. **Teclado**: en `/`, `/calendario/` y `/retos/2026-2027/octubre/`, recorrer todo con Tab
    y Mayús+Tab. Esperado: foco siempre visible, orden lógico, todo alcanzable, nada
-   atrapa el foco, «Saltar al contenido» funciona.
+   atrapa el foco, «Saltar al contenido» funciona. Llegar con Tab a «Ver el texto de la
+   infografía», abrirlo y cerrarlo con Enter y con Espacio, con el foco siempre visible.
 2. **Lector de pantalla**: NVDA con Firefox (Windows) o VoiceOver con Safari (macOS/iOS),
    y TalkBack (Android). Esperado: se oyen el tema, el nombre del reto, los tres retos
    con su semana y los datos del motriz; cada material dice qué es, para quién, formato y
    tamaño; «(sitio externo)» se lee en el enlace al Genially; la infografía se lee entera
-   como texto.
+   como texto. El enlace de cada material dice «se abre en una pestaña nueva»; el
+   desplegable se anuncia como contraído o expandido y, abierto, se lee entero.
 3. **Móvil modesto** (HUECO: modelo): con la red limitada a «Slow 4G», el tema y los tres
    retos se leen en menos de 3 s (SC-006).
 4. **Impresión**: imprimir `/retos/2026-2027/octubre/` a PDF. Esperado: solo el contenido,
-   legible, sin menús.
-5. **Zoom y reflujo**: al 200 % y a 320 px de ancho, sin desplazamiento horizontal.
+   legible, sin menús. El texto plegado de las infografías también se imprime; probar en
+   Chrome, Safari y Firefox.
+5. **Zoom y reflujo**: al 200 % y a 320 px de ancho, y al 400 % en una ventana de 1280 px,
+   sin desplazamiento horizontal.
 6. **Materiales** (FR-009): abrir cada PDF de octubre y comprobar que tiene texto
    seleccionable (no es una imagen escaneada) o una alternativa accesible en la web.
 
