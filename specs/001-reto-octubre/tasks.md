@@ -866,11 +866,29 @@ antes de integrar (cierre de historia).
 
 **Purpose**: comprobaciones a mano, pruebas con personas y estreno.
 
-- [ ] T047 Comprobaciones a mano C1 a C6 de `specs/001-reto-octubre/quickstart.md` (comprobación manual; resultados en la PR de cierre o en ESTADO.md)
+- [x] T047 Comprobaciones a mano C1 a C6 de `specs/001-reto-octubre/quickstart.md` (comprobación manual; resultados en la PR de cierre o en ESTADO.md)
   - **Depende de**: T046 (y T021 si el diseño ya está aplicado; si no, repetir tras T021)
-  - **Pasos**: C1 teclado en `/`, `/calendario/`, `/retos/2026-2027/octubre/`, `/accesibilidad/`, `/aviso-legal/` y `/privacidad/`; C2 NVDA + Firefox o VoiceOver + Safari, y TalkBack, en esas mismas páginas; C3 móvil modesto con «Slow 4G» (HUECO H14: modelo); C4 impresión, también de las tres páginas legales (su resultado actualiza la declaración en 002-T031); C5 zoom 200 % y 320 px; C6 cada PDF de octubre con texto seleccionable o alternativa (FR-009; necesita los materiales reales, H8).
+  - **Pasos**: C1 teclado en `/`, `/calendario/`, `/retos/2026-2027/octubre/`, `/accesibilidad/`, `/aviso-legal/` y `/privacidad/`; C2 NVDA + Firefox o VoiceOver + Safari, y TalkBack, en esas mismas páginas; C3 móvil modesto con «Slow 4G» (H14 resuelto: aceptado sin móvil de gama baja: prueba real en un Pixel 10 (gama alta) y gama baja simulada con Lighthouse); C4 impresión, también de las tres páginas legales (su resultado actualiza la declaración en 002-T031); C5 zoom 200 % y 320 px; C6 cada PDF de octubre con texto seleccionable o alternativa (FR-009; necesita los materiales reales, H8).
   - **Hecho cuando**: los seis puntos tienen resultado; lo que falle se convierte en tarea nueva.
   - **Comprobación**: tabla de resultados con navegador, lector y dispositivo usados.
+  - **Resultado (2026-12-18)**: todo sobre la web desplegada y hecho por el webmaster, salvo C6.
+
+| Punto | Páginas | Con qué | Resultado |
+|---|---|---|---|
+| C1 teclado | Inicio, El tablero, noviembre | Chrome 159.0.8154.108 (macOS 27.0.1), 2026-12-18 | OK |
+| C2 lector de pantalla | Inicio, El tablero, octubre y las tres legales | VoiceOver + Safari, iPhone 15, iOS 26.3, 2026-12-16 (con octubre como reto en curso) | OK |
+| C2 lector de pantalla | Web desplegada | NVDA 2026.3.2 + Chrome 159.0.8154.113, Windows 11 26H2 (compilación 26300.10253), 2026-12-18 | OK |
+| C2 lector de pantalla | Web desplegada | TalkBack, Google Pixel 10, Android 17 (CP4A.261205.008.B3), 2026-12-18 | OK |
+| C3 red lenta | Inicio | Chrome 159.0.8154.108 (macOS 27.0.1), «Slow 4G» simulada, 2026-12-18 | OK, menos de 3 s |
+| C3 red lenta | Web desplegada | Móvil real de gama alta: Google Pixel 10, Android 17, 2026-12-18 | OK, menos de 3 s |
+| C3 red lenta | Inicio | Lighthouse en `npm run comprobar`: móvil simulado, red lenta (150 ms, 1,6 Mbps) y procesador 4 veces más lento, 2026-12-18 | OK, 0,8 s (LCP) |
+| C4 impresión | noviembre | Safari 27.0.1 (macOS 27.0.1), 2026-12-18 | OK |
+| C4 impresión | Texto plegado de la infografía | Firefox 161.0 (macOS 27.0.1), 2026-12-18 | OK |
+| C5 zoom 200 % y 400 % | Inicio, El tablero, noviembre | Chrome 159.0.8154.108 (macOS 27.0.1), 2026-12-18 | OK |
+| C6 PDF con texto | los 7 PDF de octubre y noviembre | extracción de texto, por el mentor, 2026-12-18 | OK |
+
+  - Las páginas legales: C1, C3 y C5 equivalentes ya hechas en 002-T025.
+  - **H14 resuelto**: aceptado sin móvil de gama baja: prueba real en un Pixel 10 (gama alta) y gama baja simulada con Lighthouse.
 
 - [ ] T048 Revisar los textos fijos de las plantillas con la comisión (FR-025) y el proceso de revisión del contenido (FR-027) en `src/` y `docs/guia-publicar.md` (comprobación manual)
   - **Depende de**: T046, T039
@@ -884,7 +902,8 @@ antes de integrar (cierre de historia).
   - **Comprobación**: tabla con resultados agregados, sin nombres.
 
 - [ ] T050 Estreno: lista previa a producción (decisión del webmaster) y, como último paso, quitar el `noindex` de `src/_includes/layouts/base.njk` y la cabecera `X-Robots-Tag` de `nginx/default.conf`
-  - **Rama**: `tarea/001-T050-estreno` (solo para el último paso) · **Depende de**: T047, T049 y la funcionalidad 002 (páginas legales) integrada en `main`, publicada y al día
+  - **Rama**: `tarea/001-T050-estreno` (solo para el último paso) · **Depende de**: T047 y la funcionalidad 002 (páginas legales) integrada en `main`, publicada y al día
+  - **Sin T049** (decisión del 2026-12-02): las pruebas con personas van después del estreno, por eso T050 ya no depende de T049.
   - **Pasos**:
     1. **Requisito que no admite excepción (principio I, hallazgos C1 y C2)**: la funcionalidad 002 (declaración de accesibilidad con medio de contacto, aviso legal e información de privacidad, que recoge también el tratamiento del ADR 0010) está integrada en `main`, publicada y al día. Ya lo estaba desde antes de T023; en el estreno, la declaración (que pudo publicarse como «parcialmente conforme, en revisión», con fecha) se actualiza con el resultado de las comprobaciones a mano de T047 y con la fecha nueva. Resuelve H11. NO se puede aceptar como pendiente: sin ella no hay estreno.
     2. **Datos legales completos (FR-023, FR-015, SC-006, SC-009, SC-002 y SC-008 de la 002)**: `npm run comprobar:legal -- --estreno` en verde (ningún dato pendiente, `en_revision: false`); `fecha_ultima_revision` posterior a la fecha de T047; SC-002 (002-T030) y SC-008 (002-T024) hechos; y la tarea del proxy (002-T002) cerrada. Lo deja listo 002-T031. Estreno sin panel (decisión del 2026-12-10): mientras `declaracion.panel_publicado` sea `false`, `panel_comprobado` y los datos del tratamiento de quienes editan (`tratamiento_editores.*`) pueden seguir en `null`, y las páginas legales dicen que el panel aún no está en uso; si es `true`, `--estreno` los exige.
@@ -1090,7 +1109,7 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
     VoiceOver con Vista Previa): el revisor solo ha usado veraPDF y la estructura.
 - **Para la fase 7** (revisión de la PR #51, materiales en pestaña nueva y texto de la infografía plegado, 2026-12-13; ninguno bloqueante):
   - P1: `quickstart.md`, apartado B (líneas 39-40): la fila de la infografía sigue diciendo «Texto de la infografía», y la de US2-1 a US2-4 no menciona el aviso de pestaña nueva ni `target`.
-  - P2: `quickstart.md`, apartado C, antes de 001-T047: C1 debe pedir llegar al `summary` con Tab y abrirlo y cerrarlo con Enter y con Espacio, viendo el foco; C2, que el enlace se anuncia con «se abre en una pestaña nueva» y el desplegable como plegado o expandido; C4, que el texto plegado se imprime también en Firefox y Safari.
+  - P2 (RESUELTO el 2026-12-18, en `quickstart.md`): `quickstart.md`, apartado C, antes de 001-T047: C1 debe pedir llegar al `summary` con Tab y abrirlo y cerrarlo con Enter y con Espacio, viendo el foco; C2, que el enlace se anuncia con «se abre en una pestaña nueva» y el desplegable como plegado o expandido; C4, que el texto plegado se imprime también en Firefox y Safari.
   - P3: `docs/diseno/tablero.md:54` describe la «sección «Texto de la infografía»» (ahora es un `details`) y la línea 37 el estilo de `h5`, que ya no se usa.
   - P4: `src/assets/css/main.css`: las reglas de `h5` (líneas 151, 167 y 191) se han quedado sin uso.
   - P5: la impresión del texto plegado depende de `::details-content` (Chrome 131+, Safari 18.4+, Firefox 143+, sin comprobar fuera de Chromium); en Safari anteriores no se imprime. El contrato ya lo admite. En papel también sale el `summary`.
@@ -1109,5 +1128,5 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
 - **Para la fase 7** (revisión de la PR #59, aviso a Easypanel, 2026-12-18; ninguno bloqueante):
   - N9: si el registro de `desplegar` muestra `HTTP 200` con código de curl 28, el aviso sí llegó (cuerpo cortado) y los reintentos lo habrán repetido; está comprobado en local, no en el ejecutor.
   - N10: `${http:-desconocido}` casi nunca se usa (curl escribe `000`); solo cosmético.
-  - N11: AGENTS.md, paso 9: `gh run list` no muestra el trabajo `desplegar`; hace falta `gh run view <id>`. Aclarar el texto y qué hacer si el entorno `produccion` espera una aprobación.
+  - N11 (CERRADO el 2026-12-18: no es un fallo): `gh run list --branch main` da la ejecución entera en rojo si `desplegar` falla, así que basta con ese comando. (Antes: AGENTS.md, paso 9, decía que no mostraba el trabajo `desplegar`.)
   - N12: no está comprobado cómo trata Easypanel dos avisos seguidos (pregunta para el webmaster).

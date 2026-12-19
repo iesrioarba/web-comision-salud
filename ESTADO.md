@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-16
+Actualizado: 2026-12-18
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -74,7 +74,15 @@ al integrar en main, solo por Actions.
 - 2026-12-14 · DECIDIR-3 provisional: unidad de reclamaciones = Servicio de Información y Documentación Administrativa del Gobierno de Aragón, vía el trámite n.º 595 de aragon.es (fuente: declaración de accesibilidad de aragon.es). La dirección lo confirma antes de 002-T031.
 - 2026-12-14 · Hallazgos de 002-T026 aceptados salvo H2, aplazado a 001-T040 (textos del panel en presente).
 - 2026-12-14 · Las PR se comentan, se aprueban y se integran por consola con gh.
-- Pendiente de decidir: marcar en la web las imágenes generadas con IA (R6 del #50); recomendación del mentor: sí, una línea discreta.
+- 2026-12-16 · En el repositorio se nombra al webmaster por el cargo, nunca por su nombre (#57).
+- 2026-12-18 · Noviembre se publica como reto en curso. Fechas propuestas y aceptadas por el webmaster: motriz 9-13, tutoría 16-27 y familias 23-27 de noviembre.
+- 2026-12-18 · «En el recreo» y «Lo ha diseñado alumnado de 2.º de Bachillerato» valen también para noviembre.
+- 2026-12-18 · El cartel del reto motriz de noviembre no se publica: lleva la foto de una persona. Se añadirá si la comisión da el original sin ella.
+- 2026-12-18 · Los títulos del reto se parten con guion en pantallas estrechas (WCAG 1.4.10).
+- 2026-12-18 · El aviso a Easypanel tiene tiempos límite propios y reintentos (ADR 0001).
+- 2026-12-18 · Un grupo no termina hasta que Actions sale en verde, en la PR y en `main` tras integrar (AGENTS.md).
+- 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`; noviembre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` y sus originales en `~/Documents/comision-salud-materiales/2026-2027-noviembre/`.
+- Pendiente de decidir: marcar en la web las imágenes generadas con IA (R6 del #50), que incluye ahora las tres de noviembre, con sus credenciales C2PA conservadas (N6); recomendación del mentor: sí, una línea discreta.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -148,6 +156,10 @@ al integrar en main, solo por Actions.
 | C2 lector de pantalla (encabezados, nav «Información legal», página actual) | las cuatro | VoiceOver + Safari (macOS) | OK |
 | C3 impresión, 200 % y 320 px | las cuatro | Safari (macOS) | OK |
 
+- 2026-12-16 a 18 · #56 (ESTADO.md al 2026-12-16, sustituye a la #54, que se cerró sin integrar), #57 (cargo en lugar de nombre), #58 (contenido de noviembre y reflujo del título) y #59 (aviso a Easypanel con tiempos límite y reintentos).
+- 2026-12-18 · 001-T047 hecha: comprobaciones a mano C1 a C6 sobre la web desplegada, con NVDA + Chrome en Windows 11, TalkBack y red lenta en un Pixel 10, e impresión en Safari y Firefox (tabla en `specs/001-reto-octubre/tasks.md`).
+
+
 ## Pendiente en fase 0
 - Instalar OpenCode y conectarlo a Copilot Pro como plan B (sin usarlo)
 
@@ -160,7 +172,9 @@ al integrar en main, solo por Actions.
 - Dependabot para actualizar las acciones fijadas por SHA: ¿se añade como tarea? (propuesta sin decidir)
 - Diseño: logos de IES Río Arba y Comunidad Tauste S en buena calidad.
 - Pedir a la comisión: descripción y lugar del Banco Chipi Chipi.
-- Noviembre (2026-2027), pendiente de la comisión: reto motriz, fechas, fuentes y las dos infografías con erratas corregidas («Rompiendo estereotipos en la escuela» y la generada con Gemini), que no se publican. Lo ya preparado (guía, ficha, carta con justificante en .docx y PDF etiquetado, infografía de la corresponsabilidad y su transcripción) está fuera del repositorio, en ~/Downloads/retos/preparados/2026-2027-noviembre/ (LEEME.txt). Las fuentes .docx de octubre, en ~/Downloads/retos/preparados/2026-2027-octubre/.
+- Para la comisión: la ficha de noviembre pide entregarla «firmada» y no tiene sitio para firmar; la cabecera de la ficha («PROYECTO COMUNIDAD TAUSTE S») y las de la guía y la carta («PROYECTO DE SALUD INTEGRAL») nombran el proyecto de forma distinta.
+- Para quienes gestionan el VPS: dos fallos de conexión desde GitHub al avisar a Easypanel (2026-12-16 y 2026-12-18); qué hace Easypanel si recibe dos avisos seguidos (N12).
+- Suplente (002-T003): valorar con la dirección que sea, por su cargo, otro propietario de la organización de GitHub que ya tiene cuenta, en lugar del COFOTAP.
 - «Materiales PDF aún sin revisar» (declaración) se mantiene: cambiarlo cuando se compruebe la accesibilidad de los materiales con PAC o con lector de pantalla; el texto nuevo lo aprueban el webmaster y la dirección.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
@@ -170,26 +184,22 @@ al integrar en main, solo por Actions.
 - Vigilar la prueba del enlace de salto: si vuelve a fallar en Actions, investigar más.
 - Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones); el revisor, con escritura solo en $TMPDIR; T047 C2: encabezados con el Genially sin reto en curso y lectura seguida del aviso; T047 C4: URL del Genially al imprimir; :not(.challenge a) depende de Chromium; claude doctor por el fallo de actualización automática.
 - Para la fase 7, de la PR #47: (a) `/materiales/…/.gitkeep` se publica: excluir los ficheros que empiezan por punto en el passthrough de eleventy.config.js; (b) decidir en T050 si la 404 y la 50x mantienen `noindex` tras el estreno.
-- Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI; (c) T047: probar con VoiceOver en iPhone con la web desplegada.
+- Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI.
 
 ## Pendiente para enero
-- T047: comprobaciones a mano (NVDA con Chrome incluido).
-- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge.
+- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge. En marcha: la comisión revisa los textos en la web de prueba.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-16:
-1. Limpieza del nombre propio → cargo en el repositorio (sin tocar la web ni reescribir el
-   historial; los dos $comment de los esquemas a la vez).
-2. 001-T047 (webmaster): NVDA con Chrome y VoiceOver con iPhone sobre la web desplegada.
-3. 001-T048: la comisión revisa los textos en la web de prueba.
-4. Cuando llegue 002-T003: 002-T004, T022 (guía, con el recordatorio M1 del flujo
-   programado), T024 y T023.
-5. Cuando lleguen los datos de noviembre: grupo corto de contenido.
-6. Estreno: 002-T031 (con DECIDIR-3 confirmado, DECIDIR-4 resuelto y en_revision a
-   false tras 001-T047) y 001-T050.
-7. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+Actualizado 2026-12-18:
+1. Decidir si la web avisa de las imágenes hechas con IA.
+2. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre.
+3. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
+   si se publica el de diciembre.
+4. Cuando llegue 002-T003: 002-T004, T022 (con M1), T024 y T023.
+5. Estreno: 002-T031 (DECIDIR-3 confirmado, DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
+6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
 
 Pendiente de terceros: DECIDIR-3 (confirmación de la dirección), DECIDIR-4 (dominio;
-bloquea centro.web), 002-T003 (cuenta del COFOTAP), datos de noviembre (comisión) y
+bloquea centro.web), 002-T003 (cuenta del COFOTAP), reto del mes del estreno (comisión) y
 002-T018 (DPD; solo para el panel).
