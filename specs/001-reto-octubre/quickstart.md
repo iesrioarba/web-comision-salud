@@ -62,7 +62,8 @@ Las páginas de reto se prueban con el reto en curso, no siempre con octubre.
    tamaño; «(sitio externo)» se lee en el enlace al Genially; la infografía se lee entera
    como texto. El enlace de cada material dice «se abre en una pestaña nueva»; el
    desplegable se anuncia como contraído o expandido y, abierto, se lee entero.
-3. **Móvil modesto** (HUECO: modelo): con la red limitada a «Slow 4G», el tema y los tres
+3. **Móvil modesto** (si no hay un móvil de gama baja, vale uno real más la simulación de
+   Lighthouse): con la red limitada a «Slow 4G», el tema y los tres
    retos se leen en menos de 3 s (SC-006).
 4. **Impresión**: imprimir `/retos/2026-2027/octubre/` a PDF. Esperado: solo el contenido,
    legible, sin menús. El texto plegado de las infografías también se imprime; probar en

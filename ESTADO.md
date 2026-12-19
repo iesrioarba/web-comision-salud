@@ -81,7 +81,7 @@ al integrar en main, solo por Actions.
 - 2026-12-18 · Los títulos del reto se parten con guion en pantallas estrechas (WCAG 1.4.10).
 - 2026-12-18 · El aviso a Easypanel tiene tiempos límite propios y reintentos (ADR 0001).
 - 2026-12-18 · Un grupo no termina hasta que Actions sale en verde, en la PR y en `main` tras integrar (AGENTS.md).
-- 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas.
+- 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`; noviembre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` y sus originales en `~/Documents/comision-salud-materiales/2026-2027-noviembre/`.
 - Pendiente de decidir: marcar en la web las imágenes generadas con IA (R6 del #50), que incluye ahora las tres de noviembre, con sus credenciales C2PA conservadas (N6); recomendación del mentor: sí, una línea discreta.
 
 ## Hecho
@@ -156,7 +156,7 @@ al integrar en main, solo por Actions.
 | C2 lector de pantalla (encabezados, nav «Información legal», página actual) | las cuatro | VoiceOver + Safari (macOS) | OK |
 | C3 impresión, 200 % y 320 px | las cuatro | Safari (macOS) | OK |
 
-- 2026-12-16 a 18 · #56 (contenido de noviembre, sustituye a la #54, que se cerró sin integrar), #57 (cargo en lugar de nombre), #58 (contenido y reflujo del título) y #59 (aviso a Easypanel con tiempos límite y reintentos).
+- 2026-12-16 a 18 · #56 (ESTADO.md al 2026-12-16, sustituye a la #54, que se cerró sin integrar), #57 (cargo en lugar de nombre), #58 (contenido de noviembre y reflujo del título) y #59 (aviso a Easypanel con tiempos límite y reintentos).
 - 2026-12-18 · 001-T047 hecha: comprobaciones a mano C1 a C6 sobre la web desplegada, con NVDA + Chrome en Windows 11, TalkBack y red lenta en un Pixel 10, e impresión en Safari y Firefox (tabla en `specs/001-reto-octubre/tasks.md`).
 
 
@@ -184,7 +184,7 @@ al integrar en main, solo por Actions.
 - Vigilar la prueba del enlace de salto: si vuelve a fallar en Actions, investigar más.
 - Para la fase 7: M7 detectado por /allOf/1/then/; mensaje de format siempre de fecha; mayúsculas en nombres de archivo en macOS; enlaces simbólicos en materiales/ y en clean-output.js; reto.curso sin comprobar años consecutivos ni curso futuro; error de tema que oculta el de orden de meses; error de fichero entero impreso «curso.yml · : …»; .gitkeep publicado en /materiales/; segundo error en cascada con un curso mal formado; Location de serve-static.js con la ruta decodificada; las listas de pasos de package.json y de Actions se mantienen a mano; build-fixtures.js no funciona en Windows (spawnSync de npm); pruebas con el español sin tildes; título de página escapado dos veces; lector de pantalla (situación, repeticiones); el revisor, con escritura solo en $TMPDIR; T047 C2: encabezados con el Genially sin reto en curso y lectura seguida del aviso; T047 C4: URL del Genially al imprimir; :not(.challenge a) depende de Chromium; claude doctor por el fallo de actualización automática.
 - Para la fase 7, de la PR #47: (a) `/materiales/…/.gitkeep` se publica: excluir los ficheros que empiezan por punto en el passthrough de eleventy.config.js; (b) decidir en T050 si la 404 y la 50x mantienen `noindex` tras el estreno.
-- Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI; (c) T047: probar con VoiceOver en iPhone con la web desplegada.
+- Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI.
 
 ## Pendiente para enero
 - T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge. En marcha: la comisión revisa los textos en la web de prueba.

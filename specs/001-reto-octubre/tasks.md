@@ -868,7 +868,7 @@ antes de integrar (cierre de historia).
 
 - [x] T047 Comprobaciones a mano C1 a C6 de `specs/001-reto-octubre/quickstart.md` (comprobación manual; resultados en la PR de cierre o en ESTADO.md)
   - **Depende de**: T046 (y T021 si el diseño ya está aplicado; si no, repetir tras T021)
-  - **Pasos**: C1 teclado en `/`, `/calendario/`, `/retos/2026-2027/octubre/`, `/accesibilidad/`, `/aviso-legal/` y `/privacidad/`; C2 NVDA + Firefox o VoiceOver + Safari, y TalkBack, en esas mismas páginas; C3 móvil modesto con «Slow 4G» (H14 resuelto: Google Pixel 10); C4 impresión, también de las tres páginas legales (su resultado actualiza la declaración en 002-T031); C5 zoom 200 % y 320 px; C6 cada PDF de octubre con texto seleccionable o alternativa (FR-009; necesita los materiales reales, H8).
+  - **Pasos**: C1 teclado en `/`, `/calendario/`, `/retos/2026-2027/octubre/`, `/accesibilidad/`, `/aviso-legal/` y `/privacidad/`; C2 NVDA + Firefox o VoiceOver + Safari, y TalkBack, en esas mismas páginas; C3 móvil modesto con «Slow 4G» (H14 resuelto: aceptado sin móvil de gama baja: prueba real en un Pixel 10 (gama alta) y gama baja simulada con Lighthouse); C4 impresión, también de las tres páginas legales (su resultado actualiza la declaración en 002-T031); C5 zoom 200 % y 320 px; C6 cada PDF de octubre con texto seleccionable o alternativa (FR-009; necesita los materiales reales, H8).
   - **Hecho cuando**: los seis puntos tienen resultado; lo que falle se convierte en tarea nueva.
   - **Comprobación**: tabla de resultados con navegador, lector y dispositivo usados.
   - **Resultado (2026-12-18)**: todo sobre la web desplegada y hecho por el webmaster, salvo C6.
@@ -876,18 +876,19 @@ antes de integrar (cierre de historia).
 | Punto | Páginas | Con qué | Resultado |
 |---|---|---|---|
 | C1 teclado | Inicio, El tablero, noviembre | Chrome 159.0.8154.108 (macOS 27.0.1), 2026-12-18 | OK |
-| C2 lector de pantalla | Inicio, El tablero, octubre y las tres legales | VoiceOver + Safari 27.0.1, iPhone 15, iOS 26.3, 2026-12-16 (con octubre como reto en curso) | OK |
+| C2 lector de pantalla | Inicio, El tablero, octubre y las tres legales | VoiceOver + Safari, iPhone 15, iOS 26.3, 2026-12-16 (con octubre como reto en curso) | OK |
 | C2 lector de pantalla | Web desplegada | NVDA 2026.3.2 + Chrome 159.0.8154.113, Windows 11 26H2 (compilación 26300.10253), 2026-12-18 | OK |
 | C2 lector de pantalla | Web desplegada | TalkBack, Google Pixel 10, Android 17 (CP4A.261205.008.B3), 2026-12-18 | OK |
 | C3 red lenta | Inicio | Chrome 159.0.8154.108 (macOS 27.0.1), «Slow 4G» simulada, 2026-12-18 | OK, menos de 3 s |
-| C3 red lenta | Web desplegada | Móvil modesto real: Google Pixel 10, Android 17 (el mismo que con TalkBack), 2026-12-18 | OK, el contenido se lee en menos de 3 s |
+| C3 red lenta | Web desplegada | Móvil real de gama alta: Google Pixel 10, Android 17, 2026-12-18 | OK, menos de 3 s |
+| C3 red lenta | Inicio | Lighthouse en `npm run comprobar`: móvil simulado, red lenta (150 ms, 1,6 Mbps) y procesador 4 veces más lento, 2026-12-18 | OK, 0,8 s (LCP) |
 | C4 impresión | noviembre | Safari 27.0.1 (macOS 27.0.1), 2026-12-18 | OK |
 | C4 impresión | Texto plegado de la infografía | Firefox 161.0 (macOS 27.0.1), 2026-12-18 | OK |
 | C5 zoom 200 % y 400 % | Inicio, El tablero, noviembre | Chrome 159.0.8154.108 (macOS 27.0.1), 2026-12-18 | OK |
 | C6 PDF con texto | los 7 PDF de octubre y noviembre | extracción de texto, por el mentor, 2026-12-18 | OK |
 
   - Las páginas legales: C1, C3 y C5 equivalentes ya hechas en 002-T025.
-  - **H14 resuelto**: el móvil real para C3 es el Google Pixel 10.
+  - **H14 resuelto**: aceptado sin móvil de gama baja: prueba real en un Pixel 10 (gama alta) y gama baja simulada con Lighthouse.
 
 - [ ] T048 Revisar los textos fijos de las plantillas con la comisión (FR-025) y el proceso de revisión del contenido (FR-027) en `src/` y `docs/guia-publicar.md` (comprobación manual)
   - **Depende de**: T046, T039

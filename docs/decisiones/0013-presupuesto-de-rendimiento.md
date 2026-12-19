@@ -52,6 +52,10 @@ Bloquea «comprobar» si no se cumple.
 **Comprobación a mano**, una vez por funcionalidad: la página del reto en un móvil
 Android de gama baja real con la red limitada. HUECO: qué móvil (lo decide el webmaster).
 
+**Actualización (2026-12-18)**: H14 aceptado sin móvil de gama baja: prueba real en un
+Pixel 10 (gama alta) y gama baja simulada con Lighthouse (los valores de arriba; el LCP de
+Inicio sale en 0,8 s).
+
 ## Alternativas consideradas
 | Opción | Coste | Riesgo |
 |---|---|---|
