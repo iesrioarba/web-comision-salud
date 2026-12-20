@@ -30,6 +30,7 @@ motriz:
       tipo: cartel
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-noviembre/cartel-prueba.png"
+      hecho_con_ia: false
 tutoria:
   nombre: "Reto de tutoría de prueba"
   descripcion: |-
@@ -52,6 +53,7 @@ tutoria:
       tipo: infografia
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-noviembre/infografia-prueba.jpg"
+      hecho_con_ia: true
       version_texto: |-
         1. Primer punto de la infografía de prueba.
 

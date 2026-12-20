@@ -467,6 +467,26 @@ describe('material', () => {
     });
   });
 
+  describe('hecho_con_ia: solo en carteles e infografías', () => {
+    const SOLO = 'Solo se marca en carteles e infografías.';
+    failCases([
+      matCase('hecho_con_ia true en un documento', 'tutoria.materiales[0].hecho_con_ia', (r) => { r.tutoria.materiales[0].hecho_con_ia = true; }, { message: SOLO }),
+      matCase('hecho_con_ia true en una ficha', 'tutoria.materiales[1].hecho_con_ia', (r) => { r.tutoria.materiales[1].hecho_con_ia = true; }, { message: SOLO }),
+      matCase('hecho_con_ia true en un justificante', 'familia.materiales[0].hecho_con_ia', (r) => { r.familia.materiales[0].hecho_con_ia = true; }, { message: SOLO }),
+      matCase('hecho_con_ia con un texto («quizá»)', 'tutoria.materiales[2].hecho_con_ia', (r) => { r.tutoria.materiales[2].hecho_con_ia = 'quizá'; }, { message: 'Elige Sí o No.' }),
+    ]);
+
+    it('hecho_con_ia true en un cartel pasa', async (t) => {
+      await expectValid(t, { mutate: (dir) => edit(dir, NOV, (r) => { r.motriz.materiales[0].hecho_con_ia = true; }) });
+    });
+
+    for (const [nombre, valor] of [['false', false], ['vacío ("")', '']]) {
+      it(`hecho_con_ia ${nombre} en una ficha pasa`, async (t) => {
+        await expectValid(t, { mutate: (dir) => edit(dir, NOV, (r) => { r.tutoria.materiales[1].hecho_con_ia = valor; }) });
+      });
+    }
+  });
+
   describe('M7: PNG y JPG solo para carteles e infografías', () => {
     const SUFIJO = 'solo puede ser PDF. PNG y JPG solo para carteles e infografías.';
     const m7 = [

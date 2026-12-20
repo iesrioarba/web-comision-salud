@@ -34,6 +34,7 @@ motriz:
       tipo: cartel
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-octubre/cartel-reto-motriz.pdf"
+      hecho_con_ia: true
 tutoria:
   nombre: ""               # sin nombre propio en la especificación → «Reto de tutoría»
   descripcion: |-
@@ -58,6 +59,7 @@ tutoria:
       tipo: infografia
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-octubre/infografia-4-pasos.jpg"
+      hecho_con_ia: true
       version_texto: |-
         Comunidad Tauste S – Salud Integral
 

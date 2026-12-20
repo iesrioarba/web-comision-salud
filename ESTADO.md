@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-18
+Actualizado: 2026-12-19
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -81,8 +81,9 @@ al integrar en main, solo por Actions.
 - 2026-12-18 · Los títulos del reto se parten con guion en pantallas estrechas (WCAG 1.4.10).
 - 2026-12-18 · El aviso a Easypanel tiene tiempos límite propios y reintentos (ADR 0001).
 - 2026-12-18 · Un grupo no termina hasta que Actions sale en verde, en la PR y en `main` tras integrar (AGENTS.md).
-- 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`; noviembre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` y sus originales en `~/Documents/comision-salud-materiales/2026-2027-noviembre/`.
-- Pendiente de decidir: marcar en la web las imágenes generadas con IA (R6 del #50), que incluye ahora las tres de noviembre, con sus credenciales C2PA conservadas (N6); recomendación del mentor: sí, una línea discreta.
+- 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`. Corregido el 2026-12-19: los materiales de noviembre PUBLICADOS salen de `~/Documents/comision-salud-materiales/2026-2027-noviembre/`; `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` es la versión antigua, ya sustituida.
+- 2026-12-19 · La web avisa de las imágenes hechas con IA con el texto «Imagen creada con ayuda de IA» y el icono oficial de la UE, en cada material (campo `hecho_con_ia`, FR-031, ADR 0020). Las credenciales C2PA de los materiales nuevos no se borran.
+- 2026-12-19 · El contenido lo revisa la comisión como grupo, con los miembros disponibles en cada momento; se anota la fecha, sin nombres.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -158,6 +159,8 @@ al integrar en main, solo por Actions.
 
 - 2026-12-16 a 18 · #56 (ESTADO.md al 2026-12-16, sustituye a la #54, que se cerró sin integrar), #57 (cargo en lugar de nombre), #58 (contenido de noviembre y reflujo del título) y #59 (aviso a Easypanel con tiempos límite y reintentos).
 - 2026-12-18 · 001-T047 hecha: comprobaciones a mano C1 a C6 sobre la web desplegada, con NVDA + Chrome en Windows 11, TalkBack y red lenta en un Pixel 10, e impresión en Safari y Firefox (tabla en `specs/001-reto-octubre/tasks.md`).
+- 2026-12-19 · #60 (ESTADO al 2026-12-18 y 001-T047 hecha), integrada el 2026-12-19, `main` en verde.
+- 2026-12-19 · 001-T051: aviso de las imágenes hechas con IA en los cinco materiales que lo llevan (cartel motriz e infografía de octubre, tres infografías de noviembre), con el icono oficial de la UE; FR-031 y ADR 0020 (PR #61).
 
 
 ## Pendiente en fase 0
@@ -187,18 +190,18 @@ al integrar en main, solo por Actions.
 - Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI.
 
 ## Pendiente para enero
-- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge. En marcha: la comisión revisa los textos en la web de prueba.
+- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge. En marcha: la comisión revisa los textos en la web de prueba y también el contenido de las cuatro infografías (que sea correcto y adecuado, no solo la ortografía). Al terminar se anota aquí la fecha de la revisión.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-18:
-1. Decidir si la web avisa de las imágenes hechas con IA.
-2. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre.
-3. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
+Actualizado 2026-12-19:
+1. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre, y
+   el contenido de las cuatro infografías.
+2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
    si se publica el de diciembre.
-4. Cuando llegue 002-T003: 002-T004, T022 (con M1), T024 y T023.
-5. Estreno: 002-T031 (DECIDIR-3 confirmado, DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
-6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+3. Cuando llegue 002-T003: 002-T004, T022 (con M1), T024 y T023.
+4. Estreno: 002-T031 (DECIDIR-3 confirmado, DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
+5. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
 
 Pendiente de terceros: DECIDIR-3 (confirmación de la dirección), DECIDIR-4 (dominio;
 bloquea centro.web), 002-T003 (cuenta del COFOTAP), reto del mes del estreno (comisión) y

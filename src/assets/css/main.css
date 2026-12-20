@@ -415,6 +415,18 @@ h5 {
   font-size: 1rem;
 }
 
+.ai-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ai-notice img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
 .infographic-text {
   margin-top: 0.75rem;
   padding-top: 0.75rem;

@@ -14,6 +14,7 @@ import { formatFileSize } from '../../src/lib/format.js';
 const FIXTURES = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
 const DELIVERY = 'Se entrega en papel o por la plataforma educativa, no a través de esta web';
+const AI_NOTICE = 'Imagen creada con ayuda de IA';
 const SOON = 'Disponible próximamente';
 const MATERIALS_HEADING = 'Materiales';
 const INFOGRAPHIC_SUMMARY = 'Ver el texto de la infografía';
@@ -79,6 +80,7 @@ async function expectMaterials(page, url, sectionTitle, items) {
       await expect(links, `${label} · sin archivo no hay enlace`).toHaveCount(0);
     }
     paragraphs.push(item.recipient);
+    if (item.aviso) paragraphs.push(AI_NOTICE);
     if (item.delivery) paragraphs.push(DELIVERY);
     await expect(li.locator(':scope > p'), `${label} · párrafos del material, en orden`).toHaveText(paragraphs);
     if (!item.delivery) {
@@ -196,6 +198,35 @@ test('real: estructura y textos fijos de los materiales en cada página de reto'
   }
 });
 
+// Sin fijar qué materiales llevan aviso: los que lo llevan deben ser cartel o infografía.
+async function checkRealAiNotices(page, url) {
+  await page.goto(url);
+  const notices = page.locator('li.material > p.ai-notice');
+  const total = await notices.count();
+  for (let i = 0; i < total; i += 1) {
+    const notice = notices.nth(i);
+    const label = `${url} · aviso de IA ${i + 1}`;
+    const li = notice.locator('xpath=ancestor::li[contains(@class, "material")][1]');
+    const classes = await li.evaluate((el) => [...el.classList]);
+    expect(
+      classes.some((name) => name === 'material--cartel' || name === 'material--infografia'),
+      `${label} · solo en carteles e infografías (clases: ${classes.join(' ')})`,
+    ).toBe(true);
+    await expect(notice, `${label} · texto exacto`).toHaveText(AI_NOTICE);
+    await expect(notice.locator('img'), `${label} · un icono`).toHaveCount(1);
+    await expect(notice.locator('img'), `${label} · icono decorativo`).toHaveAttribute('alt', '');
+  }
+}
+
+test('real: el aviso de IA, si lo hay, es de un cartel o una infografía, con el texto exacto y el icono decorativo', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'real');
+  await page.goto('/');
+  if ((await page.locator('.challenge').count()) > 0) await checkRealAiNotices(page, '/');
+  for (const url of challengeUrls(testInfo.project.metadata.dir)) {
+    await test.step(`${url} · aviso de IA`, () => checkRealAiNotices(page, url));
+  }
+});
+
 // ------------------------------------------------------------- completo
 
 function completeItems() {
@@ -226,6 +257,7 @@ function completeItems() {
       make(documento, 'documento', 'PDF', 'Para: Tutor/a'),
       make(ficha, 'ficha', 'PDF', 'Para: Alumnado', { delivery: true }),
       make(infografia, 'infografia', 'Imagen JPG', 'Para: Todo el centro', {
+        aviso: true,
         paragraphs: [
           '1. Primer punto de la infografía de prueba.',
           '2. Segundo punto de la infografía de prueba.',
@@ -249,6 +281,30 @@ for (const url of ['/', '/retos/2026-2027/noviembre/']) {
 }
 
 const INFOGRAPHIC_URL = '/retos/2026-2027/noviembre/';
+
+test('completo: solo la infografía lleva el aviso de IA, justo después de «Para: …», con icono decorativo del mismo origen', async ({ page }, testInfo) => {
+  onlyIn(testInfo, 'completo');
+  await page.goto(INFOGRAPHIC_URL);
+  await expect(page.locator('p.ai-notice'), 'un solo aviso en la página').toHaveCount(1);
+  const infographic = page.locator('li.material--infografia');
+  await expect(infographic.locator('p.ai-notice'), 'el aviso está en la infografía').toHaveCount(1);
+  const notice = infographic.locator('p.ai-notice');
+  await expect(notice, 'texto exacto').toHaveText(AI_NOTICE);
+  await expect(
+    infographic.locator(':scope > p', { hasText: /^Para: / }).locator('xpath=following-sibling::*[1]'),
+    'el aviso va justo después de «Para: …»',
+  ).toHaveClass('ai-notice');
+  const img = notice.locator('img');
+  await expect(img, 'exactamente un img').toHaveCount(1);
+  await expect(img, 'alt vacío').toHaveAttribute('alt', '');
+  const src = await img.getAttribute('src');
+  const response = await page.request.get(src);
+  expect(response.status(), 'el icono responde 200').toBe(200);
+  expect(response.headers()['content-type'], 'tipo del icono').toContain('image/svg+xml');
+  for (const type of ['cartel', 'documento', 'ficha', 'justificante']) {
+    await expect(page.locator(`li.material--${type} p.ai-notice`), `${type} sin aviso de IA`).toHaveCount(0);
+  }
+});
 
 test('completo: el texto de la infografía abierto con el teclado no tiene infracciones de axe', async ({ page }, testInfo) => {
   onlyIn(testInfo, 'completo');

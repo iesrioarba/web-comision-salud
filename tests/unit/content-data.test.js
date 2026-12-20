@@ -67,6 +67,7 @@ const TUTORIA_KEYS = [...COMMON_KEYS, 'adaptadoPorEtapas', 'avisoEtapas'].sort()
 const FAMILIA_KEYS = [...COMMON_KEYS].sort();
 const MATERIAL_KEYS = [
   'archivo',
+  'avisoIa',
   'destinatario',
   'destinatarioTexto',
   'entrega',
@@ -82,6 +83,7 @@ const ENTREGA =
   'Se entrega en papel o por la plataforma educativa, no a través de esta web';
 const AVISO_ETAPAS =
   'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a';
+const AVISO_IA = 'Imagen creada con ayuda de IA';
 const RECREO = 'En el recreo';
 const AUTORIA = 'Lo ha diseñado alumnado de 2.º de Bachillerato';
 
@@ -287,6 +289,7 @@ describe('loadSite · completo', () => {
           formato: 'Imagen PNG',
           tamano: await expectedSize(dir, archivo),
           entrega: null,
+          avisoIa: null,
           versionTexto: null,
         },
       ]);
@@ -343,6 +346,7 @@ describe('loadSite · completo', () => {
         formato: 'PDF',
         tamano: await expectedSize(dir, archivo),
         entrega: null,
+        avisoIa: null,
         versionTexto: null,
       });
     });
@@ -359,6 +363,7 @@ describe('loadSite · completo', () => {
         formato: 'PDF',
         tamano: await expectedSize(dir, archivo),
         entrega: ENTREGA,
+        avisoIa: null,
         versionTexto: null,
       });
     });
@@ -375,6 +380,7 @@ describe('loadSite · completo', () => {
         formato: 'Imagen JPG',
         tamano: await expectedSize(dir, archivo),
         entrega: null,
+        avisoIa: AVISO_IA,
         versionTexto: [
           '1. Primer punto de la infografía de prueba.',
           '2. Segundo punto de la infografía de prueba.',
@@ -418,6 +424,7 @@ describe('loadSite · completo', () => {
         formato: 'PDF',
         tamano: await expectedSize(dir, archivo),
         entrega: ENTREGA,
+        avisoIa: null,
         versionTexto: null,
       });
     });
@@ -544,8 +551,33 @@ describe('loadSite · pendientes', () => {
       formato: null,
       tamano: null,
       entrega: null,
+      avisoIa: null,
       versionTexto: null,
     });
+  });
+
+  it('avisoIa es el texto solo con hecho_con_ia true y null en los demás casos', async (t) => {
+    const NOV = 'retos/2026-2027-noviembre.yml';
+    const avisoDe = async (dir) => {
+      const reto = (await loadSite(dir)).retos?.find((r) => r.mes === 'noviembre');
+      return [reto?.motriz?.materiales?.[0], reto?.tutoria?.materiales?.[2], reto?.tutoria?.materiales?.[1]].map(
+        (m) => m?.avisoIa,
+      );
+    };
+    // Fixture tal cual: cartel false, infografía true, ficha sin el campo.
+    assert.deepStrictEqual(await avisoDe(fixtureDir('completo')), [null, AVISO_IA, null]);
+    // Vacío ("") en la infografía.
+    const vacio = await copyFixture(t, 'completo');
+    await replaceInFile(vacio, NOV, 'hecho_con_ia: true', 'hecho_con_ia: ""');
+    assert.deepStrictEqual(await avisoDe(vacio), [null, null, null]);
+    // null en la infografía.
+    const nulo = await copyFixture(t, 'completo');
+    await replaceInFile(nulo, NOV, 'hecho_con_ia: true', 'hecho_con_ia: null');
+    assert.deepStrictEqual(await avisoDe(nulo), [null, null, null]);
+    // true en el cartel.
+    const cartel = await copyFixture(t, 'completo');
+    await replaceInFile(cartel, NOV, 'hecho_con_ia: false', 'hecho_con_ia: true');
+    assert.deepStrictEqual(await avisoDe(cartel), [AVISO_IA, AVISO_IA, null]);
   });
 
   it('la fuente con url vacía tiene url null', async () => {

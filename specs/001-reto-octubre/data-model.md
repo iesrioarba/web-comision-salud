@@ -111,9 +111,11 @@ longitudes) pero no se le exigen `fuentes`; no genera página ni aparece en el c
 | `destinatario` | `alumnado` \| `familias` \| `tutores` \| `todo-el-centro` | sí | Se muestra «Alumnado», «Familias», «Tutor/a», «Todo el centro» (FR-008) |
 | `archivo` | ruta de fichero | no | Empieza por `/materiales/` (se recomienda la subcarpeta `<curso>-<mes>/`), sin `..`; el fichero existe en `content/materiales/…` (script); extensión `pdf`, `png`, `jpg` o `jpeg` (mayúsculas o minúsculas); PNG y JPG solo si `tipo` es `cartel` o `infografia`; el resto, solo PDF; ≤ 10 MB (ADR 0013). Vacío → «Disponible próximamente», sin enlace (caso límite «material que falta») |
 | `version_texto` | texto largo | sí si `tipo` = `infografia` | ≤ 3 000; párrafos o pasos separados por línea en blanco; se muestra en la web en el mismo orden (FR-010, SC-007) |
+| `hecho_con_ia` | sí/no | no (por defecto no) | Vacío o ausente = no. `true` solo si `tipo` es `cartel` o `infografia` (FR-031, ADR 0020) |
 | *Formato* | derivado | — | De la extensión: «PDF», «Imagen PNG», «Imagen JPG» |
 | *Tamaño* | derivado | — | Del fichero real, en español: «850 KB», «1,2 MB» |
 | *Entrega* | fijo | — | Si `tipo` es `ficha` o `justificante`: «Se entrega en papel o por la plataforma educativa, no a través de esta web» (FR-011) |
+| *Aviso de IA* | derivado | — | Si `hecho_con_ia` es `true`: «Imagen creada con ayuda de IA», con el icono básico oficial de la UE como decorativo (FR-031) |
 
 ## Sitio · `content/sitio.yml` (un único fichero)
 
