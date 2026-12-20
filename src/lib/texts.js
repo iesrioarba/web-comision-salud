@@ -29,7 +29,7 @@ export const texts = Object.freeze({
   autoria: 'Lo ha diseñado alumnado de 2.º de Bachillerato',
   avisoEtapas:
     'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a',
-  avisoIa: 'Imagen creada con ayuda de IA',
+  avisoIa: 'Creado con IA',
   entrega: 'Se entrega en papel o por la plataforma educativa, no a través de esta web',
   destinatario: Object.freeze({
     alumnado: 'Alumnado',

@@ -87,8 +87,8 @@ Cada material es un elemento de lista con:
   «Para: Tutor/a». Los enlaces externos (fuentes y Genially) siguen en la misma pestaña.
 - Si no lo tiene: título + «Disponible próximamente», sin enlace.
 - Si `hecho_con_ia` es `true` (solo `cartel` o `infografia`): justo después de «Para: …», un
-  `<p class="ai-notice">` con el aviso «Imagen creada con ayuda de IA» en texto, precedido
-  del icono básico oficial de la UE en un `<img alt="">` (decorativo: no se anuncia). El texto
+  `<p class="ai-notice">` con el aviso «Creado con IA» en texto, precedido del icono básico
+  oficial de la UE en un `<img alt="">` de 36 px (decorativo: no se anuncia). El texto
   viene de los datos, no de la plantilla (FR-031, ADR 0020).
 - Si es `ficha` o `justificante`: «Se entrega en papel o por la plataforma educativa, no a
   través de esta web» (FR-011).

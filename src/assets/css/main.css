@@ -418,13 +418,14 @@ h5 {
 .ai-notice {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
 }
 
+/* El SVG oficial trae margen propio: los márgenes negativos lo compensan. */
 .ai-notice img {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
+  margin: -6px 0 -6px -5px;
 }
 
 .infographic-text {

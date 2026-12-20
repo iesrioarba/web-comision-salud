@@ -115,7 +115,7 @@ longitudes) pero no se le exigen `fuentes`; no genera página ni aparece en el c
 | *Formato* | derivado | — | De la extensión: «PDF», «Imagen PNG», «Imagen JPG» |
 | *Tamaño* | derivado | — | Del fichero real, en español: «850 KB», «1,2 MB» |
 | *Entrega* | fijo | — | Si `tipo` es `ficha` o `justificante`: «Se entrega en papel o por la plataforma educativa, no a través de esta web» (FR-011) |
-| *Aviso de IA* | derivado | — | Si `hecho_con_ia` es `true`: «Imagen creada con ayuda de IA», con el icono básico oficial de la UE como decorativo (FR-031) |
+| *Aviso de IA* | derivado | — | Si `hecho_con_ia` es `true`: «Creado con IA», con el icono básico oficial de la UE (36 px) como decorativo (FR-031) |
 
 ## Sitio · `content/sitio.yml` (un único fichero)
 
