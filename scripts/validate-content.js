@@ -112,6 +112,10 @@ function translateError(err, data) {
       };
       return named(byType[params.type] ?? 'El valor no tiene el formato esperado.');
     }
+    case 'const':
+      // Regla de hecho_con_ia: la rama «then» del tercer allOf del material.
+      if (schemaPath.includes('/allOf/2/then/')) return named('Solo se marca en carteles e infografías.', 3);
+      return named('El valor no es correcto.');
     case 'enum':
       return named(`Elige uno de estos valores: ${params.allowedValues.join(', ')}.`);
     case 'maxLength':

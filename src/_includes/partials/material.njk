@@ -8,6 +8,9 @@
         <p>{{ texts.disponibleProximamente }}</p>
 {%- endif %}
         <p>{{ texts.compose.recipient(material.destinatarioTexto) }}</p>
+{%- if material.avisoIa %}
+        <p class="ai-notice"><img src="/assets/img/eu-ai-label-basic.svg" alt="" width="24" height="24">{{ material.avisoIa }}</p>
+{%- endif %}
 {%- if material.entrega %}
         <p>{{ material.entrega }}</p>
 {%- endif %}

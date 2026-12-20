@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   // Materiales descargables y hoja de estilos, tal cual.
   eleventyConfig.addPassthroughCopy({ [`${contentDir}/materiales`]: 'materiales' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'assets/css' });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'assets/img' });
 }
 
 export const config = {

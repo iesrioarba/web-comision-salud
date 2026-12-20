@@ -56,6 +56,7 @@ async function buildMaterial(contentDir, material) {
     formato: archivo === null ? null : formatFileType(archivo),
     tamano,
     entrega: needsDelivery ? texts.entrega : null,
+    avisoIa: material.hecho_con_ia === true ? texts.avisoIa : null,
     versionTexto: toParagraphsOrNull(material.version_texto),
   };
 }
