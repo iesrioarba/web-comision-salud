@@ -4,13 +4,13 @@
 [contracts/legal.schema.json](contracts/legal.schema.json)
 
 No hay datos de visitantes ni base de datos. Todo son ficheros del repositorio que
-edita quien mantiene la web o su suplente (FR-024), fuera de `content/`.
+edita quien mantiene la web (FR-024; enmienda 2026-12-20: sin suplente), fuera de `content/`.
 
 ## Ficheros
 
 | Fichero | Qué contiene | Quién lo edita |
 |---|---|---|
-| `src/legal/datos.yml` | Datos del centro, contacto de accesibilidad, declaración y tratamiento (entidades de abajo) | Mantenedor o suplente, con PR |
+| `src/legal/datos.yml` | Datos del centro, contacto de accesibilidad, declaración y tratamiento (entidades de abajo) | Quien mantiene la web, con PR (enmienda 2026-12-20: sin suplente) |
 | `src/legal/declaracion-accesibilidad.md` | Texto de la declaración (seis apartados) | Ídem |
 | `src/legal/aviso-legal.md` | Texto del aviso legal | Ídem |
 | `src/legal/privacidad.md` | Texto de privacidad (dos partes) | Ídem |

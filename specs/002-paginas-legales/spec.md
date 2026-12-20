@@ -33,12 +33,12 @@ Decisiones ya tomadas que condicionan esta funcionalidad:
 
 ### Session 2026-11-19
 
-- Q: ¿Las páginas legales las edita la comisión desde el panel o solo quien mantiene la web? → A: Solo quien mantiene la web, con rama, PR y revisión. Además, DEBE haber un mantenedor suplente nombrado y una guía del cambio.
+- Q: ¿Las páginas legales las edita la comisión desde el panel o solo quien mantiene la web? → A: Solo quien mantiene la web, con rama, PR y revisión. Además, DEBE haber un mantenedor suplente nombrado y una guía del cambio. *(Enmienda 2026-12-20: ya no se nombra suplente de antemano; la web la mantiene el webmaster del centro, por cargo, y si no está, quien la dirección nombre webmaster; ver FR-025.)*
 - Q: ¿Se puede integrar y desplegar (T023) con datos legales pendientes? → A: Sí, mostrados como «Pendiente de confirmar», salvo el canal de contacto de accesibilidad (obligatorio desde la primera publicación) y el responsable y la base legal del tratamiento (obligatorios antes de dar acceso a nadie al panel, T040 de la 001). En el estreno no queda ningún dato pendiente.
 - Q: ¿El servidor de la web pública debe guardar registros de las visitas (IP, página, hora)? → A: No. Sin registros de visitas; solo se guardan los errores del servidor, sin IP. La página de privacidad dice que no se guarda nada que identifique a quien visita.
 - Q: ¿Quién da el visto bueno al contenido de las páginas legales antes de publicarlas o cambiarlas? → A: La dirección del centro, anotado en la PR, antes de la primera publicación y de cada cambio de contenido. La parte de privacidad de quienes editan se consulta además con el DPD.
 - Q: ¿La declaración de accesibilidad cubre solo la web pública o también el panel? → A: Las dos. Se comprueba la accesibilidad del panel y se declaran sus fallos, con una alternativa para quien edita y no puede usarlo.
-- Q: ¿Cómo se asegura la revisión anual de la declaración? → A: Un aviso automático en el repositorio (una incidencia que se abre sola) un mes antes de cumplirse el año desde la última revisión, para quien mantiene la web y su suplente; además, en cada push una comprobación avisa, sin bloquear, si la revisión vence en menos de un mes o ya ha vencido.
+- Q: ¿Cómo se asegura la revisión anual de la declaración? → A: Un aviso automático en el repositorio (una incidencia que se abre sola) un mes antes de cumplirse el año desde la última revisión, para quien mantiene la web y su suplente; además, en cada push una comprobación avisa, sin bloquear, si la revisión vence en menos de un mes o ya ha vencido. *(Enmienda 2026-12-20: el aviso va a quien mantiene la web; ya no hay suplente; ver FR-027.)*
 - Q: ¿En cuántos días como máximo se publica el contenido que envía quien no puede usar el panel? → A: 5 días lectivos.
 
 ### Session 2026-11-20 (tras /speckit-analyze)
@@ -158,9 +158,10 @@ sin romper el diseño ni la accesibilidad de la web.
 **Why this priority**: una declaración desfasada incumple el principio I («publicada y
 al día»), pero el primer contenido se publica antes y esto se usa después.
 
-**Independent Test**: siguiendo solo la guía del cambio, quien mantiene la web o su
-suplente cambia la situación de cumplimiento y la fecha de la última revisión de la declaración,
-y la web muestra los datos nuevos.
+**Independent Test**: siguiendo solo la guía del cambio, una persona del centro que no ha
+escrito la guía cambia la situación de cumplimiento o la fecha de la última revisión de la
+declaración, y la web muestra los datos nuevos. Se hace después del estreno y no lo bloquea
+(enmienda 2026-12-20: antes lo hacía el suplente, antes del estreno).
 
 **Acceptance Scenarios**:
 
@@ -171,16 +172,17 @@ y la web muestra los datos nuevos.
    **When** quien mantiene la web la revisa, **Then** existe un procedimiento escrito
    que dice qué revisar y cómo actualizar la fecha.
    Además, un mes antes de cumplirse el año ya se abrió sola una incidencia en el
-   repositorio para quien mantiene la web y su suplente.
+   repositorio para quien mantiene la web (enmienda 2026-12-20: sin suplente).
 3. **Given** cualquier cambio en las páginas legales, **When** se publica, **Then** la
    web sigue pasando las mismas comprobaciones de accesibilidad y no se rompe su diseño.
 4. **Given** un cambio en una página legal, **When** se hace, **Then** lo hace quien
-   mantiene la web o su suplente, en una rama, con PR y revisión independiente antes de
-   integrarlo, con el visto bueno de la dirección del centro anotado en la PR si cambia
+   mantiene la web (enmienda 2026-12-20: sin suplente), en una rama, con PR y revisión
+   independiente antes de integrarlo, con el visto bueno de la dirección del centro anotado en la PR si cambia
    el contenido; la comisión no edita estas páginas desde el panel.
-5. **Given** que quien mantiene la web no está disponible, **When** hay que actualizar
-   una página legal, **Then** el suplente nombrado puede hacerlo solo con la guía del
-   cambio.
+5. **Given** que quien mantiene la web deja el cargo o no está disponible, **When** hay
+   que actualizar una página legal, **Then** la persona que la dirección nombre webmaster
+   puede hacerlo solo con la guía del cambio, después de que otro propietario de la
+   organización le dé acceso (enmienda 2026-12-20: antes, el suplente nombrado de antemano).
 
 ---
 
@@ -325,8 +327,8 @@ RD 1112/2018)
 
 **Mantenimiento**
 
-- **FR-024**: Las páginas legales solo las cambia quien mantiene la web o su suplente,
-  en una rama, con PR y revisión independiente antes de integrar (principio VII). La
+- **FR-024**: Las páginas legales solo las cambia quien mantiene la web (enmienda
+  2026-12-20: sin suplente), en una rama, con PR y revisión independiente antes de integrar (principio VII). La
   comisión NO las edita desde el panel.
 - **FR-024a**: Antes de la primera publicación y de cada cambio de contenido (no de
   diseño ni de formato), el texto DEBE tener el visto bueno de la dirección del centro.
@@ -336,21 +338,21 @@ RD 1112/2018)
   privacidad de quienes editan se consulta además con el DPD antes de publicar el
   responsable, la base legal y los encargados; hasta entonces figuran como «Pendiente de
   confirmar» (FR-022).
-- **FR-025**: DEBE haber un mantenedor suplente nombrado por el centro, distinto de quien
-  mantiene la web, que pueda hacer estos cambios. Su nombramiento queda registrado en la
-  documentación del proyecto, por su cargo o función en el centro y sin datos personales
-  en el repositorio. El suplente tiene una cuenta de GitHub en la organización
-  iesrioarba con permiso para proponer cambios (crear ramas y PR), sin cuentas
-  compartidas.
+- **FR-025**: La web la mantiene el webmaster del centro, por cargo. Si deja el cargo o no
+  está disponible, la mantiene quien la dirección del centro nombre webmaster, con su
+  propia cuenta de GitHub en la organización iesrioarba, sin cuentas compartidas.
+  Cualquier otro propietario de la organización DEBE poder darle acceso. Queda
+  registrado en la documentación, por cargo y sin datos personales (enmienda 2026-12-20:
+  antes se pedía un suplente distinto nombrado de antemano).
 - **FR-026**: DEBE existir una guía del cambio, en lenguaje sencillo, que explique a quien
-  mantiene la web y a su suplente cómo actualizar cada página legal: qué revisar cada año,
+  mantiene la web (enmienda 2026-12-20: sin suplente) cómo actualizar cada página legal: qué revisar cada año,
   cómo actualizar la declaración en el estreno con el resultado de las comprobaciones a
   mano, cómo cambiar un dato legal y cómo comprobar que la web sigue en verde. La guía
   DEBE explicar cómo hacerlo desde la web de GitHub, sin terminal: editar el fichero de
   la página legal en el navegador, crear la rama y abrir la PR desde allí.
 - **FR-027**: Un mes antes de cumplirse un año desde la fecha de la última revisión de
   la declaración, DEBE abrirse sola una incidencia en el repositorio dirigida a quien
-  mantiene la web y a su suplente, sin servicios de terceros nuevos. Además, en cada push
+  mantiene la web (enmienda 2026-12-20: sin suplente), sin servicios de terceros nuevos. Además, en cada push
   una comprobación DEBE avisar, sin bloquear el despliegue, en cada PR y en cada push a
   main, si la revisión vence en menos de un mes o ya ha vencido.
 
@@ -392,9 +394,9 @@ Ningún dato de visitantes se recoge con esta funcionalidad.
   revisión de la web publicada encuentra 0 cookies, 0 peticiones a terceros y 0
   registros de visitas en el servidor; los registros de errores no contienen ninguna
   dirección IP.
-- **SC-008**: Antes del estreno hay un mantenedor suplente nombrado y, en una prueba,
-  actualiza la fecha de la última revisión de la declaración solo con la guía del cambio,
-  sin ayuda.
+- **SC-008**: Después del estreno, y sin bloquearlo, una persona del centro que no ha
+  escrito la guía actualiza la fecha de la última revisión de la declaración solo con
+  ella, sin ayuda (enmienda 2026-12-20).
 - **SC-009**: Antes de abrir el panel (T040 de la 001; enmienda 2026-12-10: el estreno ya
   no espera al panel), la accesibilidad del panel se ha comprobado con
   herramientas automáticas, teclado y lector de pantalla, y cada fallo encontrado figura
@@ -420,7 +422,8 @@ Ningún dato de visitantes se recoge con esta funcionalidad.
   postal y correo de contacto del centro; canal de contacto de accesibilidad; unidad que
   tramita las reclamaciones de accesibilidad de la web de un centro educativo;
   responsable y base legal del tratamiento de los correos de quienes editan (a
-  confirmar con el DPD); encargados del tratamiento; quién es el mantenedor suplente (FR-025).
+  confirmar con el DPD); encargados del tratamiento; quién es el mantenedor suplente (FR-025; enmienda 2026-12-20:
+  ya no se nombra suplente, deja de ser un dato pendiente).
 - Fuera de alcance: fotos y vídeos (no hay), formularios, cookies, analítica, banner de
   cookies (no hace falta: la web pública no usa cookies y el panel solo usa una cookie
   técnica de sesión, que no necesita consentimiento) y traducción a otros idiomas.

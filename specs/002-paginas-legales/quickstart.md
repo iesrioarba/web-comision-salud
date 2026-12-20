@@ -48,6 +48,6 @@ Playwright, Docker para las cabeceras y los registros). Datos INVENTADOS y evide
 | C5 | Web publicada: herramientas del navegador | 0 cookies, 0 peticiones a terceros |
 | C6 | Registros en el VPS (con quienes lo gestionan) | `docker logs` del servicio web sin IP; proxy según ADR 0018 |
 | C7 | Revisión anual simulada: lanzar a mano el flujo `revision-declaracion` con una fecha vencida en una rama de ensayo | se crea UNA incidencia asignada; una segunda ejecución no crea otra |
-| C8 | Suplente (SC-008): solo con `docs/guia-paginas-legales.md`, desde la web de GitHub, cambia `fecha_ultima_revision` en una rama y abre la PR | PR en verde, sin ayuda |
+| C8 | Prueba de la guía (SC-008; enmienda 2026-12-20: la hace una persona del centro que no ha escrito la guía, después del estreno y sin bloquearlo; antes, el suplente): solo con `docs/guia-paginas-legales.md`, desde la web de GitHub, cambia `fecha_ultima_revision` en una rama y abre la PR | PR en verde, sin ayuda |
 | C9 | Panel (SC-009): `PANEL_URL=http://localhost:3000 npx playwright test -c playwright.panel.config.js --headed` en el ensayo T030 de la 001, más teclado y lector | tabla de fallos → `contenido_no_accesible` con `ambito: panel` |
 | C10 | SC-002 con 3 personas (alumnado de 12 a 14 incluido) | ≥ 2 encuentran el canal en < 1 min desde `/`, sin recoger datos personales |

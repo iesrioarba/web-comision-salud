@@ -55,7 +55,7 @@ Lighthouse CI las recorre al estar en `_site/` a profundidad ≤ 3).
 
 **Constraints**: WCAG 2.1 AA; 0 cookies, 0 terceros, 0 formularios, fotos o vídeos;
 español claro para 12 años (FR-004); nada de datos personales en el repositorio
-(FR-025: suplente por cargo); los permisos mínimos del `GITHUB_TOKEN`.
+(FR-025: suplente por cargo; enmienda 2026-12-20: mantenimiento por el cargo de webmaster, sin suplente previo); los permisos mínimos del `GITHUB_TOKEN`.
 
 **Scale/Scope**: 3 páginas, 1 fichero de datos, 1 módulo de datos, 2 scripts, 1 flujo
 nuevo, 2 pasos nuevos en «comprobar», 1 guía, ajustes en `base.njk`, `texts.js`,
@@ -80,7 +80,7 @@ Ningún «NEEDS CLARIFICATION» técnico: lo que depende de terceros o del centr
 | V. Editable sin programar | El profesorado edita sin código; no rompe el diseño | Decisión tomada: las legales las edita el mantenedor, no la comisión; FR-026 pide edición en el navegador | PASA si el formato es editable en el navegador y la compilación detecta lo roto |
 | VI. Sencilla y ligera | Presupuesto; dependencias con ADR | Sin dependencias nuevas | PASA |
 | VII. Calidad comprobable | Criterios comprobables; comprobaciones en verde; revisión independiente del código | FR-024 (rama, PR, revisión); SC-001 a SC-009 | PASA si cada FR tiene comprobación (ver Trazabilidad) |
-| VIII. Continuidad | Todo en `iesrioarba`; nada personal; ADR | Suplente (FR-025), aviso sin terceros (FR-027), canal del centro | PASA con condiciones (HUECOS de suplente y canal) |
+| VIII. Continuidad | Todo en `iesrioarba`; nada personal; ADR | Suplente (FR-025; enmienda 2026-12-20: mantenimiento por cargo, sin suplente previo), aviso sin terceros (FR-027), canal del centro | PASA con condiciones (HUECOS de suplente y canal; resueltos el 2026-12-20, con el riesgo aceptado de la enmienda) |
 | Reglas generales | Español claro | FR-004 | PASA |
 
 Resultado de la puerta: **PASA**. Se continúa a la fase 0.
@@ -96,7 +96,7 @@ Resultado de la puerta: **PASA**. Se continúa a la fase 0.
 | V | Markdown + un YAML de datos, editables en el navegador; el esquema y la compilación rechazan lo roto; guía del cambio (ADR 0017) | PASA |
 | VI | 0 dependencias nuevas; páginas de texto dentro del presupuesto del ADR 0013 | PASA |
 | VII | Cada FR con su comprobación ([Trazabilidad](#trazabilidad)); FR-023 automático (`comprobar:legal`); revisión independiente por PR (FR-024) | PASA |
-| VIII | Suplente por cargo y con su cuenta; `GITHUB_TOKEN` del flujo, sin cuentas personales; asignación por variable del repositorio; ADR 0017 a 0019 | PASA con condiciones (HUECOS H3, H4) |
+| VIII | Suplente por cargo y con su cuenta (enmienda 2026-12-20: webmaster por cargo; si falta, quien nombre la dirección, con acceso dado por otro propietario de la organización); `GITHUB_TOKEN` del flujo, sin cuentas personales; asignación por variable del repositorio; ADR 0017 a 0019 | PASA con condiciones (HUECO H3; H4 resuelto el 2026-12-20) |
 | Reglas generales | Textos en español claro con explicación de los términos legales; los revisa la dirección | PASA |
 
 ## Project Structure
@@ -120,7 +120,7 @@ specs/002-paginas-legales/
 ### Source Code (repository root)
 
 ```text
-src/legal/                          # LO QUE EDITA el mantenedor o el suplente (FR-024, FR-026)
+src/legal/                          # LO QUE EDITA quien mantiene la web (FR-024, FR-026; sin suplente desde la enmienda 2026-12-20)
 ├── datos.yml                       # Datos del centro, contacto, declaración, tratamiento
 ├── declaracion-accesibilidad.md    # /accesibilidad/ (prosa + {{ texts… }} y {{ legal… }})
 ├── aviso-legal.md                  # /aviso-legal/
@@ -152,7 +152,7 @@ nginx/nginx.conf                    # (en la rama de T023 de la 001) sin registr
 scripts/check-headers.js            # (001, T022) + 404 con enlaces y registros sin IP
 .github/workflows/despliegue.yml    # (001) + comprobar:legal y «Aviso de revisión»
 .github/workflows/revision-declaracion.yml  # Programado, issues: write (ADR 0019)
-docs/guia-paginas-legales.md        # Guía del cambio (FR-026) y suplente por cargo (FR-025)
+docs/guia-paginas-legales.md        # Guía del cambio (FR-026) y mantenimiento por cargo (FR-025, enmienda 2026-12-20)
 ```
 
 **Structure Decision**: las páginas legales viven en `src/legal/`, fuera de `content/`
@@ -244,7 +244,10 @@ ANTES de T023.
   encargados, flujo programado activo), actualización del estreno, visto bueno de la
   dirección y consulta al DPD anotados en la PR, y cómo ver que la PR está en verde.
 - El suplente se registra en la guía por su cargo (FR-025); su cuenta, en el equipo
-  `comision-salud` (Write, ya existe: puede crear ramas y PR).
+  `comision-salud` (Write, ya existe: puede crear ramas y PR). *Enmienda 2026-12-20: ya no
+  hay suplente; la guía empieza por lo que hace quien llega al cargo de webmaster (cuenta
+  propia, acceso dado por otro propietario de la organización, Easypanel y
+  `MANTENEDORES_WEB`).*
 
 ## Trazabilidad
 
@@ -320,7 +323,8 @@ NO se ha tocado ese fichero. Propuestas para que el webmaster decida:
 6. Prueba del panel como fichero del repositorio que solo se ejecuta a mano
    (`tests/panel/`), y declaración del panel como «aún no comprobado» hasta T030.
 7. Rutas `/accesibilidad/`, `/aviso-legal/`, `/privacidad/` y la guía en
-   `docs/guia-paginas-legales.md`, donde se nombra al suplente por su cargo.
+   `docs/guia-paginas-legales.md`, donde se nombra al suplente por su cargo (enmienda
+   2026-12-20: donde se explica el mantenimiento por el cargo de webmaster).
 
 ## Decisiones propuestas en la enmienda (2026-12-04, sin confirmar)
 
@@ -357,9 +361,9 @@ NO se ha tocado ese fichero. Propuestas para que el webmaster decida:
 | # | Hueco | Quién lo resuelve | Bloquea |
 |---|---|---|---|
 | H1 | Canal de contacto de accesibilidad del centro (no personal) | Centro / dirección | Resuelto (2026-12-09): correo del centro (DECIDIR-1 de tasks.md) |
-| H2 | CIF, dirección postal y correo del centro; unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón | Centro | En parte (2026-12-09): CIF, dirección y correo confirmados (DECIDIR-2); la unidad sigue abierta (DECIDIR-3), «Pendiente de confirmar» hasta el estreno |
+| H2 | CIF, dirección postal y correo del centro; unidad que tramita las reclamaciones de accesibilidad de un centro educativo de Aragón | Centro | En parte (2026-12-09): CIF, dirección y correo confirmados (DECIDIR-2); la unidad sigue abierta (DECIDIR-3), «Pendiente de confirmar» hasta el estreno. **Resuelto (2026-12-20)**: la unidad es el Servicio de Información y Documentación Administrativa del Gobierno de Aragón, por el trámite n.º 595, como ya dice `src/legal/datos.yml`; lo confirma el webmaster del centro, por delegación de la dirección (DECIDIR-3 cerrado) |
 | H3 | Responsable y base legal del tratamiento; lista de encargados (¿proveedor del VPS? ¿Google por el SMTP del ADR 0009?): NO se ha supuesto ninguno | DPD / centro | T040 de la 001 |
-| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / webmaster | En parte (2026-12-09): el suplente es el COFOTAP (por cargo); falta su cuenta de GitHub. FR-025, SC-008, flujo anual |
+| H4 | Suplente nombrado (cargo) y cuentas de GitHub para `MANTENEDORES_WEB` | Centro / webmaster | En parte (2026-12-09): el suplente es el COFOTAP (por cargo); falta su cuenta de GitHub. FR-025, SC-008, flujo anual. **Resuelto (2026-12-20)** por la enmienda: no se nombra suplente; el COFOTAP deja de ser el suplente previsto; `MANTENEDORES_WEB` lleva la cuenta de quien mantiene la web; SC-008 pasa a después del estreno |
 | H5 | Dirección de la web (`centro.web`, FR-009): depende del dominio (H1 de la 001) | Webmaster | Estreno |
 | H6 | Estado real de los registros de acceso de Traefik en Easypanel, su conservación y si Easypanel deja opciones por router: sin documentación oficial | Quienes gestionan el VPS | Resuelto (2026-12-09, T002): estaban activos y se desactivaron (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik |
 | H7 | Si la actividad del propio flujo o abrir incidencias cuenta como «actividad» para la regla de 60 días: no documentado | Comprobación en uso | Fiabilidad del aviso anual |

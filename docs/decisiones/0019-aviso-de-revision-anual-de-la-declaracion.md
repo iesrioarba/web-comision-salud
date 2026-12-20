@@ -32,6 +32,8 @@ Si se declara un permiso del `GITHUB_TOKEN`, los demás quedan en `none`
   programado; la guía del cambio incluye comprobar que el flujo está activo; en la
   revisión anual se reactiva si hace falta.
 
+**Actualización (2026-12-20)**: ya no hay suplente (FR-025 enmendado); `MANTENEDORES_WEB` lleva la cuenta de quien mantiene la web, y se cambia cuando la dirección nombra a otra persona webmaster.
+
 ## Alternativas consideradas
 | Opción | Coste | Riesgo |
 |---|---|---|

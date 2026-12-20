@@ -106,7 +106,7 @@ Las tareas afectadas lo dicen con la marca **[regla grep/diff]** en su Comprobac
 ## Path Conventions
 
 Proyecto único en la raíz (plan.md, «Source Code»): `src/legal/` (lo que edita el
-mantenedor o su suplente), `src/lib/legal.js`, `src/_data/legal.js`,
+mantenedor o su suplente; enmienda 2026-12-20: quien mantiene la web, sin suplente), `src/lib/legal.js`, `src/_data/legal.js`,
 `src/_includes/layouts/legal.njk`, `src/_includes/partials/legal-*.njk`,
 `schemas/legal.schema.json`, `scripts/check-legal.js`, `scripts/check-review-date.js`,
 `tests/unit/`, `tests/e2e/`, `tests/panel/`, `tests/fixtures/{completo,pendientes}/legal.yml`,
@@ -266,16 +266,17 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Resultado (2026-12-09, cerrado; DECIDIR-12 cerrado)**: el proxy de Easypanel (Traefik 3.6.7) arrancaba con `TRAEFIK_ACCESSLOG=true` y guardaba en los registros de Docker de su contenedor (`json-file`, 3 × 10 MB) la IP, la página y el navegador de cada visita, en la práctica hasta el siguiente reinicio. El webmaster los desactivó el 2026-12-09 (`TRAEFIK_ACCESSLOG=false` en el Entorno de Traefik de Easypanel y en el servicio), comprobó con una petición real (respuesta 200) que no se registra nada, borró el contenedor anterior con sus registros y avisó a quienes gestionan el VPS. Texto para la «Actualización» del ADR 0018 (la redacta la sesión principal, fuera de esta rama): «registros de acceso del proxy: desactivados (2026-12-09); se comprueban tras cada actualización o reinicio de Traefik». La comprobación periódica va en la guía (T022).
   - **Comprobación**: la actualización del ADR dice «registros de acceso: desactivados / sin campos de cliente / activos (qué, para qué, cuánto)». **Bloquea la integración del grupo T013** (el texto de privacidad debe ser verdad) y 001-T023. No confundir con el H6 de la 001 (URL del Genially), ya resuelto.
 
-- [ ] T003 [P] [MANUAL · webmaster] Suplente nombrado por el centro y su cuenta de GitHub en el equipo `comision-salud` (FR-025, HUECO H4, DECIDIR-10); sin ficheros del repositorio
+- [x] T003 [P] [MANUAL · webmaster] Suplente nombrado por el centro y su cuenta de GitHub en el equipo `comision-salud` (FR-025, HUECO H4, DECIDIR-10); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: —
   - **Pasos**: pedir a la dirección que nombre un suplente distinto de quien mantiene la web; anotar solo su cargo o función; que la persona tenga cuenta propia de GitHub (sin cuentas compartidas) y añadirla al equipo `comision-salud` (Write: crea ramas y PR).
   - **Hecho cuando**: hay suplente nombrado por cargo y su cuenta está en el equipo.
   - **Resultado parcial (2026-12-09)**: el suplente es el COFOTAP del centro, por cargo (confirmado por el webmaster, 2026-12-09; DECIDIR-10). Sigue pendiente su cuenta de GitHub en el equipo (y, con ella, T004).
   - **Comprobación**: la página del equipo lista la cuenta (descrita sin nombre); el cargo queda anotado en ESTADO.md para T022.
+  - **Cerrada por la enmienda 2026-12-20** (decisión del webmaster): ya no se nombra suplente. La web la mantiene el webmaster del centro, por cargo; si deja el cargo o no está disponible, la mantiene quien la dirección nombre webmaster, y cualquier otro propietario de la organización de GitHub le da acceso (FR-025 enmendado). El COFOTAP deja de ser el suplente previsto. Riesgo aceptado: en una ausencia temporal no hay nadie preparado hasta que la dirección nombre a alguien; los avisos de accesibilidad siguen llegando al correo oficial del centro.
 
 - [ ] T004 [MANUAL · webmaster] Crear la etiqueta `revision-declaracion` y la variable del repositorio `MANTENEDORES_WEB` (ADR 0019); sin ficheros del repositorio
-  - **Rama**: no aplica · **Depende de**: T003
-  - **Pasos**: en el repositorio, crear la etiqueta `revision-declaracion`; en «Settings → Secrets and variables → Actions → Variables», crear `MANTENEDORES_WEB` con las cuentas de GitHub de quien mantiene la web y del suplente, separadas por comas (formato que acepta `gh issue create --assignee`).
+  - **Rama**: no aplica · **Depende de**: — (enmienda 2026-12-20: ya no depende de T003)
+  - **Pasos**: en el repositorio, crear la etiqueta `revision-declaracion`; en «Settings → Secrets and variables → Actions → Variables», crear `MANTENEDORES_WEB` con la cuenta de GitHub de quien mantiene la web (enmienda 2026-12-20: sin suplente; si algún día hay más de una, separadas por comas, formato que acepta `gh issue create --assignee`).
   - **Hecho cuando**: la etiqueta y la variable existen con esos nombres.
   - **Comprobación**: `gh label list` muestra `revision-declaracion`; `gh variable list` muestra `MANTENEDORES_WEB` (el valor no se copia en ningún sitio). Se prueba de verdad en T023.
 
@@ -513,11 +514,15 @@ desde el pie (quickstart B: US3-1 a US3-3).
 
 ## Phase 6: User Story 4 - Mantener las páginas al día (Priority: P2)
 
-**Goal**: aviso anual automático, guía del cambio para el mantenedor y el suplente, y
-prueba de que el suplente puede hacerlo solo.
+**Goal**: aviso anual automático, guía del cambio para quien mantiene la web (también
+para quien llega nuevo al cargo de webmaster), y prueba de que alguien que no la ha
+escrito puede hacerlo solo con ella (enmienda 2026-12-20: antes, el mantenedor y el
+suplente).
 
-**Independent Test**: el suplente, solo con la guía y desde la web de GitHub, cambia la
-fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
+**Independent Test**: una persona del centro que no ha escrito la guía, solo con ella y
+desde la web de GitHub, cambia la fecha de la última revisión en una rama y abre una PR
+en verde (C8, SC-008). Se hace después del estreno y no lo bloquea (enmienda 2026-12-20:
+antes, el suplente y antes del estreno).
 
 **Rama del grupo**: `tarea/002-T019-aviso-revision` (T019 + T020 + T021).
 
@@ -549,8 +554,9 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (toca `.github/workflows/`, permisos del `GITHUB_TOKEN`, y que ningún paso `run` use `${{ }}` dentro del script).
 
 - [ ] T022 [P] [US4] Escribir la guía del cambio en `docs/guia-paginas-legales.md`
-  - **Rama**: `tarea/002-T022-guia` · **Depende de**: grupos T009, T013, T015 y T019 integrados (describe lo que existe); T003 (cargo del suplente)
-  - **Objetivo**: FR-025, FR-026, plan «6.». Lenguaje sencillo, pasos numerados: quién puede cambiar estas páginas (mantenedor y suplente, por cargo; la comisión no, desde el panel tampoco); desde la web de GitHub: abrir el fichero, lápiz «Edit», «Commit changes» → «Create a new branch» → abrir la PR; qué fichero tocar para cada cambio (dato → `src/legal/datos.yml`, escribir `null` si no está confirmado, nunca «pendiente»; prosa → el `.md`; no tocar lo que va entre `{{ … }}` ni `{% … %}`, ni las líneas de encabezado `## {{ … }}`; los títulos, encabezados y frases fijas están en `src/lib/texts.js` y cambiarlos obliga a cambiar `tests/unit/texts.test.js`: eso lo hace quien programa); cambiar `actualizado` (entre comillas); visto bueno de la dirección y, para el tratamiento, consulta al DPD, anotados en la PR; cómo ver que la PR está en verde y qué hacer si sale en rojo; revisión anual con su lista (situación, contenido no accesible, contacto, encargados, comprobar que el flujo programado `revision-declaracion` está activo y reactivarlo si GitHub lo desactivó); actualización del estreno (001-T047 → T031); qué hacer con la incidencia anual; cómo cambiar la variable `MANTENEDORES_WEB` cuando cambie el suplente o quien mantiene la web; tras cada actualización o reinicio de Traefik en Easypanel, comprobar que el proxy sigue sin guardar las visitas (resultado de T002, ADR 0018): el valor de `TRAEFIK_ACCESSLOG` dentro del contenedor del proxy es `false` y, tras una visita a la web, el recuento de peticiones registradas en sus registros es 0 (la guía no lleva IP, dominios ni identificadores del servidor); cómo se publica el contenido de quien no puede usar el panel (5 días lectivos desde que llega al canal, calendario escolar de Aragón, H13).
+  - **Rama**: `tarea/002-T022-guia` · **Depende de**: grupos T009, T013, T015 y T019 integrados (describe lo que existe) (enmienda 2026-12-20: ya no depende de T003)
+  - **Orden de la guía (enmienda 2026-12-20)**: la lee alguien que no programa y que quizá llega nuevo al cargo; frases cortas, pasos numerados y, en cada paso, qué tiene que salir. 1) Empieza aquí si eres el nuevo webmaster: cuenta propia de GitHub con verificación en dos pasos; pedir a otro propietario de la organización que le dé acceso; pedir a quienes gestionan el VPS acceso al proyecto en Easypanel; poner su cuenta en `MANTENEDORES_WEB`; leer `ESTADO.md` y `AGENTS.md`. 2) Quién puede cambiar estas páginas: el webmaster, por cargo; la comisión no. 3) Cambiar un dato o un texto desde la web de GitHub, sin terminal: editar, rama nueva, PR. 4) Qué fichero tocar (lo del «Objetivo»). 5) El visto bueno, con el formato exacto de FR-024a; si quien llega al cargo no tiene la delegación escrita de la dirección, la pide antes de dar ninguno; para el tratamiento de datos, además, consulta al DPD. 6) Verde o rojo: cómo se ve y qué hacer si sale en rojo. 7) Revisión anual: la lista y qué hacer con la incidencia que se abre sola. 8) Recordatorio fuera de GitHub (M1): GitHub puede desactivar el aviso automático tras 60 días sin actividad; anotar en el calendario del centro la revisión anual y, al empezar cada trimestre, comprobar que el flujo `revision-declaracion` está activo; cómo se mira y cómo se reactiva. 9) `MANTENEDORES_WEB`: formato `cuenta1,cuenta2`, sin espacios ni `@`, y cuándo cambiarla. 10) Traefik (sin IP, dominios ni identificadores del servidor). 11) Contenido de quien no puede usar el panel: 5 días lectivos, calendario escolar de Aragón; solo se aplica cuando el panel esté en uso. Los nombres de botones y menús de GitHub se comprueban en <https://docs.github.com>; lo que no se pueda comprobar se dice en la PR. Sin nombres de personas, cuentas reales ni correos personales.
+  - **Objetivo**: FR-025, FR-026, plan «6.». Lenguaje sencillo, pasos numerados: quién puede cambiar estas páginas (mantenedor y suplente, por cargo; enmienda 2026-12-20: el webmaster, por cargo; la comisión no, desde el panel tampoco); desde la web de GitHub: abrir el fichero, lápiz «Edit», «Commit changes» → «Create a new branch» → abrir la PR; qué fichero tocar para cada cambio (dato → `src/legal/datos.yml`, escribir `null` si no está confirmado, nunca «pendiente»; prosa → el `.md`; no tocar lo que va entre `{{ … }}` ni `{% … %}`, ni las líneas de encabezado `## {{ … }}`; los títulos, encabezados y frases fijas están en `src/lib/texts.js` y cambiarlos obliga a cambiar `tests/unit/texts.test.js`: eso lo hace quien programa); cambiar `actualizado` (entre comillas); visto bueno de la dirección y, para el tratamiento, consulta al DPD, anotados en la PR; cómo ver que la PR está en verde y qué hacer si sale en rojo; revisión anual con su lista (situación, contenido no accesible, contacto, encargados, comprobar que el flujo programado `revision-declaracion` está activo y reactivarlo si GitHub lo desactivó); actualización del estreno (001-T047 → T031); qué hacer con la incidencia anual; cómo cambiar la variable `MANTENEDORES_WEB` cuando cambie quien mantiene la web (enmienda 2026-12-20: sin suplente); tras cada actualización o reinicio de Traefik en Easypanel, comprobar que el proxy sigue sin guardar las visitas (resultado de T002, ADR 0018): el valor de `TRAEFIK_ACCESSLOG` dentro del contenedor del proxy es `false` y, tras una visita a la web, el recuento de peticiones registradas en sus registros es 0 (la guía no lleva IP, dominios ni identificadores del servidor); cómo se publica el contenido de quien no puede usar el panel (5 días lectivos desde que llega al canal, calendario escolar de Aragón, H13).
   - **Ficheros**: `docs/guia-paginas-legales.md` (nuevo).
   - **Hecho cuando**: la guía cubre todos esos puntos sin datos personales.
   - **Comprobación**: revisión del `revisor` contra esta lista; `grep -nE '@[a-z0-9-]+\.[a-z]' docs/guia-paginas-legales.md` no devuelve ningún correo personal (solo, si acaso, el del DPD); `npm run comprobar` con código 0; prueba real en T024. **[regla grep/diff]**
@@ -561,13 +567,15 @@ fecha de la última revisión en una rama y abre una PR en verde (C8, SC-008).
   - **Hecho cuando**: la primera ejecución crea UNA incidencia con la etiqueta y asignada a las cuentas de `MANTENEDORES_WEB`; la segunda no crea otra.
   - **Comprobación**: `gh issue list --label revision-declaracion --state all` muestra una sola incidencia de la prueba; registro de las dos ejecuciones en verde; resultado en ESTADO.md.
 
-- [ ] T024 [US4] Prueba del suplente solo con la guía (quickstart C8, SC-008) (comprobación manual)
-  - **Rama**: la crea el suplente desde la web de GitHub · **Depende de**: T003, T022 integrada
-  - **Pasos**: el suplente, sin ayuda y solo con `docs/guia-paginas-legales.md`, cambia en el navegador `fecha_ultima_revision` (o la situación) en una rama nueva y abre la PR. El webmaster cierra la PR sin integrarla si el cambio era solo de prueba.
-  - **Hecho cuando**: la PR del suplente sale en verde sin ayuda.
+- [ ] T024 [US4] Prueba de la guía por un compañero que no la ha escrito (quickstart C8, SC-008) (comprobación manual)
+  - **Enmienda 2026-12-20**: la hace un compañero del centro que no ha escrito la guía, después del estreno; no bloquea 001-T050 ni T031. Antes la hacía el suplente, antes del estreno.
+  - **Rama**: la crea esa persona desde la web de GitHub · **Depende de**: T022 integrada y el estreno (001-T050)
+  - **Pasos**: la persona, sin ayuda y solo con `docs/guia-paginas-legales.md`, cambia en el navegador `fecha_ultima_revision` (o la situación) en una rama nueva y abre la PR. El webmaster cierra la PR sin integrarla si el cambio era solo de prueba.
+  - **Hecho cuando**: su PR sale en verde sin ayuda.
   - **Comprobación**: enlace a la PR (cerrada) en ESTADO.md y «sí/no» por paso, sin nombres; lo que falle en la guía es una tarea nueva.
 
-**Checkpoint**: las cuatro historias funcionan, antes del estreno (001-T050).
+**Checkpoint**: las cuatro historias funcionan, antes del estreno (001-T050). Enmienda
+2026-12-20: salvo T024, que va después del estreno y no lo bloquea.
 
 ---
 
@@ -593,7 +601,8 @@ sin anunciar bastan las tres páginas legales y sus comprobaciones a mano): T001
 T017 (en lo que afecte a estos grupos) y los grupos o ramas T005, T006, T009, T013 y
 T015 integrados en `main`, y T025 hecho. Desde aquí se puede integrar la rama
 001-T022+T023. Van después del despliegue, pero antes del estreno (001-T050): T012, el
-grupo T019, T022 y T026, además de T003, T004, T018, T023 y T024.
+grupo T019, T022 y T026, además de T003, T004, T018, T023 y T024. Enmienda 2026-12-20:
+T003 queda cerrada sin suplente, y T024 pasa a después del estreno, sin bloquearlo.
 
 ---
 
@@ -620,7 +629,7 @@ fixtures `completo` y `pendientes`.
   - **Comprobación**: tabla con resultados agregados, sin nombres.
 
 - [ ] T031 [US4] Actualizar la declaración y los datos legales para el estreno (001-T047 → 001-T050) en `src/legal/datos.yml` y `src/legal/*.md`
-  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T024, T027, 002-T030; DECIDIR-2, -3 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10); DECIDIR-3 confirmado por la dirección, incluido el nombre vigente de la unidad (hallazgo H-A de la revisión de `tarea/002-decidir-3`: la página del trámite 595 no nombra el «Servicio de Información y Documentación Administrativa», sino el «Servicio de Información y Registro» como contacto)
+  - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T027, 002-T030; DECIDIR-2 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10). Enmienda 2026-12-20: T024 ya no es dependencia (va después del estreno), y DECIDIR-3 está cerrado (confirmado el 2026-12-20 por el webmaster del centro, por delegación de la dirección; el hallazgo H-A está resuelto)
   - **Primer commit (en rojo)**: ninguno de código; se anota en la PR la salida de `npm run comprobar:legal -- --estreno` antes del cambio (falla con la lista de lo pendiente; quickstart A3).
   - **Después**: ningún `null` (CIF, dirección, correo y `web` del centro, unidad de reclamaciones…), salvo `panel_comprobado` y `tratamiento_editores.*`, que siguen en `null` mientras `panel_publicado` sea `false`; `situacion` según el resultado de 001-T047; `en_revision: false`; `fecha_situacion` y `fecha_ultima_revision` = fecha de esta actualización, posterior a la de 001-T047 (SC-006); `contenido_no_accesible` al día (PDF revisados en 001-T047 C6 salen de la lista); `actualizado` de cada página que cambie.
   - **Ficheros**: `src/legal/datos.yml` y los `.md` de `src/legal/` cuyo texto o `actualizado` cambie.
@@ -665,7 +674,7 @@ aún no está en uso. T028 y T029 van antes de 001-T040, que pone `panel_publica
 - **Lo que pide el «Checkpoint (integración de la 002)»** (las tres páginas legales, con
   T025 hecho) se integra antes de la rama 001-T022+T023; el resto de la 002 (T012, grupo
   T019, T022, T026, T003, T004, T018, T023 y T024) va después, pero antes del estreno
-  (001-T050). Esa rama depende además de T002 (proxy) y crea `nginx/nginx.conf` y la parte
+  (001-T050); enmienda 2026-12-20: T024, después del estreno y sin bloquearlo. Esa rama depende además de T002 (proxy) y crea `nginx/nginx.conf` y la parte
   de `check-headers.js` que comprueba la 404 con los tres enlaces y los registros sin IP
   (ADR 0018; ajustes 3 y 4 del plan, ya en el `tasks.md` de la 001).
 - 001-T030 usa la prueba de T012 (con `-c playwright.panel.config.js`). 001-T040 exige
@@ -761,7 +770,7 @@ Rama: "tarea/002-T019-aviso-revision"   # T019 (pruebas en rojo) → T020 → T0
 | FR-021 | T002, T014, T028, T029 |
 | FR-023 | T001, T006, T007, T008, T028, T031 |
 | FR-024, FR-024a | T017, T018 y la revisión de cada PR |
-| FR-025, SC-008 | T003, T022, T024 |
+| FR-025, SC-008 | T003, T022, T024 (enmienda 2026-12-20: T003 cerrada sin suplente; T024, después del estreno) |
 | FR-026 | T022, T024 |
 | FR-027 | T004, T019, T020, T021, T023 |
 | SC-002 | 002-T030 |
@@ -784,7 +793,7 @@ caducada (T019–T023), proxy compartido (T002, T027).
 | P5 | Nombre del script local del aviso anual y si entra en `npm run comprobar` | `aviso:revision`, al final de `comprobar`, siempre con 0 | T020 |
 | P6 | Nombre de la función de fecha sin día de la semana | `formatDateWithoutWeekday` en `src/lib/format.js` (antes `dateNoWeekday` como filtro) | T006, T007 |
 | P7 | Publicar privacidad antes de consultar al DPD | Resuelto (FR-024a, 2026-11-20) | T014, T018 |
-| P8 | Si la PR de prueba del suplente se integra | Se cierra sin integrar si era solo de prueba | T024 |
+| P8 | Si la PR de prueba de la guía (antes, del suplente; enmienda 2026-12-20: de un compañero que no la ha escrito, después del estreno) se integra | Se cierra sin integrar si era solo de prueba | T024 |
 | P9 | Formato de `MANTENEDORES_WEB` | Cuentas separadas por comas | T004, T021 |
 | P10 | 29 de febrero + 1 año | Lo fija la prueba de T019 y se documenta en el script | T019 |
 | P11 | Pantallas del panel y sus rutas (H8) | La persona navega a mano en la pausa | T012 |
@@ -807,14 +816,14 @@ depende de un DECIDIR abierto no se da por hecha.
 |---|---|---|---|
 | DECIDIR-1 | **Cerrado** (confirmado por el webmaster, 2026-12-09): `canal_contacto: { tipo: correo, valor: iestauste@educa.aragon.es }`. Canal de contacto de accesibilidad del centro, no personal (H1) | Centro / dirección (plan, H1) | `src/legal/datos.yml` (T007); bloquea T007 y la integración del grupo T006 |
 | DECIDIR-2 | **Cerrado** (confirmado por el webmaster, 2026-12-09): `cif: Q5068417D`; `direccion_postal: "Avda. del Pilar, s/n, 50660 Tauste (Zaragoza)"`; `correo: iestauste@educa.aragon.es` (H2) | Centro (plan, H2) | `datos.yml` (`null` hasta saberlos; T007, T031); aviso legal |
-| DECIDIR-3 | **Cerrado provisionalmente** (decisión del webmaster, 2026-12-14; la dirección lo confirma antes de T031): unidad «Servicio de Información y Documentación Administrativa del Gobierno de Aragón»; vía de presentación, el trámite n.º 595 de aragon.es (quejas y sugerencias), como enlace externo en `unidad_reclamaciones.url` (campo nuevo, enmienda 2026-12-14) (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
+| DECIDIR-3 | **Cerrado** (2026-12-20): lo confirma el webmaster del centro, por delegación de la dirección; comprobado por el mentor el 2026-12-20 en <https://www.aragon.es/-/accesibilidad> («Última actualización: 09/07/2026»), que nombra a esta unidad para las reclamaciones de accesibilidad y el trámite n.º 595 como vía. Antes: **cerrado provisionalmente** (decisión del webmaster, 2026-12-14; la dirección lo confirmaba antes de T031): unidad «Servicio de Información y Documentación Administrativa del Gobierno de Aragón»; vía de presentación, el trámite n.º 595 de aragon.es (quejas y sugerencias), como enlace externo en `unidad_reclamaciones.url` (campo nuevo, enmienda 2026-12-14) (H2) | Centro (plan, H2) | `datos.yml` (T007, T031); «Procedimiento de aplicación» |
 | DECIDIR-4 | Dirección de la web (`centro.web`): es la dirección de esta web, no `www.iesrioarba.es` (H5; dominio definitivo, pregunta abierta en ESTADO.md) | Webmaster (plan, H5) | `datos.yml` (T031); «Compromiso y alcance» |
 | DECIDIR-5 | Responsable del tratamiento, base legal y encargados (H3) | DPD / centro (plan, H3) | `datos.yml` (T018, T028); «Si editas la web desde el panel»; bloquea 001-T040 |
 | DECIDIR-6 | Cómo se escribe «no hay encargados»: hoy `null` significa «Pendiente de confirmar», `encargados` exige al menos un elemento y `--estreno` no admite `null` | Webmaster (con lo que diga el DPD en T018); cambia el contrato `legal.schema.json` y data-model.md | T028, T031 |
 | DECIDIR-7 | Fechas iniciales: `fecha_preparacion`, `fecha_situacion`, `fecha_ultima_revision` y el `actualizado` de cada página (H10) | Webmaster (plan, H10) | `datos.yml` (T007); front matter de T011, T014, T016 |
 | DECIDIR-8 | Texto del aviso de enlaces externos de `/privacidad/` (`texts.legal.avisoEnlacesExternos`). Propuesta sin aprobar: «Algunos enlaces de esta web llevan a otros sitios, como el Genially del proyecto. Esos sitios tienen su propia política de privacidad y de cookies. Esta web no carga nada de ellos: solo te lleva allí si pulsas el enlace.» | Webmaster; visto bueno de la dirección (T017) | `src/lib/texts.js` y `texts.test.js` (T013, T014); `legal-pages.spec.js` (T013) |
 | DECIDIR-9 | **Cerrado** (2026-12-09): `https://sedeagpd.gob.es`, dirección de referencia de la sede electrónica de la AEPD (resolución BOE-A-2010-4854, art. 3). En T014, el webmaster abre la URL antes de usarla | Webmaster | `src/legal/privacidad.md` (T014) |
-| DECIDIR-10 | **Cerrado en parte** (confirmado por el webmaster, 2026-12-09): el suplente es el COFOTAP del centro (por cargo). Sigue pendiente su cuenta de GitHub (T003, T004) y, con ella, `MANTENEDORES_WEB` (H4) | Centro / webmaster (plan, H4) | T003, T004, T022 |
+| DECIDIR-10 | **Cerrado** (enmienda 2026-12-20): no se nombra suplente; la web la mantiene el webmaster del centro, por cargo, y si falta, quien la dirección nombre webmaster; el COFOTAP deja de ser el suplente previsto; `MANTENEDORES_WEB` lleva la cuenta de quien mantiene la web (T004). Antes: **cerrado en parte** (confirmado por el webmaster, 2026-12-09): el suplente es el COFOTAP del centro (por cargo). Sigue pendiente su cuenta de GitHub (T003, T004) y, con ella, `MANTENEDORES_WEB` (H4) | Centro / webmaster (plan, H4) | T003, T004, T022 |
 | DECIDIR-11 | **Cerrado** (2026-12-09): el visto bueno lo da el webmaster del centro por delegación escrita de la dirección (una sola vez, para todos los textos legales); el webmaster lo anota en la PR como comentario: «Visto bueno del webmaster del centro, por delegación de la dirección (correo del AAAA-MM-DD), AAAA-MM-DD». Cómo se anota el visto bueno en la PR sin datos personales (H11) | Webmaster / dirección (plan, H11) | T017 |
 | DECIDIR-12 | **Cerrado** (2026-12-09): registros de acceso del proxy desactivados (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik (T002, T022). Resultado del proxy de Easypanel (H6 de la 002) | Quienes gestionan el VPS (plan, H6) | T002; prosa de «Si visitas la web» (T014) |
 | DECIDIR-13 | Qué guarda Pages CMS como «datos técnicos de la sesión» (H9) | Ensayo 001-T030 (plan, H9) | T029; `privacidad.md` |
@@ -874,7 +883,7 @@ depende de un DECIDIR abierto no se da por hecha.
     (el aviso `panelSinComprobar` y el «Pendiente de confirmar» de encargados): la fixture
     `pendientes` pasó a `panel_publicado: false`.
 - **Para la fase 7** (revisión de la rama `tarea/002-decidir-3`, DECIDIR-3 y hallazgos de T026, 2026-12-14; ninguno bloqueante):
-  - H-A: el nombre de la unidad de reclamaciones no aparece en la página del trámite 595 (contacto: «Servicio de Información y Registro»); lo confirma la dirección antes de T031 (anotado en T031).
+  - H-A: el nombre de la unidad de reclamaciones no aparece en la página del trámite 595 (contacto: «Servicio de Información y Registro»); lo confirma la dirección antes de T031 (anotado en T031). **Resuelto** (2026-12-20): <https://www.aragon.es/-/accesibilidad> («Última actualización: 09/07/2026») nombra al Servicio de Información y Documentación Administrativa para las reclamaciones de accesibilidad y el trámite n.º 595 como vía; el «Servicio de información y registro» es el bloque de contacto general del pie de aragon.es, no la unidad que tramita las reclamaciones. DECIDIR-3 cerrado por el webmaster del centro, por delegación de la dirección.
   - H-B: el partial `external-link.njk` deja un espacio antes del punto en «Para contactar con ella: … (sitio externo) .»; recortar espacios del include. **Resuelto** (rama `tarea/002-HB-espacio-enlace`, 2026-12-16): comentario `{#- … -#}` al final del partial y regla e2e en `common.spec.js`.
   - H-C: la primera frase de «Compromiso y alcance» tiene unas 38 palabras; partirla en dos (FR-004).
   - H-D: el primer párrafo de «Procedimiento de aplicación» repite la condición («si no te contestan… o si la respuesta no te convence») dos veces.
