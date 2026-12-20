@@ -25,7 +25,7 @@ const EXPECTED = {
     tutores: 'Tutor/a',
     'todo-el-centro': 'Todo el centro',
   },
-  avisoIa: 'Imagen creada con ayuda de IA',
+  avisoIa: 'Creado con IA',
   porConfirmar: 'Por confirmar',
   porAnunciar: 'Por anunciar',
   disponibleProximamente: 'Disponible próximamente',

@@ -14,7 +14,7 @@ import { formatFileSize } from '../../src/lib/format.js';
 const FIXTURES = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
 const DELIVERY = 'Se entrega en papel o por la plataforma educativa, no a través de esta web';
-const AI_NOTICE = 'Imagen creada con ayuda de IA';
+const AI_NOTICE = 'Creado con IA';
 const SOON = 'Disponible próximamente';
 const MATERIALS_HEADING = 'Materiales';
 const INFOGRAPHIC_SUMMARY = 'Ver el texto de la infografía';
