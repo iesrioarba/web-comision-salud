@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-19
+Actualizado: 2026-12-20
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -84,6 +84,7 @@ al integrar en main, solo por Actions.
 - 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`. Corregido el 2026-12-19: los materiales de noviembre PUBLICADOS salen de `~/Documents/comision-salud-materiales/2026-2027-noviembre/`; `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` es la versión antigua, ya sustituida.
 - 2026-12-19 · La web avisa de las imágenes hechas con IA con el texto «Imagen creada con ayuda de IA» y el icono oficial de la UE, en cada material (campo `hecho_con_ia`, FR-031, ADR 0020). Las credenciales C2PA de los materiales nuevos no se borran.
 - 2026-12-19 · El contenido lo revisa la comisión como grupo, con los miembros disponibles en cada momento; se anota la fecha, sin nombres.
+- 2026-12-20 · El aviso de las imágenes hechas con IA se acorta a «Creado con IA» y su icono pasa a 36 px (actualización del ADR 0020).
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -161,6 +162,8 @@ al integrar en main, solo por Actions.
 - 2026-12-18 · 001-T047 hecha: comprobaciones a mano C1 a C6 sobre la web desplegada, con NVDA + Chrome en Windows 11, TalkBack y red lenta en un Pixel 10, e impresión en Safari y Firefox (tabla en `specs/001-reto-octubre/tasks.md`).
 - 2026-12-19 · #60 (ESTADO al 2026-12-18 y 001-T047 hecha), integrada el 2026-12-19, `main` en verde.
 - 2026-12-19 · 001-T051: aviso de las imágenes hechas con IA en los cinco materiales que lo llevan (cartel motriz e infografía de octubre, tres infografías de noviembre), con el icono oficial de la UE; FR-031 y ADR 0020 (PR #61).
+- 2026-12-20 · #61 integrada el 2026-12-20, `main` en verde. Comprobaciones a mano del webmaster en la web desplegada: el icono se ve con sus letras en Safari y en Firefox (A1), y con VoiceOver en Safari el aviso se oye una vez y el icono no se anuncia (A2).
+- 2026-12-20 · 001-T052: aviso de IA más corto, «Creado con IA», con el icono a 36 px (PR #62).
 
 
 ## Pendiente en fase 0
@@ -194,7 +197,7 @@ al integrar en main, solo por Actions.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-19:
+Actualizado 2026-12-20:
 1. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre, y
    el contenido de las cuatro infografías.
 2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir

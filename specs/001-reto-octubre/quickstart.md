@@ -39,7 +39,7 @@ salir. Los nombres de los scripts son los del plan (ADR 0014).
 | US2-1 a US2-4 | Cada material está en su reto y su texto incluye título, formato y tamaño; sin `archivo`, «Disponible próximamente» sin enlace |
 | US2-5, SC-007 | La infografía tiene su «Texto de la infografía» con los 4 pasos en orden |
 | US2-6 | Ficha y justificante muestran «Se entrega en papel o por la plataforma educativa…» |
-| FR-031 | Con la fixture «completo», la infografía con `hecho_con_ia: true` lleva justo después de «Para: …» un `p.ai-notice` con «Imagen creada con ayuda de IA» y un único `img` con `alt=""` (SVG del mismo origen); el cartel con `false` y los demás materiales no lo llevan; el validador rechaza `true` en documento, ficha y justificante con «Solo se marca en carteles e infografías.» |
+| FR-031 | Con la fixture «completo», la infografía con `hecho_con_ia: true` lleva justo después de «Para: …» un `p.ai-notice` con «Creado con IA» y un único `img` con `alt=""` (SVG del mismo origen); el cartel con `false` y los demás materiales no lo llevan; el validador rechaza `true` en documento, ficha y justificante con «Solo se marca en carteles e infografías.» |
 | US4-1, US4-2 | `/calendario/` tiene 9 elementos de octubre a junio; un tema vacío (fixture) muestra «Por anunciar» |
 | US4-3 | El mes en curso tiene el texto «Reto en curso» y `aria-current` |
 | US4-4, FR-028 | Con la fixture «sin reto en curso», `/retos/…/octubre/` dice «No es el reto en curso» |

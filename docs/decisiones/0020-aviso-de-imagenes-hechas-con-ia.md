@@ -32,6 +32,8 @@ Decisión del webmaster (2026-12-19), recogida en FR-031:
   salvo que aparezca su original con credenciales.
 - El aviso no dice que la comisión haya revisado la imagen.
 
+**Actualización (2026-12-20)**: el texto pasa a «Creado con IA» y el icono a 36 px, por decisión del webmaster: el anterior ocupaba dos líneas. En el cartel de octubre, la IA se usó en parte de la composición (así lo indican sus metadatos); se acepta el texto común por sencillez.
+
 ## Alternativas consideradas
 | Opción | Por qué no |
 |---|---|

@@ -83,7 +83,7 @@ const ENTREGA =
   'Se entrega en papel o por la plataforma educativa, no a través de esta web';
 const AVISO_ETAPAS =
   'Se adapta por etapas (1.º y 2.º ESO, 3.º y 4.º ESO, Bachillerato y FP): consulta la guía del tutor/a';
-const AVISO_IA = 'Imagen creada con ayuda de IA';
+const AVISO_IA = 'Creado con IA';
 const RECREO = 'En el recreo';
 const AUTORIA = 'Lo ha diseñado alumnado de 2.º de Bachillerato';
 

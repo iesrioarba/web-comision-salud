@@ -295,8 +295,9 @@ que sale de la web del centro y llega al Genially.
   DEBE indicar que se entregan en papel o por la plataforma educativa. La web NO DEBE
   recoger fichas, justificantes ni ningún otro documento o dato.
 - **FR-031**: Todo cartel o infografía hecho con ayuda de IA DEBE llevar junto a su enlace
-  el aviso «Imagen creada con ayuda de IA», en texto. Puede acompañarlo un icono
-  decorativo; no basta el icono (decisión del webmaster, 2026-12-19).
+  el aviso «Creado con IA», en texto. Puede acompañarlo un icono
+  decorativo; no basta el icono (decisión del webmaster, 2026-12-19; texto acortado el
+  2026-12-20).
 
 **Publicación por la comisión**
 

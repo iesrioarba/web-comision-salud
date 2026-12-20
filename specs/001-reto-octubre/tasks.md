@@ -909,6 +909,12 @@ antes de integrar (cierre de historia).
   - **Hecho cuando**: las pruebas nuevas pasan de rojo a verde; el aviso sale en los cinco materiales y en ninguno más; el icono se sirve del mismo origen como `image/svg+xml` y no se anuncia; `npm run comprobar` sigue en verde.
   - **Comprobación**: `npm run comprobar` con código 0; tras `npm run build`, `grep -o 'class="ai-notice"' _site/retos/2026-2027/octubre/index.html | wc -l` → 2 y en noviembre → 3; `git diff --stat origin/main -- content/materiales` vacío; capturas a 1280 y 320 px; el SVG sin `<script>`, sin atributos `on…` ni referencias externas; recorrido con teclado y lector de pantalla (el aviso se oye una vez y el icono no) descrito en la PR; revisión del subagente `revisor` sobre la PR.
 
+- [x] T052 Aviso de IA más corto: «Creado con IA» e icono de 36 px (FR-031, actualización del ADR 0020)
+  - **Rama**: `tarea/001-T052-aviso-ia-corto` · **Depende de**: T051 · No es requisito de T050.
+  - **Objetivo**: decisión del webmaster (2026-12-20): el aviso anterior ocupaba dos líneas en la tarjeta. Texto `Creado con IA` (sin punto final), en su propia línea después de «Para: …» y fuera del enlace; icono a 36 px con márgenes negativos que compensan el margen propio del SVG.
+  - **Ficheros**: `src/lib/texts.js`, `src/_includes/partials/material.njk`, `src/assets/css/main.css`, las pruebas que fijan el texto y los documentos que lo citan. Sin tocar el SVG, la CSP, `nginx/`, `content/` ni el esquema.
+  - **Comprobación**: `npm run comprobar` con código 0; `grep -rn "Imagen creada con ayuda de IA" src tests` sin resultados; tras `npm run build`, 2 `class="ai-notice"` en octubre y 3 en noviembre; capturas a 1280 y 320 px: una línea, el icono no pisa las líneas vecinas y sin desplazamiento horizontal.
+
 - [ ] T050 Estreno: lista previa a producción (decisión del webmaster) y, como último paso, quitar el `noindex` de `src/_includes/layouts/base.njk` y la cabecera `X-Robots-Tag` de `nginx/default.conf`
   - **Rama**: `tarea/001-T050-estreno` (solo para el último paso) · **Depende de**: T047 y la funcionalidad 002 (páginas legales) integrada en `main`, publicada y al día
   - **Sin T049** (decisión del 2026-12-02): las pruebas con personas van después del estreno, por eso T050 ya no depende de T049.
@@ -1050,7 +1056,7 @@ Rama: "tarea/001-T005-formato"      # T005 (pruebas en rojo) → T008
 | FR-028 | T016, T017, T042 |
 | FR-029 | T007, T042, T044 |
 | FR-030 | T015, T016 |
-| FR-031 | T051 |
+| FR-031 | T051, T052 |
 | SC-001 | T049 |
 | SC-002 | T049 |
 | SC-003 | T039, T041, T049 |
@@ -1140,7 +1146,11 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - N11 (CERRADO el 2026-12-18: no es un fallo): `gh run list --branch main` da la ejecución entera en rojo si `desplegar` falla, así que basta con ese comando. (Antes: AGENTS.md, paso 9, decía que no mostraba el trabajo `desplegar`.)
   - N12: no está comprobado cómo trata Easypanel dos avisos seguidos (pregunta para el webmaster).
 - **Para la fase 7** (revisión de la PR #61, aviso de las imágenes hechas con IA, 2026-12-20; ninguno bloqueante):
-  - A1: el SVG oficial (`src/assets/img/eu-ai-label-basic.svg`) pinta las letras «AI» con un `<style>` interno, y nginx le envía la CSP `default-src 'self'` sin `style-src`. Chromium no aplica esa CSP a un SVG cargado con `<img>` (comprobado: se ve bien); en Firefox y Safari está sin comprobar. Si la aplicaran, el icono sería un disco negro sin «AI» (el texto del aviso no cambia). Comprobar en la web desplegada con Firefox y Safari; si falla, decide el webmaster: pasar las dos clases a atributos de presentación (`fill-rule="evenodd"` y `fill="#fff"`, el dibujo no cambia) sin tocar la CSP.
-  - A2: la comprobación de T051 pide un recorrido con lector de pantalla (el aviso se oye una vez y el icono no) y no se ha hecho; solo está comprobado por estructura (`alt=""` y el texto en el mismo `p`). Hacerlo con NVDA + Chrome o VoiceOver + Safari y anotarlo.
+  - A1 (RESUELTO el 2026-12-20: el webmaster comprobó en la web desplegada que el icono se ve con sus letras en Safari y en Firefox): el SVG oficial (`src/assets/img/eu-ai-label-basic.svg`) pinta las letras «AI» con un `<style>` interno, y nginx le envía la CSP `default-src 'self'` sin `style-src`. Chromium no aplica esa CSP a un SVG cargado con `<img>` (comprobado: se ve bien); en Firefox y Safari está sin comprobar. Si la aplicaran, el icono sería un disco negro sin «AI» (el texto del aviso no cambia). Comprobar en la web desplegada con Firefox y Safari; si falla, decide el webmaster: pasar las dos clases a atributos de presentación (`fill-rule="evenodd"` y `fill="#fff"`, el dibujo no cambia) sin tocar la CSP.
+  - A2 (RESUELTO el 2026-12-20: el webmaster comprobó con VoiceOver en Safari, en la web desplegada, que el aviso se oye una vez y el icono no se anuncia): la comprobación de T051 pide un recorrido con lector de pantalla (el aviso se oye una vez y el icono no) y no se ha hecho; solo está comprobado por estructura (`alt=""` y el texto en el mismo `p`). Hacerlo con NVDA + Chrome o VoiceOver + Safari y anotarlo.
   - A3 (rigor de prueba): la prueba `real: el aviso de IA, si lo hay…` pasa sin comprobar nada si no hay avisos; «cinco y ninguno más» solo lo garantizan los `grep` de la comprobación. Encaja en el punto (a) de ESTADO.md (pasar esos `grep` a un script).
   - A4: el SVG conserva `id="Calque_1" data-name="Calque 1"` y no tiene salto de línea final; no afecta porque se carga con `<img>`.
+- **Para la fase 7** (revisión de la PR #62, aviso de IA más corto, 2026-12-20; ninguno bloqueante):
+  - B1 (ATENDIDO el 2026-12-20 en la descripción de la PR #62): faltaba describir la comprobación con teclado (AGENTS.md). Recorrido con Tab en Chromium a 1280 y 320 px: el aviso y el icono no reciben el foco, del enlace del material se pasa a «Ver el texto de la infografía» y el anillo de foco no queda tapado por el icono.
+  - B2: a T052 le falta la línea «Hecho cuando» que llevan las demás tareas (se deduce de su «Comprobación»).
+  - B3: `docs/decisiones/0020-aviso-de-imagenes-hechas-con-ia.md`, línea 24: sigue el texto antiguo sin aviso al lado; la actualización está más abajo. Añadir «(sustituido el 2026-12-20; ver «Actualización»)».
