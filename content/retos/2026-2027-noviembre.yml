@@ -54,6 +54,7 @@ tutoria:
       tipo: infografia
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-noviembre/infografia-corresponsabilidad.png"
+      hecho_con_ia: true
       version_texto: |-
         Compartir las tareas, cuidar la salud
 
@@ -80,6 +81,7 @@ tutoria:
       tipo: infografia
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-noviembre/infografia-cosas-de-alumnas-y-alumnos.jpg"
+      hecho_con_ia: true
       version_texto: |-
         ¿Cosas de alumnas? ¿Cosas de alumnos? ¡Es hora de romper los estereotipos!
 
@@ -106,6 +108,7 @@ tutoria:
       tipo: infografia
       destinatario: todo-el-centro
       archivo: "/materiales/2026-2027-noviembre/infografia-libera-tu-mente.jpg"
+      hecho_con_ia: true
       version_texto: |-
         Libera tu mente: rompe los estereotipos de género y roles sexistas
 
