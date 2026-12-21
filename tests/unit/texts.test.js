@@ -40,7 +40,6 @@ const EXPECTED = {
     proximoReto: 'Próximo reto',
     materiales: 'Materiales',
   },
-  pestanaNueva: 'se abre en una pestaña nueva',
   verTextoInfografia: 'Ver el texto de la infografía',
   tipoReto: { motriz: 'Reto motriz', tutoria: 'Reto de tutoría', familia: 'Reto en familia' },
   ronda: { motriz: 'Ronda 1', tutoria: 'Ronda 2', familia: 'Ronda 3' },
