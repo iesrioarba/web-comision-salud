@@ -84,6 +84,8 @@ al integrar en main, solo por Actions.
 - 2026-12-18 · Los originales de los materiales se guardan en `~/Documents/comision-salud-materiales/`, no en Descargas: octubre en `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-octubre/`. Corregido el 2026-12-19: los materiales de noviembre PUBLICADOS salen de `~/Documents/comision-salud-materiales/2026-2027-noviembre/`; `~/Documents/comision-salud-materiales/retos/preparados/2026-2027-noviembre/` es la versión antigua, ya sustituida.
 - 2026-12-19 · La web avisa de las imágenes hechas con IA con el texto «Imagen creada con ayuda de IA» y el icono oficial de la UE, en cada material (campo `hecho_con_ia`, FR-031, ADR 0020). Las credenciales C2PA de los materiales nuevos no se borran.
 - 2026-12-19 · El contenido lo revisa la comisión como grupo, con los miembros disponibles en cada momento; se anota la fecha, sin nombres.
+- 2026-12-20 · Mantenimiento por cargo, sin suplente previo (002, enmienda de FR-025): la web la mantiene el webmaster del centro, por cargo. Si deja el cargo o no está disponible, la mantiene quien la dirección nombre webmaster; cualquier otro propietario de la organización de GitHub le da acceso. El webmaster es propietario («Owner») de la organización mientras tiene el cargo: al dejarlo, otro propietario le quita ese papel; para serlo es obligatoria la verificación en dos pasos (añadido el 2026-12-21, revisión de la PR #63). El COFOTAP deja de ser el suplente previsto. La guía la prueba, después del estreno y sin bloquearlo, un compañero que no la ha escrito (002-T024). Riesgo aceptado: en una ausencia temporal no hay nadie preparado hasta que la dirección nombre a alguien; los avisos de accesibilidad siguen llegando al correo oficial del centro.
+- 2026-12-20 · DECIDIR-3 cerrado: la unidad de reclamaciones es el Servicio de Información y Documentación Administrativa del Gobierno de Aragón, por el trámite n.º 595, como ya dice `src/legal/datos.yml`. Lo confirma el webmaster del centro, por delegación de la dirección. Comprobado por el mentor en la página de accesibilidad de aragon.es (última actualización 09/07/2026); el «Servicio de información y registro» (H-A) es el contacto general del pie de aragon.es, no la unidad que tramita las reclamaciones.
 - 2026-12-20 · El aviso de las imágenes hechas con IA se acorta a «Creado con IA» y su icono pasa a 36 px (actualización del ADR 0020).
 
 ## Hecho
@@ -164,6 +166,8 @@ al integrar en main, solo por Actions.
 - 2026-12-19 · 001-T051: aviso de las imágenes hechas con IA en los cinco materiales que lo llevan (cartel motriz e infografía de octubre, tres infografías de noviembre), con el icono oficial de la UE; FR-031 y ADR 0020 (PR #61).
 - 2026-12-20 · #61 integrada el 2026-12-20, `main` en verde. Comprobaciones a mano del webmaster en la web desplegada: el icono se ve con sus letras en Safari y en Firefox (A1), y con VoiceOver en Safari el aviso se oye una vez y el icono no se anuncia (A2).
 - 2026-12-20 · 001-T052: aviso de IA más corto, «Creado con IA», con el icono a 36 px (PR #62).
+- 2026-12-20 · #62 integrada el 2026-12-20, `main` en verde.
+- 2026-12-20 · 002-T022: guía para mantener las páginas legales (`docs/guia-paginas-legales.md`), con la enmienda del mantenimiento por cargo y DECIDIR-3 cerrado (PR #63).
 
 
 ## Pendiente en fase 0
@@ -180,7 +184,6 @@ al integrar en main, solo por Actions.
 - Pedir a la comisión: descripción y lugar del Banco Chipi Chipi.
 - Para la comisión: la ficha de noviembre pide entregarla «firmada» y no tiene sitio para firmar; la cabecera de la ficha («PROYECTO COMUNIDAD TAUSTE S») y las de la guía y la carta («PROYECTO DE SALUD INTEGRAL») nombran el proyecto de forma distinta.
 - Para quienes gestionan el VPS: dos fallos de conexión desde GitHub al avisar a Easypanel (2026-12-16 y 2026-12-18); qué hace Easypanel si recibe dos avisos seguidos (N12).
-- Suplente (002-T003): valorar con la dirección que sea, por su cargo, otro propietario de la organización de GitHub que ya tiene cuenta, en lugar del COFOTAP.
 - «Materiales PDF aún sin revisar» (declaración) se mantiene: cambiarlo cuando se compruebe la accesibilidad de los materiales con PAC o con lector de pantalla; el texto nuevo lo aprueban el webmaster y la dirección.
 - T043: añadir el proyecto completo a su comprobación.
 - Cambio de curso: al pasar curso.yml a 2027-2028, los retos de 2026-2027 pierden su tema (sale de curso.yml) y su calendario. Decidir antes de junio de 2027.
@@ -202,10 +205,12 @@ Actualizado 2026-12-20:
    el contenido de las cuatro infografías.
 2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
    si se publica el de diciembre.
-3. Cuando llegue 002-T003: 002-T004, T022 (con M1), T024 y T023.
-4. Estreno: 002-T031 (DECIDIR-3 confirmado, DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
-5. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+3. 002-T004 (etiqueta y `MANTENEDORES_WEB` con la cuenta de quien mantiene la web) y 002-T023.
+4. 002-T030: SC-002 con al menos 3 personas, con alumnado de 12 a 14 años.
+5. Dominio (DECIDIR-4).
+6. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
+7. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
+8. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
 
-Pendiente de terceros: DECIDIR-3 (confirmación de la dirección), DECIDIR-4 (dominio;
-bloquea centro.web), 002-T003 (cuenta del COFOTAP), reto del mes del estreno (comisión) y
-002-T018 (DPD; solo para el panel).
+Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
+(comisión) y 002-T018 (DPD; solo para el panel).

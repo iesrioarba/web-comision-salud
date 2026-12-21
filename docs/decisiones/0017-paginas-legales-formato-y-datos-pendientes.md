@@ -31,6 +31,8 @@ nada pendiente en el estreno.
 - Los ficheros quedan fuera de `content/` y de `.pages.yml`, así que el control de
   commits de la app (ADR 0005) impide que el panel los cambie.
 
+**Actualización (2026-12-20)**: ya no hay suplente; las páginas legales las cambia quien mantiene la web, que es el webmaster del centro por cargo o, si deja el cargo o no está disponible, quien la dirección nombre webmaster (FR-024 y FR-025 enmendados). La unidad de reclamaciones (DECIDIR-3) queda confirmada el 2026-12-20 por el webmaster del centro, por delegación de la dirección.
+
 ## Alternativas consideradas
 | Opción | Coste | Riesgo |
 |---|---|---|
