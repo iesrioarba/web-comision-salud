@@ -110,7 +110,7 @@ Antes del estreno de la web (cuando se quita el aviso de que aún no está anunc
 
 1. Mira el resultado de las comprobaciones a mano (teclado, lector de pantalla, móvil, materiales). Está en `ESTADO.md` o en la PR de cierre de esa tarea.
 2. En `src/legal/datos.yml`:
-   1. Pon `situacion` según ese resultado (`conforme`, `parcialmente-conforme` o `no-conforme`).
+   1. Pon `situacion` según ese resultado (`totalmente-conforme`, `parcialmente-conforme` o `no-conforme`).
    2. Pon `en_revision` en `false`.
    3. Pon `fecha_situacion` y `fecha_ultima_revision` en la fecha de esta actualización, que tiene que ser posterior a la de las comprobaciones.
    4. Deja `contenido_no_accesible` al día: quita lo que ya se ha revisado y deja lo que sigue sin serlo.
