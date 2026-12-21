@@ -913,6 +913,7 @@ antes de integrar (cierre de historia).
   - **Rama**: `tarea/001-T052-aviso-ia-corto` · **Depende de**: T051 · No es requisito de T050.
   - **Objetivo**: decisión del webmaster (2026-12-20): el aviso anterior ocupaba dos líneas en la tarjeta. Texto `Creado con IA` (sin punto final), en su propia línea después de «Para: …» y fuera del enlace; icono a 36 px con márgenes negativos que compensan el margen propio del SVG.
   - **Ficheros**: `src/lib/texts.js`, `src/_includes/partials/material.njk`, `src/assets/css/main.css`, las pruebas que fijan el texto y los documentos que lo citan. Sin tocar el SVG, la CSP, `nginx/`, `content/` ni el esquema.
+  - **Hecho cuando**: las pruebas que fijan el texto pasan de rojo a verde; el aviso «Creado con IA» cabe en una línea, con el icono de 36 px; `npm run comprobar` sigue en verde.
   - **Comprobación**: `npm run comprobar` con código 0; `grep -rn "Imagen creada con ayuda de IA" src tests` sin resultados; tras `npm run build`, 2 `class="ai-notice"` en octubre y 3 en noviembre; capturas a 1280 y 320 px: una línea, el icono no pisa las líneas vecinas y sin desplazamiento horizontal.
 
 - [ ] T050 Estreno: lista previa a producción (decisión del webmaster) y, como último paso, quitar el `noindex` de `src/_includes/layouts/base.njk` y la cabecera `X-Robots-Tag` de `nginx/default.conf`
@@ -1123,12 +1124,12 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - Comprobar los PDF con PAC o con un lector de pantalla real (NVDA con Acrobat,
     VoiceOver con Vista Previa): el revisor solo ha usado veraPDF y la estructura.
 - **Para la fase 7** (revisión de la PR #51, materiales en pestaña nueva y texto de la infografía plegado, 2026-12-13; ninguno bloqueante):
-  - P1: `quickstart.md`, apartado B (líneas 39-40): la fila de la infografía sigue diciendo «Texto de la infografía», y la de US2-1 a US2-4 no menciona el aviso de pestaña nueva ni `target`.
+  - P1 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): `quickstart.md`, apartado B (líneas 39-40): la fila de la infografía sigue diciendo «Texto de la infografía», y la de US2-1 a US2-4 no menciona el aviso de pestaña nueva ni `target`.
   - P2 (RESUELTO el 2026-12-18, en `quickstart.md`): `quickstart.md`, apartado C, antes de 001-T047: C1 debe pedir llegar al `summary` con Tab y abrirlo y cerrarlo con Enter y con Espacio, viendo el foco; C2, que el enlace se anuncia con «se abre en una pestaña nueva» y el desplegable como plegado o expandido; C4, que el texto plegado se imprime también en Firefox y Safari.
-  - P3: `docs/diseno/tablero.md:54` describe la «sección «Texto de la infografía»» (ahora es un `details`) y la línea 37 el estilo de `h5`, que ya no se usa.
-  - P4: `src/assets/css/main.css`: las reglas de `h5` (líneas 151, 167 y 191) se han quedado sin uso.
+  - P3 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): `docs/diseno/tablero.md:54` describe la «sección «Texto de la infografía»» (ahora es un `details`) y la línea 37 el estilo de `h5`, que ya no se usa.
+  - P4 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): `src/assets/css/main.css`: las reglas de `h5` (líneas 151, 167 y 191) se han quedado sin uso.
   - P5: la impresión del texto plegado depende de `::details-content` (Chrome 131+, Safari 18.4+, Firefox 143+, sin comprobar fuera de Chromium); en Safari anteriores no se imprime. El contrato ya lo admite. En papel también sale el `summary`.
-  - P6: `texts.pestanaNueva` se expone pero ninguna plantilla lo usa (`materialLinkText` usa la constante): quitarlo o usarlo.
+  - P6 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): `texts.pestanaNueva` se expone pero ninguna plantilla lo usa (`materialLinkText` usa la constante): quitarlo o usarlo.
   - P7 (rigor de prueba): el `details` solo se abre con Enter en las pruebas (Espacio, comprobado a mano por el revisor), y axe con el texto abierto solo se pasa en `completo`.
 - **Para la fase 7** (revisión de la PR #58, contenido del reto de noviembre, 2026-12-17; ninguno bloqueante):
   - N1 (RESUELTO el 2026-12-17: el párrafo queda como cuatro frases sueltas, sin «y»): `version_texto` de «¿Cosas de alumnas? ¿Cosas de alumnos?» decía «…mejora la convivencia **y** construye una sociedad más justa»; la imagen tiene cuatro recuadros sueltos y ninguno lleva «y». Es la única palabra añadida en las tres infografías; no cambia el sentido. Quitarla o separar los cuatro recuadros como frases (el texto sale de la orden del webmaster).
@@ -1152,5 +1153,5 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - A4: el SVG conserva `id="Calque_1" data-name="Calque 1"` y no tiene salto de línea final; no afecta porque se carga con `<img>`.
 - **Para la fase 7** (revisión de la PR #62, aviso de IA más corto, 2026-12-20; ninguno bloqueante):
   - B1 (ATENDIDO el 2026-12-20 en la descripción de la PR #62): faltaba describir la comprobación con teclado (AGENTS.md). Recorrido con Tab en Chromium a 1280 y 320 px: el aviso y el icono no reciben el foco, del enlace del material se pasa a «Ver el texto de la infografía» y el anillo de foco no queda tapado por el icono.
-  - B2: a T052 le falta la línea «Hecho cuando» que llevan las demás tareas (se deduce de su «Comprobación»).
-  - B3: `docs/decisiones/0020-aviso-de-imagenes-hechas-con-ia.md`, línea 24: sigue el texto antiguo sin aviso al lado; la actualización está más abajo. Añadir «(sustituido el 2026-12-20; ver «Actualización»)».
+  - B2 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): a T052 le falta la línea «Hecho cuando» que llevan las demás tareas (se deduce de su «Comprobación»).
+  - B3 (RESUELTO el 2026-12-21, rama `tarea/limpieza-preestreno`): `docs/decisiones/0020-aviso-de-imagenes-hechas-con-ia.md`, línea 24: sigue el texto antiguo sin aviso al lado; la actualización está más abajo. Añadir «(sustituido el 2026-12-20; ver «Actualización»)».

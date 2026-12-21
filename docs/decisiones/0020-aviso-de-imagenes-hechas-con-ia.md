@@ -21,7 +21,7 @@ sin atribución y opcionales. El básico es un círculo negro con las letras «A
 ## Decisión
 Decisión del webmaster (2026-12-19), recogida en FR-031:
 - La web avisa, en cada material, de las imágenes hechas con IA.
-- Texto exacto, sin punto final: «Imagen creada con ayuda de IA».
+- Texto exacto, sin punto final: «Imagen creada con ayuda de IA» (sustituido el 2026-12-20; ver «Actualización»).
 - Va acompañado del icono básico oficial de la UE (`src/assets/img/eu-ai-label-basic.svg`,
   sin cambios en el dibujo). El texto manda; el icono es decorativo (`alt=""`).
 - El dato es un campo opcional del material: `hecho_con_ia` (sí/no). Vacío o ausente = no.
