@@ -343,7 +343,10 @@ RD 1112/2018)
   propia cuenta de GitHub en la organización iesrioarba, sin cuentas compartidas.
   Cualquier otro propietario de la organización DEBE poder darle acceso. Queda
   registrado en la documentación, por cargo y sin datos personales (enmienda 2026-12-20:
-  antes se pedía un suplente distinto nombrado de antemano).
+  antes se pedía un suplente distinto nombrado de antemano). El webmaster es propietario
+  («Owner») de la organización mientras tiene el cargo: al dejarlo, otro propietario le
+  quita ese papel. Para serlo es obligatoria la verificación en dos pasos en su cuenta
+  (decisión del webmaster, 2026-12-21, dentro de la decisión A del 2026-12-20).
 - **FR-026**: DEBE existir una guía del cambio, en lenguaje sencillo, que explique a quien
   mantiene la web (enmienda 2026-12-20: sin suplente) cómo actualizar cada página legal: qué revisar cada año,
   cómo actualizar la declaración en el estreno con el resultado de las comprobaciones a

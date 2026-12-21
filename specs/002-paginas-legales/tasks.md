@@ -904,3 +904,8 @@ depende de un DECIDIR abierto no se da por hecha.
 - **Para la fase 7** (revisión de la rama `tarea/002-HB-espacio-enlace`, H-B, 2026-12-16; ninguno bloqueante):
   1. `tests/e2e/common.spec.js`, regla «enlaces externos»: solo mira el `nextSibling` directo del `<a>`; si el enlace va dentro de otro elemento en línea (`<strong><a>…</a></strong> .`), el caso se escapa. Hoy ninguna plantilla lo hace.
   2. La misma regla filtra por el literal «(sitio externo)» y no exige encontrar ningún enlace: si cambia `texts.sitioExterno`, pasaría en verde sin comprobar nada. Propuesta: afirmar que hay al menos un enlace en `/accesibilidad/`.
+- **Para la fase 7** (revisión de la PR #63, mantenimiento por cargo y guía, 2026-12-21; los bloqueantes y los errores de la propia guía se corrigen en la PR, ver su informe):
+  1. N7: tres sitios siguen hablando como antes de la enmienda 2026-12-20, sin nota: en este fichero, «Todo US4 va antes del estreno (001-T050)» (ahora T024 va después) y «T004 tras T003» (T003 ya está cerrada); en `specs/001-reto-octubre/tasks.md`, la guía del panel (001-T039) dice «a quien mantiene la web o a su suplente».
+  2. N8: `ESTADO.md`, decisión del 2026-12-14 «DECIDIR-3 provisional… La dirección lo confirma antes de 002-T031», sin nota al lado; la corrige la decisión del 2026-12-20.
+  3. N9: los ADR 0017 y 0019 y el comentario de `src/legal/datos.yml` no llevan la marca literal «enmienda 2026-12-20» (los ADR usan «Actualización (2026-12-20)», su forma habitual).
+  4. N10: la guía (apartado 10, Traefik) dice qué comprobar pero no dónde se mira en Easypanel; lo hacen quienes gestionan el VPS (declarado como no comprobado en la PR).
