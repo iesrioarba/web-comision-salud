@@ -14,7 +14,7 @@ Cómo leerla:
 GitHub es la web donde se guarda el código y los textos de esta web. Easypanel es el panel desde el que se maneja el servidor. Hay que tener acceso a los dos.
 
 1. Crea tu propia cuenta de GitHub. No uses la cuenta de otra persona ni una cuenta compartida.
-2. Activa la verificación en dos pasos. Es obligatoria: sin ella no te pueden hacer propietario (un segundo control, además de la contraseña, que evita que alguien entre con tu cuenta).
+2. Activa la verificación en dos pasos. Es una regla del centro: antes de hacerte propietario, el otro propietario comprueba que tu cuenta la tiene activada (un segundo control, además de la contraseña, que evita que alguien entre con tu cuenta).
    1. Pulsa tu foto de perfil y entra en «Settings».
    2. Entra en «Password and authentication».
    3. Pulsa «Enable two-factor authentication» y sigue las instrucciones.
@@ -27,8 +27,8 @@ GitHub es la web donde se guarda el código y los textos de esta web. Easypanel 
    4. Escribe tu usuario de GitHub y pulsa «Invite».
    5. En el papel en la organización, elige propietario («Owner») y pulsa «Send invitation».
    - Si ya eras miembro de la organización, no hace falta invitarte: otro propietario te cambia el papel a propietario desde la lista de personas de la organización (en «People»).
-   - Verás la organización `iesrioarba` en tu lista de «Organizations».
 4. Si te han invitado, te llega un correo con un enlace de invitación. Púlsalo para unirte. La invitación caduca a los siete días: si caduca, pide que te la envíen otra vez.
+   - Verás la organización `iesrioarba` en tu lista de «Organizations».
 5. Pide a quienes gestionan el VPS que te den acceso al proyecto en Easypanel.
    - Verás el proyecto de la web al entrar en Easypanel con tu cuenta.
 6. Pide que pongan tu cuenta de GitHub en la variable `MANTENEDORES_WEB`, o hazlo tú si ya tienes permiso. Explicación en el apartado 9. Así la incidencia de la revisión anual te llegará a ti.
@@ -41,6 +41,7 @@ GitHub es la web donde se guarda el código y los textos de esta web. Easypanel 
 - Las cambia el webmaster del centro, por cargo. No importa quién sea la persona: importa el cargo.
 - Si el webmaster deja el cargo o no está disponible, las cambia quien la dirección nombre webmaster. Esa persona usa su propia cuenta de GitHub, dentro de la organización `iesrioarba`.
 - La comisión no las cambia. Tampoco desde el panel de edición: las páginas legales no se editan en el panel.
+- Ninguna cuenta se comparte.
 
 ### Cuando cambia el webmaster
 
@@ -50,7 +51,6 @@ Al llegar la nueva persona, hay que quitar el acceso a la anterior. Es parte del
 2. Quienes gestionan el VPS le quitan el acceso a Easypanel.
 3. Su cuenta sale de `MANTENEDORES_WEB` y entra la de la nueva persona (apartado 9).
    - Verás que la persona anterior ya no aparece como propietaria, ni en `MANTENEDORES_WEB`.
-- Ninguna cuenta se comparte.
 
 ## 3. Cambiar un dato o un texto desde la web de GitHub
 
@@ -148,6 +148,8 @@ Cada PR pasa unas comprobaciones automáticas. Tienen que salir bien antes de in
 4. Lee el mensaje. Si es un error claro de tu cambio (por ejemplo, una fecha con formato incorrecto o una comilla que falta), corrígelo en la misma rama de la PR. Para eso, antes de abrir el fichero, elige esa rama en el selector de ramas del repositorio. Abre el fichero, edítalo y, al guardar, deja el cambio en esa misma rama (no crees otra). Las comprobaciones se repiten solas.
 5. Si no entiendes el mensaje, no integres. Pide ayuda a quien programa y copia el mensaje de error en tu petición.
 
+Una comprobación que avisa de que la revisión anual está próxima o vencida es un aviso, no un fallo: no bloquea nada.
+
 ### Integrar
 
 Integrar es pasar el cambio de la PR a `main`, y de ahí a la web publicada.
@@ -158,8 +160,6 @@ Integrar es pasar el cambio de la PR a `main`, y de ahí a la web publicada.
 4. Pulsa «Confirm merge».
    - Verás que la PR aparece como integrada («Merged»).
 5. Entra en la pestaña «Actions». La ejecución de `main` tiene que salir en verde: es la que publica la web. Si sale en rojo, sigue los pasos de arriba y pide ayuda a quien programa.
-
-Una comprobación que avisa de que la revisión anual está próxima o vencida es un aviso, no un fallo: no bloquea nada.
 
 ## 7. Revisión anual
 
