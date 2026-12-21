@@ -274,11 +274,12 @@ Se pueden empezar ya, en paralelo con todo lo demás.
   - **Comprobación**: la página del equipo lista la cuenta (descrita sin nombre); el cargo queda anotado en ESTADO.md para T022.
   - **Cerrada por la enmienda 2026-12-20** (decisión del webmaster): ya no se nombra suplente. La web la mantiene el webmaster del centro, por cargo; si deja el cargo o no está disponible, la mantiene quien la dirección nombre webmaster, y cualquier otro propietario de la organización de GitHub le da acceso (FR-025 enmendado). El COFOTAP deja de ser el suplente previsto. Riesgo aceptado: en una ausencia temporal no hay nadie preparado hasta que la dirección nombre a alguien; los avisos de accesibilidad siguen llegando al correo oficial del centro.
 
-- [ ] T004 [MANUAL · webmaster] Crear la etiqueta `revision-declaracion` y la variable del repositorio `MANTENEDORES_WEB` (ADR 0019); sin ficheros del repositorio
+- [x] T004 [MANUAL · webmaster] Crear la etiqueta `revision-declaracion` y la variable del repositorio `MANTENEDORES_WEB` (ADR 0019); sin ficheros del repositorio
   - **Rama**: no aplica · **Depende de**: — (enmienda 2026-12-20: ya no depende de T003)
   - **Pasos**: en el repositorio, crear la etiqueta `revision-declaracion`; en «Settings → Secrets and variables → Actions → Variables», crear `MANTENEDORES_WEB` con la cuenta de GitHub de quien mantiene la web (enmienda 2026-12-20: sin suplente; si algún día hay más de una, separadas por comas, formato que acepta `gh issue create --assignee`).
   - **Hecho cuando**: la etiqueta y la variable existen con esos nombres.
   - **Comprobación**: `gh label list` muestra `revision-declaracion`; `gh variable list` muestra `MANTENEDORES_WEB` (el valor no se copia en ningún sitio). Se prueba de verdad en T023.
+  - **Resultado (2026-12-21)**: se crearon la etiqueta `revision-declaracion` y la variable `MANTENEDORES_WEB` con la cuenta de quien mantiene la web (el valor no se escribe).
 
 ---
 
@@ -561,11 +562,12 @@ antes, el suplente y antes del estreno).
   - **Hecho cuando**: la guía cubre todos esos puntos sin datos personales.
   - **Comprobación**: revisión del `revisor` contra esta lista; `grep -nE '@[a-z0-9-]+\.[a-z]' docs/guia-paginas-legales.md` no devuelve ningún correo personal (solo, si acaso, el del DPD); `npm run comprobar` con código 0; prueba real en T024. **[regla grep/diff]**
 
-- [ ] T023 [US4] [MANUAL · webmaster] Probar el flujo anual con una fecha vencida en la rama de ensayo `ensayo/revision-declaracion` (quickstart C7)
+- [x] T023 [US4] [MANUAL · webmaster] Probar el flujo anual con una fecha vencida en la rama de ensayo `ensayo/revision-declaracion` (quickstart C7)
   - **Rama**: `ensayo/revision-declaracion` (de usar y tirar) · **Depende de**: T004, T021 integrado (el flujo debe estar en `main` para lanzarlo a mano)
   - **Pasos**: crear la rama desde `main`; poner una `fecha_ultima_revision` inventada de hace 400 días; lanzar el flujo a mano eligiendo esa rama (`gh workflow run revision-declaracion.yml --ref ensayo/revision-declaracion`); comprobar la incidencia; lanzarlo otra vez; cerrar la incidencia de prueba y borrar la rama local y remota.
   - **Hecho cuando**: la primera ejecución crea UNA incidencia con la etiqueta y asignada a las cuentas de `MANTENEDORES_WEB`; la segunda no crea otra.
   - **Comprobación**: `gh issue list --label revision-declaracion --state all` muestra una sola incidencia de la prueba; registro de las dos ejecuciones en verde; resultado en ESTADO.md.
+  - **Resultado (2026-12-21)**: ensayo en la rama `ensayo/revision-declaracion`, ya borrada, con `fecha_ultima_revision` de hace unos 400 días. Primera ejecución: la variable tenía un valor no válido; la incidencia #64 se abrió sin asignar y el flujo salió en rojo (el fallo se ve, no pasa desapercibido). Corregida la variable, la #65 se abrió asignada y en verde; la tercera ejecución, en verde, no abrió otra. #64 y #65 cerradas.
 
 - [ ] T024 [US4] Prueba de la guía por un compañero que no la ha escrito (quickstart C8, SC-008) (comprobación manual)
   - **Enmienda 2026-12-20**: la hace un compañero del centro que no ha escrito la guía, después del estreno; no bloquea 001-T050 ni T031. Antes la hacía el suplente, antes del estreno.
@@ -622,11 +624,12 @@ fixtures `completo` y `pendientes`.
   - **Hecho cuando**: C5 y C6 dan el resultado esperado (SC-007); si no, PARAR (la privacidad no sería verdad, FR-021).
   - **Comprobación**: resultado descrito, sin IP, en ESTADO.md.
 
-- [ ] T030 Prueba con personas SC-002 (quickstart C10) (comprobación manual, fase 7 del método (revisión)). Es 002-T030, distinta de 001-T030 (ensayo del panel)
+- [x] T030 Prueba con personas SC-002 (quickstart C10) (comprobación manual, fase 7 del método (revisión)). Es 002-T030, distinta de 001-T030 (ensayo del panel)
   - **Depende de**: 001-T023 desplegado (o en local con `npm run build`), T025
   - **Pasos**: al menos 3 personas (alumnado de 12 a 14 años incluido) buscan desde `/` cómo comunicar un problema de accesibilidad; se mide solo «sí/no» y el tiempo, sin datos personales.
   - **Hecho cuando**: al menos 2 de 3 encuentran el canal en menos de 1 minuto; si no, tarea nueva.
   - **Comprobación**: tabla con resultados agregados, sin nombres.
+  - **Resultado (2026-12-21)**: 3 personas, las 3 de 12 a 14 años; las 3 encuentran el canal de accesibilidad desde la portada (24 s, 41 s y unos 60 s). Superada (SC-002).
 
 - [ ] T031 [US4] Actualizar la declaración y los datos legales para el estreno (001-T047 → 001-T050) en `src/legal/datos.yml` y `src/legal/*.md`
   - **Rama**: `tarea/002-T031-estreno-legal` · **Depende de**: 001-T047, T027, 002-T030; DECIDIR-2 y -4 cerrados (T028 y T029 ya no: hito «Con el panel», decisión del 2026-12-10). Enmienda 2026-12-20: T024 ya no es dependencia (va después del estreno), y DECIDIR-3 está cerrado (confirmado el 2026-12-20 por el webmaster del centro, por delegación de la dirección; el hallazgo H-A está resuelto)
@@ -893,6 +896,7 @@ depende de un DECIDIR abierto no se da por hecha.
   - H-H: `dependencia` es `const`: un cambio de nombre del Departamento obliga a enmendar esquema y contrato; la dirección confirma el nombre vigente (FR-024a).
 - **Para la fase 7** (revisión de la rama `tarea/002-T019-aviso-revision`, grupo T019, 2026-12-14; ninguno bloqueante; 1 y 2 conviene verlos antes de T023):
   1. `revision-declaracion.yml`: si una cuenta de `MANTENEDORES_WEB` no es válida (o la variable lleva espacios: `gh` separa por comas sin recortar) o falta la etiqueta (T004), `gh issue create` falla y no se abre la incidencia (el trabajo sale en rojo). Propuesta: reintentar sin `--assignee` con un `::warning`; la guía (T022) fija el formato `cuenta1,cuenta2`, sin espacios ni `@`.
+     - Visto en T023 (2026-12-21): con una cuenta no válida, `gh` crea la incidencia sin asignar y sale con error; la guía ya pide el formato. No hace falta cambiar el flujo.
   2. `despliegue.yml`: el paso «Aviso de revisión de la declaración» solo corre si pasan los anteriores (en local, `&&` al final de `comprobar`); una PR en rojo no muestra el aviso. Propuesta: `if: ${{ !cancelled() }}`.
   3. `check-review-date.js`, modo `issue` con error de lectura: sale vacío y el flujo dice «No toca avisar.», sin rastro. Propuesta: el motivo por stderr.
   4. `AGENTS.md` («Comprobaciones»): falta `aviso:revision` y `comprobar:cabeceras` dice «(último paso)», que ya no es verdad. La tabla de ficheros compartidos no asignaba `AGENTS.md` al grupo T019.

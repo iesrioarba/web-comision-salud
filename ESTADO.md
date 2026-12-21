@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-20
+Actualizado: 2026-12-21
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -168,6 +168,11 @@ al integrar en main, solo por Actions.
 - 2026-12-20 · 001-T052: aviso de IA más corto, «Creado con IA», con el icono a 36 px (PR #62).
 - 2026-12-20 · #62 integrada el 2026-12-20, `main` en verde.
 - 2026-12-20 · 002-T022: guía para mantener las páginas legales (`docs/guia-paginas-legales.md`), con la enmienda del mantenimiento por cargo y DECIDIR-3 cerrado (PR #63).
+- 2026-12-21 · #63 integrada el 2026-12-21, `main` en verde.
+- 2026-12-21 · 002-T004: creadas la etiqueta `revision-declaracion` y la variable `MANTENEDORES_WEB` con la cuenta de quien mantiene la web (el valor no se escribe).
+- 2026-12-21 · 002-T023: ensayo en la rama `ensayo/revision-declaracion`, ya borrada, con `fecha_ultima_revision` de hace unos 400 días. Primera ejecución: la variable tenía un valor no válido; la incidencia #64 se abrió sin asignar y el flujo salió en rojo (el fallo se ve, no pasa desapercibido). Corregida la variable, la #65 se abrió asignada y en verde; la tercera ejecución, en verde, no abrió otra. #64 y #65 cerradas.
+- 2026-12-21 · 002-T030: 3 personas, las 3 de 12 a 14 años; las 3 encuentran el canal de accesibilidad desde la portada (24 s, 41 s y unos 60 s). Superada (SC-002).
+- 2026-12-21 · Limpieza previa al estreno: no se publican ficheros ocultos (`.gitkeep`), sin reglas de `h5` ni `texts.pestanaNueva`, y hallazgos de documentación P1, P3, B2 y B3 (PR #66).
 
 
 ## Pendiente en fase 0
@@ -200,17 +205,15 @@ al integrar en main, solo por Actions.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-20:
+Actualizado 2026-12-21:
 1. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre, y
    el contenido de las cuatro infografías.
 2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
    si se publica el de diciembre.
-3. 002-T004 (etiqueta y `MANTENEDORES_WEB` con la cuenta de quien mantiene la web) y 002-T023.
-4. 002-T030: SC-002 con al menos 3 personas, con alumnado de 12 a 14 años.
-5. Dominio (DECIDIR-4).
-6. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
-7. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
-8. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+3. Dominio (DECIDIR-4).
+4. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
+5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
+6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).
