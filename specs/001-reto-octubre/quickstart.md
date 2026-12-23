@@ -36,8 +36,8 @@ salir. Los nombres de los scripts son los del plan (ADR 0014).
 | US1-1, US1-2 | En `/` aparecen «Gestión del conflicto», «Resolver, no ganar», el objetivo, los 4 pasos en una `ol` y en orden, y los tres retos con su semana |
 | US1-3 | El reto motriz muestra «Banco Chipi Chipi», «viernes, 9 de octubre de 2026», «11:30» |
 | US1-4, SC-008 | El lugar del motriz muestra «Por confirmar»; con `tests/fixtures/` ningún dato vacío aparece en blanco; sin `desde`/`hasta` no aparecen fechas de semana |
-| US2-1 a US2-4 | Cada material está en su reto y su texto incluye título, formato y tamaño; sin `archivo`, «Disponible próximamente» sin enlace |
-| US2-5, SC-007 | La infografía tiene su «Texto de la infografía» con los 4 pasos en orden |
+| US2-1 a US2-4 | Cada material está en su reto y el texto de su enlace incluye título, formato, tamaño y el aviso «se abre en una pestaña nueva»; el enlace lleva `target="_blank"` y `rel="noopener"`, sin `download`; sin `archivo`, «Disponible próximamente» sin enlace |
+| US2-5, SC-007 | La infografía tiene un `details` plegado con el `summary` «Ver el texto de la infografía» y los 4 pasos en orden |
 | US2-6 | Ficha y justificante muestran «Se entrega en papel o por la plataforma educativa…» |
 | FR-031 | Con la fixture «completo», la infografía con `hecho_con_ia: true` lleva justo después de «Para: …» un `p.ai-notice` con «Creado con IA» y un único `img` con `alt=""` (SVG del mismo origen); el cartel con `false` y los demás materiales no lo llevan; el validador rechaza `true` en documento, ficha y justificante con «Solo se marca en carteles e infografías.» |
 | US4-1, US4-2 | `/calendario/` tiene 9 elementos de octubre a junio; un tema vacío (fixture) muestra «Por anunciar» |

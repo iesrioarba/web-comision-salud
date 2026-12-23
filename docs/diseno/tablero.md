@@ -34,7 +34,7 @@ Todo el texto es tinta sobre esos fondos (contraste > 8:1). Única excepción: e
 ## Tipografía
 - `h1`: `clamp(2.5rem, 6vw, 4.5rem)`, peso 900, `line-height: 0.98`, `letter-spacing: -0.02em`.
 - `h2`: `clamp(1.75rem, 3.5vw, 2.5rem)`, peso 900.
-- `h3`: 1.75rem, peso 900. `h4`/`h5`: 1.125rem, peso 800.
+- `h3`: 1.75rem, peso 900. `h4`: 1.125rem, peso 800.
 - Cuerpo: 1.125rem (18 px), `line-height: 1.6`. Texto secundario: 1rem.
 - Etiquetas (semana y para quién, «Materiales»): 0.875rem, peso 800-900, mayúsculas, `letter-spacing: 0.06em`.
 - Enlaces: tinta, subrayados, peso 800 en los de materiales.
@@ -51,7 +51,7 @@ Todo el texto es tinta sobre esos fondos (contraste > 8:1). Única excepción: e
 - **Los 4 pasos** (`ol`): bloque amarillo con borde, sombra 8 px y giro 1,2°. Cada número en un cuadrado blanco de 34 px con borde 3 px y radio 9 px, con contador CSS.
 - **Los tres retos**: tarjeta del color de su semana, borde 3 px, radio 22 px, sombra 6 px. La etiqueta de semana arriba. La lista de materiales en una caja blanca con borde 2 px y radio 12 px.
 - Las cajas de materiales empiezan a la misma altura en las tres tarjetas (subgrid); cada una mide lo que necesita.
-- **Materiales**: enlace en peso 800; «Para: …» y el aviso de entrega en texto secundario; «Disponible próximamente» sin enlace. El aviso «Creado con IA» en texto secundario (1rem), en una línea, con el icono oficial de la UE de 36 px a su izquierda; el SVG trae margen propio, que se compensa con márgenes negativos (FR-031). La sección «Texto de la infografía» con un borde superior discontinuo.
+- **Materiales**: enlace en peso 800; «Para: …» y el aviso de entrega en texto secundario; «Disponible próximamente» sin enlace. El aviso «Creado con IA» en texto secundario (1rem), en una línea, con el icono oficial de la UE de 36 px a su izquierda; el SVG trae margen propio, que se compensa con márgenes negativos (FR-031). El texto de la infografía va en un `details` plegado, con el `summary` «Ver el texto de la infografía» y un borde superior discontinuo.
 - **Calendario**: cada mes es una casilla blanca con borde 3 px y radio 18 px, con su número (1 a 9) grande (2rem, peso 900) hecho con contador CSS. Casilla actual: fondo amarillo y sombra 5 px; su «Reto en curso» como pastilla tinta con texto blanco. Casilla con reto publicado: enlace subrayado. Casilla sin tema: borde discontinuo (el texto «Por anunciar» ya lo dice).
 - **Genially**: bloque tinta con texto blanco, etiqueta amarilla, radio 22 px.
 - **Fuentes**: tarjeta blanca con borde 3 px.

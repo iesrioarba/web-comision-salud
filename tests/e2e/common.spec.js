@@ -193,3 +193,21 @@ test('enlaces externos: sin espacio antes de la puntuación que los sigue', asyn
     expect(offenders, `${url} · enlaces externos seguidos de espacio y puntuación: ${offenders.map((t) => `«${t}»`).join(', ')}`).toEqual([]);
   });
 });
+
+// Ningún fichero ni carpeta oculto (nombre que empieza por punto) en la salida, a cualquier profundidad.
+function listHidden(dir, base = dir) {
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.name.startsWith('.')) found.push(path.relative(base, full).split(path.sep).join('/'));
+    if (entry.isDirectory()) found.push(...listHidden(full, base));
+  }
+  return found.sort();
+}
+
+test('la salida no contiene ficheros ni carpetas ocultos', async ({ page: _page }, testInfo) => {
+  const { dir } = testInfo.project.metadata;
+  expect(fs.existsSync(dir), `${dir} no existe: ejecuta antes npm run build y npm run build:fixtures`).toBe(true);
+  const hidden = listHidden(dir);
+  expect(hidden, `Rutas ocultas en ${dir}: ${hidden.join(', ')}`).toEqual([]);
+});

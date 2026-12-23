@@ -11,10 +11,14 @@ export default function (eleventyConfig) {
   // https://www.11ty.dev/docs/languages/nunjucks/#nunjucks-environment-options
   // https://mozilla.github.io/nunjucks/api.html#configure
 
-  // Materiales descargables y hoja de estilos, tal cual.
-  eleventyConfig.addPassthroughCopy({ [`${contentDir}/materiales`]: 'materiales' });
-  eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'assets/css' });
-  eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'assets/img' });
+  // Materiales descargables y hoja de estilos, tal cual. Sin ficheros ocultos
+  // (.gitkeep): Eleventy 3 copia por defecto con dot: true.
+  // Fuentes:
+  // node_modules/@11ty/eleventy/src/TemplatePassthrough.js (copyOptionsDefault)
+  // https://www.11ty.dev/docs/copy/ («Advanced Options», opciones de recursive-copy)
+  eleventyConfig.addPassthroughCopy({ [`${contentDir}/materiales`]: 'materiales' }, { dot: false });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'assets/css' }, { dot: false });
+  eleventyConfig.addPassthroughCopy({ 'src/assets/img': 'assets/img' }, { dot: false });
 }
 
 export const config = {

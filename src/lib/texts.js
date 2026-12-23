@@ -55,7 +55,6 @@ export const texts = Object.freeze({
     proximoReto: 'Próximo reto',
     materiales: 'Materiales',
   }),
-  pestanaNueva: NEW_TAB,
   verTextoInfografia: 'Ver el texto de la infografía',
   tipoReto: Object.freeze({
     motriz: 'Reto motriz',
