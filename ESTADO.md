@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-21
+Actualizado: 2026-12-24
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -173,6 +173,7 @@ al integrar en main, solo por Actions.
 - 2026-12-21 · 002-T023: ensayo en la rama `ensayo/revision-declaracion`, ya borrada, con `fecha_ultima_revision` de hace unos 400 días. Primera ejecución: la variable tenía un valor no válido; la incidencia #64 se abrió sin asignar y el flujo salió en rojo (el fallo se ve, no pasa desapercibido). Corregida la variable, la #65 se abrió asignada y en verde; la tercera ejecución, en verde, no abrió otra. #64 y #65 cerradas.
 - 2026-12-21 · 002-T030: 3 personas, las 3 de 12 a 14 años; las 3 encuentran el canal de accesibilidad desde la portada (24 s, 41 s y unos 60 s). Superada (SC-002).
 - 2026-12-21 · Limpieza previa al estreno: no se publican ficheros ocultos (`.gitkeep`), sin reglas de `h5` ni `texts.pestanaNueva`, y hallazgos de documentación P1, P3, B2 y B3 (PR #66).
+- 2026-12-24 · 001-T026: pruebas de rechazo de contenido inválido y de escape de textos (PR #67).
 
 
 ## Pendiente en fase 0
