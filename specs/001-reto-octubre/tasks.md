@@ -1207,3 +1207,17 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - `_site-rechazo-*` no está en `.gitignore` ni en `.dockerignore`: solo quedaría si el proceso muere de golpe (no se publicaría: el Dockerfile copia solo `_site/`). Propuesta: `_site-*/`.
   - `tests/e2e/escaping.spec.js:17`: solo vigila la descripción de la tutoría; un `| safe` en otro campo no se detectaría. Propuesta: el texto trampa en más campos de `completo`, o buscar `| safe` en `src/`.
   - La enmienda de T026 solo cita el Dockerfile como barrera; en el flujo normal, `desplegar` tiene `needs: comprobar` y `comprobar:contenido` falla antes.
+- **Para la fase 7** (revisión de la PR #68, panel con Pages CMS 3.8.1, 2026-12-25; ninguno bloqueante; resolver antes de T036 y T037):
+  - Copia del volumen (T037 paso 7, ADR 0021 y 0005): Easypanel solo copia volúmenes a proveedores de almacenamiento externos (<https://easypanel.io/docs/backups/volumes>), lo que sacaría del VPS los datos de quienes editan (ADR 0010). Decidir: sin copia (se vuelve a invitar) o proveedor en la UE con ADR; en T037, «no configurar Volume Backups sin ADR».
+  - ADR 0010: añadir la tabla `rate_limit` (3.8.1 usa `rateLimit` con `storage: 'database'`; la clave probablemente incluye la IP) y mirarla en T030 junto a `session.ip_address` (H9 de la 002).
+  - T036: `setup:github-app` escribe la clave privada, `BETTER_AUTH_SECRET` y `CRYPTO_KEY` en `.env.production.local` del Mac. Usar `--output terminal` o borrar el fichero tras T037; guardar `BETTER_AUTH_SECRET` y `CRYPTO_KEY` donde el centro guarda sus credenciales.
+  - ADR 0021, opción A: un commit de la app en `panel/` entra sin PR y el redespliegue manual lo construiría. Añadir el riesgo a la tabla y, antes de redesplegar, «`main` en verde y `git log main -- panel/` solo con commits de PR».
+  - ADR 0021: Node 22 como excepción explícita al principio VI (fin de soporte 2027-04-30) y qué se hace al llegar esa fecha.
+  - T037: «Replicas 1», sin «zero-downtime», Tini activado y sin «Create env file» (SQLite de una sola instancia; migraciones al arrancar).
+  - T029: el webhook se desactiva después de crear la app y antes de instalarla, con una URL de un dominio reservado (`example.com`), nunca de un tercero real.
+  - T036: depende de T053 o genera un proyecto nuevo con `npm create pagescms@3.8.1` (el de T029 se borra en T030).
+  - T037: `SMTP_PORT` 587 con `SMTP_SECURE=false`, o 465 con `true`, como en T028.
+  - T037 paso 5: rellenar «Sign-in access» nada más entrar por primera vez, no «antes de T040».
+  - T053: aclarar si `panel/.env.example` conserva los valores no secretos que genera (`BETTER_AUTH_URL`, `DATABASE_URL`) o se vacían.
+  - ADR 0005 y 0010: `{user}` da el correo (y, si no lo hay, el nombre).
+  - ADR 0005:72, `BASE_URL` sin nota de enmienda (en la 3.x, `BETTER_AUTH_URL`); sangría rota en el punto 7 del contrato; «Próximo paso» 7 de ESTADO.md sin T031 a T035; `specs/002-paginas-legales/plan.md:370` sigue en 2.1.8.
