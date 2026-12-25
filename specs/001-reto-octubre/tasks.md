@@ -584,9 +584,9 @@ porque con ese permiso la app podría cambiar los rulesets de `main`.
   - **Hecho cuando**: la prueba existe y falla porque no hay `.pages.yml`.
   - **Comprobación**: `node --test tests/unit/pages-config.test.js` falla, en local, antes del primer commit.
 
-- [ ] T026 [P] [US3] Escribir las pruebas de regresión de contenido mal formado y de escape en `tests/unit/build-rejects-invalid.test.js` y `tests/e2e/escaping.spec.js`
+- [x] T026 [P] [US3] Escribir las pruebas de regresión de contenido mal formado y de escape en `tests/unit/build-rejects-invalid.test.js` y `tests/e2e/escaping.spec.js`
   - **Rama**: `tarea/001-T026-pruebas-rechazo-y-escape` · **Depende de**: T013, T017
-  - **Casos**: US3-3: `npm run build` con una copia temporal inválida de `tests/fixtures/completo` (fecha imposible, infografía sin texto, `publicado` sin fuentes) sale con código distinto de 0, con mensaje en español, y no crea ni modifica la carpeta de salida indicada. US3-4 / FR-013: en el proyecto `completo`, el texto `<script>alert(1)</script>` y `<b>negrita</b>` se ven como texto literal y no existe ningún `<script>` ni `<b>` generado a partir de ellos.
+  - **Casos**: US3-3: `npm run build` con una copia temporal inválida de `tests/fixtures/completo` (fecha imposible, infografía sin texto, `publicado` sin fuentes) sale con código distinto de 0, con mensaje en español, y no crea la carpeta de salida indicada si no existía; si ya existía, `scripts/clean-output.js` la borra antes de validar, y la web publicada no cambia porque en el Dockerfile el build falla y no se construye la imagen nueva (enmienda 2026-12-24: antes decía «no crea ni modifica la carpeta de salida indicada»). US3-4 / FR-013: en el proyecto `completo`, el texto `<script>alert(1)</script>` y `<b>negrita</b>` se ven como texto literal y no existe ningún `<script>` ni `<b>` generado a partir de ellos.
   - **Hecho cuando**: las pruebas pasan (protegen algo ya construido en T009, T012 y T016). Es una rama propia: no hay implementación que añadir.
   - **Comprobación**: `node --test tests/unit/build-rejects-invalid.test.js` y `npx playwright test tests/e2e/escaping.spec.js` en verde; para demostrar que la prueba sirve, quitar temporalmente el escape (sin integrar) y ver que falla.
 
@@ -1158,3 +1158,9 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
 - **Para la fase 7** (revisión de la PR #66, limpieza previa al estreno, 2026-12-21; ninguno bloqueante):
   - NB-1: `tests/e2e/common.spec.js:208`: la prueba de ficheros ocultos pide `page` sin usarlo, así que abre un contexto de Chromium por proyecto para leer solo el sistema de ficheros. Propuesta: `async ({}, testInfo)`.
   - NB-2: con `--serve` en modo emulado, Eleventy no copia: enlaza a la carpeta de origen y no aplica `dot: false`. Hoy no afecta (ningún script usa `--serve` y no quedan ficheros ocultos en `content/materiales` ni en `src/assets`). Si se añade un script `--serve`, anotarlo en el comentario de `eleventy.config.js`.
+- **Para la fase 7** (revisión de la PR #67, 001-T026, 2026-12-24; ninguno bloqueante):
+  - `tests/unit/build-rejects-invalid.test.js:81-82`: el mensaje y el campo se buscan por separado en toda la salida; buscar la línea completa (`retos/2026-2027-noviembre.yml · <campo>: <mensaje>`) y, en la fecha, `motriz.fecha`.
+  - `tests/unit/build-rejects-invalid.test.js:68`: `spawnSync` sin `timeout`; un build colgado esperaría a los 20 minutos del job. Propuesta: `timeout: 60_000` y comprobar `result.error`.
+  - `_site-rechazo-*` no está en `.gitignore` ni en `.dockerignore`: solo quedaría si el proceso muere de golpe (no se publicaría: el Dockerfile copia solo `_site/`). Propuesta: `_site-*/`.
+  - `tests/e2e/escaping.spec.js:17`: solo vigila la descripción de la tutoría; un `| safe` en otro campo no se detectaría. Propuesta: el texto trampa en más campos de `completo`, o buscar `| safe` en `src/`.
+  - La enmienda de T026 solo cita el Dockerfile como barrera; en el flujo normal, `desplegar` tiene `needs: comprobar` y `comprobar:contenido` falla antes.
