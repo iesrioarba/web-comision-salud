@@ -1158,3 +1158,9 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
 - **Para la fase 7** (revisión de la PR #66, limpieza previa al estreno, 2026-12-21; ninguno bloqueante):
   - NB-1: `tests/e2e/common.spec.js:208`: la prueba de ficheros ocultos pide `page` sin usarlo, así que abre un contexto de Chromium por proyecto para leer solo el sistema de ficheros. Propuesta: `async ({}, testInfo)`.
   - NB-2: con `--serve` en modo emulado, Eleventy no copia: enlaza a la carpeta de origen y no aplica `dot: false`. Hoy no afecta (ningún script usa `--serve` y no quedan ficheros ocultos en `content/materiales` ni en `src/assets`). Si se añade un script `--serve`, anotarlo en el comentario de `eleventy.config.js`.
+- **Para la fase 7** (revisión de la PR #67, 001-T026, 2026-12-24; ninguno bloqueante):
+  - `tests/unit/build-rejects-invalid.test.js:81-82`: el mensaje y el campo se buscan por separado en toda la salida; buscar la línea completa (`retos/2026-2027-noviembre.yml · <campo>: <mensaje>`) y, en la fecha, `motriz.fecha`.
+  - `tests/unit/build-rejects-invalid.test.js:68`: `spawnSync` sin `timeout`; un build colgado esperaría a los 20 minutos del job. Propuesta: `timeout: 60_000` y comprobar `result.error`.
+  - `_site-rechazo-*` no está en `.gitignore` ni en `.dockerignore`: solo quedaría si el proceso muere de golpe (no se publicaría: el Dockerfile copia solo `_site/`). Propuesta: `_site-*/`.
+  - `tests/e2e/escaping.spec.js:17`: solo vigila la descripción de la tutoría; un `| safe` en otro campo no se detectaría. Propuesta: el texto trampa en más campos de `completo`, o buscar `| safe` en `src/`.
+  - La enmienda de T026 solo cita el Dockerfile como barrera; en el flujo normal, `desplegar` tiene `needs: comprobar` y `comprobar:contenido` falla antes.
