@@ -23,6 +23,9 @@ Enfoque técnico:
   JavaScript necesario, sin cookies y con una CSP que solo permite el propio sitio.
 - **Panel**: **Pages CMS 2.1.8** autoalojado (decisión del webmaster, ADR 0005). Cada
   guardado es un commit en `main` firmado por la GitHub App de la organización.
+  Enmienda 2026-12-25 (Pages CMS 3.x): pasa a **Pages CMS 3.8.1** en el mismo VPS, con
+  SQLite en un volumen en lugar de PostgreSQL (ADR 0005, actualización del 2026-12-25, y
+  ADR 0021, propuesta).
 - **Defensa en profundidad del contenido**: validaciones del panel → validación con
   JSON Schema y reglas propias en «comprobar» → la misma validación en la compilación
   de la imagen en el VPS. Un reto mal formado no llega a la web.
@@ -40,10 +43,14 @@ plantillas Nunjucks; HTML y CSS estándar.
 8.20.0, `ajv-formats` 3.0.1. Desarrollo: `html-validate` 11.21.1, `linkinator` 8.1.0,
 `@playwright/test` 1.65.1, `@axe-core/playwright` 4.14.0, `@lhci/cli` 0.16.1. Fuera del
 repositorio: Pages CMS 2.1.8 + PostgreSQL en Easypanel. Versiones exactas y fuentes en
-[research.md](research.md).
+[research.md](research.md). Enmienda 2026-12-25 (Pages CMS 3.x): Pages CMS 3.8.1 con
+SQLite, construido por Easypanel desde el proyecto del panel (propuesta: carpeta `panel/`,
+ADR 0021), sin PostgreSQL.
 
 **Storage**: ficheros del repositorio (`content/*.yml` y `content/materiales/`). La
 base de datos PostgreSQL es solo del panel (colaboradores y sesiones), no del contenido.
+Enmienda 2026-12-25 (Pages CMS 3.x): esa base de datos es un fichero SQLite en el volumen
+`/data` del servicio del panel (colaboradores, sesiones, actividad y caché), no del contenido.
 
 **Testing**: `node:test` (validador y utilidades), `html-validate`, `linkinator`,
 Playwright + axe (escenarios, WCAG 2.1 AA, privacidad de red, foco), Lighthouse CI
@@ -130,6 +137,10 @@ specs/001-reto-octubre/
 
 ```text
 .pages.yml                      # Configuración del panel (contracts/panel-pages-cms.md)
+panel/                          # Enmienda 2026-12-25 (Pages CMS 3.x), propuesta del ADR 0021:
+                                # proyecto de Pages CMS 3.8.1 (package.json, lockfile,
+                                # pagescms.config.ts con el plugin SMTP, Dockerfile). Lo
+                                # construye Easypanel; la web no lo usa (001-T053)
 .nvmrc                          # 26.13.1
 package.json / package-lock.json  # "type": "module", engines, scripts y versiones exactas
 eleventy.config.js              # Entrada src/, salida _site/, datos YAML, copia de materiales
@@ -236,7 +247,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 
 | ADR | Decisión |
 |---|---|
-| [0005](../../docs/decisiones/0005-panel-de-edicion-pages-cms.md) | Pages CMS 2.1.8 autoalojado, GitHub App de la organización, colaboradores por correo (decisión del webmaster) |
+| [0005](../../docs/decisiones/0005-panel-de-edicion-pages-cms.md) | Pages CMS 2.1.8 autoalojado, GitHub App de la organización, colaboradores por correo (decisión del webmaster). Enmienda 2026-12-25 (Pages CMS 3.x): 3.8.1 con SQLite, en el VPS |
 | [0006](../../docs/decisiones/0006-generador-de-sitio-eleventy.md) | Eleventy 3.1.8 con Nunjucks |
 | [0007](../../docs/decisiones/0007-compilacion-y-servidor.md) | Node 26.13.1; Dockerfile en dos etapas; nginx 1.30.9 con CSP |
 | [0008](../../docs/decisiones/0008-formato-y-validacion-del-contenido.md) | YAML + JSON Schema con `yaml` 2.9.1, `ajv` 8.20.0 y `ajv-formats` 3.0.1 |
@@ -247,6 +258,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 | [0013](../../docs/decisiones/0013-presupuesto-de-rendimiento.md) | Presupuesto de rendimiento con Lighthouse CI 0.16.1 |
 | [0014](../../docs/decisiones/0014-estrategia-de-pruebas.md) | html-validate 11.21.1, linkinator 8.1.0, Playwright 1.65.1 + axe 4.14.0, `node:test` |
 | [0016](../../docs/decisiones/0016-lanzamiento-sin-anunciar.md) | (Aceptada, 2026-11-19) Lanzamiento sin anunciar: `noindex` y `X-Robots-Tag` hasta el estreno |
+| [0021](../../docs/decisiones/0021-pages-cms-3.md) | (Propuesta, 2026-12-25) Pages CMS 3.8.1: proyecto del panel en `panel/`, SQLite en un volumen de Easypanel, correo con el plugin SMTP |
 
 ## Decisiones confirmadas
 
@@ -276,7 +288,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 
 | # | Hueco | Quién lo resuelve | Bloquea |
 |---|---|---|---|
-| H1 | Dominio de la web y del panel (`BASE_URL`, URLs de la GitHub App) | Webmaster con el centro | Puesta en marcha del panel |
+| H1 | Dominio de la web y del panel (`BASE_URL`, URLs de la GitHub App; enmienda 2026-12-25 (Pages CMS 3.x): en la 3.x la variable es `BETTER_AUTH_URL`) | Webmaster con el centro | Puesta en marcha del panel |
 | H2 | **Resuelto (2026-11-19).** El Workspace del centro permite contraseñas de aplicación: cuenta del centro solo para enviar, `smtp.gmail.com` con contraseña de aplicación (ADR 0009) | Centro / dirección | Nada |
 | H3 | Buzón de la comisión para avisos de fallo | Comisión / centro | ADR 0012 |
 | H4 | **Resuelto (2026-11-19).** El VPS está en Fráncfort (Alemania), dentro de la UE (ADR 0010) | Quienes gestionan el VPS | Nada |
@@ -294,6 +306,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 | H16 | Comportamiento de Easypanel si falla la compilación; cómo guarda Pages CMS los campos vacíos; si fija listas de 9 elementos y carpetas por reto | Implementación (fase 6), con el VPS y el panel reales | Confianza en la defensa en profundidad |
 | H17 | Consulta al DPD sobre los datos de quienes editan (ESTADO.md solo la exige para alumnado) | Webmaster | ADR 0010 |
 | H18 | Versiones de `actions/checkout` y `actions/setup-node` del flujo: no comprobadas en esta fase | Implementación | Nada |
+| H19 | Enmienda 2026-12-25 (Pages CMS 3.x). Por confirmar del ADR 0021: dónde vive el proyecto del panel (propuesta `panel/`), imagen base Node 22 exacta, que Traefik sustituya `X-Forwarded-For`, cómo se copia el volumen en Easypanel, y el nombre visible obligatorio de la 3.x (ADR 0010) | Webmaster; ensayo T030 y T037 | T053, T037, T039, T040 |
 
 ## Notas del flujo de Spec Kit
 
