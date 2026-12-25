@@ -47,7 +47,7 @@ Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del 
   ausente). Por eso los esquemas aceptan los tres como «vacío». Tampoco: si una lista se
   puede fijar a 9 elementos, si la carpeta de un campo `file` admite variables, ni la
   sintaxis exacta de listas en 2.1.8. Se comprueba en la fase 6 con el panel real.
-- **Enmienda 2026-12-25 (Pages CMS 3.x)**. Consulta del 2026-12-25; ADR 0021 (propuesta).
+- **Enmienda 2026-12-25 (Pages CMS 3.x)**. Consulta del 2026-12-25; ADR 0021 (aceptada el 2026-12-25).
   - **Decisión**: Pages CMS **3.8.1** (última estable, 2026-12-24,
     <https://github.com/hunvreus/pagescms/releases>; `pages-cms/pages-cms` redirige ahí),
     autoalojado en Easypanel con **SQLite** en un volumen montado en `/data`. La 3.x ya no

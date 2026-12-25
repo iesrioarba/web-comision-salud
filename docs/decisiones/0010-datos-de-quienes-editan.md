@@ -65,7 +65,8 @@ cambia este ADR (fuentes consultadas el 2026-12-25; código en
   (`docs/development/authentication.md`, «Profile confirmation»; tabla `user` en
   `drizzle/0000_wet_overlord.sql`). Esto choca con «ni nombre completo obligatorio»:
   propuesta, que el campo es obligatorio para el panel pero la guía (001-T039) dice que basta
-  con el nombre de pila o unas iniciales. Decide el webmaster.
+  con el nombre de pila o unas iniciales. Decide el webmaster. **Decidido (2026-12-25)**: el
+  webmaster lo acepta; basta con el nombre de pila o unas iniciales (ADR 0021).
 - **Foto de perfil (nuevo, opcional)**: se puede subir; se guarda reducida en la base de
   datos (<https://pagescms.org/docs/how-it-works/>). La guía dice que no hace falta.
 - **Actividad (nuevo)**: el panel guarda las 50 últimas acciones por rama (crear, editar,

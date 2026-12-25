@@ -1,7 +1,8 @@
 # 0021 · Pages CMS 3.x: proyecto de instalación propio y SQLite en un volumen
 
 - Fecha: 2026-12-25
-- Estado: propuesta (borrador del subagente `planificador`; necesita el visto bueno del webmaster)
+- Estado: aceptada (2026-12-25). Redactada como propuesta por el subagente `planificador`;
+  aceptada por el webmaster con las decisiones de «Decisiones del webmaster (2026-12-25)»
 - Enmienda 2026-12-25 (Pages CMS 3.x) del ADR 0005
 
 ## Contexto
@@ -56,7 +57,7 @@ Easypanel (<https://easypanel.io/docs/services/app>, consultado el 2026-12-25): 
 GitHub token»; la «Build Path» puede apuntar a una subcarpeta; tiene almacenamiento de tipo
 «Volume»; las variables de entorno llegan a la compilación y al contenedor.
 
-## Decisión (propuesta)
+## Decisión
 1. **Versión**: Pages CMS **3.8.1** (paquetes npm `pagescms` y `create-pagescms` 3.8.1), con
    versión exacta en el `package.json` y el `package-lock.json` del proyecto del panel. Nunca
    beta ni rc. Cada actualización es una PR que cambia esos dos ficheros, con las notas de
@@ -67,7 +68,7 @@ GitHub token»; la «Build Path» puede apuntar a una subcarpeta; tiene almacena
    - La imagen base del `Dockerfile` se fija a una etiqueta exacta de Node 22 (la línea que
      prueba Pages CMS), comprobada al crear el proyecto. Revisar antes del 2027-04-30
      (fin de Node 22, research R8 de la 001).
-3. **Dónde vive** (opción A, propuesta): en la carpeta `panel/` de este repositorio. Easypanel
+3. **Dónde vive** (opción A, aceptada el 2026-12-25): en la carpeta `panel/` de este repositorio. Easypanel
    lo construye con un servicio «App» aparte del de la web, fuente GitHub pública (sin token),
    «Build Path» `panel/`, constructor `Dockerfile` y Auto Deploy desactivado (se redespliega a
    mano en Easypanel tras integrar una actualización). La web no usa nada de `panel/`: su
@@ -93,25 +94,44 @@ GitHub token»; la «Build Path» puede apuntar a una subcarpeta; tiene almacena
    `SMTP_PASSWORD`, `SMTP_FROM`. Sin `IMAGE_RESIZE_URL` ni `IMAGE_COVER_URL` (previas de
    imagen por un servicio externo, apagadas si no se definen).
 
+## Decisiones del webmaster (2026-12-25)
+El webmaster acepta este ADR y las ocho decisiones que proponía la PR #68:
+1. **Dónde vive**: opción A, la carpeta `panel/` de este repositorio (001-T053).
+2. **Imagen base**: una etiqueta exacta de Node 22 (bookworm slim), que se revisa antes del
+   2027-04-30, fin del soporte de Node 22.
+3. **Nombre visible** (ADR 0010): basta con el nombre de pila o unas iniciales.
+4. **`settings.config: false`** en `.pages.yml`: el editor de `.pages.yml` queda oculto en el
+   panel, también para quien administra; `.pages.yml` solo cambia por PR (regla 9 del contrato).
+5. **Operaciones**: los retos no se pueden renombrar ni borrar desde el panel
+   (`operations.rename: false` y `operations.delete: false`); `curso.yml` y `sitio.yml`, con
+   `operations: false`.
+6. **Ensayo sin smee.io**: en 001-T029 y T030 el webhook de la app de ensayo se desactiva.
+7. **«Admin → Sign-in access»** se rellena antes de invitar a nadie (001-T037).
+8. **El webmaster no publica desde el panel en `main`**: sus guardados saldrían con su cuenta y
+   el ruleset los rechaza; publica por PR (001-T038).
+
+Antes del ensayo (001-T030) se vuelve a comprobar cuál es la última 3.x estable; si no es la
+3.8.1, se actualiza este ADR (versión, fecha y notas leídas) antes de seguir.
+
 ## Alternativas consideradas
 
 ### Versión
 | Opción | Coste | Riesgo |
 |---|---|---|
-| **3.8.1** (propuesta) | Rehacer los pasos de instalación (este ADR) | Versión muy joven y con publicaciones casi diarias: más actualizaciones que revisar |
+| **3.8.1** (elegida) | Rehacer los pasos de instalación (este ADR) | Versión muy joven y con publicaciones casi diarias: más actualizaciones que revisar |
 | Seguir en 2.1.8 | Ninguno ahora | Incumple «última versión estable» (AGENTS.md, principio VI); PostgreSQL de más; la 2.x deja de ser la línea mantenida (sin confirmar su fin de soporte) y habría que migrar después con colaboradores ya dados de alta |
 
 ### Base de datos
 | Opción | Coste | Riesgo |
 |---|---|---|
-| **SQLite en un volumen del VPS** (propuesta) | Ninguno: viene así en el `Dockerfile` | Si se borra el volumen se pierden colaboradores, sesiones y actividad (se vuelve a invitar; el contenido está en GitHub) |
+| **SQLite en un volumen del VPS** (elegida) | Ninguno: viene así en el `Dockerfile` | Si se borra el volumen se pierden colaboradores, sesiones y actividad (se vuelve a invitar; el contenido está en GitHub) |
 | libSQL remoto (Turso) | Cuenta y contrato con un tercero | Datos de quienes editan fuera del VPS del centro (ADR 0010, principio II); cuenta a nombre de alguien (principio VIII) |
 | Cloudflare D1 | Pasar el panel a Cloudflare Workers | Igual que Turso, y además otra plataforma que mantener |
 
 ### Dónde vive el proyecto del panel
 | Opción | Coste | Riesgo |
 |---|---|---|
-| **A. Carpeta `panel/` de este repositorio** (propuesta) | Una tarea de código (001-T053); excluir `panel/` del `.dockerignore` de la web | Las PR del panel lanzan también «comprobar» de la web (unos minutos, sin efecto); dependencias del panel en el mismo repositorio (solo en `panel/package-lock.json`) |
+| **A. Carpeta `panel/` de este repositorio** (elegida) | Una tarea de código (001-T053); excluir `panel/` del `.dockerignore` de la web | Las PR del panel lanzan también «comprobar» de la web (unos minutos, sin efecto); dependencias del panel en el mismo repositorio (solo en `panel/package-lock.json`) |
 | B. Repositorio público nuevo en `iesrioarba` | Crear y proteger otro repositorio (lo hace un propietario) | Choca con la decisión del 2026-11-05 «un único repositorio público»; más sitios que vigilar |
 | C. Imagen construida en Actions y publicada en GitHub Container Registry | Flujo nuevo, permisos de paquetes y acceso de Easypanel al registro | Más piezas; si la imagen es privada, Easypanel necesita credenciales |
 

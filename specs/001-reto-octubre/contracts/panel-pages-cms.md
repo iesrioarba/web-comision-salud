@@ -58,7 +58,8 @@ lo que no se ha podido comprobar en la documentación está marcado como «compr
    (<https://pagescms.org/docs/configuration/settings/#content-merging>). Por eso la regla 2
    es obligatoria: toda clave de los esquemas DEBE estar en el panel. Si los comentarios del
    YAML se conservan al guardar: sin confirmar (T030).
-9. Enmienda 2026-12-25 (Pages CMS 3.x), propuesta para el webmaster: `settings.config: false`
+9. Enmienda 2026-12-25 (Pages CMS 3.x), aceptada por el webmaster el 2026-12-25 (ADR 0021):
+   `settings.config: false`
    oculta el editor de `.pages.yml` en el panel, también a quien administra; así
    `.pages.yml` solo cambia por PR, con la prueba de coherencia (T025)
    (<https://pagescms.org/docs/configuration/settings/>).

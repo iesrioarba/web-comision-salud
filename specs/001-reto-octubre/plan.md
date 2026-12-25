@@ -25,7 +25,7 @@ Enfoque técnico:
   guardado es un commit en `main` firmado por la GitHub App de la organización.
   Enmienda 2026-12-25 (Pages CMS 3.x): pasa a **Pages CMS 3.8.1** en el mismo VPS, con
   SQLite en un volumen en lugar de PostgreSQL (ADR 0005, actualización del 2026-12-25, y
-  ADR 0021, propuesta).
+  ADR 0021, aceptada el 2026-12-25).
 - **Defensa en profundidad del contenido**: validaciones del panel → validación con
   JSON Schema y reglas propias en «comprobar» → la misma validación en la compilación
   de la imagen en el VPS. Un reto mal formado no llega a la web.
@@ -44,8 +44,8 @@ plantillas Nunjucks; HTML y CSS estándar.
 `@playwright/test` 1.65.1, `@axe-core/playwright` 4.14.0, `@lhci/cli` 0.16.1. Fuera del
 repositorio: Pages CMS 2.1.8 + PostgreSQL en Easypanel. Versiones exactas y fuentes en
 [research.md](research.md). Enmienda 2026-12-25 (Pages CMS 3.x): Pages CMS 3.8.1 con
-SQLite, construido por Easypanel desde el proyecto del panel (propuesta: carpeta `panel/`,
-ADR 0021), sin PostgreSQL.
+SQLite, construido por Easypanel desde el proyecto del panel (carpeta `panel/`,
+ADR 0021, aceptada el 2026-12-25), sin PostgreSQL.
 
 **Storage**: ficheros del repositorio (`content/*.yml` y `content/materiales/`). La
 base de datos PostgreSQL es solo del panel (colaboradores y sesiones), no del contenido.
@@ -137,7 +137,7 @@ specs/001-reto-octubre/
 
 ```text
 .pages.yml                      # Configuración del panel (contracts/panel-pages-cms.md)
-panel/                          # Enmienda 2026-12-25 (Pages CMS 3.x), propuesta del ADR 0021:
+panel/                          # Enmienda 2026-12-25 (Pages CMS 3.x), ADR 0021 (aceptada):
                                 # proyecto de Pages CMS 3.8.1 (package.json, lockfile,
                                 # pagescms.config.ts con el plugin SMTP, Dockerfile). Lo
                                 # construye Easypanel; la web no lo usa (001-T053)
@@ -258,7 +258,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 | [0013](../../docs/decisiones/0013-presupuesto-de-rendimiento.md) | Presupuesto de rendimiento con Lighthouse CI 0.16.1 |
 | [0014](../../docs/decisiones/0014-estrategia-de-pruebas.md) | html-validate 11.21.1, linkinator 8.1.0, Playwright 1.65.1 + axe 4.14.0, `node:test` |
 | [0016](../../docs/decisiones/0016-lanzamiento-sin-anunciar.md) | (Aceptada, 2026-11-19) Lanzamiento sin anunciar: `noindex` y `X-Robots-Tag` hasta el estreno |
-| [0021](../../docs/decisiones/0021-pages-cms-3.md) | (Propuesta, 2026-12-25) Pages CMS 3.8.1: proyecto del panel en `panel/`, SQLite en un volumen de Easypanel, correo con el plugin SMTP |
+| [0021](../../docs/decisiones/0021-pages-cms-3.md) | (Aceptada, 2026-12-25) Pages CMS 3.8.1: proyecto del panel en `panel/`, SQLite en un volumen de Easypanel, correo con el plugin SMTP |
 
 ## Decisiones confirmadas
 
@@ -306,7 +306,7 @@ Lo que hacía falta y no está escrito en `specs/` ni en los documentos del proy
 | H16 | Comportamiento de Easypanel si falla la compilación; cómo guarda Pages CMS los campos vacíos; si fija listas de 9 elementos y carpetas por reto | Implementación (fase 6), con el VPS y el panel reales | Confianza en la defensa en profundidad |
 | H17 | Consulta al DPD sobre los datos de quienes editan (ESTADO.md solo la exige para alumnado) | Webmaster | ADR 0010 |
 | H18 | Versiones de `actions/checkout` y `actions/setup-node` del flujo: no comprobadas en esta fase | Implementación | Nada |
-| H19 | Enmienda 2026-12-25 (Pages CMS 3.x). Por confirmar del ADR 0021: dónde vive el proyecto del panel (propuesta `panel/`), imagen base Node 22 exacta, que Traefik sustituya `X-Forwarded-For`, cómo se copia el volumen en Easypanel, y el nombre visible obligatorio de la 3.x (ADR 0010) | Webmaster; ensayo T030 y T037 | T053, T037, T039, T040 |
+| H19 | Enmienda 2026-12-25 (Pages CMS 3.x). Por confirmar del ADR 0021: dónde vive el proyecto del panel (decidido el 2026-12-25: `panel/`), imagen base Node 22 exacta (decidido: revisar antes del 2027-04-30), que Traefik sustituya `X-Forwarded-For`, cómo se copia el volumen en Easypanel, y el nombre visible obligatorio de la 3.x (ADR 0010; decidido el 2026-12-25: nombre de pila o iniciales) | Webmaster; ensayo T030 y T037 | T053, T037, T039, T040 |
 
 ## Notas del flujo de Spec Kit
 

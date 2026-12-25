@@ -178,6 +178,7 @@ Lo que aparezca y no bloquee se anota y no se resuelve a mitad del grupo.
 ## Estructura
 - `src/`: plantillas, textos fijos y estilos de la web (Eleventy). `content/`: contenido mensual editable.
 - `nginx/` y `Dockerfile`: servidor e imagen que se despliega.
+- `panel/`: proyecto de Pages CMS 3.x (panel de edición) que Easypanel construye como servicio aparte; la web no lo usa (ADR 0021, 001-T053).
 - `.specify/`: Spec Kit (constitución, plantillas, scripts). No se edita a mano salvo la constitución.
 - `.claude/skills/speckit-*`: las órdenes de Spec Kit. `.claude/agents/`: subagentes.
 - `specs/NNN-nombre/`: especificación, plan y tareas de cada funcionalidad.
