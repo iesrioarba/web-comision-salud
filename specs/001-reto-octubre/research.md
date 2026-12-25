@@ -11,7 +11,7 @@ oficial, y se leyeron las notas buscando cambios incompatibles.
 
 | Pieza | Versión | Dónde | Fuente |
 |---|---|---|---|
-| Pages CMS | 2.1.8 | VPS (panel) | <https://github.com/pages-cms/pages-cms/releases> |
+| Pages CMS | 2.1.8 (enmienda 2026-12-25 (Pages CMS 3.x): pasa a 3.8.1, ver R1) | VPS (panel) | <https://github.com/pages-cms/pages-cms/releases> |
 | Node.js | 26.13.1 (Active LTS hasta 2027-10-20; fin 2029-04-30) | Local, Actions, imagen de compilación | <https://github.com/nodejs/release#release-schedule> |
 | Imagen de compilación | `node:26.13.1-alpine3.24` | Dockerfile | <https://hub.docker.com/_/node> |
 | Imagen de servicio | `nginx:1.30.6-alpine3.24` (nginx estable 1.30.6) | Dockerfile | <https://nginx.org/en/download.html>, <https://hub.docker.com/_/nginx> |
@@ -47,6 +47,31 @@ Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del 
   ausente). Por eso los esquemas aceptan los tres como «vacío». Tampoco: si una lista se
   puede fijar a 9 elementos, si la carpeta de un campo `file` admite variables, ni la
   sintaxis exacta de listas en 2.1.8. Se comprueba en la fase 6 con el panel real.
+- **Enmienda 2026-12-25 (Pages CMS 3.x)**. Consulta del 2026-12-25; ADR 0021 (aceptada el 2026-12-25).
+  - **Decisión**: Pages CMS **3.8.1** (última estable, 2026-12-24,
+    <https://github.com/hunvreus/pagescms/releases>; `pages-cms/pages-cms` redirige ahí),
+    autoalojado en Easypanel con **SQLite** en un volumen montado en `/data`. La 3.x ya no
+    admite PostgreSQL (CHANGELOG 3.0.0,
+    <https://github.com/hunvreus/pagescms/blob/3.8.1/CHANGELOG.md>). Sin imagen Docker
+    oficial: se genera el proyecto con `npm create pagescms@3.8.1 -- panel --target node`,
+    que trae `Dockerfile` (aplica las migraciones al arrancar) y Easypanel lo construye
+    (<https://pagescms.org/docs/self-hosting/node/>). Correo con el plugin SMTP del paquete
+    (ADR 0009). La versión alojada queda descartada (webmaster, 2026-12-25).
+  - **Alternativas**: seguir en 2.1.8 (no es la última estable); libSQL/Turso o Cloudflare
+    D1 (terceros); repositorio aparte o imagen en GitHub Container Registry para el
+    proyecto del panel (ADR 0021).
+  - **Comprobado en la documentación de 3.8.1**: `operations` con `create`, `rename` y
+    `delete` (<https://pagescms.org/docs/configuration/content/#operations>); listas con
+    `list.min` y `list.max`, que permiten fijar 9 elementos
+    (<https://pagescms.org/docs/configuration/fields/#lists>); `pattern` con `regex` y
+    `message` (misma página); `commit.identity: app` por defecto
+    (<https://pagescms.org/docs/configuration/settings/>); colaboradores por correo sin
+    cuenta de GitHub (<https://pagescms.org/docs/guides/collaborators/>); `.pages.yml` por
+    rama (<https://pagescms.org/docs/how-it-works/>).
+  - **Sigue sin comprobar**: cómo guarda un campo opcional vacío; si la carpeta `path` de un
+    campo `file` admite variables (la documentación la describe como una ruta fija,
+    <https://pagescms.org/docs/configuration/fields/file/>); si se conservan los comentarios
+    del YAML al guardar. Se comprueba en T030.
 
 ## R2 · Generador de sitio estático
 
@@ -101,12 +126,19 @@ Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del 
 ## R6 · Correo del panel
 
 - **Decisión**: `EMAIL_PROVIDER=smtp` con SMTP del centro. ADR 0009.
+- **Enmienda 2026-12-25 (Pages CMS 3.x)**: en la 3.x no existe `EMAIL_PROVIDER`; el mismo
+  SMTP del centro se configura con el plugin SMTP del paquete (`plugins: [smtp()]` en
+  `pagescms.config.ts`) y las variables `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`,
+  `SMTP_USER`, `SMTP_PASSWORD` y `SMTP_FROM`. ADR 0009, actualización del 2026-12-25.
 - **Alternativas**: Resend (tercero nuevo), sin correo.
 
 ## R7 · Datos de quienes editan
 
 - **Decisión**: solo correo y sesión, en el PostgreSQL del VPS; commits firmados por la
   app; plantillas de commit sin `{userName}` ni `{userEmail}`. ADR 0010.
+- **Enmienda 2026-12-25 (Pages CMS 3.x)**: la base de datos es SQLite en el VPS; tampoco
+  `{user}`; la 3.x pide además un nombre visible y guarda la actividad de cada persona en el
+  panel. ADR 0010, actualización del 2026-12-25.
 
 ## R8 · Compilación, servidor y Node
 

@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-24
+Actualizado: 2026-12-25
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -87,6 +87,8 @@ al integrar en main, solo por Actions.
 - 2026-12-20 · Mantenimiento por cargo, sin suplente previo (002, enmienda de FR-025): la web la mantiene el webmaster del centro, por cargo. Si deja el cargo o no está disponible, la mantiene quien la dirección nombre webmaster; cualquier otro propietario de la organización de GitHub le da acceso. El webmaster es propietario («Owner») de la organización mientras tiene el cargo: al dejarlo, otro propietario le quita ese papel; para serlo es obligatoria la verificación en dos pasos (añadido el 2026-12-21, revisión de la PR #63). El COFOTAP deja de ser el suplente previsto. La guía la prueba, después del estreno y sin bloquearlo, un compañero que no la ha escrito (002-T024). Riesgo aceptado: en una ausencia temporal no hay nadie preparado hasta que la dirección nombre a alguien; los avisos de accesibilidad siguen llegando al correo oficial del centro.
 - 2026-12-20 · DECIDIR-3 cerrado: la unidad de reclamaciones es el Servicio de Información y Documentación Administrativa del Gobierno de Aragón, por el trámite n.º 595, como ya dice `src/legal/datos.yml`. Lo confirma el webmaster del centro, por delegación de la dirección. Comprobado por el mentor en la página de accesibilidad de aragon.es (última actualización 09/07/2026); el «Servicio de información y registro» (H-A) es el contacto general del pie de aragon.es, no la unidad que tramita las reclamaciones.
 - 2026-12-20 · El aviso de las imágenes hechas con IA se acorta a «Creado con IA» y su icono pasa a 36 px (actualización del ADR 0020).
+- 2026-12-25 · Panel: Pages CMS 3.x (última estable: 3.8.1), instalado en el VPS del centro (ADR 0005). La versión alojada (app.pagescms.org) queda descartada: no consta quién la gestiona ni dónde guarda los datos, y exigiría instalar una GitHub App ajena con escritura en el repositorio del centro. ADR 0021 aceptada el mismo día (proyecto en `panel/`, SQLite en un volumen).
+- 2026-12-25 · Panel, decisiones del webmaster sobre la PR #68 (ADR 0021, aceptada): (1) el proyecto del panel vive en `panel/` de este repositorio (opción A); (2) imagen base con una etiqueta exacta de Node 22, que se revisa antes del 2027-04-30; (3) en el panel basta con un nombre visible de pila o unas iniciales (ADR 0010); (4) `settings.config: false` en `.pages.yml`; (5) los retos no se renombran ni se borran desde el panel, y `curso.yml` y `sitio.yml` llevan `operations: false`; (6) el ensayo se hace sin smee.io y con el webhook desactivado; (7) «Sign-in access» se rellena antes de invitar a nadie; (8) el webmaster no publica desde el panel en `main` (lo hace por PR). Antes del ensayo (001-T030) se vuelve a comprobar la última 3.x estable y, si no es la 3.8.1, se actualiza el ADR 0021.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -174,6 +176,8 @@ al integrar en main, solo por Actions.
 - 2026-12-21 · 002-T030: 3 personas, las 3 de 12 a 14 años; las 3 encuentran el canal de accesibilidad desde la portada (24 s, 41 s y unos 60 s). Superada (SC-002).
 - 2026-12-21 · Limpieza previa al estreno: no se publican ficheros ocultos (`.gitkeep`), sin reglas de `h5` ni `texts.pestanaNueva`, y hallazgos de documentación P1, P3, B2 y B3 (PR #66).
 - 2026-12-24 · 001-T026: pruebas de rechazo de contenido inválido y de escape de textos (PR #67).
+- 2026-12-25 · #67 integrada el 2026-12-25, `main` en verde (Comprobar y desplegar).
+- 2026-12-25 · Panel replanificado para Pages CMS 3.8.1 (enmienda de ADR 0005, 0009 y 0010, ADR 0021 propuesto, research, plan, contrato y tareas; T053 nueva) (PR #68).
 
 
 ## Pendiente en fase 0
@@ -206,7 +210,7 @@ al integrar en main, solo por Actions.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-21:
+Actualizado 2026-12-25:
 1. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre, y
    el contenido de las cuatro infografías.
 2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
@@ -215,6 +219,7 @@ Actualizado 2026-12-21:
 4. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
 5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
 6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+7. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): comprobar de nuevo la última 3.x estable y después 001-T025 + T027, T028 y T029, T030 (ensayo), T053 (proyecto del panel) y T036 a T041.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).

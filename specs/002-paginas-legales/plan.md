@@ -367,7 +367,7 @@ NO se ha tocado ese fichero. Propuestas para que el webmaster decida:
 | H5 | Dirección de la web (`centro.web`, FR-009): depende del dominio (H1 de la 001) | Webmaster | Estreno |
 | H6 | Estado real de los registros de acceso de Traefik en Easypanel, su conservación y si Easypanel deja opciones por router: sin documentación oficial | Quienes gestionan el VPS | Resuelto (2026-12-09, T002): estaban activos y se desactivaron (`TRAEFIK_ACCESSLOG=false`); se comprueban tras cada actualización o reinicio de Traefik |
 | H7 | Si la actividad del propio flujo o abrir incidencias cuenta como «actividad» para la regla de 60 días: no documentado | Comprobación en uso | Fiabilidad del aviso anual |
-| H8 | Accesibilidad de Pages CMS 2.1.8: sin información; y cómo se entra en el panel local para la pausa de Playwright | T030 de la 001 | SC-009 |
+| H8 | Accesibilidad de Pages CMS 2.1.8: sin información; y cómo se entra en el panel local para la pausa de Playwright. Enmienda 2026-12-25 (Pages CMS 3.x): el panel pasa a Pages CMS 3.8.1 (ADR 0005, actualización del 2026-12-25, y ADR 0021); la accesibilidad que se comprueba en T030 de la 001 es la de la 3.x, y en el ensayo se entra con GitHub (modo local) | T030 de la 001 | SC-009 |
 | H9 | Qué guarda Pages CMS como «datos técnicos de la sesión» (p. ej. si guarda IP o navegador): no comprobado; la privacidad debe decirlo (FR-020, FR-021) | T030 de la 001 | Texto de `/privacidad/` |
 | H10 | Fecha de preparación de la declaración y fecha de su primera situación: se fijan al integrar | Webmaster | Nada |
 | H11 | Cómo se anota el visto bueno de la dirección en la PR sin datos personales (¿comentario del webmaster citando el cargo y la fecha?) | Webmaster / dirección | FR-024a |

@@ -44,3 +44,26 @@ edita es un dato personal (ADR 0010).
   código, a quien mantiene la web, que avisa a la comisión, y se revisan este ADR y el 0012.
 
 Actualización 2026-11-19: el centro permite contraseñas de aplicación; el riesgo del relay no se da.
+
+## Actualización (2026-12-25): Pages CMS 3.x
+
+Enmienda 2026-12-25 (Pages CMS 3.x). La decisión no cambia (SMTP de la cuenta del centro
+solo para enviar, `smtp.gmail.com` con contraseña de aplicación); cambia cómo se configura:
+- En la 3.x ya no existen `EMAIL_PROVIDER` ni `EMAIL_FROM`. El proveedor por defecto es
+  Resend, y «Other email providers need a plugin»
+  (<https://pagescms.org/docs/self-hosting/environment-variables/>, consultado el
+  2026-12-25).
+- El paquete `pagescms` 3.8.1 trae un plugin SMTP (Nodemailer) que se registra en el
+  `pagescms.config.ts` del proyecto del panel: `import { smtp } from 'pagescms/plugins/smtp'`
+  y `plugins: [smtp()]`. Lee `SMTP_HOST`, `SMTP_FROM` y, si hay autenticación, `SMTP_USER` y
+  `SMTP_PASSWORD`; `SMTP_PORT` vale 587 por defecto (STARTTLS) y `SMTP_SECURE` admite `true`
+  o `false` (con 465 es `true` por defecto). Solo funciona con el objetivo Node.js
+  (`docs/development/plugins.md` y `src/package/smtp.server.ts` en
+  <https://github.com/hunvreus/pagescms/tree/3.8.1>).
+- Encaja con la cuenta del centro y su contraseña de aplicación: `SMTP_HOST=smtp.gmail.com`,
+  `SMTP_USER` y `SMTP_FROM` = la cuenta de 001-T028, `SMTP_PASSWORD` = su contraseña de
+  aplicación. Que Gmail acepte ese envío desde el VPS: sin confirmar; se prueba en 001-T030 y
+  001-T037.
+- Sin Resend: no se definen `RESEND_API_KEY` ni `RESEND_FROM_EMAIL`. El panel de la 3.x usa
+  el correo para las invitaciones y para los códigos de acceso de un solo uso.
+- Los avisos de fallo desde Actions (ADR 0012) no cambian: usan la misma cuenta con `curl`.

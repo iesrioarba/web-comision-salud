@@ -17,10 +17,14 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
    <https://github.com/pages-cms/pages-cms/releases>, consultada el 2026-11-11),
    autoalojado en el VPS con Easypanel, con PostgreSQL solo para el estado del panel
    (colaboradores, sesiones y caché). Se instala por etiqueta de versión, no por rama.
+   Enmienda 2026-12-25 (Pages CMS 3.x): pasa a **Pages CMS 3.8.1** con SQLite en un volumen
+   del VPS; PostgreSQL desaparece. Ver «Actualización (2026-12-25)» y el ADR 0021.
 3. La GitHub App pertenece a la organización `iesrioarba` y se instala solo en este
    repositorio. Sus claves (`GITHUB_APP_*`, `BETTER_AUTH_SECRET`, `CRYPTO_KEY`,
    `DATABASE_URL`, `SMTP_*`) viven solo en las variables de entorno del servicio en
-   Easypanel, nunca en el repositorio.
+   Easypanel, nunca en el repositorio. Enmienda 2026-12-25 (Pages CMS 3.x): con la 3.x
+   `DATABASE_URL` apunta a un fichero SQLite y el correo usa `SMTP_*` con `SMTP_FROM`
+   (lista completa en el ADR 0021).
 4. Las personas de la comisión entran como **colaboradoras invitadas por correo**, sin
    cuenta de GitHub. Según la documentación, no pueden editar `.pages.yml` ni gestionar
    colaboradores (<https://pagescms.org/docs/configuration/collaborators/>).
@@ -30,9 +34,14 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
    Los commits los firma la app (`commit.identity: app`, el valor por defecto), así que
    el nombre y el correo de quien edita no quedan en el historial público
    (<https://pagescms.org/docs/configuration/settings/>).
+   Enmienda 2026-12-25 (Pages CMS 3.x): en la 3.x, con `app`, los commits de las personas
+   colaboradoras los firma la app; los de quien administra con su cuenta de GitHub
+   salen con esa cuenta.
 7. Plan de salida: si nadie puede mantener el panel autoalojado, se pasa a la versión
    alojada de Pages CMS con el mismo `.pages.yml`. La web pública no depende del panel:
    si el panel cae, la web sigue funcionando y se puede publicar con un commit normal.
+   Enmienda 2026-12-25 (Pages CMS 3.x): el webmaster descarta la versión alojada; el plan
+   de salida es publicar por PR, como hasta el estreno.
 
 ## Alternativas consideradas
 - **Payload CMS**: panel completo y potente, pero añade una aplicación con base de datos
@@ -56,6 +65,8 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
 - Hay una pieza más en el VPS (Pages CMS + PostgreSQL) que actualizar. Las notas de
   2.1.x piden migraciones de base de datos al actualizar (`npm run db:migrate`).
   Actualizar es una decisión consciente con su ADR.
+  Enmienda 2026-12-25 (Pages CMS 3.x): con la 3.x la pieza es un solo contenedor con
+  SQLite en un volumen, y el contenedor aplica las migraciones al arrancar (ADR 0021).
 - El panel trata datos personales mínimos de quien edita (correo y sesión): se regula
   en el ADR 0010.
 - El panel necesita un dominio propio con HTTPS (`BASE_URL`, retrollamada y webhook de la
@@ -74,6 +85,8 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
   un servicio de terceros. Antes de usarla hace falta un ADR nuevo (principio II).
 - Copias de seguridad: el contenido está en GitHub; la base de datos del panel solo
   guarda estado reconstruible (se vuelve a invitar a las personas colaboradoras).
+  Enmienda 2026-12-25 (Pages CMS 3.x): esa base de datos es ahora el volumen `/data` del
+  servicio en Easypanel; se copia antes de cada actualización (ADR 0021).
 
 Actualización 2026-11-19 (permisos mínimos de la GitHub App, decisión del webmaster): la
 documentación de Pages CMS pide, entre otros, «Administration» y «Actions» con escritura
@@ -86,3 +99,40 @@ statuses y Email addresses de lectura. Se ensaya primero con una app de ensayo e
 crea con los permisos que salgan del ensayo. Si Pages CMS exige «Administration» con
 escritura, se PARA: con ese permiso la app podría cambiar los rulesets de `main` que la
 controlan, y el webmaster decide con un ADR nuevo.
+
+## Actualización (2026-12-25): Pages CMS 3.x
+
+Enmienda 2026-12-25 (Pages CMS 3.x). Decisión del webmaster: el panel sigue en el VPS del
+centro y se instala la última 3.x estable. Propuesta del planificador, pendiente de su visto
+bueno, en el ADR 0021.
+
+- **Versión**: Pages CMS 3.8.1, publicada el 2026-12-24 como `Latest`
+  (<https://github.com/hunvreus/pagescms/releases>; el repositorio `pages-cms/pages-cms`
+  redirige ahí; consultado el 2026-12-25). La 3.0.0 (2026-12-01) es una reescritura.
+- **Base de datos**: SQLite en un fichero dentro de un volumen de Easypanel montado en
+  `/data`. La 3.x ya no admite PostgreSQL (CHANGELOG 3.0.0, «Removed: PostgreSQL support»,
+  <https://github.com/hunvreus/pagescms/blob/3.8.1/CHANGELOG.md>). Las otras opciones de la
+  3.x (libSQL/Turso, Cloudflare D1) son servicios de terceros y se descartan (ADR 0021).
+- **Instalación**: no hay imagen Docker oficial; se genera un proyecto con
+  `npm create pagescms` que trae un `Dockerfile` y Easypanel lo construye
+  (<https://pagescms.org/docs/self-hosting/node/>). Dónde vive ese proyecto: ADR 0021.
+- **Por qué en el VPS y no la versión alojada** (decisión del webmaster): no consta quién
+  gestiona la versión alojada ni dónde guarda los datos de quienes editan, y exigiría
+  instalar en el repositorio del centro una GitHub App ajena con permiso de escritura.
+  En el VPS, los datos se quedan en el centro (UE, ADR 0010) y la app es de la organización.
+- **Permisos de la GitHub App** (actualización del 2026-11-19): el asistente de la 3.8.1 pide
+  Contents (lectura y escritura), Actions (lectura y escritura), Metadata (lectura) y Email
+  addresses (lectura); «Administration» con escritura solo con la opción `--templates`, que
+  no se usa; no pide «Workflows» (<https://pagescms.org/docs/self-hosting/github-app/> y
+  `scripts/setup-github-app.mjs` en la etiqueta 3.8.1). Se mantiene la decisión N2: sin
+  «Administration» con escritura, sin «Actions» con escritura y sin «Workflows». Checks y
+  Commit statuses ya no los pide; si el ensayo (001-T030) no los necesita, no se dan.
+- **Identidad de los commits**: sigue `commit.identity: app` (valor por defecto): «managers'
+  commits show their GitHub account; collaborators' commits show the GitHub App»
+  (<https://pagescms.org/docs/configuration/settings/>). En el código de 3.8.1 la app solo
+  pone nombre y correo de quien edita si `identity` es `user`
+  (`src/server/content/entry-editor.ts`). Además del documentado `{userName}` y
+  `{userEmail}`, el código tiene el comodín `{user}` (nombre o correo de quien edita,
+  `src/lib/commit-message.ts`): tampoco se usa.
+- **Fuera de este ADR**: el correo (ADR 0009, actualización del 2026-12-25) y los datos de
+  quienes editan (ADR 0010, actualización del 2026-12-25).
