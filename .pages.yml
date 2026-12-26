@@ -11,7 +11,8 @@ settings:
   # Oculta el editor de este fichero en el panel (https://pagescms.org/docs/configuration/settings/).
   config: false
   commit:
-    # Los commits los firma la app, no la persona que edita (ADR 0010). Sin allowCustomMessage.
+    # Los commits de las personas colaboradoras los firma la app; los de quien administra, su cuenta (ADR 0010).
+    # Sin allowCustomMessage.
     identity: app
     templates:
       create: "docs(contenido): crea {path}"
@@ -116,6 +117,8 @@ content:
       field: false
     view:
       fields: [mes, curso, nombre, estado]
+      # Título de cada reto en el editor (sin esto, 3.8.1 usaría curso).
+      primary: nombre
     fields:
       - name: estado
         label: Estado
