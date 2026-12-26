@@ -269,9 +269,25 @@ export async function validateContent(contentDir) {
   }
 
   // 3. Reglas entre ficheros de retos.
+  // El fichero de un reto se llama <curso>-<mes>.yml. Un reto mal nombrado no entra
+  // en la regla de mes repetido (que queda como red de seguridad).
+  const misnamed = new Set();
+  for (const file of retoFiles) {
+    const reto = parsed.get(file);
+    if (hasSchemaError(file, 'curso') || hasSchemaError(file, 'mes')) continue;
+    if (typeof reto.curso !== 'string' || typeof reto.mes !== 'string') continue;
+    const expected = `${reto.curso}-${reto.mes}.yml`;
+    const actual = path.basename(file);
+    if (actual === expected) continue;
+    misnamed.add(file);
+    const taken = files.includes(`retos/${expected}`) ? ', y ya hay otro reto con ese nombre.' : '';
+    add(file, '', `El fichero se llama ${actual} pero el reto es de ${reto.mes} de ${reto.curso}: el nombre debe ser ${expected}${taken}`);
+  }
+
   const firstByCursoMes = new Map();
   for (const file of retoFiles) {
     const reto = parsed.get(file);
+    if (misnamed.has(file)) continue;
     if (hasSchemaError(file, 'curso') || hasSchemaError(file, 'mes')) continue;
     if (typeof reto.curso !== 'string' || typeof reto.mes !== 'string') continue;
     const key = `${reto.curso}|${reto.mes}`;
