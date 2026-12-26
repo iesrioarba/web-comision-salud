@@ -541,3 +541,207 @@ describe('.pages.yml: medios', () => {
     assert.equal(mediaSources(cfg)[0]?.maxsize, '10MB');
   });
 });
+
+// ---------------------------------------------------------------------------
+// Endurecimiento del panel (001-T054: hallazgos N1, N2, N3 y N5 de la PR #69)
+// ---------------------------------------------------------------------------
+
+describe('.pages.yml: «Retos del mes», vista de lista', () => {
+  it('la columna principal de la vista es nombre (view.primary)', () => {
+    const cfg = requireConfig();
+    const entry = findEntry(cfg, 'content/retos');
+    assert.ok(entry, 'No existe «Retos del mes»');
+    assert.equal(entry.view?.primary, 'nombre', 'view.primary de «Retos del mes»');
+  });
+});
+
+describe('.pages.yml: campos de fecha', () => {
+  // Sin `default: ""`, Pages CMS 3.8.1 rellena la fecha con la de hoy al crear una entrada.
+  it('todo campo date lleva default vacío y options.format yyyy-MM-dd', () => {
+    const cfg = requireConfig();
+    const dates = allPanelFields(cfg).filter((f) => f.type === 'date');
+    assert.ok(dates.length > 0, 'El panel no tiene campos date');
+    const problems = [];
+    for (const f of dates) {
+      if (f.default !== '') problems.push(`${f.fullPath}: default debe ser "" y es ${JSON.stringify(f.default)}`);
+      if (f.options?.format !== 'yyyy-MM-dd') {
+        problems.push(`${f.fullPath}: options.format debe ser yyyy-MM-dd y es ${JSON.stringify(f.options?.format)}`);
+      }
+    }
+    assert.deepEqual(problems, []);
+  });
+});
+
+describe('.pages.yml: opciones que cambian el valor o el formato guardado', () => {
+  it('ningún campo lleva options.multiple, hidden: true ni default: true en un boolean', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    for (const f of allPanelFields(cfg)) {
+      if (f.options && typeof f.options === 'object' && 'multiple' in f.options) {
+        problems.push(`${f.fullPath}: options.multiple (con cualquier valor) guarda una lista y rompe el esquema`);
+      }
+      if (f.hidden === true) problems.push(`${f.fullPath}: hidden: true`);
+      if (f.type === 'boolean' && f.default === true) problems.push(`${f.fullPath}: boolean con default: true`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  it('readonly solo aparece en meses.mes de «Curso y calendario»', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    for (const f of allPanelFields(cfg)) {
+      if ('readonly' in f && f.fullPath !== 'content/curso.yml:meses.mes') {
+        problems.push(`${f.fullPath}: readonly (${JSON.stringify(f.readonly)}) solo se admite en meses.mes`);
+      }
+    }
+    assert.deepEqual(problems, []);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Lista blanca de claves por nivel (una clave mal escrita impide cargar la configuración)
+// ---------------------------------------------------------------------------
+// Fuente: Pages CMS, etiqueta 3.8.1 (commit f47d048e5ac1ebc1fc42a07887598b18e1f490fe).
+// Las listas son literales copiadas a mano; no se importa nada de Pages CMS ni zod.
+//
+// src/shared/configuration-schema.ts (3.8.1), niveles ESTRICTOS (`.strict()`: una clave
+// desconocida impide cargar la configuración):
+//   raíz (l. 1156-1242), settings (l. 1185-1234), settings.commit.templates (l. 220-243),
+//   medios (l. 269-363), entrada de content (l. 762-1004), content[].view (l. 814-935),
+//   content[].view.default (l. 899-926), content[].operations (l. 435-453),
+//   content[].filename en forma de objeto (l. 403-432), content[].create,
+//   campos (l. 458-644), pattern en forma de objeto, list en forma de objeto (l. 380-400).
+// Niveles que NO son estrictos (Zod descarta o acepta claves desconocidas sin error):
+//   settings.content y settings.commit (l. 1198-1228), commit de medios y de entradas
+//   (l. 342-352 y 986-996), y `options` de cada campo (l. 619: `.loose()`).
+//   Aquí se aplica igualmente la lista de claves documentada: una errata ahí no daría
+//   error en Pages CMS, pero la clave no haría nada.
+// Las `options` de cada tipo de campo no están en el esquema (son sueltas): se toman de
+//   docs/public/configuration/fields/{string,text,select,date,boolean,file,reference,object}.md
+//   (3.8.1, apartado «Options»).
+// Otras fuentes de 3.8.1: docs/public/configuration/settings.md (settings),
+//   docs/public/configuration/content/view.md (view).
+
+const KEYS = {
+  raiz: ['hide', 'i18n', 'media', 'content', 'components', 'actions', 'settings'],
+  settings: ['cache', 'config', 'hide', 'content', 'commit'],
+  'settings.content': ['merge'],
+  commit: ['templates', 'allowCustomMessage', 'identity'],
+  'commit.templates': ['create', 'update', 'delete', 'rename'],
+  media: ['input', 'output', 'path', 'extensions', 'categories', 'rename', 'commit', 'name', 'label', 'icon', 'maxsize', 'actions'],
+  entry: [
+    'name', 'label', 'icon', 'description', 'type', 'path', 'large', 'create', 'operations', 'filename', 'exclude',
+    'view', 'format', 'delimiters', 'i18n', 'localized', 'subfolders', 'fields', 'list', 'commit', 'actions',
+  ],
+  'entry.create': ['label'],
+  operations: ['create', 'rename', 'delete'],
+  filename: ['template', 'field'],
+  view: ['layout', 'checkChildren', 'foldersFirst', 'node', 'fields', 'primary', 'sort', 'search', 'default'],
+  'view.default': ['search', 'sort', 'order'],
+  field: [
+    'name', 'type', 'list', 'collapsible', 'hidden', 'readonly', 'required', 'pattern', 'options', 'blocks', 'blockKey',
+    'label', 'description', 'component', 'default', 'localized', 'fields',
+  ],
+  pattern: ['regex', 'message'],
+  list: ['min', 'max', 'collapsible'],
+};
+
+const OPTION_KEYS = {
+  string: ['minlength', 'maxlength'],
+  text: ['minlength', 'maxlength'],
+  select: ['values', 'multiple', 'min', 'max', 'placeholder'],
+  date: ['time', 'timezone', 'format', 'min', 'max', 'step'],
+  boolean: [],
+  file: ['media', 'path', 'multiple', 'unique', 'rename', 'maxsize', 'categories', 'extensions'],
+  reference: ['collection', 'value', 'label', 'search', 'multiple', 'min', 'max'],
+  object: [],
+};
+
+function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+// Añade un problema por cada clave de `obj` que no esté en `allowed`.
+function checkKeys(obj, allowed, route, problems) {
+  if (!isPlainObject(obj)) return;
+  for (const key of Object.keys(obj)) {
+    if (!allowed.includes(key)) problems.push(`${route}: clave desconocida ${key}`);
+  }
+}
+
+function checkCommit(commit, route, problems) {
+  checkKeys(commit, KEYS.commit, route, problems);
+  checkKeys(commit?.templates, KEYS['commit.templates'], `${route}.templates`, problems);
+}
+
+function checkField(field, route, problems) {
+  checkKeys(field, KEYS.field, route, problems);
+  if (isPlainObject(field.pattern)) checkKeys(field.pattern, KEYS.pattern, `${route}.pattern`, problems);
+  if (isPlainObject(field.list)) checkKeys(field.list, KEYS.list, `${route}.list`, problems);
+  if (isPlainObject(field.options)) {
+    if (OPTION_KEYS[field.type]) {
+      checkKeys(field.options, OPTION_KEYS[field.type], `${route}.options`, problems);
+    } else {
+      problems.push(`${route}.options: tipo ${field.type} sin lista de opciones conocida`);
+    }
+  }
+  asArray(field.fields).forEach((child) => checkField(child, `${route}.${child.name}`, problems));
+}
+
+describe('.pages.yml: claves permitidas por nivel (Pages CMS 3.8.1)', () => {
+  it('la raíz, settings y los commits solo usan claves conocidas', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    checkKeys(cfg, KEYS.raiz, 'raíz', problems);
+    if (isPlainObject(cfg.settings)) {
+      checkKeys(cfg.settings, KEYS.settings, 'settings', problems);
+      checkKeys(cfg.settings.content, KEYS['settings.content'], 'settings.content', problems);
+      checkCommit(cfg.settings.commit, 'settings.commit', problems);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  it('cada fuente de medios solo usa claves conocidas', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    mediaSources(cfg).forEach((source) => {
+      const route = `media.${source.name}`;
+      checkKeys(source, KEYS.media, route, problems);
+      if (isPlainObject(source.commit)) checkCommit(source.commit, `${route}.commit`, problems);
+    });
+    assert.deepEqual(problems, []);
+  });
+
+  it('cada entrada de content solo usa claves conocidas', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    for (const entry of contentEntries(cfg)) {
+      const route = entry.name ?? entry.path;
+      checkKeys(entry, KEYS.entry, route, problems);
+      checkKeys(entry.create, KEYS['entry.create'], `${route}.create`, problems);
+      if (isPlainObject(entry.operations)) checkKeys(entry.operations, KEYS.operations, `${route}.operations`, problems);
+      if (isPlainObject(entry.filename)) checkKeys(entry.filename, KEYS.filename, `${route}.filename`, problems);
+      checkKeys(entry.view, KEYS.view, `${route}.view`, problems);
+      checkKeys(entry.view?.default, KEYS['view.default'], `${route}.view.default`, problems);
+      if (isPlainObject(entry.commit)) checkCommit(entry.commit, `${route}.commit`, problems);
+      if (isPlainObject(entry.list)) checkKeys(entry.list, KEYS.list, `${route}.list`, problems);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  it('cada campo y sus options solo usan claves conocidas según su tipo', () => {
+    const cfg = requireConfig();
+    const problems = [];
+    for (const entry of contentEntries(cfg)) {
+      const route = entry.name ?? entry.path;
+      asArray(entry.fields).forEach((field) => checkField(field, `${route}.${field.name}`, problems));
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  it('una clave desconocida se detecta y el mensaje dice la ruta', () => {
+    const problems = [];
+    checkField({ name: 'motriz', type: 'object', fields: [{ name: 'fecha', type: 'date', requird: true }] }, 'retos.motriz', problems);
+    assert.deepEqual(problems, ['retos.motriz.fecha: clave desconocida requird']);
+  });
+});
