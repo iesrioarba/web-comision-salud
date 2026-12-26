@@ -1,0 +1,517 @@
+# Configuración del panel de edición (Pages CMS 3.8.1).
+# Contrato: specs/001-reto-octubre/contracts/panel-pages-cms.md. ADR 0005, 0010 y 0021.
+# Documentación de las claves: https://pagescms.org/docs/configuration/
+# Cada campo de los esquemas de schemas/ debe estar aquí con la misma clave, el mismo carácter
+# obligatorio y el mismo patrón; lo comprueba tests/unit/pages-config.test.js.
+# Este fichero solo cambia por pull request: no se edita desde el panel (settings.config: false).
+# Las descripciones admiten Markdown en línea: no uses asteriscos, guiones bajos, comillas
+# invertidas ni corchetes en ellas.
+
+settings:
+  # Oculta el editor de este fichero en el panel (https://pagescms.org/docs/configuration/settings/).
+  config: false
+  commit:
+    # Los commits los firma la app, no la persona que edita (ADR 0010). Sin allowCustomMessage.
+    identity: app
+    templates:
+      create: "docs(contenido): crea {path}"
+      update: "docs(contenido): actualiza {path}"
+      delete: "docs(contenido): borra {path}"
+      rename: "docs(contenido): renombra {oldPath} a {newPath}"
+
+# Una sola fuente de medios (https://pagescms.org/docs/configuration/media/).
+media:
+  - name: materiales
+    label: Materiales
+    input: content/materiales
+    output: /materiales
+    extensions: [pdf, png, jpg, jpeg]
+    rename: safe
+    maxsize: 10MB
+
+content:
+  # Curso y calendario: solo se edita (https://pagescms.org/docs/configuration/content/#operations).
+  - name: curso
+    label: Curso y calendario
+    type: file
+    path: content/curso.yml
+    format: yaml
+    operations: false
+    fields:
+      - name: curso
+        label: Curso
+        type: string
+        required: true
+        pattern:
+          regex: '^[0-9]{4}-[0-9]{4}$'
+          message: "Escribe el curso así: 2026-2027"
+      - name: meses
+        label: Meses del curso
+        type: object
+        required: true
+        # Lista fija de 9 meses: ni se añaden ni se quitan.
+        list:
+          min: 9
+          max: 9
+        fields:
+          - name: mes
+            label: Mes
+            type: select
+            required: true
+            readonly: true
+            options:
+              values:
+                - { value: octubre, label: Octubre }
+                - { value: noviembre, label: Noviembre }
+                - { value: diciembre, label: Diciembre }
+                - { value: enero, label: Enero }
+                - { value: febrero, label: Febrero }
+                - { value: marzo, label: Marzo }
+                - { value: abril, label: Abril }
+                - { value: mayo, label: Mayo }
+                - { value: junio, label: Junio }
+          - name: tema
+            label: Tema del mes
+            type: string
+            description: "Déjalo vacío si aún no se ha anunciado"
+            options:
+              maxlength: 80
+      - name: en_curso
+        label: Reto en curso
+        type: reference
+        description: "Déjalo vacío si ahora no hay reto en curso"
+        options:
+          collection: retos
+          value: "{path}"
+          label: "{mes} {curso}: {nombre}"
+      - name: proximo_mes
+        label: Próximo mes
+        type: select
+        description: "Solo si no hay reto en curso"
+        options:
+          values:
+            - { value: octubre, label: Octubre }
+            - { value: noviembre, label: Noviembre }
+            - { value: diciembre, label: Diciembre }
+            - { value: enero, label: Enero }
+            - { value: febrero, label: Febrero }
+            - { value: marzo, label: Marzo }
+            - { value: abril, label: Abril }
+            - { value: mayo, label: Mayo }
+            - { value: junio, label: Junio }
+
+  # Retos del mes: se crean y se editan, no se borran ni se renombran (se despublican con estado).
+  - name: retos
+    label: Retos del mes
+    type: collection
+    path: content/retos
+    format: yaml
+    operations:
+      delete: false
+      rename: false
+    # El nombre del fichero sale de curso y mes; el campo de nombre queda oculto
+    # (https://pagescms.org/docs/configuration/content/filename/).
+    filename:
+      template: "{fields.curso}-{fields.mes}.yml"
+      field: false
+    view:
+      fields: [mes, curso, nombre, estado]
+    fields:
+      - name: estado
+        label: Estado
+        type: select
+        required: true
+        default: borrador
+        description: "Marca Publicado solo cuando la comisión haya revisado todo el contenido, también lo hecho con IA. Ojo: los borradores se ven en el repositorio público de GitHub."
+        options:
+          values:
+            - { value: borrador, label: "Borrador: no se ve en la web" }
+            - { value: publicado, label: Publicado }
+      - name: curso
+        label: Curso
+        type: string
+        required: true
+        default: "2026-2027"
+        pattern:
+          regex: '^[0-9]{4}-[0-9]{4}$'
+          message: "Escribe el curso así: 2026-2027"
+      - name: mes
+        label: Mes
+        type: select
+        required: true
+        options:
+          values:
+            - { value: octubre, label: Octubre }
+            - { value: noviembre, label: Noviembre }
+            - { value: diciembre, label: Diciembre }
+            - { value: enero, label: Enero }
+            - { value: febrero, label: Febrero }
+            - { value: marzo, label: Marzo }
+            - { value: abril, label: Abril }
+            - { value: mayo, label: Mayo }
+            - { value: junio, label: Junio }
+      - name: nombre
+        label: Nombre del reto
+        type: string
+        required: true
+        pattern:
+          regex: '\S'
+          message: "Escribe un nombre"
+        options:
+          maxlength: 80
+      - name: objetivo
+        label: Objetivo
+        type: text
+        required: true
+        description: "Separa los párrafos con una línea en blanco"
+        pattern:
+          regex: '\S'
+          message: "Escribe el objetivo"
+        options:
+          maxlength: 600
+      - name: descripcion
+        label: Descripción
+        type: text
+        required: true
+        description: "Separa los párrafos con una línea en blanco"
+        pattern:
+          regex: '\S'
+          message: "Escribe la descripción"
+        options:
+          maxlength: 1500
+      - name: pasos
+        label: Pasos
+        type: string
+        list:
+          max: 10
+        pattern:
+          regex: '\S'
+          message: "Escribe el paso"
+        options:
+          maxlength: 200
+      - name: fuentes
+        label: Fuentes
+        type: object
+        list: true
+        description: "Obligatorio al menos una fuente oficial o científica para publicar"
+        fields:
+          - name: titulo
+            label: Título de la fuente
+            type: string
+            required: true
+            pattern:
+              regex: '\S'
+              message: "Escribe el título de la fuente"
+            options:
+              maxlength: 200
+          - name: url
+            label: Dirección web
+            type: string
+            pattern:
+              regex: '^https://[^\s]+$'
+              message: "La dirección debe empezar por https://"
+            options:
+              maxlength: 300
+      - name: motriz
+        label: Reto motriz (1.ª semana)
+        type: object
+        required: true
+        description: "Si aún no sabes un dato, déjalo vacío: la web mostrará “Por confirmar”."
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+            pattern:
+              regex: '\S'
+              message: "Escribe un nombre"
+            options:
+              maxlength: 80
+          - name: descripcion
+            label: Descripción
+            type: text
+            description: "Separa los párrafos con una línea en blanco"
+            options:
+              maxlength: 1200
+          - name: fecha
+            label: Fecha
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: hora
+            label: Hora
+            type: string
+            pattern:
+              regex: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+              message: "Escribe la hora así: 11:30"
+          - name: lugar
+            label: Lugar
+            type: string
+            options:
+              maxlength: 120
+          - name: desde
+            label: Desde
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: hasta
+            label: Hasta
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: materiales
+            label: Materiales
+            type: object
+            list:
+              max: 10
+            description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. PNG y JPG solo para carteles e infografías; el resto de materiales, en PDF."
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+                pattern:
+                  regex: '\S'
+                  message: "Escribe un título"
+                options:
+                  maxlength: 120
+              - name: tipo
+                label: Tipo de material
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: documento, label: Documento }
+                    - { value: ficha, label: Ficha }
+                    - { value: justificante, label: Justificante }
+                    - { value: cartel, label: Cartel }
+                    - { value: infografia, label: Infografía }
+              - name: destinatario
+                label: Para quién es
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: alumnado, label: Alumnado }
+                    - { value: familias, label: Familias }
+                    - { value: tutores, label: Tutores y tutoras }
+                    - { value: todo-el-centro, label: Todo el centro }
+              - name: archivo
+                label: Archivo
+                type: file
+                description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. Ficha, justificante y documento: solo PDF. Cartel e infografía: PDF, PNG o JPG."
+                options:
+                  media: materiales
+                  extensions: [pdf, png, jpg, jpeg]
+              - name: version_texto
+                label: Versión en texto
+                type: text
+                description: "Obligatorio si es una infografía: copia aquí todo su texto, en el mismo orden"
+                options:
+                  maxlength: 3000
+              - name: hecho_con_ia
+                label: Hecho con IA
+                type: boolean
+                description: "Marca Sí si la imagen se ha hecho con ayuda de IA. Solo para carteles e infografías."
+      - name: tutoria
+        label: Reto de tutoría (2.ª y 3.ª semanas)
+        type: object
+        required: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            options:
+              maxlength: 80
+          - name: descripcion
+            label: Descripción
+            type: text
+            description: "Separa los párrafos con una línea en blanco"
+            options:
+              maxlength: 1200
+          - name: adaptado_por_etapas
+            label: Adaptado por etapas
+            type: boolean
+          - name: desde
+            label: Desde
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: hasta
+            label: Hasta
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: materiales
+            label: Materiales
+            type: object
+            list:
+              max: 10
+            description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. PNG y JPG solo para carteles e infografías; el resto de materiales, en PDF."
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+                pattern:
+                  regex: '\S'
+                  message: "Escribe un título"
+                options:
+                  maxlength: 120
+              - name: tipo
+                label: Tipo de material
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: documento, label: Documento }
+                    - { value: ficha, label: Ficha }
+                    - { value: justificante, label: Justificante }
+                    - { value: cartel, label: Cartel }
+                    - { value: infografia, label: Infografía }
+              - name: destinatario
+                label: Para quién es
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: alumnado, label: Alumnado }
+                    - { value: familias, label: Familias }
+                    - { value: tutores, label: Tutores y tutoras }
+                    - { value: todo-el-centro, label: Todo el centro }
+              - name: archivo
+                label: Archivo
+                type: file
+                description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. Ficha, justificante y documento: solo PDF. Cartel e infografía: PDF, PNG o JPG."
+                options:
+                  media: materiales
+                  extensions: [pdf, png, jpg, jpeg]
+              - name: version_texto
+                label: Versión en texto
+                type: text
+                description: "Obligatorio si es una infografía: copia aquí todo su texto, en el mismo orden"
+                options:
+                  maxlength: 3000
+              - name: hecho_con_ia
+                label: Hecho con IA
+                type: boolean
+                description: "Marca Sí si la imagen se ha hecho con ayuda de IA. Solo para carteles e infografías."
+      - name: familia
+        label: Reto en familia (última semana)
+        type: object
+        required: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            options:
+              maxlength: 80
+          - name: descripcion
+            label: Descripción
+            type: text
+            description: "Separa los párrafos con una línea en blanco"
+            options:
+              maxlength: 1200
+          - name: desde
+            label: Desde
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: hasta
+            label: Hasta
+            type: date
+            default: ""
+            options:
+              format: yyyy-MM-dd
+          - name: materiales
+            label: Materiales
+            type: object
+            list:
+              max: 10
+            description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. PNG y JPG solo para carteles e infografías; el resto de materiales, en PDF."
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+                required: true
+                pattern:
+                  regex: '\S'
+                  message: "Escribe un título"
+                options:
+                  maxlength: 120
+              - name: tipo
+                label: Tipo de material
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: documento, label: Documento }
+                    - { value: ficha, label: Ficha }
+                    - { value: justificante, label: Justificante }
+                    - { value: cartel, label: Cartel }
+                    - { value: infografia, label: Infografía }
+              - name: destinatario
+                label: Para quién es
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: alumnado, label: Alumnado }
+                    - { value: familias, label: Familias }
+                    - { value: tutores, label: Tutores y tutoras }
+                    - { value: todo-el-centro, label: Todo el centro }
+              - name: archivo
+                label: Archivo
+                type: file
+                description: "No subas fotos de personas: los carteles e infografías llevan texto, iconos o ilustraciones. Ficha, justificante y documento: solo PDF. Cartel e infografía: PDF, PNG o JPG."
+                options:
+                  media: materiales
+                  extensions: [pdf, png, jpg, jpeg]
+              - name: version_texto
+                label: Versión en texto
+                type: text
+                description: "Obligatorio si es una infografía: copia aquí todo su texto, en el mismo orden"
+                options:
+                  maxlength: 3000
+              - name: hecho_con_ia
+                label: Hecho con IA
+                type: boolean
+                description: "Marca Sí si la imagen se ha hecho con ayuda de IA. Solo para carteles e infografías."
+
+  # Enlace al Genially: solo se edita.
+  - name: sitio
+    label: Enlace al Genially
+    type: file
+    path: content/sitio.yml
+    format: yaml
+    operations: false
+    fields:
+      - name: genially
+        label: Genially
+        type: object
+        required: true
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+            pattern:
+              regex: '\S'
+              message: "Escribe un nombre"
+            options:
+              maxlength: 80
+          - name: url
+            label: Dirección web
+            type: string
+            required: true
+            pattern:
+              regex: '^https://[^\s]+$'
+              message: "La dirección debe empezar por https://"
+            options:
+              maxlength: 300
