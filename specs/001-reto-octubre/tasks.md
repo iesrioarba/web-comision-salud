@@ -45,7 +45,8 @@ actualizado y las tareas marcadas aquí (AGENTS.md, «Cómo se trabaja una tarea
 el webmaster revisa el diff y lo anota en la PR. Además, el subagente `revisor` revisa:
 - en los puntos de control (MVP y cierre de cada historia), y
 - en las PR que tocan `.github/workflows/`, `nginx/`, el control de commits de la app o el
-  correo de aviso (T002, rama T013+T014, rama T022+T023, rama T031+T032, rama T033+T034).
+  correo de aviso (T002, rama T013+T014, rama T022+T023, rama T031+T032, rama T033+T034 y,
+  si se acepta el ADR 0022, rama T055+T056).
 Sus hallazgos se corrigen en la misma rama antes de integrar.
 
 ## Ramas y commits
@@ -66,6 +67,7 @@ Sus hallazgos se corrigen en la misma rama antes de integrar.
   | T025 + T027 | `tarea/001-T025-pages-yml` |
   | T031 + T032 | `tarea/001-T031-control-commits-app` |
   | T033 + T034 | `tarea/001-T033-correo-aviso` |
+  | T055 + T056 (borrador, ADR 0022) | `tarea/001-T055-endurecer-control-commits` |
   | T042 + T043 + T044 | `tarea/001-T042-calendario` |
   | T045 + T046 | `tarea/001-T045-enlace-genially` |
 
@@ -695,6 +697,58 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Comprobación**: `node --test tests/unit/panel-commits.test.js` en verde; PR del grupo en verde.
   - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (control de commits de la app y `.github/workflows/`).
 
+**Endurecer el control de los commits de la app (ADR 0022, propuesto el 2026-12-27)**. Las
+tareas T055 a T059 son un BORRADOR, **pendiente de la decisión del ADR 0022**: no se empiezan
+hasta que el webmaster lo acepte, y se reescriben si elige otras opciones. Si elige la opción
+de conjunto 2 (la app guarda en una rama y el contenido llega por PR), estas tareas se
+sustituyen por otras que no se redactan aquí. Orden: T058 (ensayo) antes de T056; T055 y T056
+en una rama; T057 en paralelo; T059 antes de T040.
+
+- [ ] T055 [US3] Escribir las pruebas del control endurecido en `tests/unit/panel-commits.test.js` (en rojo) — pendiente de la decisión del ADR 0022
+  - **Rama**: `tarea/001-T055-endurecer-control-commits` (grupo T055 + T056; primer commit) · **Depende de**: ADR 0022 aceptado, T032
+  - **Objetivo**: fijar con pruebas las decisiones D1 a D9 del ADR 0022. Repositorio git temporal con autores inventados y evidentes, como en T031. El módulo se importa desde `.github/workflows/check-panel-commits.mjs` (D1); la orden se ejecuta con `node` sobre ese fichero, con la base de confianza en un fichero temporal y la respuesta de la API de PR sustituida por un doble (sin red en las pruebas).
+  - **Casos**:
+    - D2/P1: un commit directo malo que quedó en `main` en un push anterior hace fallar el push siguiente aunque este solo traiga una fusión de PR buena; con la base movida por detrás del commit malo, pasa; base que no está en la cadena de primeros padres → falla (código 2).
+    - D3/P2: fusión de dos padres que no es la de una PR integrada (el doble de la API no la devuelve, o devuelve otra `merge_commit_sha`) → falla aunque su diff con el primer padre esté vacío; fusión de una PR integrada que trae cambios en `src/` → pasa; commit de cero o tres padres → falla; el ataque de P2 (commit sobre un `main` antiguo que solo cambia `content/` y fusión que devuelve `src/` a la versión antigua) → falla; API que no responde → falla (código 2).
+    - D3/P3a: commit directo que toca `src/` con el autor y el committer de una persona → falla (ya no importa el autor); sin ninguna variable de entorno de autor, el control actúa igual (D9).
+    - D4/P3b: commit directo que solo cambia `.pages.yml` → falla; que solo cambia `content/retos/…` → pasa.
+    - D5/P4: ruta con salto de línea o con otro carácter de control (U+0000 a U+001F, U+007F) dentro de `content/` → falla, y en la salida la ruta va como cadena JSON (ninguna línea de la salida empieza por `::`).
+    - D6/P5: enlace simbólico (120000), submódulo (160000) o fichero ejecutable (100755) en `content/` → falla; borrar un fichero de `content/` → pasa.
+    - D7/P7: `FORCED=true` (o el nombre que fije T056 para `github.event.forced`) → falla; `AFTER_SHA` de 40 ceros → falla.
+    - D8/P3c: con un `.mailmap` hostil en el commit revisado, el resultado no cambia.
+    - D1/P6: el módulo no importa nada que no sea `node:` (se comprueba leyendo sus `import`) y no lee ficheros de la copia de trabajo (las pruebas lo ejecutan con un directorio de trabajo cuyo `scripts/` y `package.json` son hostiles: `"type": "commonjs"` y un `scripts/check-panel-commits.js` que sale con 0).
+  - **Hecho cuando**: las pruebas existen y fallan porque `.github/workflows/check-panel-commits.mjs` no existe.
+  - **Comprobación**: `node --test tests/unit/panel-commits.test.js` falla por módulo inexistente, en local, antes del primer commit; con un doble vacío, todos los fallos son `AssertionError` (decisión del 2026-11-26).
+
+- [ ] T056 [US3] Implementar el control endurecido en `.github/workflows/check-panel-commits.mjs` y su paso en `.github/workflows/despliegue.yml` — pendiente de la decisión del ADR 0022
+  - **Rama**: `tarea/001-T055-endurecer-control-commits` (grupo T055 + T056; después del primer commit) · **Depende de**: T055, T058 (si T058 demuestra que la app SIN «Workflows» puede escribir un `.mjs` en `.github/workflows/`, PARAR: se aplica la opción B de P6 del ADR 0022 y esta tarea se reescribe)
+  - **Ficheros**: `.github/workflows/check-panel-commits.mjs` (nuevo), `.github/workflows/panel-commits-base.txt` (nuevo: un SHA de 40 caracteres, el de `main` al abrir la rama), `.github/workflows/despliegue.yml`, `scripts/check-panel-commits.js` (se borra), `scripts/check-invisible-chars.js` (añadir `.github/workflows/*.mjs` a lo que revisa), `tests/unit/panel-commits.test.js` (solo el `import`, si hace falta), `AGENTS.md` («Comprobaciones»: una línea sobre el control y la base).
+  - **Objetivo**: D1 a D9 del ADR 0022. El paso sigue siendo el primero tras `checkout` y `setup-node`, antes de `npm ci`; se ejecuta en todo `push` a `main`; pasa por `env` `BEFORE_SHA`, `AFTER_SHA`, `github.event.forced` y `GITHUB_TOKEN` (solo para la API de G8), nunca interpolados en `run:`; el trabajo «comprobar» pide `pull-requests: read` además de `contents: read` (si la documentación o una prueba en la PR demuestran que no hace falta, no se pide). Cada orden git con `--no-mailmap` o `-c log.mailmap=false` y `-c mailmap.file=`. Exporta la función que dice si un commit es un «commit directo de contenido», para T034. Ningún dato de autor en el registro.
+  - **Hecho cuando**: las pruebas de T055 pasan; el flujo ejecuta el script desde `.github/workflows/`; `scripts/check-panel-commits.js` ya no existe; `comprobar:caracteres` revisa el script nuevo.
+  - **Comprobación**: `node --test tests/unit/panel-commits.test.js` en verde; `npm run comprobar` con código 0; `grep -n 'check-panel-commits' .github/workflows/despliegue.yml` solo muestra la ruta de `.github/workflows/`; `git ls-files scripts/check-panel-commits.js` sin salida; pruebas de mutación a mano (decisión del 2026-12-02), sin integrar: quitar la comprobación de padres, la de modos, la de `forced` y la de la base, y ver que cada una hace fallar alguna prueba; PR en verde.
+  - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (control de commits de la app, permisos del flujo y `.github/workflows/`).
+
+- [ ] T057 [P] [US3] Llevar las decisiones del ADR 0022 a la documentación: `docs/decisiones/0005-panel-de-edicion-pages-cms.md`, `specs/001-reto-octubre/contracts/panel-pages-cms.md`, `specs/001-reto-octubre/research.md` (R11) y `specs/001-reto-octubre/tasks.md` (T034, T038, T039) — pendiente de la decisión del ADR 0022
+  - **Rama**: `docs/001-T057-adr-0022` · **Depende de**: ADR 0022 aceptado
+  - **Objetivo**: enmienda fechada (sin borrar el texto anterior, como las enmiendas del 2026-12-25) en: ADR 0005, «Controles sobre la GitHub App»: rutas admitidas solo `content/` (D4), el control clasifica por forma (D3) y dos rulesets (D7); contrato del panel, «Comprobación» y R11 de `research.md`: lo mismo; T034: el aviso a la comisión se decide por «commit directo de contenido» y distingue «la web está en pausa por un fallo anterior» (consecuencias del ADR 0022); T038: remite a T059; T039: no cambia para la comisión; el procedimiento de incidente (pausar el panel, rotar la clave, revertir y mover la base) va en el documento para quien mantiene la web que decida el webmaster.
+  - **Hecho cuando**: ningún documento de `specs/` ni de `docs/decisiones/` dice ya que `.pages.yml` es ruta admitida para la app sin una enmienda que lo corrija, y T034 y T038 remiten al ADR 0022.
+  - **Comprobación**: `grep -rn 'pages.yml' specs/001-reto-octubre docs/decisiones/0005-panel-de-edicion-pages-cms.md` y revisar que cada frase que admite `.pages.yml` en los commits de la app va seguida de su enmienda; revisión del webmaster en la PR.
+
+- [ ] T058 [US3] [MANUAL · webmaster] Ensayar las barreras de GitHub con la app de ensayo de T029 (sin ficheros del repositorio) — pendiente de la decisión del ADR 0022
+  - **Rama**: `ensayo/panel` (la de T030; se borra al acabar, excepción M2) · **Depende de**: T029; se puede hacer en la misma sesión que T030
+  - **Pasos** (con un token de instalación de la app de ensayo, sin «Workflows», generado en el Mac y que no se escribe en ningún fichero del repositorio ni en mensajes):
+    1. Intentar crear `.github/workflows/prueba-ensayo.mjs` en `ensayo/panel` con «Create or update file contents» (<https://docs.github.com/en/rest/repos/contents>). Esperado: rechazo. Anotar el código HTTP y el mensaje (sin el token).
+    2. Lo mismo con `.github/workflows/prueba-ensayo.yml` (control: debe rechazarse) y con `scripts/prueba-ensayo.txt` (control: debe aceptarse; se borra después).
+    3. Guardar desde el panel de ensayo un reto, subir un material y borrarlo; en cada commit, `git log --format='%H %P' ensayo/panel` muestra un solo padre (PC5 del ADR 0022).
+  - **Hecho cuando**: los tres pasos tienen resultado escrito.
+  - **Comprobación**: tabla «paso, esperado, obtenido» en ESTADO.md (la redacta la sesión principal), sin secretos. Si el paso 1 se acepta, T056 PARA (ver su «Depende de»).
+
+- [ ] T059 [US3] [MANUAL · webmaster] Configurar dos rulesets sobre `main` (sustituye los pasos de T038 si se acepta la decisión D7 del ADR 0022; sin ficheros del repositorio) — pendiente de la decisión del ADR 0022
+  - **Rama**: no aplica · **Depende de**: T036 (la app definitiva), T056 integrada
+  - **Pasos**: (1) ruleset «main: historia» sobre `main`, con «Restrict deletions» y «Block force pushes», SIN ninguna excepción; (2) ruleset «main: integración» sobre `main`, con «Require a pull request before merging» y tipo de fusión «merge», «Require status checks to pass» con «comprobar» (fuente: GitHub Actions) y la app de T036 como excepción «Always». Si el ruleset actual de `main` ya tiene alguna de estas reglas, se reparte entre los dos sin dejar ningún momento `main` sin la prohibición del force push.
+  - **Hecho cuando**: los dos rulesets están activos así.
+  - **Comprobación** (solo lectura): `gh api repos/iesrioarba/web-comision-salud/rulesets` lista los dos; `gh api repos/iesrioarba/web-comision-salud/rules/branches/main` muestra juntas las reglas de borrado, force push, PR (con el tipo de fusión) y comprobaciones obligatorias (en la API se esperan `deletion`, `non_fast_forward`, `pull_request` y `required_status_checks`; nombres sin confirmar en la documentación); en la página de cada ruleset, la lista de excepciones del primero está vacía. El guardado real desde el panel se ve en T041.
+
 - [ ] T033 [US3] Escribir las pruebas del correo de aviso de fallos en `tests/unit/failure-email.test.js` (en rojo)
   - **Rama**: `tarea/001-T033-correo-aviso` (grupo T033 + T034; primer commit) · **Depende de**: T009 y, para cerrar la rama, T032
   - **Objetivo**: ADR 0012. Se prueba la composición del mensaje, sin enviar nada: asunto y cuerpo en español; incluyen el mensaje del validador (qué falló y en qué fichero), «corrige el campo en el panel y vuelve a guardar; la web sigue como estaba» y el enlace al registro de Actions; si el fallo no es del validador (p. ej. accesibilidad), un texto general; ningún nombre ni correo de quien editó; cabeceras de correo bien formadas (UTF-8).
@@ -713,6 +767,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Pasos**: en el entorno `produccion` del repositorio, crear los secretos `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` (contraseña de aplicación de T028) y `AVISO_BUZON_COMISION` (buzón del centro, no personal) (N5). Crear la variable del repositorio `PANEL_APP_AUTOR` con el autor de los commits de la app (dato de T030; se revisa tras T036 si la app definitiva firma con otro autor). Activar en la cuenta de GitHub de quien mantiene la web las notificaciones de flujos fallidos (ADR 0012).
   - **Hecho cuando**: secretos y variable existen con esos nombres.
   - **Comprobación**: la página de secretos del entorno lista los nombres (nunca los valores); prueba real en T041 (D8).
+  - **Nota (2026-12-27, ADR 0022)**: No se hace hasta que el ADR 0022 esté aceptado y sus tareas hechas. Si se acepta su decisión D3 (clasificar por forma y no por autor), `PANEL_APP_AUTOR` deja de hacer falta para el control; esta tarea se reescribe entonces (crear la variable solo si la usa T034, o quitarla).
 
 - [ ] T036 [US3] [MANUAL · webmaster] Crear la GitHub App definitiva de la organización para Pages CMS con los permisos que salieron del ensayo, SIN «Workflows» (sin ficheros del repositorio)
   - **Rama**: no aplica · **Depende de**: T030 (lista de permisos; si pidió «Administration» con escritura, antes el ADR del webmaster) y HUECO H1 (dominio del panel)
@@ -755,6 +810,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
     2. Invitar por correo, preferiblemente institucional, solo a las personas de la lista de H5; ningún correo se escribe en el repositorio.
   - **Hecho cuando**: cada persona invitada ha recibido la invitación y entra.
   - **Comprobación**: antes de invitar, la salida de `npm run comprobar:legal -- --panel` y la de `npm run comprobar:legal -- --estreno` en verde con `panel_publicado: true` y `curl -s https://<dominio>/privacidad/` con el responsable visible (sin «Pendiente de confirmar» en él); después, cada persona confirma que entra; un correo no invitado no puede entrar (D9).
+  - **Nota (2026-12-27, ADR 0022)**: No se hace hasta que el ADR 0022 esté aceptado y sus tareas hechas (en borrador: T055 a T059).
 
 - [ ] T041 [US3] Recorrer los escenarios D6 a D11 de `specs/001-reto-octubre/quickstart.md` con el panel real (comprobación manual)
   - **Rama**: no aplica · **Depende de**: T032, T034, T035, T038, T039, T040
@@ -1005,7 +1061,7 @@ antes de integrar (cierre de historia).
 - **Diseño (fase 5)**: BLOQUEADA; cuando se desbloquee, tras la rama de US2.
 - **Funcionalidad 002 (páginas legales)**: fuera de este `tasks.md` (su propio ciclo en `specs/002-paginas-legales/tasks.md`). Empieza tras T012 (pie en `base.njk`, filtros) y tras la rama T013+T014 (`common.spec.js`, `comprobar`, flujo), y antes de integrar la rama T022+T023 DEBE cumplirse su «Checkpoint (integración de la 002)» (las tres páginas legales integradas en `main`, con sus enlaces en el pie; hallazgo C2); el resto de la 002 va antes del estreno (T050).
 - **Despliegue (fase 6)**: rama T022+T023 tras la rama T013+T014, la de US2, el «Checkpoint (integración de la 002)» y la tarea manual del proxy de la 002 (002-T002) (se despliega el MVP, con `noindex` en el HTML y `X-Robots-Tag`, ADR 0016). T024, aplazada a antes de T040 (2026-12-11).
-- **US3 (fase 7)**: rama T025+T027 y T026 desde la base; T028 y T029 en cualquier momento; T030 tras T027, T028, T029 y la tarea de la 002 que crea `tests/panel/` (002-T012); ramas T031+T032 y luego T033+T034 tras T030; T035 a T039 como indica cada tarea; T040 (invitaciones) solo tras T024, T032, T034, T035, T037 y T038 (hallazgo M1) y 002-T028 y 002-T029; T041 al final. El panel en el VPS (T037 en adelante) depende de la fase 6 y, por tanto, también de la 002. (Enmienda 2026-12-25 (Pages CMS 3.x): T053 tras T030 y el visto bueno del ADR 0021; T037 tras T053.)
+- **US3 (fase 7)**: rama T025+T027 y T026 desde la base; T028 y T029 en cualquier momento; T030 tras T027, T028, T029 y la tarea de la 002 que crea `tests/panel/` (002-T012); ramas T031+T032 y luego T033+T034 tras T030; T035 a T039 como indica cada tarea; T040 (invitaciones) solo tras T024, T032, T034, T035, T037 y T038 (hallazgo M1) y 002-T028 y 002-T029; T041 al final. El panel en el VPS (T037 en adelante) depende de la fase 6 y, por tanto, también de la 002. (Enmienda 2026-12-25 (Pages CMS 3.x): T053 tras T030 y el visto bueno del ADR 0021; T037 tras T053.) (2026-12-27, ADR 0022 propuesto: T035 y T040 no se hacen hasta que el ADR 0022 esté aceptado y sus tareas hechas; borrador: T058 con T030, rama T055+T056 tras T058, T057 en paralelo, T059 tras T036 y T056.)
 - **US4 (fase 8)**: rama T042+T043+T044, tras integrar la rama de US1.
 - **US5 (fase 9)**: rama T045+T046, tras integrar la rama de US4.
 - **Cierre (fase 10)**: depende de todo lo anterior; T050 (estreno) exige además que la 002 siga publicada y al día, con la declaración actualizada con el resultado de T047 (hallazgos C1 y C2), y es el último paso.
@@ -1259,3 +1315,5 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - P3: la app se reconoce solo por el autor. (a) La app puede fijar otro autor por la API; comparar también el committer o usar quién hizo el push (`github.event.pusher`/`github.actor`, por `env`). (b) `.pages.yml` es ruta admitida y gobierna `settings.commit.identity`: un commit de la app que la pase a `user` sale del control y publicaría nombres y correos (ADR 0005 punto 6, ADR 0010); proponer sacar `.pages.yml` de las rutas admitidas (enmienda del ADR 0005). (c) Sospecha sin ejecutar: `git show` aplica `.mailmap` por defecto y podría reescribir `%an`/`%ae`; usar `--no-mailmap` y una prueba con un `.mailmap` hostil.
   - P4: la ruta se escribe sin escapar en el registro; un nombre de fichero con salto de línea puede inyectar líneas `::…::` de Actions. Propuesta: `JSON.stringify(file)` y no admitir rutas con caracteres de control.
   - P5 (sospecha): `isAllowedPath` no mira el modo; un enlace simbólico (120000) o un submódulo (160000) en `content/materiales/` pasaría y se copia a `_site/`. Propuesta: `git diff --raw -z` y rechazar esos modos en los commits de la app.
+  - P6 (añadido por el webmaster el 2026-12-27; el más grave): el paso ejecuta `scripts/check-panel-commits.js` del mismo commit que revisa (en un `push`, el flujo y todo lo que lee salen del commit empujado). Un commit de la app que cambie ese script para salir siempre con 0 pasa el control con su propio script trucado; `scripts/` no es `.github/workflows/`, así que la falta del permiso «Workflows» no lo impide. El paso lee además del mismo commit `.mailmap` (P3c), `package.json` (`type`), `.nvmrc` y `package-lock.json` (clave de caché de `setup-node`). Propuestas: el script en `.github/workflows/` (si «Workflows» también protege ahí los ficheros que no son YAML), el script tal como está en una revisión de confianza, o la lógica dentro del propio flujo. Ver el ADR 0022 (propuesto).
+  - P7 (añadido por el planificador el 2026-12-27, ADR 0022; pendiente de que el webmaster lo confirme): si la app está en la lista de excepciones del mismo ruleset que prohíbe el force push y el borrado de `main` (T038), también se salta esas reglas y podría devolver `main` a un commit antiguo o borrarla. Propuesta: dos rulesets (uno sin excepciones para el force push y el borrado) y que el control falle con `forced`.
