@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-26
+Actualizado: 2026-12-27
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -90,6 +90,9 @@ al integrar en main, solo por Actions.
 - 2026-12-25 · Panel: Pages CMS 3.x (última estable: 3.8.1), instalado en el VPS del centro (ADR 0005). La versión alojada (app.pagescms.org) queda descartada: no consta quién la gestiona ni dónde guarda los datos, y exigiría instalar una GitHub App ajena con escritura en el repositorio del centro. ADR 0021 aceptada el mismo día (proyecto en `panel/`, SQLite en un volumen).
 - 2026-12-25 · Panel, decisiones del webmaster sobre la PR #68 (ADR 0021, aceptada): (1) el proyecto del panel vive en `panel/` de este repositorio (opción A); (2) imagen base con una etiqueta exacta de Node 22, que se revisa antes del 2027-04-30; (3) en el panel basta con un nombre visible de pila o unas iniciales (ADR 0010); (4) `settings.config: false` en `.pages.yml`; (5) los retos no se renombran ni se borran desde el panel, y `curso.yml` y `sitio.yml` llevan `operations: false`; (6) el ensayo se hace sin smee.io y con el webhook desactivado; (7) «Sign-in access» se rellena antes de invitar a nadie; (8) el webmaster no publica desde el panel en `main` (lo hace por PR). Antes del ensayo (001-T030) se vuelve a comprobar la última 3.x estable y, si no es la 3.8.1, se actualiza el ADR 0021.
 - 2026-12-26 · Nombre del fichero de un reto (001-T054, N7), «nombre primero»: el validador exige `curso-mes.yml`; el error va en el fichero mal nombrado y ese reto no entra en la regla de mes repetido, que queda como red de seguridad.
+- 2026-12-27 · 001-T048 hecha: la comisión da por buenos los textos fijos y las cuatro infografías (sin nombres).
+- 2026-12-27 · Diciembre no tiene reto: la web se estrena con el reto de enero (decisión de la comisión).
+- 2026-12-27 · 001-T031 y T032 se adelantan al ensayo del panel (T030): de T030 solo sale el valor de `PANEL_APP_AUTOR` (se crea en T035 y se comprueba en T041); sin la variable, el control no revisa nada y sale con 0 (decisión del webmaster).
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -182,6 +185,8 @@ al integrar en main, solo por Actions.
 - 2026-12-26 · #68 integrada el 2026-12-25, `main` en verde (Comprobar y desplegar).
 - 2026-12-26 · 001-T025 y T027: `.pages.yml` del panel (Pages CMS 3.8.1) y su prueba de coherencia con los esquemas y el contrato (PR #69, integrada el 2026-12-26, `main` en verde). Sin confirmar para T030: carpeta por reto en `archivo` y guardado de `tutoria`/`familia` vacías.
 - 2026-12-26 · 001-T054: hallazgos N1, N2, N3, N5, N6 y N7 de la revisión de la PR #69 (prueba de `.pages.yml` con lista blanca de claves de 3.8.1, `view.primary: nombre` y regla del nombre del fichero de cada reto en el validador) (PR #70, sin integrar). N4 sigue para T030.
+- 2026-12-27 · #70 integrada el 2026-12-27, `main` en verde (Comprobar y desplegar).
+- 2026-12-27 · 001-T031 y T032: control de los commits de la app del panel; «comprobar» falla en un push a `main` si un commit de la app cambia algo fuera de `content/` y `.pages.yml`; sin `PANEL_APP_AUTOR` no revisa nada (PR #71, sin integrar).
 
 
 ## Pendiente en fase 0
@@ -210,15 +215,14 @@ al integrar en main, solo por Actions.
 - Para la fase 7, además: (a) las órdenes automatizables de las Comprobaciones de tasks.md (grep, git diff) pasan a un script que ejecute npm run comprobar, porque en el #32 un grep de T046 falló sin que comprobar lo detectara; (b) valorar ejecutar las pruebas e2e comunes (axe, teclado, reflujo) también en Firefox y WebKit, con su coste en tiempo de CI.
 
 ## Pendiente para enero
-- T048: «Inicio» escrito a mano en base.njk, cabecera y pie provisionales, formato de nextChallenge. En marcha: la comisión revisa los textos en la web de prueba y también el contenido de las cuatro infografías (que sea correcto y adecuado, no solo la ortografía). Al terminar se anota aquí la fecha de la revisión.
+- T048: hecha el 2026-12-27 (ver «Decisiones»).
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-26:
-1. 001-T048 (en marcha): la comisión revisa los textos en la web de prueba, ya con noviembre, y
-   el contenido de las cuatro infografías.
-2. Pedir a la comisión el reto que estará en curso en el estreno, con sus materiales, y decidir
-   si se publica el de diciembre.
+Actualizado 2026-12-27:
+1. 001-T048 hecha (2026-12-27).
+2. Pedir a la comisión el reto de enero, con el que se estrena la web, con sus materiales
+   (diciembre no tiene reto).
 3. Dominio (DECIDIR-4).
 4. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
 5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).

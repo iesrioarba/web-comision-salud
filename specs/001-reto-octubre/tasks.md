@@ -679,7 +679,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Hecho cuando**: las pruebas nuevas pasan; cada una falla con su mutación (quitar `default: ""` de una fecha, una clave mal escrita en un campo, `hidden: true` en un campo, la regla del validador desactivada); no cambian `src/`, `content/`, `nginx/`, `.github/` ni `package.json`.
   - **Comprobación**: `node --test tests/unit/pages-config.test.js tests/unit/validate-content.test.js` en verde; las cuatro mutaciones en rojo; `npm run comprobar` con código 0; `git diff --stat origin/main -- src content nginx .github package.json` vacío; PR en verde y revisión del `revisor`.
 
-- [ ] T031 [US3] Escribir las pruebas del control de commits de la app en `tests/unit/panel-commits.test.js` (en rojo)
+- [x] T031 [US3] Escribir las pruebas del control de commits de la app en `tests/unit/panel-commits.test.js` (en rojo)
   - **Rama**: `tarea/001-T031-control-commits-app` (grupo T031 + T032; primer commit) · **Depende de**: T030
   - **Enmienda 2026-12-27 (decisión del webmaster)**: se programa antes de T030; de T030 solo sale el valor de `PANEL_APP_AUTOR`, que se crea en T035 y se comprueba en T041. Mientras la variable no exista o esté vacía, el paso no revisa nada, lo dice en el registro («Sin PANEL_APP_AUTOR: todavía no hay panel; no se revisan los commits de la app») y sale con 0.
   - **Objetivo**: ADR 0005: «“comprobar” DEBE fallar si un commit hecho por la app modifica algo fuera de `content/` y `.pages.yml`». Las pruebas crean un repositorio git temporal con commits de autores inventados.
@@ -687,7 +687,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Hecho cuando**: las pruebas existen y fallan porque `scripts/check-panel-commits.js` no existe.
   - **Comprobación**: `node --test tests/unit/panel-commits.test.js` falla por módulo inexistente, en local, antes del primer commit.
 
-- [ ] T032 [US3] Implementar `scripts/check-panel-commits.js` y añadirlo como primer paso de «comprobar» en `.github/workflows/despliegue.yml`
+- [x] T032 [US3] Implementar `scripts/check-panel-commits.js` y añadirlo como primer paso de «comprobar» en `.github/workflows/despliegue.yml`
   - **Rama**: `tarea/001-T031-control-commits-app` (grupo T031 + T032; después del primer commit) · **Depende de**: T031
   - **Enmienda 2026-12-27 (decisión del webmaster)**: se programa antes de T030; de T030 solo sale el valor de `PANEL_APP_AUTOR`, que se crea en T035 y se comprueba en T041. Mientras la variable no exista o esté vacía, el paso no revisa nada, lo dice en el registro («Sin PANEL_APP_AUTOR: todavía no hay panel; no se revisan los commits de la app») y sale con 0.
   - **Objetivo**: solo en `push` a `main`; recorre `github.event.before..github.event.after` (el `checkout` necesita el historial suficiente); lee `vars.PANEL_APP_AUTOR`; falla con un mensaje claro. Exporta también la función que dice si un commit es «de contenido hecho por la app», para T034.
@@ -950,10 +950,11 @@ antes de integrar (cierre de historia).
   - Las páginas legales: C1, C3 y C5 equivalentes ya hechas en 002-T025.
   - **H14 resuelto**: aceptado sin móvil de gama baja: prueba real en un Pixel 10 (gama alta) y gama baja simulada con Lighthouse.
 
-- [ ] T048 Revisar los textos fijos de las plantillas con la comisión (FR-025) y el proceso de revisión del contenido (FR-027) en `src/` y `docs/guia-publicar.md` (comprobación manual)
+- [x] T048 Revisar los textos fijos de las plantillas con la comisión (FR-025) y el proceso de revisión del contenido (FR-027) en `src/` y `docs/guia-publicar.md` (comprobación manual)
   - **Depende de**: T046, T039
   - **Hecho cuando**: la comisión confirma que los textos fijos («Por confirmar», «Disponible próximamente», semanas, «Para quién», avisos de entrega y de etapas, «Próximo reto», «No es el reto en curso») son claros para alumnado de 12 a 20 años y familias; la comisión revisa también el contenido de las cuatro infografías (la de octubre y las tres de noviembre): que sea correcto y adecuado, no solo la ortografía (FR-027, ADR 0020); los cambios que pida son tareas nuevas.
   - **Quién responde**: la comisión como grupo, con los miembros disponibles en cada momento, sin nombres; la fecha de la revisión se anota en ESTADO.md (decisión del 2026-12-19).
+  - **Hecha el 2026-12-27**: la comisión da por buenos los textos fijos y las cuatro infografías (sin nombres; fecha en ESTADO.md).
   - **Comprobación**: lista de textos revisados con «de acuerdo» o el cambio pedido.
 
 - [ ] T049 Pruebas con personas SC-001, SC-002 y SC-003 (comprobación manual, fase 7)
