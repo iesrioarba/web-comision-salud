@@ -93,6 +93,7 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · 001-T048 hecha: la comisión da por buenos los textos fijos y las cuatro infografías (sin nombres).
 - 2026-12-27 · Diciembre no tiene reto: la web se estrena con el reto de enero (decisión de la comisión).
 - 2026-12-27 · 001-T031 y T032 se adelantan al ensayo del panel (T030): de T030 solo sale el valor de `PANEL_APP_AUTOR` (se crea en T035 y se comprueba en T041); sin la variable, el control no revisa nada y sale con 0 (decisión del webmaster).
+- 2026-12-27 · ADR 0022 aceptado: la app guarda en `main` con el control endurecido; la app no tiene el permiso “Pull requests” (D10). D3 cambia al aceptarlo (webmaster y mentor): una fusión solo vale si la PR la integró una persona (`merged_by.type` igual a `User`), porque la app puede fusionar PR con Contents de escritura; la opción 2 (rama y PR) queda como plan B.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -187,6 +188,8 @@ al integrar en main, solo por Actions.
 - 2026-12-26 · 001-T054: hallazgos N1, N2, N3, N5, N6 y N7 de la revisión de la PR #69 (prueba de `.pages.yml` con lista blanca de claves de 3.8.1, `view.primary: nombre` y regla del nombre del fichero de cada reto en el validador) (PR #70, sin integrar). N4 sigue para T030.
 - 2026-12-27 · #70 integrada el 2026-12-27, `main` en verde (Comprobar y desplegar).
 - 2026-12-27 · 001-T031 y T032: control de los commits de la app del panel; «comprobar» falla en un push a `main` si un commit de la app cambia algo fuera de `content/` y `.pages.yml`; sin `PANEL_APP_AUTOR` no revisa nada (PR #71, sin integrar).
+- 2026-12-27 · #71 integrada el 2026-12-27. En `main`, el aviso a Easypanel falló una vez por no poder conectar y salió en verde al repetirlo. Los hallazgos de su revisión (P1 a P5, y P6 del webmaster) están en «Para la fase 7» de `specs/001-reto-octubre/tasks.md`.
+- 2026-12-27 · ADR 0022 propuesto (control de los commits de la app: endurecerlo antes de activarlo, P1 a P7) y tareas en borrador T055 a T059, pendientes de su decisión (rama `docs/endurecer-control-commits`, sin integrar).
 
 
 ## Pendiente en fase 0
@@ -221,13 +224,15 @@ al integrar en main, solo por Actions.
 ## Próximo paso
 Actualizado 2026-12-27:
 1. 001-T048 hecha (2026-12-27).
-2. Pedir a la comisión el reto de enero, con el que se estrena la web, con sus materiales
+2. 001-T055 + T056 (control endurecido de los commits de la app, ADR 0022 aceptado el
+   2026-12-27). Hasta que T055 a T059 estén hechas no se hacen 001-T035 ni T040.
+3. Pedir a la comisión el reto de enero, con el que se estrena la web, con sus materiales
    (diciembre no tiene reto).
-3. Dominio (DECIDIR-4).
-4. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
-5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
-6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
-7. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo), T053 (proyecto del panel) y T036 a T041.
+4. Dominio (DECIDIR-4).
+5. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
+6. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
+7. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
+8. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo, con T058 pasos 1 a 4), T053 (proyecto del panel), T055 a T059 (ADR 0022) y T036 a T041.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).

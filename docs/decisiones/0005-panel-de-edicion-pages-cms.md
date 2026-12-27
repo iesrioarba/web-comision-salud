@@ -81,6 +81,12 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
   - La app NO DEBE tener el permiso «Workflows». Se comprueba al crearla en la fase 6.
   - «comprobar» DEBE fallar si un commit hecho por la app modifica algo fuera de
     `content/` y `.pages.yml`.
+  - Enmienda 2026-12-27 (ADR 0022, aceptado): la única ruta admitida es `content/`;
+    `.pages.yml` sale de las rutas admitidas y solo cambia por PR (D4). El control ya no
+    reconoce la app por el autor, sino por la forma en que el commit llega a `main` (D3):
+    todo commit directo (un padre) solo puede tocar `content/`, lo firme quien lo firme, y
+    una fusión solo vale si es la de una PR integrada por una persona. La app NO DEBE tener
+    el permiso «Pull requests» (D10). Detalle en el ADR 0022.
 - **Versión alojada como salida**: guardaría los correos de las personas editoras en
   un servicio de terceros. Antes de usarla hace falta un ADR nuevo (principio II).
 - Copias de seguridad: el contenido está en GitHub; la base de datos del panel solo
@@ -99,6 +105,9 @@ statuses y Email addresses de lectura. Se ensaya primero con una app de ensayo e
 crea con los permisos que salgan del ensayo. Si Pages CMS exige «Administration» con
 escritura, se PARA: con ese permiso la app podría cambiar los rulesets de `main` que la
 controlan, y el webmaster decide con un ADR nuevo.
+Enmienda 2026-12-27 (ADR 0022, D10): la app tampoco tiene «Pull requests» (ni lectura ni
+escritura). No impide que fusione PR, que solo pide Contents con escritura; eso lo cubre
+el control (D3 del ADR 0022).
 
 ## Actualización (2026-12-25): Pages CMS 3.x
 
