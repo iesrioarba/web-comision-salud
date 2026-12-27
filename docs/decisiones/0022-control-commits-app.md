@@ -1,10 +1,13 @@
 # 0022 · Control de los commits de la app del panel: endurecerlo antes de activarlo
 
 - Fecha: 2026-12-27
-- Estado: propuesto. Redactado por el subagente `planificador` por encargo explícito del
-  webmaster; pendiente de su visto bueno. Nada de lo que se propone aquí está decidido.
-- Completa los «Controles sobre la GitHub App» del ADR 0005 y, si se acepta D4, enmienda sus
-  rutas admitidas (sin `.pages.yml`). Afecta a 001-T034, T035, T038 y T040.
+- Estado: aceptado el 2026-12-27 por el webmaster (opción de conjunto 1, D1 a D10).
+  Redactado como propuesta por el subagente `planificador` por encargo explícito del
+  webmaster; al aceptarlo, el webmaster y el mentor cambian D3 (la fusión tiene que hacerla
+  una persona: `merged_by.type` igual a `User`) y añaden D10 (la app sin el permiso «Pull
+  requests»). La opción de conjunto 2 queda como plan B.
+- Completa los «Controles sobre la GitHub App» del ADR 0005 y enmienda sus rutas admitidas
+  (D4: solo `content/`, sin `.pages.yml`). Afecta a 001-T034, T035, T036, T038 y T040.
 
 ## Contexto
 
@@ -99,6 +102,26 @@ de código por diseño (principio VII): eso no cambia aquí.
   events do not create workflow runs at all», y las PR que abre un flujo con `GITHUB_TOKEN`
   crean ejecuciones de `pull_request` «that require approval» (events-that-trigger-workflows,
   arriba).
+- **G10. Quién fusionó una PR: `merged_by`, con `type`** (añadido al aceptar el ADR,
+  consultado el 2026-12-27). «Get a pull request» (`GET /repos/{owner}/{repo}/pulls/{pull_number}`)
+  responde con el mismo esquema que «Create a pull request», que trae «`merged_by`: required,
+  any of: null, Simple User», y «Simple User» trae «`type`: required, string»
+  (<https://docs.github.com/en/rest/pulls/pulls#get-a-pull-request>). La misma página dice que,
+  tras fusionar con merge commit, «merge\_commit\_sha represents the SHA of the merge commit».
+  `merged_by` solo está en la respuesta de una PR concreta: en «List pull requests» y en
+  «List pull requests associated with a commit» (G8), que usan el esquema reducido, no
+  aparece. La documentación no enumera los valores de `type`: que una persona dé `User` y
+  una app dé `Bot` está **sin confirmar** (se ve en 001-T058).
+- **G11. Fusionar una PR por la API pide «Contents», no «Pull requests»** (añadido al aceptar
+  el ADR, consultado el 2026-12-27). En
+  <https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps>,
+  la tabla «Repository permissions for "Contents"» trae
+  «`PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge` | write | UAT, IAT | ✗» (y lo mismo
+  `…/merge-async`); la ✗ de «Additional Permissions» quiere decir que no hace falta ningún otro
+  permiso. Abrir una PR sí está en «Repository permissions for "Pull requests"»:
+  «`POST /repos/{owner}/{repo}/pulls` | write | UAT, IAT | ✗». La app, que necesita Contents
+  con escritura para guardar, puede por tanto fusionar cualquier PR abierta, aunque no pueda
+  abrirla.
 
 ### Hechos comprobados en Pages CMS 3.8.1 (documentación y código de la etiqueta 3.8.1)
 
@@ -162,14 +185,14 @@ protegido. El paso va antes de `npm ci`, así que no se ejecuta ningún script d
 antes del control. Si el control falla, el trabajo se para y `desplegar` (`needs: comprobar`)
 no corre.
 
-## Decisión (propuesta)
+## Decisión
 
-Se propone **mantener el modelo actual (la app guarda directamente en `main`) con el control
-endurecido** (D1 a D9), y no pasar todavía al modelo «rama y PR» (ver «Opción de conjunto»).
+Se **mantiene el modelo actual (la app guarda directamente en `main`) con el control
+endurecido** (D1 a D10), y no se pasa al modelo «rama y PR» (ver «Opción de conjunto»).
 La idea central: el control deja de preguntar «¿quién firmó este commit?» y pregunta «¿cómo
 llegó este commit a `main`?». En `main` solo pueden entrar dos cosas: fusiones de PR integradas
-(las personas no pueden empujar sin PR por el ruleset) y commits directos de la app. Todo
-commit directo se revisa como si fuera de la app, lo firme quien lo firme.
+por una persona (las personas no pueden empujar sin PR por el ruleset) y commits directos de
+la app. Todo commit directo se revisa como si fuera de la app, lo firme quien lo firme.
 
 - **D1 (P6). El código del control sale de un sitio que la app no puede escribir.** El script
   pasa a `.github/workflows/check-panel-commits.mjs` (extensión `.mjs`: es ESM sin depender de
@@ -187,15 +210,20 @@ commit directo se revisa como si fuera de la app, lo firme quien lo firme.
 - **D3 (P2 y P3a). Clasificar por forma, no por autor.** Cada commit de la cadena:
   - con **un padre** es un «commit directo»: su diff con el padre solo puede tocar rutas
     admitidas (D4), con modos admitidos (D6) y nombres sin caracteres de control (D5);
-  - con **dos padres** tiene que ser la fusión de una PR integrada: la API de G8 debe devolver
-    una PR con `merged_at` y `merge_commit_sha` igual al commit. Su segundo padre no se revisa
-    (lo revisó quien integró la PR);
+  - con **dos padres** tiene que ser la fusión de una PR integrada **por una persona**: la API
+    de G8 da la PR, y «Get a pull request» (G10) de esa PR tiene que devolver `merged_at`,
+    `merge_commit_sha` igual al commit y `merged_by.type` igual a `User`. Si la fusionó un bot
+    o una app (cualquier otro `type`), falla: la app puede fusionar PR abiertas con su permiso
+    Contents (G11), y sin esta condición su fusión pasaría por buena. Si la API no responde,
+    o la respuesta no trae `merged_by` o su `type`, falla (cerrado). Su segundo padre no se
+    revisa (lo revisó la persona que integró la PR);
   - con cero o más de dos padres, falla.
   El ruleset exige además el tipo de fusión «merge» (G5), coherente con la decisión del
   2026-11-25 (las PR se integran con merge commit). Con esto `PANEL_APP_AUTOR` deja de hacer
-  falta para el control: un autor falso no sirve de nada. Si la API no responde, falla
-  (cerrado). El paso necesita `pull-requests: read` en el trabajo «comprobar» (G8, permiso sin
-  confirmar).
+  falta para el control: un autor falso no sirve de nada. El paso necesita
+  `pull-requests: read` en el trabajo «comprobar» (G8 y G10, permiso sin confirmar).
+  (Cambio del webmaster y del mentor al aceptar el ADR, 2026-12-27: la propuesta solo pedía
+  `merged_at` y `merge_commit_sha`.)
 - **D4 (P3b). Rutas admitidas: solo `content/`.** `.pages.yml` sale de las rutas admitidas
   (enmienda del ADR 0005 y del contrato del panel). Ya solo cambia por PR (`settings.config:
   false`, regla 9 del contrato).
@@ -214,6 +242,13 @@ commit directo se revisa como si fuera de la app, lo firme quien lo firme.
 - **D9. Activo siempre.** El control endurecido no depende de ninguna variable: actúa desde que
   se integra. El aviso «Sin PANEL_APP_AUTOR…» desaparece. Para 001-T034, «commit de contenido
   hecho por la app» pasa a ser «commit directo de contenido» (D3).
+- **D10. La app no tiene el permiso «Pull requests»** (ni de lectura ni de escritura; añadido
+  por el mentor al aceptar el ADR, 2026-12-27). Es mínimo privilegio: Pages CMS no abre PR
+  (PC2), así que no lo necesita, y sin él la app no puede abrir una PR (G11). **D10 NO impide
+  que la app fusione una PR**: `PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge` está en la
+  tabla de «Contents» con escritura (G11), el permiso que la app necesita para guardar. Ese caso
+  lo cubre D3: una fusión que no haya hecho una persona (`merged_by.type` distinto de `User`)
+  hace fallar el control.
 
 `.nvmrc` y `package-lock.json` se siguen leyendo del commit revisado: riesgo aceptado (tabla de
 P6). Si el webmaster no lo acepta, el paso puede usar una versión de Node escrita en el propio
@@ -233,7 +268,9 @@ Cada tabla: la opción recomendada va primero y en negrita.
 ### P2 · fusiones y cambios de ascendencia
 | Opción | Coste | Riesgo |
 |---|---|---|
-| **A. Clasificar por número de padres; las fusiones, solo si son de una PR integrada (D3)** | Una llamada a la API por fusión en la cadena; `pull-requests: read` | Bajo. Si la API cae, no se despliega hasta que vuelva |
+| **A. Clasificar por número de padres; las fusiones, solo si son de una PR integrada por una persona: `merge_commit_sha` igual al commit y `merged_by.type` igual a `User` (D3, aceptada)** | Dos llamadas a la API por fusión en la cadena (G8 y G10); `pull-requests: read` | Bajo. Si la API cae o no trae `merged_by`, no se despliega hasta que vuelva. La app no puede hacer pasar su propia fusión (G11) |
+| A′. Como A, pero solo con `merged_at` y `merge_commit_sha` (propuesta inicial) | Una llamada a la API por fusión | Alto. La app fusiona con Contents cualquier PR abierta (G11), aunque no haya pasado «comprobar» ni la haya revisado nadie, y su fusión pasaría por buena |
+| A″. A′ y quitar a la app el permiso «Pull requests» (D10 solo) | Ninguno aparte de A′ | Alto. Sin «Pull requests» la app no abre PR, pero sigue pudiendo fusionar las que estén abiertas (G11). D10 se mantiene como mínimo privilegio, no como barrera |
 | B. Diff neto `before..after` cuando quien empuja es la app (`github.actor_id`, G6) | Bajo; una variable nueva con el id de la app | Medio. No tiene memoria (P1) y depende de identificar el push |
 | C. Rechazar las fusiones cuyo autor sea la app | Muy bajo | Alto. El autor se puede falsear (G3) |
 
@@ -308,18 +345,20 @@ Lo que cuesta a la comisión y al proyecto:
 
 | Opción | Coste | Riesgo |
 |---|---|---|
-| **1. App en `main` con el control endurecido (D1 a D9)** | Dos tareas de código (T055, T056), una de documentación (T057) y dos manuales (T058, T059) | Bajo para el código de la web; la app comprometida sigue pudiendo publicar contenido falso dentro de `content/` (aceptado por diseño, principio VII) |
+| **1. App en `main` con el control endurecido (D1 a D10; elegida)** | Dos tareas de código (T055, T056), una de documentación (T057) y dos manuales (T058, T059) | Bajo para el código de la web; la app comprometida sigue pudiendo publicar contenido falso dentro de `content/` (aceptado por diseño, principio VII) |
 | 2. App en una rama y PR integrada por el webmaster | Enmendar FR-012 y SC-003, un flujo para abrir la PR, guía nueva, rehacer el correo de aviso y mantener la rama | Bajo en seguridad; alto en uso: retraso en cada publicación, dependencia del webmaster, errores de rama en el panel |
 
 Recomendación: la opción 1. La 2 queda como plan B si 001-T058 demuestra que ni D1 ni la
 opción B de P6 son fiables, o si el webmaster prefiere revisar cada cambio de contenido.
+Decisión del webmaster (2026-12-27): opción 1, con D3 cambiada y D10.
 
 ## Consecuencias
 
-- Tareas nuevas en `specs/001-reto-octubre/tasks.md`, en borrador y pendientes de esta decisión:
-  T055 y T056 (pruebas e implementación), T057 (documentación), T058 (ensayo de las barreras de
-  GitHub con la app de ensayo) y T059 (dos rulesets; sustituye los pasos de T038).
-- 001-T035 y 001-T040 no se hacen hasta que este ADR esté aceptado y sus tareas hechas.
+- Tareas nuevas en `specs/001-reto-octubre/tasks.md`: T055 y T056 (pruebas e implementación),
+  T057 (documentación), T058 (ensayo de las barreras de GitHub con la app de ensayo, también
+  D10 y la fusión hecha por la app) y T059 (dos rulesets; sustituye los pasos de T038).
+- 001-T036 crea la app definitiva sin el permiso «Pull requests» (D10).
+- 001-T035 y 001-T040 no se hacen hasta que T055 a T059 estén hechas.
   Con D3 y D9, `PANEL_APP_AUTOR` ya no hace falta para el control; T035 decide si se crea
   igualmente (por ejemplo, para el correo de aviso) o se quita.
 - 001-T034 cambia su criterio: avisa a la comisión si falla un «commit directo de contenido».
@@ -353,6 +392,9 @@ Fuentes (todas consultadas el 2026-12-27):
 - <https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/about-authentication-with-a-github-app> (G6)
 - <https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments> (G7)
 - <https://docs.github.com/en/rest/commits/commits#list-pull-requests-associated-with-a-commit> (G8)
+- <https://docs.github.com/en/rest/pulls/pulls> (G10)
+- <https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps>, tablas
+  de «Contents» y «Pull requests» (G11)
 - <https://pagescms.org/docs/how-it-works/>, <https://pagescms.org/git-based-cms/>,
   <https://pagescms.org/docs/guides/collaborators/> y el código de la etiqueta 3.8.1 en
   <https://github.com/hunvreus/pagescms/tree/3.8.1> (PC1 a PC5)
@@ -373,3 +415,6 @@ Sin confirmar (se resuelve en 001-T058 o en 001-T030):
    plan de la organización no está escrito en el repositorio.
 8. Si `.gitattributes` puede cambiar la salida de `git diff-tree --raw -z`.
 9. Qué mensaje enseña Pages CMS si GitHub rechaza un guardado (solo opción de conjunto 2).
+10. Que la app sin el permiso «Pull requests» no pueda abrir PR (D10; según G11 sí puede
+    fusionarlas, y eso lo cubre D3), y que en una PR fusionada por la app `merged_by.type` no
+    sea `User` (G10, D3). Se prueba en 001-T058.

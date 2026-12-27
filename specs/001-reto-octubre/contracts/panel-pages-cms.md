@@ -63,6 +63,10 @@ lo que no se ha podido comprobar en la documentación está marcado como «compr
    oculta el editor de `.pages.yml` en el panel, también a quien administra; así
    `.pages.yml` solo cambia por PR, con la prueba de coherencia (T025)
    (<https://pagescms.org/docs/configuration/settings/>).
+   Enmienda 2026-12-27 (ADR 0022, aceptado): la app solo puede cambiar `content/`. `.pages.yml`
+   deja de ser ruta admitida para sus commits (D4), y «comprobar» falla con cualquier commit
+   directo que toque otra ruta, lo firme quien lo firme: el control mira por qué camino llega
+   el commit a `main`, no quién es el autor (D3).
 
 ## Entradas de contenido
 
