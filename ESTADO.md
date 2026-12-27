@@ -89,6 +89,7 @@ al integrar en main, solo por Actions.
 - 2026-12-20 · El aviso de las imágenes hechas con IA se acorta a «Creado con IA» y su icono pasa a 36 px (actualización del ADR 0020).
 - 2026-12-25 · Panel: Pages CMS 3.x (última estable: 3.8.1), instalado en el VPS del centro (ADR 0005). La versión alojada (app.pagescms.org) queda descartada: no consta quién la gestiona ni dónde guarda los datos, y exigiría instalar una GitHub App ajena con escritura en el repositorio del centro. ADR 0021 aceptada el mismo día (proyecto en `panel/`, SQLite en un volumen).
 - 2026-12-25 · Panel, decisiones del webmaster sobre la PR #68 (ADR 0021, aceptada): (1) el proyecto del panel vive en `panel/` de este repositorio (opción A); (2) imagen base con una etiqueta exacta de Node 22, que se revisa antes del 2027-04-30; (3) en el panel basta con un nombre visible de pila o unas iniciales (ADR 0010); (4) `settings.config: false` en `.pages.yml`; (5) los retos no se renombran ni se borran desde el panel, y `curso.yml` y `sitio.yml` llevan `operations: false`; (6) el ensayo se hace sin smee.io y con el webhook desactivado; (7) «Sign-in access» se rellena antes de invitar a nadie; (8) el webmaster no publica desde el panel en `main` (lo hace por PR). Antes del ensayo (001-T030) se vuelve a comprobar la última 3.x estable y, si no es la 3.8.1, se actualiza el ADR 0021.
+- 2026-12-26 · Nombre del fichero de un reto (001-T054, N7), «nombre primero»: el validador exige `curso-mes.yml`; el error va en el fichero mal nombrado y ese reto no entra en la regla de mes repetido, que queda como red de seguridad.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -179,7 +180,8 @@ al integrar en main, solo por Actions.
 - 2026-12-25 · #67 integrada el 2026-12-25, `main` en verde (Comprobar y desplegar).
 - 2026-12-25 · Panel replanificado para Pages CMS 3.8.1 (enmienda de ADR 0005, 0009 y 0010, ADR 0021 propuesto, research, plan, contrato y tareas; T053 nueva) (PR #68).
 - 2026-12-26 · #68 integrada el 2026-12-25, `main` en verde (Comprobar y desplegar).
-- 2026-12-26 · 001-T025 y T027: `.pages.yml` del panel (Pages CMS 3.8.1) y su prueba de coherencia con los esquemas y el contrato (PR #69, sin integrar). Sin confirmar para T030: carpeta por reto en `archivo` y guardado de `tutoria`/`familia` vacías.
+- 2026-12-26 · 001-T025 y T027: `.pages.yml` del panel (Pages CMS 3.8.1) y su prueba de coherencia con los esquemas y el contrato (PR #69, integrada el 2026-12-26, `main` en verde). Sin confirmar para T030: carpeta por reto en `archivo` y guardado de `tutoria`/`familia` vacías.
+- 2026-12-26 · 001-T054: hallazgos N1, N2, N3, N5, N6 y N7 de la revisión de la PR #69 (prueba de `.pages.yml` con lista blanca de claves de 3.8.1, `view.primary: nombre` y regla del nombre del fichero de cada reto en el validador) (PR #70, sin integrar). N4 sigue para T030.
 
 
 ## Pendiente en fase 0
@@ -221,7 +223,7 @@ Actualizado 2026-12-26:
 4. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
 5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
 6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
-7. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo), T053 (proyecto del panel) y T036 a T041.
+7. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo), T053 (proyecto del panel) y T036 a T041.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).

@@ -86,6 +86,13 @@ fichero se puede crear y borrar, y una colección permite crear, renombrar y bor
   Enmienda 2026-12-25 (Pages CMS 3.x): en 3.8.1 `field: false` es el valor por defecto y los
   valores de los campos se pasan a formato de URL (`2026-2027`, `octubre` no cambian).
 - Vista de lista: muestra `mes`, `curso`, `nombre` y `estado`.
+- Enmienda 2026-12-26 (N5 de la revisión de la PR #69): `view.primary: nombre`. El campo
+  principal da el título de cada reto en el editor; sin él, 3.8.1 usa `title`, `name` o
+  `label` y, si no hay, el primer campo de texto, que es `curso`, y todos los retos se
+  titularían «2026-2027» (<https://pagescms.org/docs/configuration/content/view/>;
+  `docs/public/configuration/content/view.md` y `view.primary` en
+  `src/shared/configuration-schema.ts`, etiqueta 3.8.1 de
+  <https://github.com/hunvreus/pagescms>).
 - Campos, en este orden y agrupados como en la web:
   1. `estado` (select, obligatorio, por defecto `borrador`). Etiquetas: «Borrador: no se
      ve en la web» / «Publicado». Descripción: «Marca Publicado solo cuando la comisión

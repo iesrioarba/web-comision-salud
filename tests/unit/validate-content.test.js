@@ -303,6 +303,14 @@ describe('en_curso', () => {
 // ---------------------------------------------------------------------------
 
 describe('reto', () => {
+  it('un fichero con el nombre curso-mes correcto pasa', async (t) => {
+    const dir = await copyFixture(t, 'completo');
+    await fs.access(path.join(dir, NOV));
+    await fs.access(path.join(dir, DIC));
+    const { errors } = await validateContent(dir);
+    assert.deepEqual(errors, [], show(errors));
+  });
+
   const retoCase = (name, field, fn, extra = {}) => ({
     name,
     file: NOV,
@@ -313,11 +321,34 @@ describe('reto', () => {
 
   failCases([
     {
-      name: 'un mes repetido en el mismo curso (el error va en el segundo fichero por unidades de código y nombra el primero)',
-      file: NOV,
-      field: 'mes',
-      messageIncludes: '2026-2027-diciembre.yml',
+      name: 'un reto cuyo nombre correcto ya lo tiene otro reto (el error va en el fichero mal nombrado)',
+      file: DIC,
+      field: '',
+      message:
+        'El fichero se llama 2026-2027-diciembre.yml pero el reto es de noviembre de 2026-2027: el nombre debe ser 2026-2027-noviembre.yml, y ya hay otro reto con ese nombre.',
       mutate: (dir) => edit(dir, DIC, (r) => { r.mes = 'noviembre'; }),
+    },
+    {
+      name: 'un fichero de reto con un mes distinto del de su nombre',
+      file: DIC,
+      field: '',
+      message:
+        'El fichero se llama 2026-2027-diciembre.yml pero el reto es de enero de 2026-2027: el nombre debe ser 2026-2027-enero.yml',
+      mutate: (dir) => edit(dir, DIC, (r) => { r.mes = 'enero'; }),
+    },
+    {
+      name: 'un fichero de reto con un curso distinto del de su nombre',
+      file: DIC,
+      field: '',
+      message:
+        'El fichero se llama 2026-2027-diciembre.yml pero el reto es de diciembre de 2025-2026: el nombre debe ser 2025-2026-diciembre.yml',
+      mutate: (dir) => edit(dir, DIC, (r) => { r.curso = '2025-2026'; }),
+    },
+    {
+      name: 'un mes inválido da solo el error de esquema, no el del nombre',
+      file: DIC,
+      field: 'mes',
+      mutate: (dir) => edit(dir, DIC, (r) => { r.mes = 'noviembr'; }),
     },
     retoCase('un reto publicado sin objetivo', 'objetivo', (r) => { delete r.objetivo; }),
     retoCase('un estado fuera de borrador y publicado', 'estado', (r) => { r.estado = 'revisando'; }),
