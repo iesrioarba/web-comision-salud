@@ -666,7 +666,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Hecho cuando**: `panel/` tiene esos ficheros con esas condiciones; la imagen del panel se construye; la web no cambia.
   - **Comprobación**: `grep -n '"pagescms": "3.8.1"' panel/package.json`; `grep -n 'smtp()' panel/pagescms.config.ts`; `grep -n '^FROM node:22\.[0-9]*\.[0-9]*-bookworm-slim' panel/Dockerfile`; `git ls-files panel | grep -E '\.env($|\.)' | grep -v '\.env\.example$'` sin salida; `docker build panel/` termina con código 0; `npm run comprobar` con código 0 (la web no usa `panel/`); PR en verde. Revisión del `revisor` (dependencia nueva y fichero de imagen).
 
-- [ ] T054 [US3] Cerrar los hallazgos N1, N2, N3, N5, N6 y N7 de la revisión de la PR #69 en `tests/unit/pages-config.test.js`, `.pages.yml`, `scripts/validate-content.js` y `tests/unit/validate-content.test.js` (orden del webmaster, 2026-12-26; N4 no entra: se confirma en T030, nota b)
+- [x] T054 [US3] Cerrar los hallazgos N1, N2, N3, N5, N6 y N7 de la revisión de la PR #69 en `tests/unit/pages-config.test.js`, `.pages.yml`, `scripts/validate-content.js` y `tests/unit/validate-content.test.js` (orden del webmaster, 2026-12-26; N4 no entra: se confirma en T030, nota b)
   - **Rama**: `tarea/001-T054-hallazgos-panel` · **Depende de**: T025, T027
   - **Casos de `tests/unit/pages-config.test.js`** (en rojo antes de tocar `.pages.yml`; solo debe fallar N5):
     - N1: todo campo `date` lleva `default: ""` y `options.format: yyyy-MM-dd` (sin `default: ""`, 3.8.1 rellena la fecha con la de hoy).
