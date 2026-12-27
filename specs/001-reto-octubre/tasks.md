@@ -702,7 +702,7 @@ conjunto 1, D1 a D10)**. Orden: T058 (pasos 1 a 4, ensayo) antes de T056; T055 y
 rama; T057 en paralelo; T058 paso 5 tras integrar T056; T059 antes de T040. T035 y T040 no se
 hacen hasta que T055 a T059 estén hechas.
 
-- [ ] T055 [US3] Escribir las pruebas del control endurecido en `tests/unit/panel-commits.test.js` (en rojo)
+- [x] T055 [US3] Escribir las pruebas del control endurecido en `tests/unit/panel-commits.test.js` (en rojo)
   - **Rama**: `tarea/001-T055-endurecer-control-commits` (grupo T055 + T056; primer commit) · **Depende de**: ADR 0022 aceptado, T032
   - **Objetivo**: fijar con pruebas las decisiones D1 a D9 del ADR 0022 (D10 es un permiso de la app: se comprueba en T036 y T058). Repositorio git temporal con autores inventados y evidentes, como en T031. El módulo se importa desde `.github/workflows/check-panel-commits.mjs` (D1); la orden se ejecuta con `node` sobre ese fichero, con la base de confianza en un fichero temporal y la respuesta de la API de PR sustituida por un doble (sin red en las pruebas).
   - **Casos**:
@@ -718,7 +718,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: las pruebas existen y fallan porque `.github/workflows/check-panel-commits.mjs` no existe.
   - **Comprobación**: `node --test tests/unit/panel-commits.test.js` falla por módulo inexistente, en local, antes del primer commit; con un doble vacío, todos los fallos son `AssertionError` (decisión del 2026-11-26).
 
-- [ ] T056 [US3] Implementar el control endurecido en `.github/workflows/check-panel-commits.mjs` y su paso en `.github/workflows/despliegue.yml`
+- [x] T056 [US3] Implementar el control endurecido en `.github/workflows/check-panel-commits.mjs` y su paso en `.github/workflows/despliegue.yml`
   - **Rama**: `tarea/001-T055-endurecer-control-commits` (grupo T055 + T056; después del primer commit) · **Depende de**: T055, T058 pasos 1 a 4 (el paso 5 va después de integrar esta tarea; si T058 demuestra que la app SIN «Workflows» puede escribir un `.mjs` en `.github/workflows/`, PARAR: se aplica la opción B de P6 del ADR 0022 y esta tarea se reescribe)
   - **Enmienda 2026-12-27 (decisión del webmaster)**: T056 se programa antes de T058. T058 (pasos 1 a 5) se hace después de integrar T056 y siempre antes de T035 y T040, que siguen bloqueadas. Si T058 demuestra que la app sin «Workflows» puede escribir un `.mjs` en `.github/workflows/`, se aplica la opción B de P6 del ADR 0022 en una tarea nueva.
   - **Ficheros**: `.github/workflows/check-panel-commits.mjs` (nuevo), `.github/workflows/panel-commits-base.txt` (nuevo: un SHA de 40 caracteres, el de `main` al abrir la rama), `.github/workflows/despliegue.yml`, `scripts/check-panel-commits.js` (se borra), `scripts/check-invisible-chars.js` (añadir `.github/workflows/*.mjs` a lo que revisa), `tests/unit/panel-commits.test.js` (solo el `import`, si hace falta), `AGENTS.md` («Comprobaciones»: una línea sobre el control y la base).

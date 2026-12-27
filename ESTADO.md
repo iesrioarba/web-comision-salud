@@ -189,6 +189,8 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · #70 integrada el 2026-12-27, `main` en verde (Comprobar y desplegar).
 - 2026-12-27 · 001-T031 y T032: control de los commits de la app del panel; «comprobar» falla en un push a `main` si un commit de la app cambia algo fuera de `content/` y `.pages.yml`; sin `PANEL_APP_AUTOR` no revisa nada (PR #71, sin integrar).
 - 2026-12-27 · #71 integrada el 2026-12-27. En `main`, el aviso a Easypanel falló una vez por no poder conectar y salió en verde al repetirlo. Los hallazgos de su revisión (P1 a P5, y P6 del webmaster) están en «Para la fase 7» de `specs/001-reto-octubre/tasks.md`.
+- 2026-12-27 · #72 (ADR 0022 aceptado, opción 1 con D1 a D10) integrada el 2026-12-27; `main` en verde.
+- 2026-12-27 · 001-T055 y T056: control endurecido de los commits de la app en `.github/workflows/check-panel-commits.mjs` (ADR 0022, D1 a D9): cadena de primeros padres desde la base de confianza `.github/workflows/panel-commits-base.txt`, commits directos solo en `content/` con modo 100644, fusiones solo de PR integradas por una persona; activo siempre, sin `PANEL_APP_AUTOR`. Se programa antes del ensayo T058 (enmienda de T056). PR del grupo, sin integrar.
 - 2026-12-27 · ADR 0022 propuesto (control de los commits de la app: endurecerlo antes de activarlo, P1 a P7) y tareas en borrador T055 a T059, pendientes de su decisión (rama `docs/endurecer-control-commits`, sin integrar).
 
 
@@ -224,8 +226,9 @@ al integrar en main, solo por Actions.
 ## Próximo paso
 Actualizado 2026-12-27:
 1. 001-T048 hecha (2026-12-27).
-2. 001-T055 + T056 (control endurecido de los commits de la app, ADR 0022 aceptado el
-   2026-12-27). Hasta que T055 a T059 estén hechas no se hacen 001-T035 ni T040.
+2. 001-T055 + T056 hechas (PR del grupo, pendiente de integrar). Después: T057
+   (documentación del ADR 0022) y el ensayo (T029, T058 pasos 1 a 5 tras integrar T056)
+   antes de T035. Hasta que T055 a T059 estén hechas no se hacen 001-T035 ni T040.
 3. Pedir a la comisión el reto de enero, con el que se estrena la web, con sus materiales
    (diciembre no tiene reto).
 4. Dominio (DECIDIR-4).
