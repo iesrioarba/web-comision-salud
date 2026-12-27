@@ -57,6 +57,10 @@ export async function findInvisibleChars(paths) {
 if (import.meta.main) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const targets = ['src', 'scripts', 'tests', 'eleventy.config.js'].map((p) => path.join(root, p));
+  const workflows = path.join(root, '.github', 'workflows');
+  for (const name of await fs.readdir(workflows)) {
+    if (name.endsWith('.mjs')) targets.push(path.join(workflows, name));
+  }
   const results = await findInvisibleChars(targets);
   if (results.length > 0) {
     for (const r of results) console.error(`${path.relative(root, r.file)}:${r.line}:${r.column} ${r.found}`);

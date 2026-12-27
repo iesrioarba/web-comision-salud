@@ -144,7 +144,8 @@ Lo que aparezca y no bloquee se anota y no se resuelve a mitad del grupo.
 
 ## Comprobaciones
 - Todas, en el orden de Actions: `npm run comprobar`.
-- `npm run comprobar:caracteres`: busca U+00A0 y U+202F (literales o como escape) en `src/`, `scripts/`, `tests/` y `eleventy.config.js`.
+- `npm run comprobar:caracteres`: busca U+00A0 y U+202F (literales o como escape) en `src/`, `scripts/`, `tests/`, `eleventy.config.js` y `.github/workflows/*.mjs`.
+- Control de commits (`.github/workflows/check-panel-commits.mjs`, ADR 0022): en cada push a `main` recorre la cadena de primeros padres desde la base de confianza `.github/workflows/panel-commits-base.txt` (solo cambia por PR) y falla si un commit directo toca algo fuera de `content/` o si una fusión no es de una PR integrada por una persona.
 - `npm run comprobar:esquemas`: comprueba que `schemas/` y los contratos de las funcionalidades son idénticos.
 - `npm run comprobar:contenido`: valida el contenido (`CONTENT_DIR`) con los esquemas y las reglas entre campos.
 - `npm test`: pruebas unitarias (`node --test tests/unit/`).
