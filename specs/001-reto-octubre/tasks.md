@@ -1329,3 +1329,5 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - N4: rutas de `content/` con caracteres bidi o invisibles (p. ej. U+202E) se admiten y `JSON.stringify` no los escapa; no inyectan órdenes `::`, pero confunden al leer el registro. Propuesta: escribir con `\uXXXX` todo lo que no sea ASCII imprimible.
   - N5: la prueba de D8 (`.mailmap`) no puede fallar de forma útil, porque el control ya no lee autores (aceptado en el ADR 0022, P3c-B).
   - N6 (→ T057): el párrafo de orden antes de T055 y la línea de US3 de «Dependencias» siguen diciendo «T058 (pasos 1 a 4) antes de T056» y «rama T055+T056 tras T058», en contra de la enmienda de T056 del 2026-12-27.
+  - N7 (segunda vuelta): el mensaje de una fusión rechazada es redundante («no es la de una PR integrada por una persona: … o no la integró una persona»). Propuesta: un mensaje por motivo (otra rama u otro repositorio; no la integró una persona).
+  - N8 (segunda vuelta): una PR fusionada por un `Bot` a la que además le falte `base` sale con código 2 en vez de 1. Falla cerrado igual; solo cambia el código.
