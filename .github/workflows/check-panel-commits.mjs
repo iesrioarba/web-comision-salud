@@ -10,8 +10,9 @@
 // - D2: recorre `git rev-list --first-parent AFTER_SHA` hasta la base de confianza (sin
 //   incluirla). Si la base no está en esa cadena, falla.
 // - D3: un commit de un padre es «directo» y solo puede tocar `content/`; uno de dos padres
-//   tiene que ser la fusión de una PR integrada por una persona (API de GitHub); cualquier otro
-//   número de padres falla. No importa quién firma el commit (D9).
+//   tiene que ser la fusión de una PR integrada por una persona en `main` de este repositorio
+//   (API de GitHub: `merged_by.type` `User`, `base.ref` `main` y `base.repo.full_name` igual a
+//   GITHUB_REPOSITORY); cualquier otro número de padres falla. No importa quién firma el commit (D9).
 // - D4 a D6: rutas admitidas solo en `content/`, sin caracteres de control, y solo ficheros
 //   normales (modo 100644); borrar vale. El registro escribe cada ruta con JSON.stringify.
 // - D7: FORCED=true (push forzado) o AFTER_SHA de 40 ceros (borrado de `main`) fallan.
@@ -37,6 +38,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+const PROTECTED_BRANCH = 'main';
 const ALLOWED_PREFIX = 'content/';
 const ZERO_SHA = '0'.repeat(40);
 const SHA_PATTERN = /^[0-9a-f]{40}$/;
@@ -116,13 +118,19 @@ export function isDirectContentCommit(commit) {
 
 /**
  * Dice si `pr` (respuesta de «Get a pull request») es una PR fusionada con `sha` como
- * `merge_commit_sha` por una persona (`merged_by.type` igual a `User`).
+ * `merge_commit_sha` por una persona (`merged_by.type` igual a `User`) en la rama protegida
+ * (`base.ref` igual a `main`) de `repository` (`base.repo.full_name`, formato `propietario/repo`).
  * @param {any} pr
  * @param {string} sha
+ * @param {string | undefined} repository
  * @returns {boolean}
  */
-export function isHumanMergedPr(pr, sha) {
+export function isHumanMergedPr(pr, sha, repository) {
   return (
+    typeof repository === 'string' &&
+    repository !== '' &&
+    pr?.base?.ref === PROTECTED_BRANCH &&
+    pr.base.repo?.full_name === repository &&
     typeof pr?.merged_at === 'string' &&
     pr.merged_at !== '' &&
     pr.merge_commit_sha === sha &&
@@ -224,17 +232,23 @@ async function isMergeFromHumanPr(env, sha) {
   for (const candidate of candidates) {
     const detail = await apiGet(env, `/repos/${repo}/pulls/${candidate.number}`, sha);
     const pr = detail.body;
-    if (isHumanMergedPr(pr, sha)) {
+    if (isHumanMergedPr(pr, sha, repo)) {
       return true;
     }
     const merged = typeof pr?.merged_at === 'string' && pr.merged_at !== '';
-    if (merged && pr.merge_commit_sha === sha && typeof pr.merged_by?.type !== 'string') {
+    if (
+      merged &&
+      pr.merge_commit_sha === sha &&
+      (typeof pr.merged_by?.type !== 'string' ||
+        typeof pr.base?.ref !== 'string' ||
+        typeof pr.base.repo?.full_name !== 'string')
+    ) {
       unknown = true;
     }
   }
   if (unknown) {
     throw new CheckError(
-      `La API no dice quién integró la PR de la fusión ${sha}. Se falla por precaución.`,
+      `La API no dice quién integró la PR de la fusión ${sha} ni dónde. Se falla por precaución.`,
     );
   }
   return false;
@@ -304,7 +318,10 @@ async function run(env) {
     }
     if (parents.length === 2) {
       if (!(await isMergeFromHumanPr(env, sha))) {
-        report(`La fusión ${sha} no es la de una PR integrada por una persona.`);
+        report(
+          `La fusión ${sha} no es la de una PR integrada por una persona: ` +
+            'la PR de la fusión no se integró en main de este repositorio o no la integró una persona.',
+        );
       }
       continue;
     }
