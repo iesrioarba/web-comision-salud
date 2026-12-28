@@ -240,6 +240,11 @@ function prData(sha, { number = 7, mergedAt = '2026-12-27T10:00:00Z', mergeSha =
   } else {
     pr.merged_by = { login: 'persona-inventada', type: 'User' };
   }
+  if (Object.hasOwn(rest, 'base')) {
+    if (rest.base !== undefined) pr.base = rest.base;
+  } else {
+    pr.base = { ref: 'main', repo: { full_name: REPO } };
+  }
   return { list: [{ number, merge_commit_sha: mergeSha }], pr };
 }
 
@@ -408,31 +413,42 @@ describe('isHumanMergedPr', () => {
     merged_at: '2026-12-27T10:00:00Z',
     merge_commit_sha: sha,
     merged_by: { type: 'User' },
+    base: { ref: 'main', repo: { full_name: REPO } },
     ...overrides,
   });
 
-  it('es true si la fusionó un usuario', async () => {
+  it('es true si la fusionó un usuario en main de este repositorio', async () => {
     const { isHumanMergedPr } = await loadModule();
-    assert.equal(isHumanMergedPr(pr(), sha), true);
+    assert.equal(isHumanMergedPr(pr(), sha, REPO), true);
+  });
+
+  it('es false si la base es otra rama, otro repositorio o falta, o falta el repositorio', async () => {
+    const { isHumanMergedPr } = await loadModule();
+    assert.equal(isHumanMergedPr(pr({ base: { ref: 'ensayo/x', repo: { full_name: REPO } } }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ base: { ref: 'main', repo: { full_name: 'otra/cosa' } } }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ base: undefined }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ base: { ref: 'main' } }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr(), sha), false);
+    assert.equal(isHumanMergedPr(pr(), sha, undefined), false);
   });
 
   it('es false si la fusionó un bot', async () => {
     const { isHumanMergedPr } = await loadModule();
-    assert.equal(isHumanMergedPr(pr({ merged_by: { type: 'Bot' } }), sha), false);
+    assert.equal(isHumanMergedPr(pr({ merged_by: { type: 'Bot' } }), sha, REPO), false);
   });
 
   it('es false con merged_by null, ausente o sin type', async () => {
     const { isHumanMergedPr } = await loadModule();
-    assert.equal(isHumanMergedPr(pr({ merged_by: null }), sha), false);
-    assert.equal(isHumanMergedPr(pr({ merged_by: undefined }), sha), false);
-    assert.equal(isHumanMergedPr(pr({ merged_by: {} }), sha), false);
+    assert.equal(isHumanMergedPr(pr({ merged_by: null }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ merged_by: undefined }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ merged_by: {} }), sha, REPO), false);
   });
 
   it('es false si no está fusionada o es otro commit', async () => {
     const { isHumanMergedPr } = await loadModule();
-    assert.equal(isHumanMergedPr(pr({ merged_at: null }), sha), false);
-    assert.equal(isHumanMergedPr(pr({ merged_at: '' }), sha), false);
-    assert.equal(isHumanMergedPr(pr({ merge_commit_sha: SHA_B }), sha), false);
+    assert.equal(isHumanMergedPr(pr({ merged_at: null }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ merged_at: '' }), sha, REPO), false);
+    assert.equal(isHumanMergedPr(pr({ merge_commit_sha: SHA_B }), sha, REPO), false);
   });
 });
 
@@ -571,6 +587,36 @@ describe('orden: D3 fusiones y número de padres (P2)', () => {
   it('merged_by sin type: código 2', async () => {
     const { dir, root, merge } = mergeScenario();
     const api = await startApi({ [merge]: prData(merge, { mergedBy: { login: 'persona-inventada' } }) });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 2, allOutput(result));
+  });
+
+  it('una PR integrada por una persona en otra rama (ensayo/x) falla aunque su segundo padre toque src/', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: prData(merge, { base: { ref: 'ensayo/x', repo: { full_name: REPO } } }) });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 1, allOutput(result));
+    assert.ok(allOutput(result).includes(merge));
+    assertNoToken(result);
+  });
+
+  it('una PR integrada en main de otro repositorio falla', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: prData(merge, { base: { ref: 'main', repo: { full_name: 'otra/cosa' } } }) });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 1, allOutput(result));
+  });
+
+  it('una PR fusionada sin base: código 2', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: prData(merge, { base: undefined }) });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 2, allOutput(result));
+  });
+
+  it('una PR fusionada con base sin repo: código 2', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: prData(merge, { base: { ref: 'main' } }) });
     const result = await check(dir, { base: root, after: merge, api });
     assert.equal(result.status, 2, allOutput(result));
   });
