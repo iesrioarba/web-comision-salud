@@ -8,8 +8,8 @@ al integrar en main, solo por Actions.
   T026 y T027, y el aviso anual (T019–T021).
 - 001-T022 y T023 hechas (#47); queda 001-T024, aplazada a antes de 001-T040.
 - 001 (panel): control endurecido de los commits de la app en `main` (T055 y T056, PR #73);
-  ADR 0023 propuesto (desplegar el commit comprobado y fusiones de una persona), pendiente
-  de la decisión del webmaster. El panel todavía no existe; T035 y T040 siguen bloqueadas.
+  ADR 0023 aceptado el 2026-12-29 (desplegar el commit comprobado y fusiones de una persona;
+  tareas T060 a T069). El panel todavía no existe; T035 y T040 siguen bloqueadas.
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -99,6 +99,7 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · ADR 0022 aceptado: la app guarda en `main` con el control endurecido; la app no tiene el permiso “Pull requests” (D10). D3 cambia al aceptarlo (webmaster y mentor): una fusión solo vale si la PR la integró una persona (`merged_by.type` igual a `User`), porque la app puede fusionar PR con Contents de escritura; la opción 2 (rama y PR) queda como plan B.
 - 2026-12-28 · Revisión de la PR #73 (B1, corregido en la misma PR): una fusión solo vale si su PR se integró en `main` de este repositorio.
 - 2026-12-28 · M1 (`desplegar` no despliega el commit comprobado, sino el `HEAD` de `main` al avisar a Easypanel) y M2 (`merged_by.type` `User` no prueba que una persona pulsara «fusionar») son huecos del modelo: se deciden con el webmaster, en un ADR, antes de T035 y T040.
+- 2026-12-29 · ADR 0023 aceptado por el webmaster (PR #74): las cinco decisiones con su opción recomendada y los detalles en bloque. (1) Actions construye la imagen una vez, la prueba y la publica en GHCR (`sha-<SHA>` y `produccion`); Easypanel pasará a «Docker Image» con `produccion` en T065 y hasta entonces sigue compilando desde GitHub. (2) Paquete público (irreversible) y sin herencia de permisos. (3) Medida 2a: el webmaster administra el panel con correo y entra con GitHub solo para dar altas; después retira la autorización en GitHub (enmienda del ADR 0021). (4) Medida 1 (evento `merged` sin app) solo si T058 paso 6 demuestra que GitHub marca las fusiones con token de usuario (enmienda condicionada de D3 del ADR 0022). (5) Se integra siempre con `gh pr merge --merge --match-head-commit <SHA revisado>` (AGENTS.md); una ejecución antigua repetida no mueve `produccion`; la vuelta atrás es una PR que revierte. Cambio del mentor al aceptar (B1): «comprobar» lleva `if: always()` y falla si `imagen` no salió bien, para que una imagen rota no deje la comprobación obligatoria omitida.
 - 2026-12-29 · N1 a N3 de la revisión de la PR #73, resueltos en la misma PR a petición del webmaster: `BEFORE_SHA` de 40 ceros falla (código 1); si la API aún no asocia la fusión a su PR, 3 intentos con 10 s de espera y después código 2 («se puede volver a ejecutar el trabajo»); toda orden git del control con `--no-replace-objects` y `GIT_NO_REPLACE_OBJECTS=1`.
 
 ## Hecho
@@ -198,7 +199,7 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · #72 (ADR 0022 aceptado, opción 1 con D1 a D10) integrada el 2026-12-27; `main` en verde.
 - 2026-12-27 · 001-T055 y T056: control endurecido de los commits de la app en `.github/workflows/check-panel-commits.mjs` (ADR 0022, D1 a D9): cadena de primeros padres desde la base de confianza `.github/workflows/panel-commits-base.txt`, commits directos solo en `content/` con modo 100644, fusiones solo de PR integradas por una persona; activo siempre, sin `PANEL_APP_AUTOR`. Se programa antes del ensayo T058 (enmienda de T056).
 - 2026-12-29 · #73 (001-T055 y T056, con B1 y N1 a N3 de su revisión) integrada el 2026-12-29 (`7658db9`); `main` en verde (Comprobar y desplegar).
-- 2026-12-29 · ADR 0023 propuesto (M1 y M2 de la revisión de la PR #73) y 001-T057 hecha (decisiones del ADR 0022 en el ADR 0005, el contrato del panel, R11, el plan y T031 a T039; N6), en la rama `docs/adr-0023-despliegue-y-fusiones` (PR sin integrar).
+- 2026-12-29 · ADR 0023 (M1 y M2 de la revisión de la PR #73) propuesto y aceptado el mismo día, con sus enmiendas (ADR 0001, 0007, 0021 y 0022, `tasks.md` con T060 a T069, regla de `--match-head-commit` en AGENTS.md), y 001-T057 hecha (decisiones del ADR 0022 en el ADR 0005, el contrato del panel, R11, el plan y T031 a T039; N6), en la PR #74 (sin integrar).
 - 2026-12-27 · ADR 0022 propuesto (control de los commits de la app: endurecerlo antes de activarlo, P1 a P7) y tareas en borrador T055 a T059, pendientes de su decisión (rama `docs/endurecer-control-commits`, sin integrar).
 
 
@@ -233,19 +234,20 @@ al integrar en main, solo por Actions.
 
 ## Próximo paso
 Actualizado 2026-12-29:
-1. Aceptar o cambiar el ADR 0023 (propuesto: desplegar exactamente el commit comprobado, M1,
-   y que una fusión sea de verdad de una persona, M2). Sus tareas no se añaden a `tasks.md`
-   hasta que se acepte.
-2. Después, el ensayo: T029 y T058 (pasos 1 a 5; T056 ya está integrada), con las pruebas
-   en Easypanel que pida el ADR 0023. Hasta que T055 a T059 estén hechas no se hacen
+1. Si llega el contenido de enero, el estreno va primero: 002-T031 (con DECIDIR-4) y 001-T050.
+   Nada del ADR 0023 lo bloquea; durante el estreno, esperar a que «desplegar» salga en verde
+   antes de integrar otra PR, y T061 y T062 no en la misma semana.
+2. Si no, 001-T060 (datos previos del ADR 0023: arquitectura del VPS, paquetes de la
+   organización, ajuste de forks y excepciones del ruleset) y después T061 + T062.
+3. Después, el ensayo: T029, T030 (con lo añadido de la medida 2a) y T058 (pasos 1 a 6).
+   Hasta que estén hechas T058, T059, T065, T066, T069 y, si no se cancela, T068, no se hacen
    001-T035 ni T040.
-3. En paralelo: pedir a la comisión el reto de enero, con el que se estrena la web, con sus
-   materiales (diciembre no tiene reto). Si llega, el estreno va antes que el ADR 0023.
-4. En paralelo: dominio (DECIDIR-4).
-5. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
-6. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
-7. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
-8. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo, con T058), T053 (proyecto del panel), T058 y T059 (ADR 0022; T055 a T057 hechas), las tareas del ADR 0023 si se acepta, y T036 a T041.
+4. En paralelo: pedir a la comisión el reto de enero (diciembre no tiene reto) y el dominio
+   (DECIDIR-4).
+5. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
+6. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, H2 y DPD; T064 y T065
+   sustituyen a 001-T024.
+7. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): comprobar de nuevo la última 3.x estable y después T028 y T029, T030, T053 (proyecto del panel), T058 y T059 (ADR 0022), T060 a T069 (ADR 0023) y T036 a T041.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).
