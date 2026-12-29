@@ -187,3 +187,13 @@ Todas se fijan con versión exacta en `package.json` (sin `^`, a diferencia del 
     fase 6.
   - «comprobar» DEBE fallar si un commit hecho por la app modifica algo fuera de
     `content/` y `.pages.yml`.
+- **Enmienda 2026-12-29 (001-T057, ADR 0022, aceptado el 2026-12-27)**:
+  - Decisión: dos rulesets sobre `main` en lugar de uno (D7). «main: historia», sin force
+    push ni borrado y SIN excepciones; «main: integración», con PR obligatoria (tipo de
+    fusión «merge»), «comprobar» obligatorio y la app como excepción. Pasos en T059.
+  - Controles: la única ruta admitida es `content/`; `.pages.yml` sale de las rutas
+    admitidas y solo cambia por PR (D4). El control no reconoce la app por el autor, sino
+    por la forma del commit (D3): todo commit directo solo puede tocar `content/`, y una
+    fusión solo vale si es la de una PR integrada por una persona. El control falla
+    también con un push forzado o con `main` borrada (D7). La app no tiene «Pull requests»
+    (D10).

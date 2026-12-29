@@ -107,7 +107,7 @@ Resultado de la puerta: **PASA**, sin incumplimientos. Se continúa a la fase 0.
 | IV | `fuentes` obligatorias para publicar (esquema); solo se publica con `estado: publicado`, cuya descripción en el panel exige la revisión de la comisión (ADR 0011); textos fijos que remiten a la guía | PASA. El contenido de salud en sí lo revisa la comisión, no una máquina |
 | V | Solo campos de texto plano, fechas, listas y selectores; escape automático de Nunjucks; límites de longitud; estructura fija por tipo de reto; la validación rechaza lo mal formado (ADR 0008) | PASA |
 | VI | Presupuesto fijado y comprobado en «comprobar» (ADR 0013); sin JS necesario; 3 dependencias de compilación y 4 de desarrollo nuevas, cada una con versión estable comprobada, fijada y ADR (0006, 0008, 0013, 0014) | PASA |
-| VII | Cada FR tiene su comprobación ([Trazabilidad](#trazabilidad)); «desplegar» depende de «comprobar» (ya en el flujo); el código lo revisa el subagente `revisor`. Según la constitución 1.0.1 (ADR 0015), la revisión independiente se aplica al código; el contenido del panel lo garantizan la revisión de la comisión (principio IV) y «comprobar», que además falla si un commit de la app toca algo fuera de `content/` y `.pages.yml` (ADR 0005) | PASA |
+| VII | Cada FR tiene su comprobación ([Trazabilidad](#trazabilidad)); «desplegar» depende de «comprobar» (ya en el flujo); el código lo revisa el subagente `revisor`. Según la constitución 1.0.1 (ADR 0015), la revisión independiente se aplica al código; el contenido del panel lo garantizan la revisión de la comisión (principio IV) y «comprobar», que además falla si un commit de la app toca algo fuera de `content/` y `.pages.yml` (ADR 0005). Enmienda 2026-12-29 (001-T057, ADR 0022): solo `content/`, y el control mira todo commit directo, no solo los de la app | PASA |
 | VIII | GitHub App de la organización; panel y web en el VPS del centro; secretos en Easypanel y en GitHub; SMTP y buzones DEBEN ser del centro; al menos dos administradores del panel (`ADMIN_EMAILS`); ADR para cada decisión | PASA con condiciones (HUECOS de SMTP y administradores) |
 | Reglas generales | Textos fijos y etiquetas del panel en español claro | PASA |
 
@@ -210,6 +210,14 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
    ─▶ Easypanel: docker build (vuelve a validar y compilar) → nginx sirve _site/
 ```
 
+Enmienda 2026-12-29 (001-T057, ADR 0022, aceptado): la línea «si el commit es de la app:
+falla si toca algo fuera de content/ y .pages.yml» queda así: en cada push a `main`, el
+control (`.github/workflows/check-panel-commits.mjs`, antes de `npm ci`) recorre los commits
+desde la base de confianza; un commit directo, lo firme quien lo firme, solo puede tocar
+`content/` (`.pages.yml` ya no es ruta admitida), y una fusión solo vale si es la de una PR
+integrada por una persona. El correo a la comisión se decide por «commit directo de
+contenido» (T034).
+
 - `npm run comprobar` ejecuta en local la misma secuencia que Actions.
 - La sección «Comprobaciones» de AGENTS.md debe listar estos scripts. La actualiza la
   tarea que crea los scripts (T013 de [tasks.md](tasks.md), y T023 para
@@ -231,7 +239,7 @@ Comisión ─▶ Pages CMS (valida required/pattern) ─▶ commit en main (GitH
 | FR-011 | Texto fijo para `ficha` y `justificante`; sin formularios | e2e US2-6; html-validate (sin `form`) |
 | FR-012, FR-013, FR-020 | Pages CMS + campos de texto plano + escape | Manual D6, D7; e2e de escape |
 | FR-014 | Panel + validador en «comprobar» y en el Dockerfile | Unitarias del validador; manual D8 |
-| FR-015 | Colaboradores invitados; permisos de GitHub; app sin permiso «Workflows» y limitada a `content/` y `.pages.yml` (ADR 0005) | Manual D9; permisos de la app al crearla (fase 6); «comprobar» falla con un commit de la app fuera de esas rutas |
+| FR-015 | Colaboradores invitados; permisos de GitHub; app sin permiso «Workflows» y limitada a `content/` y `.pages.yml` (ADR 0005) | Manual D9; permisos de la app al crearla (fase 6); «comprobar» falla con un commit de la app fuera de esas rutas. Enmienda 2026-12-29 (001-T057, ADR 0022): solo `content/`, y el control falla con todo commit directo que toque otra ruta, lo firme quien lo firme; la app tampoco tiene «Pull requests» |
 | FR-016 | `fuentes` obligatorias para publicar | Esquema + unitaria + e2e |
 | FR-017 | `docs/guia-publicar.md` | SC-003 con una persona de la comisión |
 | FR-018, FR-019, FR-028 | `/calendario/`, `aria-current`, aviso «No es el reto en curso» | e2e US4 |
