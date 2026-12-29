@@ -16,26 +16,32 @@ jobs:
   comprobar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Los permisos del trabajo sustituyen a los del flujo: se repite contents: read.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # El rango before..after de un push a main puede traer muchos commits (una fusión
-          # trae los de la rama) y una profundidad fija podría cortarlo y hacer fallar el
-          # control de commits de la app. El repositorio es pequeño: historial completo.
+          # El control recorre la cadena de primeros padres desde la base de confianza hasta
+          # AFTER y una profundidad fija podría cortarla y hacerlo fallar. El repositorio es
+          # pequeño: historial completo.
           # En pull request basta 1.
           fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Revisar los commits de la app del panel
+      - name: Revisar cómo llegan los commits a main (control del panel)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          PANEL_APP_AUTOR: ${{ vars.PANEL_APP_AUTOR }}
+          PANEL_BASE_FILE: .github/workflows/panel-commits-base.txt
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.event.after }}
-        run: node scripts/check-panel-commits.js
+          FORCED: ${{ github.event.forced }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/workflows/check-panel-commits.mjs
       - run: npm ci
       - name: Instalar Chromium para las pruebas en navegador
         run: npx playwright install --with-deps chromium
