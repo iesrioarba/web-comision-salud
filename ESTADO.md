@@ -1,5 +1,5 @@
 # ESTADO · Web de la Comisión de Salud (IES Río Arba)
-Actualizado: 2026-12-27
+Actualizado: 2026-12-29
 
 ## Fase actual
 Fase 6 (implementación). Web desplegada sin anunciar (noindex); se despliega sola
@@ -7,6 +7,9 @@ al integrar en main, solo por Actions.
 - 002 (páginas legales): las tres páginas están en main (#41–#44); hechas T025,
   T026 y T027, y el aviso anual (T019–T021).
 - 001-T022 y T023 hechas (#47); queda 001-T024, aplazada a antes de 001-T040.
+- 001 (panel): control endurecido de los commits de la app en `main` (T055 y T056, PR #73);
+  ADR 0023 propuesto (desplegar el commit comprobado y fusiones de una persona), pendiente
+  de la decisión del webmaster. El panel todavía no existe; T035 y T040 siguen bloqueadas.
 
 ## Decisiones
 - 2026-11-05 · Plazo: lista a finales de diciembre de 2026 para arrancar en enero. Las pruebas se hacen con el reto de octubre.
@@ -94,6 +97,9 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · Diciembre no tiene reto: la web se estrena con el reto de enero (decisión de la comisión).
 - 2026-12-27 · 001-T031 y T032 se adelantan al ensayo del panel (T030): de T030 solo sale el valor de `PANEL_APP_AUTOR` (se crea en T035 y se comprueba en T041); sin la variable, el control no revisa nada y sale con 0 (decisión del webmaster).
 - 2026-12-27 · ADR 0022 aceptado: la app guarda en `main` con el control endurecido; la app no tiene el permiso “Pull requests” (D10). D3 cambia al aceptarlo (webmaster y mentor): una fusión solo vale si la PR la integró una persona (`merged_by.type` igual a `User`), porque la app puede fusionar PR con Contents de escritura; la opción 2 (rama y PR) queda como plan B.
+- 2026-12-28 · Revisión de la PR #73 (B1, corregido en la misma PR): una fusión solo vale si su PR se integró en `main` de este repositorio.
+- 2026-12-28 · M1 (`desplegar` no despliega el commit comprobado, sino el `HEAD` de `main` al avisar a Easypanel) y M2 (`merged_by.type` `User` no prueba que una persona pulsara «fusionar») son huecos del modelo: se deciden con el webmaster, en un ADR, antes de T035 y T040.
+- 2026-12-29 · N1 a N3 de la revisión de la PR #73, resueltos en la misma PR a petición del webmaster: `BEFORE_SHA` de 40 ceros falla (código 1); si la API aún no asocia la fusión a su PR, 3 intentos con 10 s de espera y después código 2 («se puede volver a ejecutar el trabajo»); toda orden git del control con `--no-replace-objects` y `GIT_NO_REPLACE_OBJECTS=1`.
 
 ## Hecho
 - Inventario de la petición de la comisión.
@@ -190,7 +196,9 @@ al integrar en main, solo por Actions.
 - 2026-12-27 · 001-T031 y T032: control de los commits de la app del panel; «comprobar» falla en un push a `main` si un commit de la app cambia algo fuera de `content/` y `.pages.yml`; sin `PANEL_APP_AUTOR` no revisa nada (PR #71, sin integrar).
 - 2026-12-27 · #71 integrada el 2026-12-27. En `main`, el aviso a Easypanel falló una vez por no poder conectar y salió en verde al repetirlo. Los hallazgos de su revisión (P1 a P5, y P6 del webmaster) están en «Para la fase 7» de `specs/001-reto-octubre/tasks.md`.
 - 2026-12-27 · #72 (ADR 0022 aceptado, opción 1 con D1 a D10) integrada el 2026-12-27; `main` en verde.
-- 2026-12-27 · 001-T055 y T056: control endurecido de los commits de la app en `.github/workflows/check-panel-commits.mjs` (ADR 0022, D1 a D9): cadena de primeros padres desde la base de confianza `.github/workflows/panel-commits-base.txt`, commits directos solo en `content/` con modo 100644, fusiones solo de PR integradas por una persona; activo siempre, sin `PANEL_APP_AUTOR`. Se programa antes del ensayo T058 (enmienda de T056). PR del grupo, sin integrar.
+- 2026-12-27 · 001-T055 y T056: control endurecido de los commits de la app en `.github/workflows/check-panel-commits.mjs` (ADR 0022, D1 a D9): cadena de primeros padres desde la base de confianza `.github/workflows/panel-commits-base.txt`, commits directos solo en `content/` con modo 100644, fusiones solo de PR integradas por una persona; activo siempre, sin `PANEL_APP_AUTOR`. Se programa antes del ensayo T058 (enmienda de T056).
+- 2026-12-29 · #73 (001-T055 y T056, con B1 y N1 a N3 de su revisión) integrada el 2026-12-29 (`7658db9`); `main` en verde (Comprobar y desplegar).
+- 2026-12-29 · ADR 0023 propuesto (M1 y M2 de la revisión de la PR #73) y 001-T057 hecha (decisiones del ADR 0022 en el ADR 0005, el contrato del panel, R11, el plan y T031 a T039; N6), en la rama `docs/adr-0023-despliegue-y-fusiones` (PR sin integrar).
 - 2026-12-27 · ADR 0022 propuesto (control de los commits de la app: endurecerlo antes de activarlo, P1 a P7) y tareas en borrador T055 a T059, pendientes de su decisión (rama `docs/endurecer-control-commits`, sin integrar).
 
 
@@ -224,18 +232,20 @@ al integrar en main, solo por Actions.
 - T050: estreno.
 
 ## Próximo paso
-Actualizado 2026-12-27:
-1. 001-T048 hecha (2026-12-27).
-2. 001-T055 + T056 hechas (PR del grupo, pendiente de integrar). Después: T057
-   (documentación del ADR 0022) y el ensayo (T029, T058 pasos 1 a 5 tras integrar T056)
-   antes de T035. Hasta que T055 a T059 estén hechas no se hacen 001-T035 ni T040.
-3. Pedir a la comisión el reto de enero, con el que se estrena la web, con sus materiales
-   (diciembre no tiene reto).
-4. Dominio (DECIDIR-4).
+Actualizado 2026-12-29:
+1. Aceptar o cambiar el ADR 0023 (propuesto: desplegar exactamente el commit comprobado, M1,
+   y que una fusión sea de verdad de una persona, M2). Sus tareas no se añaden a `tasks.md`
+   hasta que se acepte.
+2. Después, el ensayo: T029 y T058 (pasos 1 a 5; T056 ya está integrada), con las pruebas
+   en Easypanel que pida el ADR 0023. Hasta que T055 a T059 estén hechas no se hacen
+   001-T035 ni T040.
+3. En paralelo: pedir a la comisión el reto de enero, con el que se estrena la web, con sus
+   materiales (diciembre no tiene reto). Si llega, el estreno va antes que el ADR 0023.
+4. En paralelo: dominio (DECIDIR-4).
 5. Estreno: 002-T031 (DECIDIR-4 resuelto, `en_revision` a false) y 001-T050.
 6. Después del estreno: 002-T024 (un compañero que no ha escrito la guía la prueba).
 7. Para el panel (001-T040), no para el estreno: 002-T012, T028, T029, 001-T024, H2 y DPD.
-8. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo, con T058 pasos 1 a 4), T053 (proyecto del panel), T055 a T059 (ADR 0022) y T036 a T041.
+8. Después del estreno, el panel con las tareas replanificadas para Pages CMS 3.8.1 (PR #68; ADR 0021 aceptada el 2026-12-25): 001-T025 + T027 hechas (PR #69) y sus hallazgos en 001-T054 (PR #70); comprobar de nuevo la última 3.x estable y después T028 y T029, T030 (ensayo, con T058), T053 (proyecto del panel), T058 y T059 (ADR 0022; T055 a T057 hechas), las tareas del ADR 0023 si se acepta, y T036 a T041.
 
 Pendiente de terceros: DECIDIR-4 (dominio; bloquea centro.web), reto del mes del estreno
 (comisión) y 002-T018 (DPD; solo para el panel).
