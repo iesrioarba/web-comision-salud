@@ -96,6 +96,11 @@ Quien actualiza los contenidos cada mes es profesorado sin conocimientos de prog
    y hace los commits convencionales, el push y la PR. El webmaster integra. Commits
    convencionales: `tipo: descripción en español`
    (`feat`, `fix`, `docs`, `test`, `chore`, `refactor`, `style`, `ci`).
+   El webmaster integra siempre por consola con
+   `gh pr merge <n> --merge --match-head-commit <SHA>`, donde `<SHA>` es el último commit que se
+   revisó (el del informe del grupo o del visto bueno). Si GitHub la rechaza porque la rama ha
+   cambiado, no se reintenta con el SHA nuevo: se mira el diff nuevo y se vuelve a revisar. No se
+   integra desde la web de GitHub (ADR 0023, medida 3).
 6. Marca la tarea en `tasks.md`. `ESTADO.md` se actualiza al cerrar la sesión (ver «Flujo de un grupo»).
 7. Nunca hagas `git push --force`, no borres ramas remotas ni reescribas historia publicada.
    Las ramas `ensayo/…` son de usar y tirar: se borran al terminar el ensayo.

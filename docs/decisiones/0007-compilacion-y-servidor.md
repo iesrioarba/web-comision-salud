@@ -128,3 +128,18 @@ Se añaden estos ajustes a la configuración de nginx y a la imagen:
   se publica la carpeta generada, y no la página de bienvenida de nginx.
 - Se quita `listen [::]:80`: si el kernel del servidor tiene IPv6 desactivado, nginx no
   arrancaría.
+
+## Actualización 2026-12-29: compilar en Actions y publicar en GHCR (ADR 0023)
+- Se elige la salida prevista en «Alternativas consideradas» (ADR 0023, aceptado el
+  2026-12-29, hallazgo M1 de la PR #73): la imagen se construye una vez en Actions (trabajo
+  `imagen`), «comprobar» prueba **esa** imagen, y `publicar` la sube a
+  `ghcr.io/iesrioarba/web-comision-salud` (paquete público, sin herencia de permisos) con
+  `sha-<SHA>` y `produccion`. Easypanel la descarga en vez de compilarla. El `Dockerfile` no
+  cambia (como mucho, un `LABEL`): sigue siendo la segunda validación.
+- **Hasta que se haga 001-T065, Easypanel sigue compilando desde GitHub** con este
+  `Dockerfile`, como dice la decisión original. Mientras tanto siguen valiendo «El VPS necesita
+  acceso a npm durante la compilación» y lo demás de «Consecuencias».
+- Después de T065: el VPS ya no compila ni necesita npm para la web. Acción nueva:
+  `actions/download-artifact`, que se fija por SHA y se registra en una actualización de este
+  ADR en 001-T062, tras leer sus notas de versión. La vuelta atrás es volver a la fuente GitHub
+  (ADR 0023, «Vuelta atrás del cambio»).

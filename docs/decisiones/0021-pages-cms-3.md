@@ -86,6 +86,13 @@ GitHub token»; la «Build Path» puede apuntar a una subcarpeta; tiene almacena
 6. **Acceso**: GitHub solo para quien administra (webmaster); la comisión entra con código
    por correo (plugin SMTP, cuenta del centro de 001-T028, ADR 0009). Sin acceso con Google
    (no se definen `GOOGLE_CLIENT_ID` ni `GOOGLE_CLIENT_SECRET`) y sin Resend.
+   Enmienda 2026-12-29 (ADR 0023, medida 2a, aceptada): el webmaster administra con correo
+   (`ADMIN_EMAILS`) y entra con GitHub **solo para dar de alta** personas, porque Pages CMS
+   3.8.1 lo exige para invitar (`requireManager`, H21 del ADR 0023). Al terminar, retira la
+   autorización de la app **en GitHub** (Settings → Applications → Authorized GitHub Apps →
+   Revoke); cerrar la sesión del panel no basta. Las bajas se hacen sin GitHub («Sign-in access»
+   y revocar sesiones). Mientras dura un alta el token existe; ese rato solo lo cubre la
+   medida 1 del ADR 0023. Se comprueba en 001-T030 y T058 (paso 6c).
 7. **Variables en Easypanel** (nunca en el repositorio): `BETTER_AUTH_URL`,
    `BETTER_AUTH_SECRET`, `CRYPTO_KEY`, `DATABASE_URL`, `GITHUB_APP_NAME`,
    `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_ID`,

@@ -1,13 +1,15 @@
 # 0023 · Desplegar exactamente lo comprobado y que una fusión sea de verdad de una persona
 
 - Fecha: 2026-12-29
-- Estado: **propuesto**. Redactado por el subagente `planificador` por encargo explícito del
-  webmaster. Nada está decidido hasta su visto bueno.
+- Estado: **aceptado el 2026-12-29 por el webmaster**: las cinco decisiones del «Resumen para
+  decidir» con su opción recomendada y los «Detalles que se aceptan en bloque», con una
+  corrección del mentor al aceptar (**B1**, en «Diseño de la opción 1»). Redactado por el
+  subagente `planificador` por encargo explícito del webmaster.
 - Origen: hallazgos M1 y M2 de la revisión de la PR #73 (`specs/001-reto-octubre/tasks.md`,
   «Para la fase 7 (revisión de la PR #73 …)»). Deben decidirse antes de 001-T035 y 001-T040.
-- Si se acepta, se enmendarán (no en esta PR): ADR 0001 (qué descarga el aviso), ADR 0007 (dónde
-  se compila), ADR 0021 (decisión 6), D3 del ADR 0022, `tasks.md` (T024, T040, T058, T059) y
-  AGENTS.md (ver «Consecuencias»).
+- Enmendados al aceptarlo (2026-12-29, en la misma PR #74): ADR 0001 (qué descarga el aviso),
+  ADR 0007 (dónde se compila), ADR 0021 (decisión 6), D3 del ADR 0022 (condicionada a T058
+  paso 6), `tasks.md` (T060 a T069; T024, T030, T040, T058 y T059) y AGENTS.md (medida 3).
 
 ## Resumen para decidir
 
@@ -219,7 +221,8 @@ con `gh api`, y documentación):
    = `GITHUB_SHA`. Sin `npm` en el ejecutor (Docker hace dentro lo mismo que hoy en el VPS).
    `docker save` como artefacto (`actions/upload-artifact`, ya fijada en el ADR 0007; 1 día) y el
    identificador de la imagen como salida.
-2. **`comprobar`** (`needs: imagen`; sin `packages`): `docker load`, comprueba el identificador, y
+2. **`comprobar`** (`needs: imagen`, `if: always()`; sin `packages`): su primer paso falla si
+   `needs.imagen.result` no es `success` (B1, abajo); después `docker load`, comprueba el identificador, y
    `comprobar:cabeceras` prueba **esa** imagen con `HEADERS_IMAGE` (en local, sin la variable,
    construye como hoy). Recomendado: comparar `/usr/share/nginx/html` de la imagen con el `_site/`
    probado por Playwright, axe y Lighthouse, si la compilación es determinista.
@@ -229,6 +232,15 @@ con `gh api`, y documentación):
    `docker login ghcr.io --password-stdin` con el `GITHUB_TOKEN` (sin acciones de terceros),
    empuja `sha-<SHA>`, mueve `produccion` y `docker logout`.
 4. **`desplegar`** (`needs: publicar`; como hoy).
+
+**B1 (cambio del mentor al aceptar, 2026-12-29).** Si `imagen` falla, un trabajo con
+`needs: imagen` se **omite**, y una comprobación obligatoria omitida puede no bloquear la fusión
+(«Handling skipped but required checks»,
+<https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks>,
+fuente aportada por el mentor). Por eso «comprobar» lleva `if: always()` y su **primer paso
+falla** si `needs.imagen.result` no es `success`: con la imagen rota, «comprobar» sale en
+**rojo**, no omitido. `publicar` y `desplegar` **no** usan `always()`: si algo anterior falla o se
+omite, ellos se omiten y no se publica ni se despliega nada.
 
 Solo `publicar` mueve `produccion`, solo tras «comprobar» (control del panel incluido) sobre ese
 SHA, y empuja el artefacto probado. Si otra ejecución mueve `produccion` entre el aviso y la
@@ -403,7 +415,7 @@ en la PR y en `main`.
   comprobación de T063).
 - «comprobar» hace una llamada más a la API por fusión (medida 1): si cae, no se despliega.
 - Cada alta en el panel pide al webmaster entrar con GitHub y retirar después la autorización.
-- Enmiendas al aceptar (las redacta la sesión principal): ADR 0001 (el aviso descarga
+- Enmiendas al aceptar (hechas el 2026-12-29 en la PR #74 por la sesión principal): ADR 0001 (el aviso descarga
   `produccion`); ADR 0007 (se elige compilar en Actions y publicar en GHCR; desaparece «El VPS
   necesita acceso a npm»); ADR 0021 (decisión 6, si se elige 2a); ADR 0022 (D3 con la medida 1);
   `tasks.md` (T024 sustituida; T040 depende de T064, T065 y, si se hacen, T067 y T068; T058 con
@@ -412,7 +424,7 @@ en la PR y en `main`.
 
 ## Tareas propuestas
 
-No se añaden a `tasks.md` hasta aceptar el ADR. Desde la siguiente libre (la última es T059).
+Añadidas a `specs/001-reto-octubre/tasks.md` el 2026-12-29, al aceptar el ADR (con B1 en T061 y T062); allí manda el texto de cada tarea. Desde la siguiente libre (la última era T059).
 Pruebas en rojo antes de implementar.
 
 **Parte A**
@@ -423,7 +435,9 @@ Pruebas en rojo antes de implementar.
 - **T061** Pruebas en rojo: `tests/unit/workflow-permissions.test.js` (lee `despliegue.yml` con
   `yaml`: cuatro trabajos; `packages: write` solo en `publicar`; su `if` de `push` a `main` y sus
   `needs`; `desplegar` con `needs: publicar` y `permissions: {}`; `comprobar` con `needs:
-  imagen`); en `tests/unit/check-headers.test.js`, construir o usar `HEADERS_IMAGE`;
+  imagen`, `if: always()` y un primer paso que falla si `needs.imagen.result` no es `success`
+  (B1: la prueba falla si se quita cualquiera de las dos cosas); ni `publicar` ni `desplegar`
+  usan `always()`); en `tests/unit/check-headers.test.js`, construir o usar `HEADERS_IMAGE`;
   `tests/unit/publish-guard.test.js` para `.github/workflows/check-publish.mjs` (solo `node:`:
   publicar o no según SHA y cabeza de `main`, entrada mal formada → no; comparar identificadores).
   · Rama: `tarea/001-T061-imagen-en-ghcr` (primer commit) · Depende de: aceptación y T060. ·
@@ -434,7 +448,9 @@ Pruebas en rojo antes de implementar.
   `_site/` si procede; `actions/download-artifact` fijada por SHA con notas leídas (actualización
   del ADR 0007); línea de AGENTS.md. · Rama: la de T061 · Depende de: T061. · Hecho cuando:
   pruebas y `npm run comprobar` en verde; la PR en verde (corren `imagen` y `comprobar`, no
-  `publicar`); el registro de `comprobar:cabeceras` dice que usa la imagen del artefacto. ·
+  `publicar`); el registro de `comprobar:cabeceras` dice que usa la imagen del artefacto; B1
+  demostrado en una PR de ensayo (rama `ensayo/…`, se cierra sin integrar y se borra) con el
+  `Dockerfile` roto: `imagen` en rojo y «comprobar» en **rojo**, no omitido. ·
   Revisión: `revisor` (toca `.github/workflows/`, `scripts/`, `Dockerfile`). Al integrar,
   Easypanel sigue en GitHub: producción no cambia.
 - **T063** [MANUAL · webmaster] Tras la primera publicación en `main`: quitar herencia, escritura
@@ -474,8 +490,11 @@ Pruebas en rojo antes de implementar.
   hace falta). · Depende de: T067. · Hecho cuando: pruebas y `npm run comprobar` en verde y, tras
   integrar, «comprobar» en verde en `main` sobre su propia fusión (primera prueba real de H15). ·
   Revisión: `revisor`.
-- **T069** Documentación (sesión principal, PR aparte): medida 3 en AGENTS.md; medida 2a en la
-  guía de mantenimiento y en el ADR 0021; nota del panel. · Depende de: aceptación.
+- **T069** Documentación (sesión principal, PR aparte): guía de mantenimiento del panel
+  `docs/guia-mantenimiento-panel.md` (altas y bajas con la medida 2a, procedimiento de incidente
+  del ADR 0022 y redesplegar el panel solo con `main` en verde) y las notas que falten. · Depende
+  de: aceptación. (Enmienda 2026-12-29, al aceptar: la medida 3 ya está en AGENTS.md y la
+  enmienda del ADR 0021 ya está hecha, en la PR #74.)
 
 **Orden y bloqueos**
 
