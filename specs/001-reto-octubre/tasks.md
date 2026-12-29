@@ -556,6 +556,7 @@ de las comprobaciones a mano (T047).
     6. Borrar el servicio de ensayo y la rama remota `ensayo/h16` (excepción M2).
   - **Hecho cuando**: el resultado está anotado como «Actualización» en el ADR 0007 (lo redacta la sesión principal).
   - **Comprobación**: captura o descripción de lo que sirvió el servicio tras el fallo. Si NO conserva la versión anterior: PARAR; se pasa a compilar en Actions y publicar la imagen en GitHub Container Registry con un ADR nuevo (ADR 0007, «Consecuencias»), y hay que replanificar T023.
+  - **Enmienda 2026-12-29 (ADR 0023, aceptado)**: T024 queda sustituida por T064. Con la imagen compilada en Actions (T062) un fallo de compilación ya no llega al VPS, así que sobran los pasos 3 y 4; lo que sigue haciendo falta (el contenedor anterior sigue sirviendo si falla la descarga o el arranque, si el aviso vuelve a descargar `produccion`, si cambia la URL del aviso, y el paso 5) pasa a T064. T024 se da por hecha cuando lo esté T064.
 
 ---
 
@@ -654,6 +655,7 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Sin confirmar desde 001-T027 (2026-12-26, PR #69)**: (a) carpeta por reto en `archivo`: en 3.8.1 `options.path` es una ruta fija («Folder to open first», <https://pagescms.org/docs/configuration/fields/file/>) sin variables documentadas, así que `.pages.yml` no la pone y el selector abre `content/materiales`; comprobar si admite variables y, si no, cómo se ordenan los materiales por reto. (b) Objetos vacíos de `tutoria` y `familia`: en el panel son `required: true` como en el esquema (que exige las claves aunque todos sus campos sean opcionales), y en 3.8.1 `required: true` en un objeto significa que no puede quedar vacío; comprobar si se puede guardar un reto con la tutoría o la familia sin rellenar y qué escribe en el fichero (`{}`, ausente o con claves vacías), y que el validador lo acepte. Según el código de 3.8.1, `familia` vacía se guardaría sin la clave (hallazgo N4 de la revisión de la PR #69, «Para la fase 7»).
   - **Hecho cuando**: cada punto de los pasos 4 y 5 tiene resultado escrito, con la lista final de permisos necesarios (lo redacta la sesión principal como «Actualización» del ADR 0005, y en ESTADO.md); y existe la tabla de fallos de accesibilidad del paso 7, que alimenta una PR de la 002 (002-T029: declaración y `panel_comprobado`).
   - **Comprobación**: lista de resultados con «sí/no» y observaciones, incluida la lista de permisos con los que funciona; ningún secreto en ella.
+  - **Enmienda 2026-12-29 (ADR 0023, medida 2a)**: añadir al ensayo: tras dar un alta con la cuenta de GitHub del webmaster, retirar la autorización de la app en GitHub (Settings → Applications → Authorized GitHub Apps → Revoke) y comprobar que la persona invitada sigue entrando por correo y guardando; y que una baja con «Sign-in access» y revocar sus sesiones impide volver a entrar. Si alguna falla, PARAR: la medida 2a no vale y decide el webmaster. Resultado en ESTADO.md.
 
 - [ ] T053 [US3] Crear el proyecto de Pages CMS 3.8.1 en `panel/` para que Easypanel lo construya (enmienda 2026-12-25 (Pages CMS 3.x); ADR 0021)
   - **Rama**: `tarea/001-T053-proyecto-panel` · **Depende de**: T030 (que el contenedor funcione) y el visto bueno del webmaster al ADR 0021 (si elige otra ubicación que `panel/`, esta tarea se reescribe; visto bueno dado el 2026-12-25 con la opción A, `panel/`)
@@ -696,11 +698,15 @@ actualización del 2026-12-25; ADR 0021, aceptada el 2026-12-25). Nueva tarea T0
   - **Hecho cuando**: las pruebas de T031 pasan y el paso está en el flujo.
   - **Comprobación**: `node --test tests/unit/panel-commits.test.js` en verde; PR del grupo en verde.
   - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (control de commits de la app y `.github/workflows/`).
+  - **Enmienda 2026-12-29 (001-T057, ADR 0022)**: T031 y T032 quedan sustituidas por T055 y T056 (PR #73): `.pages.yml` ya no es ruta admitida (D4), el control no reconoce la app por el autor ni usa `PANEL_APP_AUTOR` (D3, D9) y `scripts/check-panel-commits.js` ya no existe (D1).
 
 **Endurecer el control de los commits de la app (ADR 0022, aceptado el 2026-12-27: opción de
 conjunto 1, D1 a D10)**. Orden: T058 (pasos 1 a 4, ensayo) antes de T056; T055 y T056 en una
 rama; T057 en paralelo; T058 paso 5 tras integrar T056; T059 antes de T040. T035 y T040 no se
 hacen hasta que T055 a T059 estén hechas.
+Enmienda 2026-12-29 (001-T057, N6 de la revisión de la PR #73): este orden cambió con la
+enmienda de T056 del 2026-12-27. T055 y T056 se hicieron antes de T058 (integradas en la PR
+#73); T058 (pasos 1 a 5) va después, y siempre antes de T035 y T040.
 
 - [x] T055 [US3] Escribir las pruebas del control endurecido en `tests/unit/panel-commits.test.js` (en rojo)
   - **Rama**: `tarea/001-T055-endurecer-control-commits` (grupo T055 + T056; primer commit) · **Depende de**: ADR 0022 aceptado, T032
@@ -727,12 +733,13 @@ hacen hasta que T055 a T059 estén hechas.
   - **Comprobación**: `node --test tests/unit/panel-commits.test.js` en verde; `npm run comprobar` con código 0; `grep -n 'check-panel-commits' .github/workflows/despliegue.yml` solo muestra la ruta de `.github/workflows/`; `git ls-files scripts/check-panel-commits.js` sin salida; pruebas de mutación a mano (decisión del 2026-12-02), sin integrar: quitar la comprobación de padres, la de modos, la de `forced` y la de la base, y ver que cada una hace fallar alguna prueba; PR en verde.
   - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (control de commits de la app, permisos del flujo y `.github/workflows/`).
 
-- [ ] T057 [P] [US3] Llevar las decisiones del ADR 0022 a la documentación: `docs/decisiones/0005-panel-de-edicion-pages-cms.md`, `specs/001-reto-octubre/contracts/panel-pages-cms.md`, `specs/001-reto-octubre/research.md` (R11) y `specs/001-reto-octubre/tasks.md` (T034, T038, T039)
+- [x] T057 [P] [US3] Llevar las decisiones del ADR 0022 a la documentación: `docs/decisiones/0005-panel-de-edicion-pages-cms.md`, `specs/001-reto-octubre/contracts/panel-pages-cms.md`, `specs/001-reto-octubre/research.md` (R11) y `specs/001-reto-octubre/tasks.md` (T034, T038, T039)
   - **Rama**: `docs/001-T057-adr-0022` · **Depende de**: ADR 0022 aceptado
   - **Objetivo**: enmienda fechada (sin borrar el texto anterior, como las enmiendas del 2026-12-25) en: ADR 0005, «Controles sobre la GitHub App»: rutas admitidas solo `content/` (D4), el control clasifica por forma (D3) y dos rulesets (D7); contrato del panel, «Comprobación» y R11 de `research.md`: lo mismo; T034: el aviso a la comisión se decide por «commit directo de contenido» y distingue «la web está en pausa por un fallo anterior» (consecuencias del ADR 0022); T038: remite a T059; T039: no cambia para la comisión; el procedimiento de incidente (pausar el panel, rotar la clave, revertir y mover la base) va en el documento para quien mantiene la web que decida el webmaster.
   - **Hecho antes (2026-12-27, al aceptar el ADR 0022, PR #72)**: las enmiendas del ADR 0005 («Controles sobre la GitHub App»: D3, D4 y D10; permisos: D10) y la de la regla 9 del contrato del panel (D3 y D4). T057 añade lo que falta: D7 en el ADR 0005, el resto del contrato, R11, T034, T038 y T039.
   - **Hecho cuando**: ningún documento de `specs/` ni de `docs/decisiones/` dice ya que `.pages.yml` es ruta admitida para la app sin una enmienda que lo corrija, y T034 y T038 remiten al ADR 0022.
   - **Comprobación**: `grep -rn 'pages.yml' specs/001-reto-octubre docs/decisiones/0005-panel-de-edicion-pages-cms.md` y revisar que cada frase que admite `.pages.yml` en los commits de la app va seguida de su enmienda; revisión del webmaster en la PR.
+  - **Hecho (2026-12-29)**: en la rama `docs/adr-0023-despliegue-y-fusiones` (PR del ADR 0023, no en `docs/001-T057-adr-0022`), con enmiendas fechadas: ADR 0005 (D7, en «Protección de `main`» y en «Controles sobre la GitHub App»), contrato del panel («Comprobación»), R11 de `research.md`, `plan.md` (principio VII, flujo y FR-015: también decían `.pages.yml`), T031 y T032 (sustituidas por T055 y T056), T034, T038, T039 y N6 (párrafo de orden antes de T055 y línea de US3 en «Dependencias»). El procedimiento de incidente sigue sin documento: se propone uno en la descripción de la PR.
 
 - [ ] T058 [US3] [MANUAL · webmaster] Ensayar las barreras de GitHub con la app de ensayo de T029 (sin ficheros del repositorio)
   - **Rama**: `ensayo/panel` (la de T030; se borra al acabar, excepción M2) · **Depende de**: T029; se puede hacer en la misma sesión que T030. El paso 5 depende además de T056 integrada (el control endurecido activo en `main`).
@@ -744,12 +751,82 @@ hacen hasta que T055 a T059 estén hechas.
     5. D3 (tras integrar T056): el webmaster abre una PR inofensiva hacia `main` (por ejemplo, una línea en un documento de `docs/`) y espera a que «comprobar» salga en verde en la PR. Con el token de la app de ensayo, fusionarla con `PUT /repos/{owner}/{repo}/pulls/{pull_number}/merge` y `merge_method: merge`. Esperado: la fusión se acepta (G11: basta Contents) y `gh api repos/{owner}/{repo}/pulls/{pull_number} --jq .merged_by.type` no es `User` (se espera `Bot`); después, «comprobar» FALLA en `main` en ese push, dice que la fusión no la hizo una persona, y `desplegar` no corre. Si el ruleset no deja fusionar a la app de ensayo, se anota el mensaje y el paso se da por bueno solo con las pruebas de T055. Al acabar, el procedimiento de incidente del ADR 0022: PR del webmaster que mueve la base de confianza por delante de esa fusión (tras revisar que la PR fusionada es la inofensiva) y `main` en verde.
   - **Hecho cuando**: los cinco pasos tienen resultado escrito y `main` vuelve a estar en verde tras el paso 5.
   - **Comprobación**: tabla «paso, esperado, obtenido» en ESTADO.md (la redacta la sesión principal), sin secretos. Si el paso 1 se acepta, T056 PARA (ver su «Depende de»). Si en el paso 4 la PR se abre, o en el paso 5 `merged_by.type` es `User` o «comprobar» pasa en `main`, PARAR y avisar al webmaster: D10 o D3 no se cumplen.
+  - **Enmienda 2026-12-29 (ADR 0023, medida 1, hueco de T058)**: paso 6, con T030 o justo después: activar el «device flow» en la app de ensayo, generar en el Mac un token de **usuario** del webmaster (no se escribe en ningún fichero ni mensaje) y fusionar con él una PR inofensiva hacia `main` (`--match-head-commit`, «merge»); después `gh api repos/{owner}/{repo}/issues/{n}/events --paginate --jq '.[] | select(.event=="merged")'`. Esperado: `performed_via_github_app` **no `null`**. (6b) Con ese token, intentar fusionar una PR sin «comprobar» en verde: ¿vale la excepción de la app para su token de usuario? (6c) «Revoke» en GitHub y comprobar que `gh api user` con ese token da 401. Si la fusión entró en `main`, procedimiento de incidente del ADR 0022 (mover la base). **Hecho cuando** pasa a incluir el paso 6. Si sale `null`, se cancelan T067 y T068 y se avisa al webmaster (ADR 0023, «Si sale `null`»).
 
 - [ ] T059 [US3] [MANUAL · webmaster] Configurar dos rulesets sobre `main` (sustituye los pasos de T038: decisión D7 del ADR 0022; sin ficheros del repositorio)
   - **Rama**: no aplica · **Depende de**: T036 (la app definitiva), T056 integrada
   - **Pasos**: (1) ruleset «main: historia» sobre `main`, con «Restrict deletions» y «Block force pushes», SIN ninguna excepción; (2) ruleset «main: integración» sobre `main`, con «Require a pull request before merging» y tipo de fusión «merge», «Require status checks to pass» con «comprobar» (fuente: GitHub Actions) y la app de T036 como excepción «Always». Si el ruleset actual de `main` ya tiene alguna de estas reglas, se reparte entre los dos sin dejar ningún momento `main` sin la prohibición del force push.
   - **Hecho cuando**: los dos rulesets están activos así.
   - **Comprobación** (solo lectura): `gh api repos/iesrioarba/web-comision-salud/rulesets` lista los dos; `gh api repos/iesrioarba/web-comision-salud/rules/branches/main` muestra juntas las reglas de borrado, force push, PR (con el tipo de fusión) y comprobaciones obligatorias (en la API se esperan `deletion`, `non_fast_forward`, `pull_request` y `required_status_checks`; nombres sin confirmar en la documentación); en la página de cada ruleset, la lista de excepciones del primero está vacía. El guardado real desde el panel se ve en T041.
+  - **Enmienda 2026-12-29 (ADR 0023, detalles aceptados)**: en «main: integración» ninguna persona figura como excepción: solo la app de T036. La comprobación lo verifica en la página del ruleset.
+
+**ADR 0023 (aceptado el 2026-12-29): desplegar exactamente lo comprobado y que una fusión sea
+de verdad de una persona.** Orden: T060 primero; T061 → T062 → T063 → T064 → T065; T058 paso 6 →
+T067 → T068 (se cancelan si el paso 6 da `null`); T066 tras T060; T069 en cualquier momento.
+Bloquean T035 y T040: T065, T066, T069 y, si no se cancela, T068. El estreno (T050) va antes si
+llega el contenido de enero; T061 y T062 no en la misma semana que el estreno.
+
+- [ ] T060 [US3] [MANUAL · webmaster] Reunir los datos previos del ADR 0023 (sin ficheros del repositorio)
+  - **Rama**: no aplica · **Depende de**: ADR 0023 aceptado
+  - **Pasos**: anotar (1) la arquitectura del VPS (x64 o arm64); (2) los ajustes de paquetes de la organización («Package Creation» y «Default Package Settings», H3 del ADR 0023); (3) el ajuste de aprobación de ejecuciones desde forks del repositorio (H11 del ADR 0023); (4) las excepciones del ruleset actual de `main`.
+  - **Hecho cuando**: los cuatro datos están en ESTADO.md, sin secretos.
+  - **Comprobación**: lectura en la interfaz de GitHub y de Easypanel o pregunta a quienes gestionan el VPS.
+
+- [ ] T061 [US3] Escribir las pruebas del flujo con imagen en GHCR (en rojo)
+  - **Rama**: `tarea/001-T061-imagen-en-ghcr` (grupo T061 + T062; primer commit) · **Depende de**: ADR 0023 aceptado, T060 (arquitectura)
+  - **Casos**: `tests/unit/workflow-permissions.test.js` lee `.github/workflows/despliegue.yml` con `yaml`: cuatro trabajos (`imagen`, `comprobar`, `publicar`, `desplegar`); `packages: write` solo en `publicar`; `publicar` con su `if` de `push` a `main` y `needs: [imagen, comprobar]`; `desplegar` con `needs: publicar` y `permissions: {}`; `comprobar` con `needs: imagen`, `if: always()` y un primer paso que falla si `needs.imagen.result` no es `success` (B1: la prueba falla si se quita cualquiera de las dos cosas); `publicar` y `desplegar` no usan `always()`. En `tests/unit/check-headers.test.js`: con `HEADERS_IMAGE` se usa esa imagen y sin ella se construye como hoy. `tests/unit/publish-guard.test.js` para `.github/workflows/check-publish.mjs` (solo módulos `node:`): mover `produccion` solo si `GITHUB_SHA` es la cabeza de `main`; entrada mal formada → no; comparación de identificadores de imagen.
+  - **Hecho cuando**: las pruebas existen y fallan con `AssertionError` o por módulo inexistente.
+  - **Comprobación**: `node --test` de los tres ficheros, salida guardada; con un doble vacío, todos los fallos son `AssertionError` (decisión del 2026-11-26).
+
+- [ ] T062 [US3] Implementar los trabajos `imagen` y `publicar` en `.github/workflows/despliegue.yml`
+  - **Rama**: `tarea/001-T061-imagen-en-ghcr` (grupo T061 + T062; después del primer commit) · **Depende de**: T061
+  - **Objetivo**: diseño de la opción 1 del ADR 0023, con B1: trabajos de `despliegue.yml`; `HEADERS_IMAGE` en `scripts/check-headers.js`; `.github/workflows/check-publish.mjs`; `LABEL org.opencontainers.image.source` (en el `Dockerfile` o con `--label`); comparación del `_site/` de la imagen con el probado si la compilación es determinista; `actions/download-artifact` fijada por SHA, con sus notas de versión leídas (actualización del ADR 0007); línea en AGENTS.md («Comprobaciones»: `HEADERS_IMAGE`; «Flujo de un grupo», punto 9: `publicar`).
+  - **Hecho cuando**: las pruebas de T061 y `npm run comprobar` en verde; la PR en verde (corren `imagen` y `comprobar`, no `publicar`); el registro de `comprobar:cabeceras` dice que usa la imagen del artefacto; B1 demostrado en una PR de ensayo (rama `ensayo/…`, se cierra sin integrar y se borra) con el `Dockerfile` roto: `imagen` en rojo y «comprobar» en **rojo**, no omitido. Al integrar, Easypanel sigue con la fuente GitHub: producción no cambia.
+  - **Comprobación**: salidas reales en el informe del grupo; pruebas de mutación a mano: quitar `if: always()` o el primer paso de «comprobar» hace fallar T061.
+  - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR (`.github/workflows/`, `scripts/`, `Dockerfile`, permisos).
+
+- [ ] T063 [US3] [MANUAL · webmaster] Ajustar el paquete de GHCR tras la primera publicación (sin ficheros del repositorio)
+  - **Rama**: no aplica · **Depende de**: T062 integrada y `main` en verde
+  - **Pasos**: en el paquete `web-comision-salud` de la organización: quitar la herencia de permisos del repositorio; dar escritura solo al flujo en «Manage Actions access»; admin solo para los propietarios; hacerlo **público** («Danger Zone» → «Change visibility»; no se puede deshacer). Si la organización no deja crear públicos, cambiar antes «Package Creation» (H3 del ADR 0023).
+  - **Hecho cuando**: `docker pull ghcr.io/iesrioarba/web-comision-salud:produccion` funciona sin `docker login`; `docker image inspect` y `docker history` solo muestran la base nginx, las dos configuraciones de `nginx/`, `_site/` y las dos etiquetas; ninguna persona tiene Write en el paquete.
+  - **Comprobación**: esas salidas en ESTADO.md.
+
+- [ ] T064 [US3] [MANUAL · webmaster] Ensayar en Easypanel la fuente «Docker Image» (sustituye a T024; sin ficheros del repositorio)
+  - **Rama**: no aplica · **Depende de**: T063
+  - **Pasos**: servicio `web-ensayo`, primero con fuente GitHub y luego con `ghcr.io/iesrioarba/web-comision-salud:produccion`: (c) anotar si la URL del aviso queda «igual» o «distinta» (nunca la URL); (a) tras mover `produccion`, avisar y comparar el `Last-Modified` de `/` con `curl -sI`; (b) con una etiqueta inexistente y después con una imagen que termina al arrancar, con y sin «zero-downtime», ver si el contenedor anterior sigue sirviendo; paso 5 de T024 (`https://`). Borrar el servicio al acabar.
+  - **Hecho cuando**: los resultados están en el ADR 0007 («Actualización») y en ESTADO.md.
+  - **Comprobación**: si (a) falla, PARAR (otra forma de avisar con `sha-<SHA>` o volver a la opción 2 del ADR 0023); si (b) falla, riesgo que decide el webmaster.
+
+- [ ] T065 [US3] [MANUAL · webmaster] Pasar producción a «Docker Image» con `produccion` (sin ficheros del repositorio)
+  - **Rama**: no aplica · **Depende de**: T064 con (a) bien
+  - **Pasos**: anotar antes en ESTADO.md la configuración actual (fuente GitHub, repositorio, `main`, «Build Path», «Dockerfile», Auto Deploy desactivado; sin la URL del aviso) para poder volver; cambiar la fuente; desplegar; actualizar `EASYPANEL_DEPLOY_URL` del entorno `produccion` si (c) lo pide.
+  - **Hecho cuando**: con la siguiente PR integrada, `publicar` y `desplegar` salen en verde y la web sirve el SHA nuevo.
+  - **Comprobación**: `gh run list --branch main` y `curl -sI`.
+
+- [ ] T066 [US3] [MANUAL · webmaster] Aprobar todas las ejecuciones de contribuciones externas y dejar «main: integración» sin personas como excepción (sin ficheros del repositorio)
+  - **Rama**: no aplica · **Depende de**: T060
+  - **Pasos**: en el repositorio, «Require approval for all external contributors» (H11 del ADR 0023); en el ruleset de `main` (o en «main: integración» si T059 ya está hecha), ninguna persona en la lista de excepciones.
+  - **Hecho cuando**: los dos ajustes están así.
+  - **Comprobación**: descripción de los dos ajustes en ESTADO.md.
+
+- [ ] T067 [US3] Escribir las pruebas de la medida 1 del ADR 0023 en `tests/unit/panel-commits.test.js` (en rojo)
+  - **Rama**: `tarea/001-T067-evento-merged` (grupo T067 + T068; primer commit) · **Depende de**: T058 paso 6 con `performed_via_github_app` **no** `null` (si sale `null`, se cancelan T067 y T068)
+  - **Casos**: sin evento `merged`, dos `merged`, `commit_id` distinto del merge commit, `performed_via_github_app` con una app o sin la clave → falla; evento en la segunda página → se encuentra; más páginas del máximo, 403 o 5xx → código 2. Respuesta de la API sustituida por un doble (sin red).
+  - **Hecho cuando**: las pruebas nuevas existen y fallan con `AssertionError`.
+  - **Comprobación**: `node --test tests/unit/panel-commits.test.js`, salida guardada.
+
+- [ ] T068 [US3] Implementar la medida 1 en `.github/workflows/check-panel-commits.mjs`
+  - **Rama**: `tarea/001-T067-evento-merged` (después del primer commit) · **Depende de**: T067
+  - **Objetivo**: enmienda del 2026-12-29 de D3 del ADR 0022; `issues: read` en «comprobar» solo si `pull-requests: read` no basta.
+  - **Hecho cuando**: las pruebas y `npm run comprobar` en verde y, tras integrar, «comprobar» en verde en `main` sobre su propia fusión (primera prueba real de H15 del ADR 0023).
+  - **Comprobación**: salidas en el informe del grupo; pruebas de mutación a mano (quitar la comprobación del campo hace fallar alguna prueba).
+  - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR.
+
+- [ ] T069 [US3] Escribir la guía de mantenimiento del panel en `docs/guia-mantenimiento-panel.md`
+  - **Rama**: `docs/001-T069-guia-mantenimiento-panel` · **Depende de**: ADR 0023 aceptado (los resultados de T030 y T058 se añaden cuando estén)
+  - **Objetivo**: para quien mantiene la web, no para la comisión: altas y bajas en el panel con la medida 2a del ADR 0023 (entrar con GitHub solo para dar altas y retirar después la autorización en GitHub); el procedimiento de incidente del ADR 0022 (pausar el panel, rotar la clave de la app, retirar la autorización del webmaster si la había, PR que revierte y mueve la base de confianza, integrar con `--match-head-commit`, `main` en verde, avisar a la comisión y anotarlo en ESTADO.md); redesplegar el panel solo con `main` en verde; y las notas que falten. La regla de `--match-head-commit` ya está en AGENTS.md (2026-12-29).
+  - **Hecho cuando**: la guía cubre esos puntos; `docs/guia-publicar.md` (T039) remitirá a ella para lo que no es de la comisión.
+  - **Comprobación**: revisión del webmaster en la PR.
 
 - [ ] T033 [US3] Escribir las pruebas del correo de aviso de fallos en `tests/unit/failure-email.test.js` (en rojo)
   - **Rama**: `tarea/001-T033-correo-aviso` (grupo T033 + T034; primer commit) · **Depende de**: T009 y, para cerrar la rama, T032
@@ -763,6 +840,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: las pruebas de T033 pasan y el flujo tiene el trabajo con esas condiciones.
   - **Comprobación**: `node --test tests/unit/failure-email.test.js` en verde; PR del grupo en verde (el aviso no se ejecuta en pull request); el envío real se prueba en T041 (D8).
   - **Revisión**: el webmaster revisa el diff y el subagente `revisor` revisa la PR del grupo (correo de aviso, secretos y `.github/workflows/`).
+  - **Enmienda 2026-12-29 (001-T057, consecuencias del ADR 0022)**: «el commit es de contenido hecho por la app (función de T032)» pasa a ser «el push trae un commit directo de contenido» (D3 y D9; la función la exporta ahora `.github/workflows/check-panel-commits.mjs`, T056). No se usa el autor ni `PANEL_APP_AUTOR`. El correo distingue dos casos: (a) falla el contenido que acaba de guardar la comisión: el texto de siempre («corrige el campo en el panel y vuelve a guardar; la web sigue como estaba»); (b) el control falla por un commit anterior que sigue en la cadena desde la base de confianza (D2), o por una fusión, un push forzado o la API: «la web está en pausa por un fallo anterior; avisa a quien mantiene la web», sin pedir que se vuelva a guardar (si no, la comisión recibiría un correo por guardado). Las pruebas de T033 cubren los dos textos.
 
 - [ ] T035 [US3] [MANUAL · webmaster] Crear los secretos y la variable de GitHub para el aviso de fallos y el control de commits (sin ficheros del repositorio)
   - **Rama**: no aplica · **Depende de**: T028, T030 y HUECO H3 (buzón de la comisión)
@@ -770,6 +848,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: secretos y variable existen con esos nombres.
   - **Comprobación**: la página de secretos del entorno lista los nombres (nunca los valores); prueba real en T041 (D8).
   - **Nota (2026-12-27, ADR 0022, aceptado el mismo día)**: Bloqueada hasta que T055 a T059 estén hechas. Con su decisión D3 (clasificar por forma y no por autor), `PANEL_APP_AUTOR` deja de hacer falta para el control; esta tarea se reescribe entonces (crear la variable solo si la usa T034, o quitarla).
+  - **Nota (2026-12-29, ADR 0023, aceptado)**: además, bloqueada hasta que estén hechas T065, T066, T069 y, si no se cancela, T068.
 
 - [ ] T036 [US3] [MANUAL · webmaster] Crear la GitHub App definitiva de la organización para Pages CMS con los permisos que salieron del ensayo, SIN «Workflows» ni «Pull requests» (sin ficheros del repositorio)
   - **Rama**: no aplica · **Depende de**: T030 (lista de permisos; si pidió «Administration» con escritura, antes el ADR del webmaster) y HUECO H1 (dominio del panel)
@@ -798,6 +877,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: el ruleset está activo con esa excepción.
   - **Comprobación**: un `push` directo a `main` desde una cuenta personal se rechaza; un guardado desde el panel llega a `main` (se ve en T041).
   - Enmienda 2026-12-25 (Pages CMS 3.x): en la 3.x, lo que guarda en el panel quien entra con GitHub y tiene escritura (el webmaster) sale con su cuenta, no con la app (<https://pagescms.org/docs/configuration/settings/#commit-identity>), así que el ruleset se lo rechazará en `main`. Es lo esperado: el webmaster publica por PR; la comisión, por el panel.
+  - **Enmienda 2026-12-29 (001-T057, ADR 0022, D7)**: los pasos de esta tarea los sustituye T059 (dos rulesets: uno sin force push ni borrado y sin excepciones, y otro con PR, «comprobar» y la app como excepción). T038 se da por hecha cuando lo esté T059; su comprobación se mantiene (push directo rechazado; guardado del panel en T041).
 
 - [ ] T039 [US3] Escribir la guía de mantenimiento para la comisión en `docs/guia-publicar.md`
   - **Rama**: `tarea/001-T039-guia-publicar` · **Depende de**: T027, T030 (lo que de verdad hace el panel)
@@ -805,6 +885,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: la guía cubre todos esos puntos y una persona que no programa puede seguirla.
   - **Comprobación**: revisión del `revisor` contra esta lista; prueba con una persona de la comisión en T049 (SC-003).
   - Enmienda 2026-12-25 (Pages CMS 3.x): la guía explica también cómo se entra con el código que llega por correo (no hace falta cuenta de GitHub ni de Google), que el nombre visible que pide el panel la primera vez puede ser el nombre de pila o unas iniciales y que no hace falta foto (ADR 0010; aprobado por el webmaster el 2026-12-25), que los cambios sin guardar se quedan en el navegador, y cómo dejar el panel o borrar la cuenta.
+  - Enmienda 2026-12-29 (001-T057, ADR 0022): para la comisión no cambia nada; solo se añade qué hacer si llega el correo «la web está en pausa por un fallo anterior» (T034): no volver a guardar y avisar a quien mantiene la web. El procedimiento de incidente (pausar el panel, rotar la clave de la app, PR que revierte y mueve la base de confianza, `main` en verde) NO va en esta guía: es para quien mantiene la web y va en el documento que decida el webmaster.
 
 - [ ] T040 [US3] [MANUAL · webmaster] Invitar a las personas de la comisión al panel (ADR 0010; único fichero del repositorio: `declaracion.panel_publicado` en `src/legal/datos.yml`)
   - **Rama**: `tarea/001-T040-panel-publicado` (solo para el paso 1) · **Depende de**: T024, T032, T034, T035, T037, T038, 002-T029, HUECO H5 (no se invita a nadie hasta que el control de commits, el aviso por correo y el ruleset estén activos; hallazgo M1) y la 002 integrada y desplegada con `npm run comprobar:legal -- --panel` en verde (responsable y base legal confirmados tras consultar al DPD: FR-023 y FR-024a de la 002, 002-T028) y la página `/privacidad/` publicada
@@ -814,6 +895,7 @@ hacen hasta que T055 a T059 estén hechas.
   - **Hecho cuando**: cada persona invitada ha recibido la invitación y entra.
   - **Comprobación**: antes de invitar, la salida de `npm run comprobar:legal -- --panel` y la de `npm run comprobar:legal -- --estreno` en verde con `panel_publicado: true` y `curl -s https://<dominio>/privacidad/` con el responsable visible (sin «Pendiente de confirmar» en él); después, cada persona confirma que entra; un correo no invitado no puede entrar (D9).
   - **Nota (2026-12-27, ADR 0022, aceptado el mismo día)**: Bloqueada hasta que T055 a T059 estén hechas.
+  - **Enmienda 2026-12-29 (ADR 0023, aceptado)**: en «Depende de», T024 pasa a ser T064 y T065; además depende de T066, T069 y, si no se cancelan, T067 y T068 (el estreno T050 no depende de nada de esto).
 
 - [ ] T041 [US3] Recorrer los escenarios D6 a D11 de `specs/001-reto-octubre/quickstart.md` con el panel real (comprobación manual)
   - **Rama**: no aplica · **Depende de**: T032, T034, T035, T038, T039, T040
@@ -1064,7 +1146,7 @@ antes de integrar (cierre de historia).
 - **Diseño (fase 5)**: BLOQUEADA; cuando se desbloquee, tras la rama de US2.
 - **Funcionalidad 002 (páginas legales)**: fuera de este `tasks.md` (su propio ciclo en `specs/002-paginas-legales/tasks.md`). Empieza tras T012 (pie en `base.njk`, filtros) y tras la rama T013+T014 (`common.spec.js`, `comprobar`, flujo), y antes de integrar la rama T022+T023 DEBE cumplirse su «Checkpoint (integración de la 002)» (las tres páginas legales integradas en `main`, con sus enlaces en el pie; hallazgo C2); el resto de la 002 va antes del estreno (T050).
 - **Despliegue (fase 6)**: rama T022+T023 tras la rama T013+T014, la de US2, el «Checkpoint (integración de la 002)» y la tarea manual del proxy de la 002 (002-T002) (se despliega el MVP, con `noindex` en el HTML y `X-Robots-Tag`, ADR 0016). T024, aplazada a antes de T040 (2026-12-11).
-- **US3 (fase 7)**: rama T025+T027 y T026 desde la base; T028 y T029 en cualquier momento; T030 tras T027, T028, T029 y la tarea de la 002 que crea `tests/panel/` (002-T012); ramas T031+T032 y luego T033+T034 tras T030; T035 a T039 como indica cada tarea; T040 (invitaciones) solo tras T024, T032, T034, T035, T037 y T038 (hallazgo M1) y 002-T028 y 002-T029; T041 al final. El panel en el VPS (T037 en adelante) depende de la fase 6 y, por tanto, también de la 002. (Enmienda 2026-12-25 (Pages CMS 3.x): T053 tras T030 y el visto bueno del ADR 0021; T037 tras T053.) (2026-12-27, ADR 0022 aceptado: T035 y T040 no se hacen hasta que T055 a T059 estén hechas; T058 (pasos 1 a 4) con T030, rama T055+T056 tras T058, T057 en paralelo, T058 paso 5 tras integrar T056, T059 tras T036 y T056.)
+- **US3 (fase 7)**: rama T025+T027 y T026 desde la base; T028 y T029 en cualquier momento; T030 tras T027, T028, T029 y la tarea de la 002 que crea `tests/panel/` (002-T012); ramas T031+T032 y luego T033+T034 tras T030; T035 a T039 como indica cada tarea; T040 (invitaciones) solo tras T024, T032, T034, T035, T037 y T038 (hallazgo M1) y 002-T028 y 002-T029; T041 al final. El panel en el VPS (T037 en adelante) depende de la fase 6 y, por tanto, también de la 002. (Enmienda 2026-12-25 (Pages CMS 3.x): T053 tras T030 y el visto bueno del ADR 0021; T037 tras T053.) (2026-12-27, ADR 0022 aceptado: T035 y T040 no se hacen hasta que T055 a T059 estén hechas; T058 (pasos 1 a 4) con T030, rama T055+T056 tras T058, T057 en paralelo, T058 paso 5 tras integrar T056, T059 tras T036 y T056.) (Enmienda 2026-12-29, 001-T057, N6: por la enmienda de T056 del 2026-12-27, la rama T055+T056 va antes de T058 y T058 (pasos 1 a 5) después de integrarla; T058 sigue pudiendo hacerse con T030.) (2026-12-29, ADR 0023 aceptado: T060 primero; T061 → T062 → T063 → T064 → T065; T058 paso 6 → T067 → T068; T066 tras T060; T069 cuando se quiera; T035 y T040 esperan además a T065, T066, T069 y, si no se cancela, T068.)
 - **US4 (fase 8)**: rama T042+T043+T044, tras integrar la rama de US1.
 - **US5 (fase 9)**: rama T045+T046, tras integrar la rama de US4.
 - **Cierre (fase 10)**: depende de todo lo anterior; T050 (estreno) exige además que la 002 siga publicada y al día, con la declaración actualizada con el resultado de T047 (hallazgos C1 y C2), y es el último paso.
@@ -1328,6 +1410,6 @@ Casos límite de la especificación: dato pendiente (T015, T042), material que f
   - N3 (**resuelto el 2026-12-29 en la misma PR**, a petición del webmaster: `--no-replace-objects` en toda orden git y `GIT_NO_REPLACE_OBJECTS=1`): sin `--no-replace-objects`, un `refs/replace/` local cambiaría el commit revisado (reproducido en local). Hoy `actions/checkout` no trae esas referencias. Propuesta: `GIT_NO_REPLACE_OBJECTS=1` o `--no-replace-objects` en `GIT_SAFE`.
   - N4: rutas de `content/` con caracteres bidi o invisibles (p. ej. U+202E) se admiten y `JSON.stringify` no los escapa; no inyectan órdenes `::`, pero confunden al leer el registro. Propuesta: escribir con `\uXXXX` todo lo que no sea ASCII imprimible.
   - N5: la prueba de D8 (`.mailmap`) no puede fallar de forma útil, porque el control ya no lee autores (aceptado en el ADR 0022, P3c-B).
-  - N6 (→ T057): el párrafo de orden antes de T055 y la línea de US3 de «Dependencias» siguen diciendo «T058 (pasos 1 a 4) antes de T056» y «rama T055+T056 tras T058», en contra de la enmienda de T056 del 2026-12-27.
+  - N6 (→ T057; **resuelto el 2026-12-29 en 001-T057** con dos enmiendas fechadas): el párrafo de orden antes de T055 y la línea de US3 de «Dependencias» siguen diciendo «T058 (pasos 1 a 4) antes de T056» y «rama T055+T056 tras T058», en contra de la enmienda de T056 del 2026-12-27.
   - N7 (segunda vuelta): el mensaje de una fusión rechazada es redundante («no es la de una PR integrada por una persona: … o no la integró una persona»). Propuesta: un mensaje por motivo (otra rama u otro repositorio; no la integró una persona).
   - N8 (segunda vuelta): una PR fusionada por un `Bot` a la que además le falte `base` sale con código 2 en vez de 1. Falla cerrado igual; solo cambia el código.

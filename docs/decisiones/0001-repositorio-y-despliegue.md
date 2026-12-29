@@ -47,3 +47,15 @@ quieren usar GitHub para sus propios proyectos. Se aloja en una VPS con Easypane
 - Un reintento puede llegar a Easypanel aunque el primer aviso sí hubiera llegado (la
   respuesta se pierde, la petición no). Easypanel compila el `HEAD` de `main` (ADR 0007),
   pero no está comprobado cómo trata dos avisos seguidos.
+
+## Enmienda (2026-12-29): el aviso descargará la imagen comprobada (ADR 0023)
+- Motivo: hallazgo M1 de la revisión de la PR #73. Easypanel compila el `HEAD` de `main` cuando
+  recibe el aviso, que puede no ser el commit comprobado.
+- Cambio (ADR 0023, aceptado el 2026-12-29): Actions publica en GitHub Container Registry la
+  imagen que ha probado, con la etiqueta `sha-<SHA>` y la etiqueta móvil `produccion`; Easypanel
+  pasa a la fuente «Docker Image» con `produccion` y el mismo aviso hace que la descargue. El
+  aviso sigue igual (tiempos límite y reintentos de la enmienda del 2026-12-18); el trabajo
+  `desplegar` pasa a depender de `publicar`.
+- **Hasta que se haga 001-T065, nada cambia**: Easypanel sigue compilando desde GitHub
+  (`main`) al recibir el aviso. Antes van 001-T060 a T064 (datos previos, flujo, paquete y
+  ensayo en un servicio aparte).

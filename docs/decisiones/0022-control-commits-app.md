@@ -224,6 +224,13 @@ la app. Todo commit directo se revisa como si fuera de la app, lo firme quien lo
   `pull-requests: read` en el trabajo «comprobar» (G8 y G10, permiso sin confirmar).
   (Cambio del webmaster y del mentor al aceptar el ADR, 2026-12-27: la propuesta solo pedía
   `merged_at` y `merge_commit_sha`.)
+  Enmienda 2026-12-29 (ADR 0023, medida 1, aceptada **con condición**): si el paso 6 de
+  001-T058 demuestra que GitHub rellena `performed_via_github_app` en una fusión hecha con un
+  token de usuario de la app, D3 exige además que el evento `merged` de la PR
+  (`GET /repos/{owner}/{repo}/issues/{n}/events`, paginado) exista una sola vez, tenga
+  `commit_id` igual al merge commit y `performed_via_github_app` presente e igual a `null`; si
+  falta algo, falla cerrado (001-T067 y T068). Si el campo sale `null`, la medida no protege,
+  T067 y T068 se cancelan y D3 se queda como está.
 - **D4 (P3b). Rutas admitidas: solo `content/`.** `.pages.yml` sale de las rutas admitidas
   (enmienda del ADR 0005 y del contrato del panel). Ya solo cambia por PR (`settings.config:
   false`, regla 9 del contrato).

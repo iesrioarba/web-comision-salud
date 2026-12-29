@@ -177,3 +177,10 @@ fichero se puede crear y borrar, y una colección permite crear, renombrar y bor
 
 - Automática: prueba de coherencia `.pages.yml` ↔ esquemas (ADR 0014).
 - Manual: escenarios 6 a 9 de [quickstart.md](../quickstart.md).
+- Enmienda 2026-12-29 (001-T057, ADR 0022, aceptado): en cada push a `main`, «comprobar»
+  revisa también cómo ha llegado cada commit, en `.github/workflows/check-panel-commits.mjs`
+  (D1), desde la base de confianza (D2). Un commit directo (un padre), lo firme quien lo
+  firme, solo puede tocar `content/` (D4), con ficheros normales (D6) y nombres sin
+  caracteres de control (D5); una fusión solo vale si es la de una PR integrada por una
+  persona (D3). Lo que guarda la comisión desde el panel es un commit directo: si toca algo
+  fuera de `content/`, no se despliega. Las reglas de `main` son dos rulesets (D7, 001-T059).

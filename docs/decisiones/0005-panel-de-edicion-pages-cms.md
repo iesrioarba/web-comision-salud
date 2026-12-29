@@ -77,6 +77,12 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
   la lista de excepciones (bypass) del ruleset, cosa que GitHub permite
   (<https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository>).
   Confirmado por el webmaster (research R11).
+  Enmienda 2026-12-29 (001-T057, ADR 0022, D7): no es un ruleset, sino dos sobre `main`.
+  «main: historia» prohíbe el force push y el borrado **sin ninguna excepción**, tampoco la
+  app; «main: integración» exige pull request (tipo de fusión «merge») y «comprobar» en
+  verde, con la app como única excepción. Así la excepción de la app no le deja reescribir ni
+  borrar `main`. Además, el control falla si el push es forzado o si `main` desaparece
+  (`after` de 40 ceros). Pasos en 001-T059, que sustituye los de 001-T038.
 - **Controles sobre la GitHub App** (porque escribe en `main` sin pull request):
   - La app NO DEBE tener el permiso «Workflows». Se comprueba al crearla en la fase 6.
   - «comprobar» DEBE fallar si un commit hecho por la app modifica algo fuera de
@@ -87,6 +93,9 @@ Easypanel (ADR 0001). El principio VIII exige que nada dependa de una cuenta per
     todo commit directo (un padre) solo puede tocar `content/`, lo firme quien lo firme, y
     una fusión solo vale si es la de una PR integrada por una persona. La app NO DEBE tener
     el permiso «Pull requests» (D10). Detalle en el ADR 0022.
+  - Enmienda 2026-12-29 (001-T057, ADR 0022, D7): la excepción de la app solo está en el
+    ruleset que exige PR y «comprobar»; el de «sin force push» y «sin borrado» no tiene
+    excepciones (ver «Protección de `main`»).
 - **Versión alojada como salida**: guardaría los correos de las personas editoras en
   un servicio de terceros. Antes de usarla hace falta un ADR nuevo (principio II).
 - Copias de seguridad: el contenido está en GitHub; la base de datos del panel solo
