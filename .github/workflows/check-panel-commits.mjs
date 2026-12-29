@@ -15,8 +15,12 @@
 //   GITHUB_REPOSITORY); cualquier otro número de padres falla. No importa quién firma el commit (D9).
 // - D4 a D6: rutas admitidas solo en `content/`, sin caracteres de control, y solo ficheros
 //   normales (modo 100644); borrar vale. El registro escribe cada ruta con JSON.stringify.
-// - D7: FORCED=true (push forzado) o AFTER_SHA de 40 ceros (borrado de `main`) fallan.
-// - D8: toda orden git desactiva el .mailmap.
+// - D7: FORCED=true (push forzado), AFTER_SHA de 40 ceros (borrado de `main`) o BEFORE_SHA de
+//   40 ceros (rama creada o recreada) fallan.
+// - D8: toda orden git desactiva el .mailmap y no usa objetos de reemplazo (`--no-replace-objects`
+//   y GIT_NO_REPLACE_OBJECTS=1: un `refs/replace/` local no puede cambiar el commit revisado).
+// - Si la API aún no asocia la fusión a su PR (listado vacío, 404 o sin la PR de ese commit), se
+//   reintenta 2 veces con espera; si sigue sin aparecer, código 2 («se puede volver a ejecutar»).
 //
 // Entorno:
 // - PANEL_BASE_FILE: fichero con el SHA de la base de confianza (40 caracteres hexadecimales).
@@ -24,6 +28,8 @@
 // - FORCED: `github.event.forced`; solo valen los textos exactos `true` y `false`.
 // - GITHUB_TOKEN, GITHUB_REPOSITORY y GITHUB_API_URL (por defecto https://api.github.com):
 //   solo se usan si la cadena trae fusiones, para preguntar a la API por la PR.
+// - PANEL_API_RETRY_MS: espera en ms entre los intentos de asociar la fusión a su PR (entero >= 0;
+//   por defecto 10000). Cualquier otro valor: código 2.
 //
 // Códigos de salida: 0 bien; 1 el contenido incumple el control; 2 no se ha podido comprobar
 // (entrada mal formada, base fuera de la cadena, fallo de git o de la API). En el registro solo
@@ -45,7 +51,9 @@ const SHA_PATTERN = /^[0-9a-f]{40}$/;
 const CONTROL_CHARS = /[\u0000-\u001f\u007f]/;
 const NORMAL_MODE = '100644';
 const NO_FILE_MODE = '000000';
-const GIT_SAFE = ['-c', 'log.mailmap=false', '-c', 'mailmap.file=', '-c', 'mailmap.blob='];
+const PULL_LOOKUP_ATTEMPTS = 3;
+const DEFAULT_RETRY_MS = 10000;
+const GIT_SAFE = ['--no-replace-objects', '-c', 'log.mailmap=false', '-c', 'mailmap.file=', '-c', 'mailmap.blob='];
 
 /**
  * Dice si una ruta (relativa a la raíz del repositorio, con `/`) es admitida: solo `content/`,
@@ -149,6 +157,7 @@ class CheckError extends Error {
 function git(args) {
   return execFileSync('git', [...GIT_SAFE, ...args], {
     cwd: process.cwd(),
+    env: { ...process.env, GIT_NO_REPLACE_OBJECTS: '1' },
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -217,17 +226,31 @@ async function apiGet(env, pathname, sha) {
 
 // Comprueba una fusión. Devuelve true si es la de una PR integrada por una persona; false si no;
 // lanza CheckError si no se puede saber.
-async function isMergeFromHumanPr(env, sha) {
+async function isMergeFromHumanPr(env, sha, retryMs) {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPOSITORY) {
     throw new CheckError(
       `El commit ${sha} es una fusión y faltan GITHUB_TOKEN o GITHUB_REPOSITORY para comprobarla.`,
     );
   }
   const repo = env.GITHUB_REPOSITORY;
-  const list = await apiGet(env, `/repos/${repo}/commits/${sha}/pulls`, sha);
-  const candidates = Array.isArray(list.body)
-    ? list.body.filter((pr) => pr && pr.merge_commit_sha === sha && Number.isInteger(pr.number))
-    : [];
+  let candidates = [];
+  for (let attempt = 1; attempt <= PULL_LOOKUP_ATTEMPTS; attempt += 1) {
+    const list = await apiGet(env, `/repos/${repo}/commits/${sha}/pulls`, sha);
+    candidates = Array.isArray(list.body)
+      ? list.body.filter((pr) => pr && pr.merge_commit_sha === sha && Number.isInteger(pr.number))
+      : [];
+    if (candidates.length > 0) {
+      break;
+    }
+    if (attempt < PULL_LOOKUP_ATTEMPTS) {
+      await new Promise((resolve) => setTimeout(resolve, retryMs));
+    }
+  }
+  if (candidates.length === 0) {
+    throw new CheckError(
+      `La API aún no asocia la fusión ${sha} a su PR; se puede volver a ejecutar el trabajo.`,
+    );
+  }
   let unknown = false;
   for (const candidate of candidates) {
     const detail = await apiGet(env, `/repos/${repo}/pulls/${candidate.number}`, sha);
@@ -276,17 +299,29 @@ function parseEnv(env) {
   if (!SHA_PATTERN.test(base)) {
     throw new CheckError('El fichero de PANEL_BASE_FILE no contiene un SHA de 40 caracteres.');
   }
-  return { base, after: env.AFTER_SHA, forced: env.FORCED === 'true' };
+  let retryMs = DEFAULT_RETRY_MS;
+  if (env.PANEL_API_RETRY_MS !== undefined) {
+    if (!/^\d{1,9}$/.test(env.PANEL_API_RETRY_MS)) {
+      throw new CheckError('PANEL_API_RETRY_MS debe ser un entero de milisegundos mayor o igual que 0.');
+    }
+    retryMs = Number(env.PANEL_API_RETRY_MS);
+  }
+  return { base, after: env.AFTER_SHA, before: env.BEFORE_SHA, forced: env.FORCED === 'true', retryMs };
 }
 
 async function run(env) {
-  const { base, after, forced } = parseEnv(env);
+  const { base, after, before, forced, retryMs } = parseEnv(env);
   if (forced) {
     process.stderr.write('El push a main ha sido forzado (FORCED=true): se falla.\n');
     return 1;
   }
   if (after === ZERO_SHA) {
     process.stderr.write('AFTER_SHA son 40 ceros (borrado de main): se falla.\n');
+    return 1;
+  }
+
+  if (before === ZERO_SHA) {
+    process.stderr.write('BEFORE_SHA son 40 ceros (rama creada o recreada): se falla.\n');
     return 1;
   }
 
@@ -317,7 +352,7 @@ async function run(env) {
       throw new CheckError(`No se ha podido leer el commit ${sha}. Se falla por precaución.`);
     }
     if (parents.length === 2) {
-      if (!(await isMergeFromHumanPr(env, sha))) {
+      if (!(await isMergeFromHumanPr(env, sha, retryMs))) {
         report(
           `La fusión ${sha} no es la de una PR integrada por una persona: ` +
             'la PR de la fusión no se integró en main de este repositorio o no la integró una persona.',
