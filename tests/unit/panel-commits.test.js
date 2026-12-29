@@ -162,6 +162,7 @@ async function check(dir, { base, before, after: afterSha, forced = 'false', api
     GITHUB_TOKEN: TOKEN,
     GITHUB_REPOSITORY: REPO,
     GITHUB_API_URL: api?.url ?? 'http://127.0.0.1:1',
+    PANEL_API_RETRY_MS: '0',
     ...env,
   };
   for (const key of Object.keys(full)) if (full[key] === undefined) delete full[key];
@@ -191,9 +192,11 @@ function assertNoAuthorData(result) {
 
 // ---------------------------------------------------------------- doble de la API
 
-// routes: { [shaDeFusion]: { list, pr } | { status } | { raw } | { destroy: true } }
+// routes: { [shaDeFusion]: { list, pr } | { sequence: [lista | 404, ...], pr } | { status } | { raw } | { destroy: true } }
+// `sequence`: respuesta de cada petición al listado, por orden; la última se repite. `listRequests` cuenta las peticiones al listado.
 async function startApi(routes) {
   const requests = [];
+  const listCounts = {};
   const server = http.createServer((req, res) => {
     requests.push({ method: req.method, url: req.url, authorization: req.headers.authorization, accept: req.headers.accept });
     const prefix = `/repos/${REPO}`;
@@ -204,6 +207,13 @@ async function startApi(routes) {
       if (route.destroy) return req.socket.destroy();
       if (route.raw !== undefined) return reply(res, 200, route.raw, true);
       if (route.status) return reply(res, route.status, { message: 'error ficticio' });
+      if (route.sequence) {
+        const index = Math.min(listCounts[match[1]] ?? 0, route.sequence.length - 1);
+        listCounts[match[1]] = (listCounts[match[1]] ?? 0) + 1;
+        const item = route.sequence[index];
+        if (item === 404) return reply(res, 404, { message: 'Not Found' });
+        return reply(res, 200, item);
+      }
       return reply(res, 200, route.list);
     }
     match = req.url.match(new RegExp(`^${prefix}/pulls/(\\d+)$`));
@@ -216,8 +226,10 @@ async function startApi(routes) {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   servers.push(server);
-  return { url: `http://127.0.0.1:${server.address().port}`, requests };
+  const listRequests = (sha) => requests.filter((r) => r.url.startsWith(`/repos/${REPO}/commits/${sha}/pulls`)).length;
+  return { url: `http://127.0.0.1:${server.address().port}`, requests, listRequests };
 }
+
 
 function reply(res, status, body, raw = false) {
   res.writeHead(status, { 'content-type': 'application/json' });
@@ -533,7 +545,7 @@ describe('orden: D3 fusiones y número de padres (P2)', () => {
     assert.equal(git(dir, ['rev-parse', `${merge}^{tree}`]), git(dir, ['rev-parse', `${root}^{tree}`]));
     const api = await startApi({ [merge]: { list: [], pr: {} } });
     const result = await check(dir, { base: root, after: merge, api });
-    assert.equal(result.status, 1, allOutput(result));
+    assert.equal(result.status, 2, allOutput(result));
     assert.ok(allOutput(result).includes(merge));
     assertNoToken(result);
   });
@@ -542,7 +554,7 @@ describe('orden: D3 fusiones y número de padres (P2)', () => {
     const { dir, root, merge } = mergeScenario();
     const api = await startApi({ [merge]: prData(merge, { mergeSha: SHA_B }) });
     const result = await check(dir, { base: root, after: merge, api });
-    assert.equal(result.status, 1, allOutput(result));
+    assert.equal(result.status, 2, allOutput(result));
     assertNoToken(result);
   });
 
@@ -654,7 +666,7 @@ describe('orden: D3 fusiones y número de padres (P2)', () => {
     const merge = makeCommit(dir, { parents: [current, attacker], from: attacker, message: 'fusión' });
     const api = await startApi({});
     const result = await check(dir, { base: current, after: merge, api });
-    assert.equal(result.status, 1, allOutput(result));
+    assert.equal(result.status, 2, allOutput(result));
     assert.ok(allOutput(result).includes(merge));
   });
 
@@ -914,6 +926,127 @@ describe('orden: D8 sin .mailmap (P3c)', () => {
     const good = makeCommit(dir, { parents: [root], set: { 'content/a.yml': '1\n' } });
     const result = await check(dir, { base: root, after: good });
     assert.equal(result.status, 0, allOutput(result));
+  });
+});
+
+describe('orden: N2 la API aún no asocia la fusión a su PR', () => {
+  const message = (sha) => `La API aún no asocia la fusión ${sha} a su PR; se puede volver a ejecutar el trabajo`;
+
+  it('vacía en los intentos 1 y 2 y la PR buena en el 3: pasa tras 3 peticiones al listado', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const good = prData(merge);
+    const api = await startApi({ [merge]: { sequence: [[], [], good.list], pr: good.pr } });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 0, allOutput(result));
+    assert.equal(api.listRequests(merge), 3);
+  });
+
+  it('siempre vacía: código 2, mensaje exacto y 3 peticiones', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: { sequence: [[]], pr: {} } });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 2, allOutput(result));
+    assert.ok(result.stderr.includes(message(merge)), result.stderr);
+    assert.equal(api.listRequests(merge), 3);
+    assertNoToken(result);
+  });
+
+  it('404 en los tres intentos: código 2 y el mismo mensaje', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: { sequence: [404], pr: {} } });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 2, allOutput(result));
+    assert.ok(result.stderr.includes(message(merge)), result.stderr);
+    assert.equal(api.listRequests(merge), 3);
+  });
+
+  it('404 la primera vez y la PR buena después: pasa', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const good = prData(merge);
+    const api = await startApi({ [merge]: { sequence: [404, good.list], pr: good.pr } });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 0, allOutput(result));
+    assert.equal(api.listRequests(merge), 2);
+  });
+
+  it('lista con otra merge_commit_sha las tres veces: código 2 con el mensaje', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const other = prData(merge, { mergeSha: SHA_B });
+    const api = await startApi({ [merge]: { sequence: [other.list], pr: other.pr } });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 2, allOutput(result));
+    assert.ok(result.stderr.includes(message(merge)), result.stderr);
+    assert.equal(api.listRequests(merge), 3);
+  });
+
+  it('con candidatos pero detalle que no cumple no se reintenta (código 1)', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: prData(merge, { mergedBy: { login: 'bot-ficticio', type: 'Bot' } }) });
+    const result = await check(dir, { base: root, after: merge, api });
+    assert.equal(result.status, 1, allOutput(result));
+    assert.equal(api.listRequests(merge), 1);
+  });
+
+  it('500 y 403 no se reintentan', async () => {
+    for (const status of [500, 403]) {
+      const { dir, root, merge } = mergeScenario();
+      const api = await startApi({ [merge]: { status } });
+      const result = await check(dir, { base: root, after: merge, api });
+      assert.equal(result.status, 2, allOutput(result));
+      assert.equal(api.listRequests(merge), 1, `HTTP ${status}`);
+    }
+  });
+
+  it('PANEL_API_RETRY_MS inválido: código 2', async () => {
+    for (const value of ['-1', 'abc', '1.5', '']) {
+      const { dir, root, merge } = mergeScenario();
+      const good = prData(merge);
+      const api = await startApi({ [merge]: good });
+      const result = await check(dir, { base: root, after: merge, api, env: { PANEL_API_RETRY_MS: value } });
+      assert.equal(result.status, 2, `${JSON.stringify(value)}: ${allOutput(result)}`);
+    }
+  });
+
+  it('respeta la espera: con 300 ms y siempre vacía tarda al menos 600 ms', async () => {
+    const { dir, root, merge } = mergeScenario();
+    const api = await startApi({ [merge]: { sequence: [[]], pr: {} } });
+    const started = Date.now();
+    const result = await check(dir, { base: root, after: merge, api, env: { PANEL_API_RETRY_MS: '300' } });
+    const elapsed = Date.now() - started;
+    assert.equal(result.status, 2, allOutput(result));
+    assert.ok(elapsed >= 600, `tardó ${elapsed} ms`);
+  });
+});
+
+describe('orden: N1 BEFORE_SHA de 40 ceros', () => {
+  it('falla con código 1 aunque la cadena sea buena', async () => {
+    const { dir, root } = repoWithBase();
+    const good = makeCommit(dir, { parents: [root], set: { 'content/a.yml': '1\n' } });
+    const result = await check(dir, { base: root, before: ZEROS, after: good });
+    assert.equal(result.status, 1, allOutput(result));
+    assert.match(result.stderr, /BEFORE_SHA/);
+  });
+});
+
+describe('orden: N3 sin objetos de reemplazo', () => {
+  it('un refs/replace/ local no cambia el commit revisado', async () => {
+    const { dir, root } = repoWithBase();
+    const bad = makeCommit(dir, { parents: [root], set: { 'src/x.njk': 'malo\n' }, message: 'malo' });
+    const good = makeCommit(dir, { parents: [root], set: { 'content/a.yml': '1\n' }, message: 'bueno' });
+    git(dir, ['update-ref', `refs/replace/${bad}`, good]);
+    const result = await check(dir, { base: root, after: bad });
+    assert.equal(result.status, 1, allOutput(result));
+    assert.ok(allOutput(result).includes(bad), 'la salida debe nombrar el SHA del malo');
+  });
+
+  it('el módulo usa --no-replace-objects y GIT_NO_REPLACE_OBJECTS', () => {
+    const text = fs
+      .readFileSync(SCRIPT, 'utf8')
+      .split('\n')
+      .filter((line) => !line.trim().startsWith('//'))
+      .join('\n');
+    assert.ok(text.includes('--no-replace-objects'));
+    assert.ok(text.includes('GIT_NO_REPLACE_OBJECTS'));
   });
 });
 
